@@ -11,3 +11,6 @@ rust = "a block state or model file of your own"
 status = "partial"
 notes = "How a vanilla block is drawn comes from its files: ship assets/minecraft/blockstates/<name>.json and a model of your own. A block of your own sets BlockProperties.render_shape and skip_same_block_faces."
 since_api = "0.2"
+
+[sunrise]
+notes = "How a vanilla block is drawn comes from its files: ship assets/minecraft/blockstates/<name>.json and a model of your own. A block of your own sets BlockProperties.render_shape, and skip_rendering for the faces to leave out."

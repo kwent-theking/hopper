@@ -8,5 +8,5 @@ api = "LivingRef::is_sleeping"
 
 [info]
 status = "direct"
-notes = "player.living().is_sleeping(host): whether they sleep in a bed (LivingEntity.isSleeping), on either side."
+notes = "host.living(player.entity()) gives the LivingRef; is_sleeping(host) on it: whether they sleep in a bed (LivingEntity.isSleeping), on either side."
 since_api = "0.2"

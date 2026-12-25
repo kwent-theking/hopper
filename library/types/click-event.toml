@@ -8,5 +8,5 @@ api = "mod_api::text::TextClick"
 
 [info]
 status = "partial"
-notes = "The text style's click: TextStyle { click: Some(TextClick::OpenUrl(url)), .. }, also RunCommand, SuggestCommand, CopyToClipboard and ChangePage. Opening a file (OpenFile) has no equivalent."
+notes = "The text style's click: let mut style = TextStyle::default(); style.click = Some(TextClick::OpenUrl(url)); then text.with_style(style). Also RunCommand, SuggestCommand, CopyToClipboard and ChangePage. Opening a file (OpenFile) has no equivalent."
 since_api = "0.2"

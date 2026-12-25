@@ -11,3 +11,6 @@ status = "partial"
 notes = "host.local_player() gives a PlayerRef; read through the host with player.entity() (position, rotation, on_ground, is_sprinting, is_crouching, is_in_water, fire_ticks), host.living(entity) (health, hand_item, is_climbing, is_gliding, is_blocking) and player.selected_slot(host). Each read returns an Option."
 since_api = "0.2"
 seen_in = ["https://github.com/selfmonoraque5/earshot/blob/b0e8b2948580a8f26e3b818433df5e982d4202c4/src/client.rs#L369"]
+
+[sunrise]
+notes = "host.local_player() gives a PlayerRef; read through the host with player.entity() (position, rotation, on_ground, is_sprinting, is_crouching, is_in_water, fire_ticks), host.living(entity) (health, with_hand_item, is_climbing, is_gliding, is_blocking) and player.selected_slot(host). Each read returns an Option."

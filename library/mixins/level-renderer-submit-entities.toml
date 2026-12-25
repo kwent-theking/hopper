@@ -12,4 +12,4 @@ notes = "Drawing in the world: render_level_stage, asked at each stage of the wo
 since_api = "0.2"
 
 [sunrise]
-notes = "Drawing in the world: render_level_stage, asked at each stage of the world view (the entities stage among them), with event.draw for lines and quads. Changing how the game draws entities has no hook; render_living_pre and render_living_post draw around a living one."
+notes = "Drawing in the world: submit_custom_geometry (event.draw takes lines and quads), or render_level_stage for a set stage (prepare the batches in prepare_render_buffers, then pass.draw them). Changing how the game draws entities has no hook; render_living_pre and render_living_post draw around a living one."

@@ -7,10 +7,6 @@ member = "sendFailure"
 host = "host.commands"
 
 [info]
-status = "partial"
-notes = "Horizon's commands service has a feedback line but no failure line: send the error with host.commands().feedback in red."
-since_api = "0.2"
-
-[sunrise]
 status = "direct"
 notes = "host.commands().failure(text): the command's failure line, in red, as CommandSourceStack.sendFailure."
+since_api = "0.2"
