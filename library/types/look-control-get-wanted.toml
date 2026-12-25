@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.control.LookControl"
+member = "getWantedX"
+aliases = ["net.minecraft.world.entity.ai.control.LookControl#getWantedY", "net.minecraft.world.entity.ai.control.LookControl#getWantedZ", "net.minecraft.world.entity.ai.control.LookControl#isLookingAtTarget", "net.minecraft.world.entity.ai.control.LookControl#wantedX", "net.minecraft.world.entity.ai.control.LookControl#wantedY", "net.minecraft.world.entity.ai.control.LookControl#wantedZ"]
+
+[to]
+api = "BehaviorCx::look_target"
+
+[info]
+status = "partial"
+notes = "The look control's target can't be read from a mob. In a brain Behavior, look_target() gives what the brain looks at; otherwise keep the position you gave to mob.look_at. Which way the head points is entity.head_yaw(host)."
+since_api = "0.2"

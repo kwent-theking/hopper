@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.gossip.GossipType"
+aliases = ["net.minecraft.world.entity.ai.gossip.GossipContainer", "net.minecraft.world.entity.ai.gossip.GossipType#MINOR_POSITIVE", "net.minecraft.world.entity.ai.gossip.GossipType#MAJOR_POSITIVE", "net.minecraft.world.entity.ai.gossip.GossipType#MINOR_NEGATIVE", "net.minecraft.world.entity.ai.gossip.GossipType#MAJOR_NEGATIVE", "net.minecraft.world.entity.ai.gossip.GossipType#TRADING", "net.minecraft.world.entity.ai.gossip.GossipContainer#add", "net.minecraft.world.entity.ai.gossip.GossipContainer#remove", "net.minecraft.world.entity.ai.gossip.GossipContainer#getReputation", "net.minecraft.world.entity.ai.gossip.GossipContainer#getGossipEntries"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: a villager's entity.nbt(host) has Gossips, a list of {Target, Type, Value}, with Type such as \"major_positive\". entity.merge_nbt(host, compound) with a whole new list changes it."
+since_api = "0.2"

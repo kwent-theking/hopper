@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.memory.WalkTarget"
+aliases = ["net.minecraft.world.entity.ai.memory.WalkTarget#<init>", "net.minecraft.world.entity.ai.memory.WalkTarget#getTarget", "net.minecraft.world.entity.ai.memory.WalkTarget#getSpeedModifier", "net.minecraft.world.entity.ai.memory.WalkTarget#getCloseEnoughDist"]
+
+[to]
+api = "BehaviorCx::set_walk_target"
+
+[info]
+status = "partial"
+notes = "In a brain Behavior: walk_target() reads where the brain walks to, and set_walk_target changes it, with the speed and how near is near enough."
+since_api = "0.2"

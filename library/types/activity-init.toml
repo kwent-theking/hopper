@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.schedule.Activity"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.schedule.Activity#getName"]
+
+[to]
+api = "mod_api::Activity"
+
+[info]
+status = "partial"
+notes = "No activities of your own: put your behaviour in one the brain has, Core for always, and test in check_extra_start_conditions whether it is time."
+since_api = "0.2"

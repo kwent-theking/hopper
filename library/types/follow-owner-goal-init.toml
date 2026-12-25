@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.FollowOwnerGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.FollowOwnerGoal"]
+
+[to]
+api = "GoalRegistrar::add_goal"
+
+[info]
+status = "partial"
+notes = "There is no ready one to add. can_use: the mob isn't sitting and its owner (living.owner(host), a UUID) is further than the start distance; tick: cx.move_to the owner every ten ticks, and teleport_to beside them past 12 blocks. Write it as your own Goal in register_goals on an entity Part."
+since_api = "0.2"

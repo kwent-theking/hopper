@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.GoalSelector"
+member = "removeAllGoals"
+aliases = ["net.minecraft.world.entity.ai.goal.GoalSelector#removeGoal"]
+
+[to]
+api = "MobRef::remove_goal"
+
+[info]
+status = "partial"
+notes = "Server side: go through mob.goals(host) and call mob.remove_goal(host, id) for each kind you want gone (remove_target_goal for the target selector)."
+since_api = "0.2"

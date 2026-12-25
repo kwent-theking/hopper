@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.attributes.AttributeModifier"
+member = "CODEC"
+aliases = ["net.minecraft.world.entity.ai.attributes.AttributeModifier#MAP_CODEC", "net.minecraft.world.entity.ai.attributes.AttributeModifier#STREAM_CODEC", "net.minecraft.world.entity.ai.attributes.AttributeModifier#is"]
+
+[to]
+api = "AttributeModifier"
+
+[info]
+status = "partial"
+notes = "No codec for it: save or send its id, amount and operation as fields of your own. Vanilla's JSON is {\"id\": .., \"amount\": .., \"operation\": \"add_value\"}, or add_multiplied_base and add_multiplied_total. is(id) is comparing the id."
+since_api = "0.2"

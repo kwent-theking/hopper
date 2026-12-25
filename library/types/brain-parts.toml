@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.Brain$Packed"
+aliases = ["net.minecraft.world.entity.ai.Brain$Provider", "net.minecraft.world.entity.ai.Brain$ActivitySupplier", "net.minecraft.world.entity.ai.ActivityData", "net.minecraft.world.entity.ai.Brain$Provider#makeBrain", "net.minecraft.world.entity.ai.ActivityData#create", "net.minecraft.world.entity.ai.Brain#provider"]
+
+[to]
+hook = "register_behaviors"
+
+[info]
+status = "partial"
+notes = "No brain of your own to build: a mob has the one of its vanilla type, also a mob type of yours copied from it. Add behaviours to it in register_behaviors, on an entity Part."
+since_api = "0.2"

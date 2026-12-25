@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.attributes.AttributeMap"
+member = "hasModifier"
+aliases = ["net.minecraft.world.entity.ai.attributes.AttributeMap#getModifierValue"]
+
+[to]
+api = "LivingRef::attribute_modifiers"
+
+[info]
+status = "partial"
+notes = "living.attribute_modifiers(host, \"minecraft:max_health\") lists them: look for yours by its id, and read its amount."
+since_api = "0.2"
+
+[sunrise]
+api = "LivingRef::visit_attribute_modifiers"
+notes = "living.visit_attribute_modifiers(host, \"minecraft:max_health\", ...) goes through them: look for yours by its id, and read its amount."

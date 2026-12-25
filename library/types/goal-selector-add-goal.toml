@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.GoalSelector"
+member = "addGoal"
+aliases = ["net.minecraft.world.entity.ai.goal.GoalSelector#<init>", "net.minecraft.world.entity.ai.goal.GoalSelector#tick", "net.minecraft.world.entity.ai.goal.GoalSelector#enableControlFlag", "net.minecraft.world.entity.ai.goal.GoalSelector#disableControlFlag", "net.minecraft.world.entity.ai.goal.GoalSelector#setControlFlag", "net.minecraft.world.entity.ai.goal.GoalSelector#availableGoals"]
+
+[to]
+api = "MobRef::add_goal"
+
+[info]
+status = "partial"
+notes = "Server side: mob.add_goal(host, priority, &spec) and add_target_goal add vanilla's goals; your own go in with goals.add_goal(priority, goal) in register_goals on an entity Part. The game runs the selector; to stop all of a mob's goals for a while, use mob.set_ai_paused(host, true)."
+since_api = "0.2"

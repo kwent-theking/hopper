@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal"]
+
+[to]
+api = "GoalRegistrar::add_goal"
+
+[info]
+status = "partial"
+notes = "A tame wolf, cat or parrot, and a mob type of yours copied from one, already has it. Server side: entity.merge_nbt(host, compound) with Sitting: 1 orders one to sit, as its owner's click does; living.set_in_sitting_pose changes only how it looks. For another mob, write a Goal that holds GoalFlags::MOVE while it should stay."
+since_api = "0.2"
+
+[sunrise]
+notes = "A tame wolf, cat or parrot, and a mob type of yours copied from one, already has it. Server side: entity.merge_nbt(host, compound) with Sitting: 1 orders one to sit, as its owner's click does; mob.set_in_sitting_pose changes only how it looks. For another mob, write a Goal that holds GoalFlags::MOVE while it should stay."

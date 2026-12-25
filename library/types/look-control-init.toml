@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.control.LookControl"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.control.LookControl#tick", "net.minecraft.world.entity.ai.control.LookControl#setLookAt", "net.minecraft.world.entity.ai.control.LookControl", "net.minecraft.world.entity.ai.control.StandardLookControl", "net.minecraft.world.entity.ai.control.StandardLookControl#<init>", "net.minecraft.world.entity.ai.control.StandardLookControl#tick", "net.minecraft.world.entity.ai.control.StandardLookControl#setLookAt", "net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl", "net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl#<init>", "net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl#tick", "net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl#setLookAt", "net.minecraft.world.entity.ai.control.BodyRotationControl", "net.minecraft.world.entity.ai.control.BodyRotationControl#<init>", "net.minecraft.world.entity.ai.control.BodyRotationControl#clientTick", "net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl", "net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl#<init>", "net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl#tick", "net.minecraft.world.entity.ai.control.JumpControl", "net.minecraft.world.entity.ai.control.JumpControl#<init>", "net.minecraft.world.entity.ai.control.JumpControl#tick", "net.minecraft.world.entity.ai.control.JumpControl#jump", "net.minecraft.world.entity.ai.control.Control"]
+
+[to]
+api = "MobRef::look_at"
+
+[info]
+status = "partial"
+notes = "A mob's look, body and jump controls can't be swapped or extended: it keeps its vanilla type's. Server side, mob.look_at(host, [x, y, z]) turns its head there over the next ticks, and mob.jump(host) makes it jump."
+since_api = "0.2"

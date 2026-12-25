@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.MoveTowardsTargetGoal#<init>", "net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal", "net.minecraft.world.entity.ai.goal.MoveTowardsTargetGoal"]
+
+[to]
+api = "GoalRegistrar::add_goal"
+
+[info]
+status = "partial"
+notes = "There is no ready one to add. The home area is mob.restrict_center(host) and restrict_radius, and the target mob.target(host): when the mob is too far from it, cx.move_to it. Write it as your own Goal in register_goals on an entity Part."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.control.MoveControl$Operation"
+aliases = ["net.minecraft.world.entity.ai.control.MoveControl$Operation#MOVE_TO", "net.minecraft.world.entity.ai.control.MoveControl$Operation#WAIT", "net.minecraft.world.entity.ai.control.MoveControl$Operation#STRAFE", "net.minecraft.world.entity.ai.control.MoveControl$Operation#JUMPING", "net.minecraft.world.entity.ai.control.MoveControl#operation", "net.minecraft.world.entity.ai.control.MoveControl#strafe", "net.minecraft.world.entity.ai.control.MoveControl#hasWanted", "net.minecraft.world.entity.ai.control.MoveControl#getSpeedModifier", "net.minecraft.world.entity.ai.control.MoveControl#speedModifier", "net.minecraft.world.entity.ai.control.MoveControl#wantedX", "net.minecraft.world.entity.ai.control.MoveControl#wantedY", "net.minecraft.world.entity.ai.control.MoveControl#wantedZ"]
+
+[to]
+api = "MobRef::wanted_position"
+
+[info]
+status = "partial"
+notes = "The control's state isn't open. Server side: mob.wanted_position(host) is where it was last sent, mob.speed_modifier(host) how fast, and mob.is_done(host) says whether the mob still walks a path. To strafe, push the mob sideways from your own Goal."
+since_api = "0.2"

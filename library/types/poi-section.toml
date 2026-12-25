@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.village.poi.PoiSection"
+aliases = ["net.minecraft.world.entity.ai.village.poi.PoiSection$Packed", "net.minecraft.world.entity.ai.village.poi.PoiSection#getRecords", "net.minecraft.world.entity.ai.village.poi.PoiSection#add", "net.minecraft.world.entity.ai.village.poi.PoiSection#remove", "net.minecraft.world.entity.ai.village.poi.PoiSection#getType", "net.minecraft.world.entity.ai.village.poi.PoiSection#exists"]
+
+[to]
+api = "ChunkRef::sections_with_block"
+
+[info]
+status = "partial"
+notes = "The game's list of points of interest isn't open. chunk.sections_with_block(host, block) names the sections of a loaded chunk that may hold a block: read those blocks, and host.block_states().poi_type(state) says what each is."
+since_api = "0.2"

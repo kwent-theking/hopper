@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.attributes.AttributeMap"
+member = "apply"
+aliases = ["net.minecraft.world.entity.ai.attributes.AttributeMap#pack", "net.minecraft.world.entity.ai.attributes.AttributeMap#getSyncableAttributes", "net.minecraft.world.entity.ai.attributes.AttributeMap#getAttributesToUpdate", "net.minecraft.world.entity.ai.attributes.AttributeMap#assignAllValues", "net.minecraft.world.entity.ai.attributes.AttributeMap#assignBaseValues", "net.minecraft.world.entity.ai.attributes.AttributeMap#<init>", "net.minecraft.world.entity.ai.attributes.AttributeMap#assignPermanentModifiers", "net.minecraft.world.entity.ai.attributes.AttributeMap#getAttributesToSync", "net.minecraft.world.entity.ai.attributes.AttributeMap#addTransientAttributeModifiers", "net.minecraft.world.entity.ai.attributes.AttributeMap#removeAttributeModifiers"]
+
+[to]
+api = "LivingRef::attributes"
+
+[info]
+status = "partial"
+notes = "living.attributes(host) lists them all; the game sends them to clients itself. To copy them to another mob, set_attribute_base and add_attribute_modifier for each, on the server."
+since_api = "0.2"
+
+[sunrise]
+api = "LivingRef::visit_attributes"
+notes = "living.visit_attributes(host, ...) goes through them all; the game sends them to clients itself. To copy them to another mob, set_attribute_base and add_attribute_modifier for each, on the server."

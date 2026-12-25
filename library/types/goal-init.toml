@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.ai.goal.Goal"
 member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.Goal"]
 
 [to]
 api = "GoalRegistrar::add_goal"

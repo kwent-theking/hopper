@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.Goal$Flag"
+
+[to]
+api = "mod_api::GoalFlags"
+
+[info]
+status = "partial"
+notes = "GoalFlags::MOVE, LOOK, JUMP and TARGET, or NONE, put together with union: what your Goal's flags() gives back."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.RangedAttackGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.RangedBowAttackGoal#<init>", "net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal#<init>", "net.minecraft.world.entity.ai.goal.RangedAttackGoal", "net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal"]
+
+[to]
+api = "GoalRegistrar::add_goal"
+
+[info]
+status = "partial"
+notes = "There is no ready one to add. In tick: look at the target with cx.look_at, go closer with cx.move_to while it is far or hidden, count down, then shoot with host.spawn_projectile_from_rotation or a projectile you summon. Write it as your own Goal in register_goals on an entity Part."
+since_api = "0.2"

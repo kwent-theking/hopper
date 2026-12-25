@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.behavior.PositionTracker"
+aliases = ["net.minecraft.world.entity.ai.behavior.EntityTracker", "net.minecraft.world.entity.ai.behavior.BlockPosTracker", "net.minecraft.world.entity.ai.behavior.PositionTracker#currentBlockPosition", "net.minecraft.world.entity.ai.behavior.PositionTracker#currentPosition", "net.minecraft.world.entity.ai.behavior.PositionTracker#isVisibleBy", "net.minecraft.world.entity.ai.behavior.EntityTracker#<init>", "net.minecraft.world.entity.ai.behavior.EntityTracker#getEntity", "net.minecraft.world.entity.ai.behavior.BlockPosTracker#<init>"]
+
+[to]
+api = "BehaviorCx::look_target"
+
+[info]
+status = "partial"
+notes = "No tracker objects: in a brain Behavior, look_target() and walk_target() give what they are set to. To follow an entity, keep it and read its position(host) again each tick."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.target.TargetGoal"
+member = "targetMob"
+aliases = ["net.minecraft.world.entity.ai.goal.target.TargetGoal#mustSee", "net.minecraft.world.entity.ai.goal.target.TargetGoal#unseenMemoryTicks", "net.minecraft.world.entity.ai.goal.target.TargetGoal#setUnseenMemoryTicks", "net.minecraft.world.entity.ai.goal.target.TargetGoal#getFollowDistance", "net.minecraft.world.entity.ai.goal.target.TargetGoal#canAttack", "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal#getTargetSearchArea", "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal#getFollowDistance"]
+
+[to]
+api = "GoalSpec::NearestTarget"
+
+[info]
+status = "partial"
+notes = "GoalSpec::NearestTarget has prey, must_see, must_reach and interval. The rest (the search box, how long it remembers) is fixed; how far it looks is the mob's minecraft:follow_range attribute. For your own rules, write a Goal with GoalFlags::TARGET."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.navigation.GroundPathNavigation"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.navigation.GroundPathNavigation", "net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation#<init>", "net.minecraft.world.entity.ai.navigation.AmphibiousPathNavigation", "net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation#<init>", "net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation", "net.minecraft.world.entity.ai.navigation.WallClimberNavigation#<init>"]
+
+[to]
+api = "MobRef::set_pathfinding_malus"
+
+[info]
+status = "partial"
+notes = "No navigation object to make or swap: a mob keeps its vanilla type's. Server side, mob.set_pathfinding_malus(host, kind, value) says what it avoids or prefers (water at 0 lets a walker through it), and set_can_float, set_can_open_doors and set_can_pass_doors do the rest."
+since_api = "0.2"
