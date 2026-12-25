@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction"
+aliases = ["net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction$Builder"]
+
+[to]
+rust = "minecraft:set_enchantments in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"modifier\" in the loot table JSON: {\"type\": \"minecraft:set_enchantments\", \"enchantments\": {\"minecraft:protection\": 4}}. withEnchantment is one entry of that object; \"add\": true adds to the levels the item has. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

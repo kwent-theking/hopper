@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction"
+aliases = ["net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction$BlockEntitySource", "net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction$Builder", "net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction$DirectSource", "net.minecraft.world.level.storage.loot.functions.CopyNameFunction", "net.minecraft.world.level.storage.loot.functions.CopyBlockState$Builder", "net.minecraft.world.level.storage.loot.functions.CopyBlockState", "net.minecraft.world.level.storage.loot.functions.CopyCustomDataFunction$Builder", "net.minecraft.world.level.storage.loot.functions.CopyCustomDataFunction$CopyOperation", "net.minecraft.world.level.storage.loot.functions.CopyCustomDataFunction$MergeStrategy", "net.minecraft.world.level.storage.loot.functions.CopyCustomDataFunction"]
+
+[to]
+rust = "minecraft:copy_components and the other copy modifiers in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"modifier\" in the loot table JSON: {\"type\": \"minecraft:copy_components\", \"source\": \"block_entity\", \"include\": [\"minecraft:custom_name\"]}. copy_name takes \"source\", copy_state takes \"block\" and \"properties\", and copy_custom_data takes \"source\" and \"ops\". Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

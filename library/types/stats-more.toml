@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.stats.Stats"
+member = "CLEAN_ARMOR"
+aliases = ["net.minecraft.stats.Stats#CLEAN_BANNER", "net.minecraft.stats.Stats#CLEAN_SHULKER_BOX", "net.minecraft.stats.Stats#OPEN_SHULKER_BOX", "net.minecraft.stats.Stats#PLAY_NOTEBLOCK", "net.minecraft.stats.Stats#TUNE_NOTEBLOCK", "net.minecraft.stats.Stats#TIME_SINCE_DEATH", "net.minecraft.stats.Stats#SPRINT_ONE_CM", "net.minecraft.stats.Stats#INTERACT_WITH_ANVIL", "net.minecraft.stats.Stats#INTERACT_WITH_GRINDSTONE", "net.minecraft.stats.Stats#TRADED_WITH_VILLAGER", "net.minecraft.stats.Stats#RAID_WIN", "net.minecraft.stats.Stats#SLEEP_IN_BED"]
+
+[to]
+api = "PlayerRef::award_stat"
+
+[info]
+status = "partial"
+notes = "Custom stats are ids, the constant in lower case: CLEAN_ARMOR is minecraft:clean_armor. Server side: player.award_stat(host, StatType::Custom, key, amount) adds to one, player.stat reads it and player.reset_stat clears it."
+since_api = "0.2"

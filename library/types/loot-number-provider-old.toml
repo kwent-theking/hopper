@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.providers.number.NumberProvider"
+aliases = ["net.minecraft.world.level.storage.loot.providers.number.NumberProviders", "net.minecraft.world.level.storage.loot.providers.number.NumberProvider#getFloat", "net.minecraft.world.level.storage.loot.providers.number.NumberProvider#getInt", "net.minecraft.world.level.storage.loot.providers.number.NumberProviders#CODEC"]
+
+[to]
+rust = "a number provider in JSON"
+
+[info]
+status = "partial"
+notes = "The one NumberProvider of 26.1 and 26.2: 26.3 has one for whole numbers and one for decimals. A mod writes them as JSON: a plain number, or {\"type\": \"minecraft:uniform\", \"min\": 1, \"max\": 3}."
+since_api = "0.2"

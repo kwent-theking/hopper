@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.LootPredicates"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.LootPredicates#FAST_FURNACE"]
+
+[to]
+rust = "predicate ids, like minecraft:block/fast_cooking"
+
+[info]
+status = "partial"
+notes = "A predicate is a file, data/<ns>/predicate/<name>.json, named by its id: vanilla's are minecraft:tool/can_silk_touch, minecraft:tool/can_shear and minecraft:block/fast_cooking (FAST_FURNACE). Write the id where a \"condition\" goes."
+since_api = "0.2"

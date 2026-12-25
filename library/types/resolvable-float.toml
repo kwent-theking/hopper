@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat"
+aliases = ["net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat$Constant", "net.minecraft.world.level.storage.loot.providers.number.floats.ResolvableFloat$Reference"]
+
+[to]
+rust = "a number or a context_float_provider id in JSON"
+
+[info]
+status = "partial"
+notes = "No ResolvableFloat type. In an item component's JSON, a Constant is a plain number and a Reference is the id of a file in data/<ns>/context_float_provider/. getFromItem has no call: read the component with stack.get, or host.item_default_component(item, id) for the item's own."
+since_api = "0.2"

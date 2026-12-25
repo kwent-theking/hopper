@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.EntityHasScoreCondition"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.EntityHasScoreCondition$Builder", "net.minecraft.world.level.storage.loot.predicates.FloatValueCheck", "net.minecraft.world.level.storage.loot.predicates.IntValueCheck", "net.minecraft.world.level.storage.loot.predicates.EnchantmentActiveCheck", "net.minecraft.world.level.storage.loot.IntRangePredicate$Line$IntChecker", "net.minecraft.world.level.storage.loot.IntRangePredicate$Line", "net.minecraft.world.level.storage.loot.IntRangePredicate$Point", "net.minecraft.world.level.storage.loot.IntRangePredicate", "net.minecraft.world.level.storage.loot.FloatRangePredicate$Line$FloatChecker", "net.minecraft.world.level.storage.loot.FloatRangePredicate$Line", "net.minecraft.world.level.storage.loot.FloatRangePredicate$Point", "net.minecraft.world.level.storage.loot.FloatRangePredicate", "net.minecraft.world.level.storage.loot.IntLimit$IntLimiter", "net.minecraft.world.level.storage.loot.IntLimit"]
+
+[to]
+rust = "a condition in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"condition\" of a pool, entry or modifier in the loot table JSON: minecraft:entity_scores takes \"entity\" and \"scores\", the value checks take \"value\" and \"range\". A range or limit is a plain number, or {\"min\": .., \"max\": ..} with either end left out. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.MinMaxBounds$Bounds"
+member = "between"
+aliases = ["net.minecraft.advancements.predicates.MinMaxBounds$Bounds#atLeast", "net.minecraft.advancements.predicates.MinMaxBounds$Bounds#min", "net.minecraft.advancements.predicates.MinMaxBounds$Bounds#max", "net.minecraft.advancements.predicates.MinMaxBounds$Bounds#map", "net.minecraft.advancements.predicates.MinMaxBounds$Bounds#any", "net.minecraft.advancements.predicates.MinMaxBounds$Bounds#asRange", "net.minecraft.advancements.predicates.MinMaxBounds$Bounds#<init>", "net.minecraft.advancements.predicates.MinMaxBounds$Bounds", "net.minecraft.advancements.predicates.MinMaxBounds$FloatDegrees", "net.minecraft.advancements.criterion.MinMaxBounds$Bounds", "net.minecraft.advancements.criterion.MinMaxBounds$Doubles", "net.minecraft.advancements.criterion.MinMaxBounds$FloatDegrees", "net.minecraft.advancements.criterion.MinMaxBounds$Ints", "net.minecraft.advancements.criterion.MinMaxBounds", "net.minecraft.advancements.criterion.MinMaxBounds$Ints#ANY", "net.minecraft.advancements.criterion.MinMaxBounds$Ints#CODEC", "net.minecraft.advancements.criterion.MinMaxBounds$Ints#atLeast", "net.minecraft.advancements.criterion.MinMaxBounds$Ints#matches", "net.minecraft.advancements.criterion.MinMaxBounds$Doubles#CODEC", "net.minecraft.advancements.criterion.MinMaxBounds$Doubles#matches", "net.minecraft.advancements.criterion.MinMaxBounds$Doubles#max", "net.minecraft.advancements.criterion.MinMaxBounds$Doubles#min"]
+
+[to]
+rust = "(Option<f64>, Option<f64>)"
+
+[info]
+status = "partial"
+notes = "A range with optional ends: keep a (Option<f64>, Option<f64>) of your own. between(a, b) sets both, atLeast(a) only the first, any() neither, and a value matches when it is not below the first nor above the second. In data files it stays JSON: {\"min\": 1, \"max\": 5} or a plain number."
+since_api = "0.2"

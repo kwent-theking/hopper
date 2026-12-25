@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.entries.LootItem"
+member = "item"
+aliases = ["net.minecraft.world.level.storage.loot.entries.LootItem#modifier", "net.minecraft.world.level.storage.loot.entries.LootItem#condition", "net.minecraft.world.level.storage.loot.entries.LootItem#expand", "net.minecraft.world.level.storage.loot.entries.LootItem#weight", "net.minecraft.world.level.storage.loot.entries.LootItem#quality", "net.minecraft.world.level.storage.loot.entries.TagEntry", "net.minecraft.world.level.storage.loot.entries.DynamicLoot", "net.minecraft.world.level.storage.loot.entries.SlotLoot"]
+
+[to]
+rust = "minecraft:item and minecraft:tag entries in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "An entry of a pool in the loot table JSON: {\"type\": \"minecraft:item\", \"name\": \"minecraft:emerald\", \"weight\": 2, \"modifier\": {...}, \"condition\": {...}}. A tag is {\"type\": \"minecraft:tag\", \"items\": \"#minecraft:logs\", \"expand\": true}, a decorated pot's sherds {\"type\": \"minecraft:dynamic\", \"name\": \"minecraft:sherds\"}. To read the entries of loaded tables, parse event.table in the loot_table_load hook."
+since_api = "0.2"

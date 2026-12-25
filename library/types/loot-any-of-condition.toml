@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.AnyOfCondition"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.AnyOfCondition$Builder", "net.minecraft.world.level.storage.loot.predicates.AllOfCondition$Builder", "net.minecraft.world.level.storage.loot.predicates.AllOfCondition", "net.minecraft.world.level.storage.loot.predicates.CompositeLootItemCondition$Builder", "net.minecraft.world.level.storage.loot.predicates.CompositeLootItemCondition", "net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition"]
+
+[to]
+rust = "minecraft:any_of, minecraft:all_of and minecraft:inverted in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"condition\" of a pool, entry or modifier in the loot table JSON: {\"type\": \"minecraft:any_of\", \"terms\": [...]}, {\"type\": \"minecraft:all_of\", \"terms\": [...]} and invert() as {\"type\": \"minecraft:inverted\", \"term\": {...}}. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

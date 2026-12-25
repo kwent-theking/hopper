@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction"
+member = "LOGGER"
+aliases = ["net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#MAP_CODEC", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#options", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#onlyCompatible", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#includeAdditionalCostComponent", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#<init>", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#getReferencedContextParams", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#randomEnchantment", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#randomApplicableEnchantment", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction#getRequiredParams", "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction$Builder", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction$Builder", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#MAP_CODEC", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#levels", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#options", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#includeAdditionalCostComponent", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#<init>", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#getReferencedContextParams", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#enchantWithLevels", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#getRequiredParams", "net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#validateCustom"]
+
+[to]
+rust = "minecraft:enchant_randomly and minecraft:enchant_with_levels in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"modifier\" of an entry in the loot table JSON: {\"type\": \"minecraft:enchant_randomly\", \"options\": \"#minecraft:on_random_loot\"}, or {\"type\": \"minecraft:enchant_with_levels\", \"levels\": 30, \"options\": \"#minecraft:on_random_loot\"}. options is an enchantment id, a list or a #tag. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

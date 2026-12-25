@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.LootPool"
+member = "entries"
+aliases = ["net.minecraft.world.level.storage.loot.LootPool#condition", "net.minecraft.world.level.storage.loot.LootPool#modifier", "net.minecraft.world.level.storage.loot.LootPool#rolls", "net.minecraft.world.level.storage.loot.LootPool#bonusRolls", "net.minecraft.world.level.storage.loot.LootPool#CODEC", "net.minecraft.world.level.storage.loot.entries.LootPoolEntries", "net.minecraft.world.level.storage.loot.entries.LootPoolEntries#CODEC"]
+
+[to]
+rust = "the pool's fields in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "No LootPool to read: in the loot table JSON a pool is {\"rolls\": 1, \"bonus_rolls\": 0, \"entries\": [...], \"condition\": {...}, \"modifier\": {...}}. The loot_table_load hook gives each table as JSON in event.table: read or change its \"pools\" there."
+since_api = "0.2"

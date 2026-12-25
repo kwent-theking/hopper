@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.LootContext$BlockEntityTarget"
+aliases = ["net.minecraft.world.level.storage.loot.LootContext$ItemStackTarget", "net.minecraft.world.level.storage.loot.LootContextArg$ArgCodecBuilder", "net.minecraft.world.level.storage.loot.LootContextArg$Getter", "net.minecraft.world.level.storage.loot.LootContextArg$SimpleGetter", "net.minecraft.world.level.storage.loot.LootContextArg"]
+
+[to]
+rust = "\"source\" in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "Only names in JSON: BLOCK_ENTITY is \"block_entity\" and TOOL is \"tool\", as the \"source\" of a copy modifier."
+since_api = "0.2"

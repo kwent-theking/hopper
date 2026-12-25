@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.component.DataComponentExactPredicate"
+aliases = ["net.minecraft.core.component.DataComponentExactPredicate$Builder"]
+
+[to]
+rust = "\"components\" in an item predicate, or your own comparison"
+
+[info]
+status = "partial"
+notes = "In a data file it is the \"components\" object of an item predicate or a trade: every listed component must have exactly that value. In code, compare them yourself: stack.components() has what the stack changes, host.item_default_component(item, id) the item's own value."
+since_api = "0.2"

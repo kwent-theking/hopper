@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition"
+member = "INSTANCE"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition#MAP_CODEC", "net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition#<init>", "net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition#getReferencedContextParams", "net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition#killedByPlayer", "net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition#requiredContextParams", "net.minecraft.world.level.storage.loot.predicates.ExplosionCondition", "net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition"]
+
+[to]
+rust = "minecraft:killed_by_player in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"condition\" of a pool, entry or modifier in the loot table JSON: {\"type\": \"minecraft:killed_by_player\"}, {\"type\": \"minecraft:survives_explosion\"}, or {\"type\": \"minecraft:damage_source_properties\", \"predicate\": {\"source_entity\": {\"minecraft:entity_type\": \"minecraft:frog\"}}}. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

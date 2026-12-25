@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition$Builder"]
+
+[to]
+rust = "minecraft:match_block in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"condition\" of a pool, entry or modifier in the loot table JSON: {\"type\": \"minecraft:match_block\", \"blocks\": \"minecraft:sweet_berry_bush\", \"state\": {\"age\": \"3\"}}. hasProperty is one entry of \"state\", its value as text. This class is MatchBlock since 26.3. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

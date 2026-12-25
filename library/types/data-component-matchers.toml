@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.DataComponentMatchers"
+aliases = ["net.minecraft.advancements.predicates.DataComponentMatchers$Builder", "net.minecraft.advancements.criterion.DataComponentMatchers$Builder", "net.minecraft.advancements.criterion.DataComponentMatchers", "net.minecraft.advancements.predicates.entity.EntityExactDataComponentsPredicate", "net.minecraft.advancements.predicates.entity.EntityPartialComponentsPredicate"]
+
+[to]
+rust = "\"components\" and \"predicates\" in a data file"
+
+[info]
+status = "partial"
+notes = "In an item, block or entity predicate's JSON: exact(...) is \"components\": {\"minecraft:potion_contents\": {..}}, and partial(...) is \"predicates\": {\"minecraft:enchantments\": [..]}. In code, read the stack's component with stack.get(&component) and compare."
+since_api = "0.2"

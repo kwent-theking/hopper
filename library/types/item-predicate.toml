@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.advancements.predicates.ItemPredicate"
-aliases = ["net.minecraft.advancements.predicates.ItemPredicate$Builder", "net.minecraft.advancements.predicates.ItemPredicate$Builder#item"]
+aliases = ["net.minecraft.advancements.predicates.ItemPredicate$Builder", "net.minecraft.advancements.predicates.ItemPredicate$Builder#item", "net.minecraft.advancements.criterion.ItemPredicate$Builder", "net.minecraft.advancements.criterion.ItemPredicate"]
 
 [to]
 rust = "the item predicate in a data file, or your own check on the stack"

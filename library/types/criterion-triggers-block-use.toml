@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.triggers.DefaultBlockInteractionTrigger"
+member = "trigger"
+aliases = ["net.minecraft.advancements.criterion.DefaultBlockInteractionTrigger#trigger"]
+
+[to]
+api = "PlayerRef::trigger_block_use"
+
+[info]
+status = "partial"
+notes = "Server side: player.trigger_block_use(host, pos) fires minecraft:default_block_use for the player."
+since_api = "0.2"

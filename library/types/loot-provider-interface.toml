@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider"
+aliases = ["net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider", "net.minecraft.world.level.storage.loot.providers.number.ints.StorageValue", "net.minecraft.world.level.storage.loot.providers.number.floats.StorageValue", "net.minecraft.world.level.storage.loot.providers.number.StoredNumberAccess", "net.minecraft.world.level.storage.loot.providers.number.ints.ScoreboardValue", "net.minecraft.world.level.storage.loot.providers.number.floats.EnchantmentLevelProvider", "net.minecraft.world.level.storage.loot.providers.number.ints.EnvironmentAttributeValue", "net.minecraft.world.level.storage.loot.providers.number.floats.EnvironmentAttributeValue", "net.minecraft.world.level.storage.loot.providers.number.EnvironmentAttributeProvider$Factory", "net.minecraft.world.level.storage.loot.providers.number.EnvironmentAttributeProvider"]
+
+[to]
+rust = "a number provider in JSON"
+
+[info]
+status = "partial"
+notes = "No provider object to ask for a number: a provider is JSON in a loot table, or a file in data/<id>/context_int_provider/ or context_float_provider/ that the game reads. getInt and getFloat have no call for a file of your choice. Of vanilla's own uses, host.item_burn_time(item) gives a fuel's ticks and host.item_compost_chance(item) the chance in a composter."
+since_api = "0.2"

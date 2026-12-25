@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.DistancePredicate"
+aliases = ["net.minecraft.advancements.criterion.DistancePredicate", "net.minecraft.advancements.predicates.entity.DistanceToPlayerPredicate"]
+
+[to]
+rust = "a distance predicate in a data file"
+
+[info]
+status = "partial"
+notes = "JSON in advancement and predicate files: {\"x\": .., \"y\": {\"min\": 50}, \"z\": .., \"horizontal\": {\"min\": 30}, \"absolute\": {\"max\": 10}}; an entity predicate has it under \"minecraft:distance\". In code, subtract the two positions and compare."
+since_api = "0.2"

@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.advancements.predicates.StatePropertiesPredicate"
+aliases = ["net.minecraft.advancements.predicates.StatePropertiesPredicate$Builder", "net.minecraft.advancements.predicates.StatePropertiesPredicate$ExactMatcher", "net.minecraft.advancements.predicates.StatePropertiesPredicate$PropertyMatcher", "net.minecraft.advancements.predicates.StatePropertiesPredicate$RangedMatcher", "net.minecraft.advancements.predicates.StatePropertiesPredicate$ValueMatcher", "net.minecraft.advancements.criterion.StatePropertiesPredicate$Builder", "net.minecraft.advancements.criterion.StatePropertiesPredicate$ExactMatcher", "net.minecraft.advancements.criterion.StatePropertiesPredicate$PropertyMatcher", "net.minecraft.advancements.criterion.StatePropertiesPredicate$RangedMatcher", "net.minecraft.advancements.criterion.StatePropertiesPredicate$ValueMatcher", "net.minecraft.advancements.criterion.StatePropertiesPredicate"]
 
 [to]
 api = "LevelRef::block_property"

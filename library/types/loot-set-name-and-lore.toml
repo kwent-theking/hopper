@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.SetNameFunction"
+aliases = ["net.minecraft.world.level.storage.loot.functions.SetNameFunction$Target", "net.minecraft.world.level.storage.loot.functions.SetLoreFunction$Builder", "net.minecraft.world.level.storage.loot.functions.SetLoreFunction", "net.minecraft.world.level.storage.loot.functions.SetBookCoverFunction", "net.minecraft.world.level.storage.loot.functions.SetWritableBookPagesFunction", "net.minecraft.world.level.storage.loot.functions.SetWrittenBookPagesFunction", "net.minecraft.world.level.storage.loot.functions.ListOperation$Append", "net.minecraft.world.level.storage.loot.functions.ListOperation$Insert", "net.minecraft.world.level.storage.loot.functions.ListOperation$ReplaceAll", "net.minecraft.world.level.storage.loot.functions.ListOperation$ReplaceSection", "net.minecraft.world.level.storage.loot.functions.ListOperation$StandAlone", "net.minecraft.world.level.storage.loot.functions.ListOperation$Type", "net.minecraft.world.level.storage.loot.functions.ListOperation"]
+
+[to]
+rust = "minecraft:set_name and minecraft:set_lore in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"modifier\" in the loot table JSON: {\"type\": \"minecraft:set_name\", \"name\": {\"text\": \"Ruby\"}, \"target\": \"item_name\"} (or \"custom_name\"), and {\"type\": \"minecraft:set_lore\", \"lore\": [...], \"mode\": \"append\"}. Books have minecraft:set_book_cover, minecraft:set_writable_book_pages and minecraft:set_written_book_pages. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

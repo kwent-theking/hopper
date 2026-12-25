@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.SetContainerContents"
+aliases = ["net.minecraft.world.level.storage.loot.functions.SetContainerContents$Builder", "net.minecraft.world.level.storage.loot.functions.SetContainerLootTable", "net.minecraft.world.level.storage.loot.functions.ModifyContainerContents", "net.minecraft.world.level.storage.loot.functions.SetBannerPatternFunction$Builder", "net.minecraft.world.level.storage.loot.functions.SetBannerPatternFunction", "net.minecraft.world.level.storage.loot.functions.SetFireworksFunction", "net.minecraft.world.level.storage.loot.functions.SetFireworkExplosionFunction", "net.minecraft.world.level.storage.loot.functions.SetRandomDyesFunction", "net.minecraft.world.level.storage.loot.functions.FillPlayerHead"]
+
+[to]
+rust = "minecraft:set_contents, minecraft:set_loot_table and the like in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "Each is a \"modifier\" in the loot table JSON: set_contents (\"component\", \"entries\") and modify_contents fill an item that holds items, set_loot_table (\"loot_table_id\") leaves the filling for later, and set_banner_pattern, set_fireworks, set_firework_explosion, set_random_dyes and fill_player_head set the component they are named after. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.SetPotionFunction"
+aliases = ["net.minecraft.world.level.storage.loot.functions.SetRandomPotionFunction", "net.minecraft.world.level.storage.loot.functions.SetStewEffectFunction$Builder", "net.minecraft.world.level.storage.loot.functions.SetStewEffectFunction$EffectEntry", "net.minecraft.world.level.storage.loot.functions.SetStewEffectFunction", "net.minecraft.world.level.storage.loot.functions.SetOminousBottleAmplifierFunction"]
+
+[to]
+rust = "minecraft:set_potion in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"modifier\" in the loot table JSON: {\"type\": \"minecraft:set_potion\", \"id\": \"minecraft:strong_regeneration\"}. The others are minecraft:set_random_potion (\"options\"), minecraft:set_stew_effect (\"effects\", a list of \"type\" and \"duration\") and minecraft:set_ominous_bottle_amplifier (\"amplifier\"). Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

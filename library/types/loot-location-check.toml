@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.LocationCheck"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.TimeCheck$Builder", "net.minecraft.world.level.storage.loot.predicates.TimeCheck", "net.minecraft.world.level.storage.loot.predicates.WeatherCheck$Builder", "net.minecraft.world.level.storage.loot.predicates.WeatherCheck", "net.minecraft.world.level.storage.loot.predicates.EnvironmentAttributeCheck"]
+
+[to]
+rust = "minecraft:location_check in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"condition\" of a pool, entry or modifier in the loot table JSON: {\"type\": \"minecraft:location_check\", \"offsetY\": 1, \"predicate\": {\"biomes\": \"minecraft:sulfur_caves\"}}. minecraft:time_check (\"clock\", \"period\", \"value\"), minecraft:weather_check (\"raining\", \"thundering\") and minecraft:environment_attribute_check (\"attribute\", \"value\") go in the same place. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

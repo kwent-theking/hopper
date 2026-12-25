@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.EnchantmentPredicate"
+aliases = ["net.minecraft.advancements.criterion.EnchantmentPredicate"]
+
+[to]
+rust = "an enchantments predicate in a data file"
+
+[info]
+status = "partial"
+notes = "In an item predicate's JSON: \"predicates\": {\"minecraft:enchantments\": [{\"enchantments\": \"minecraft:silk_touch\", \"levels\": {\"min\": 1}}]}. In code, read the minecraft:enchantments component and compare."
+since_api = "0.2"

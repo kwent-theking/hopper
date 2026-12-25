@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.AdvancementNode"
+aliases = ["net.minecraft.advancements.AdvancementTree", "net.minecraft.advancements.TreeNodePosition", "net.minecraft.advancements.AdvancementNode#holder", "net.minecraft.advancements.AdvancementNode#advancement", "net.minecraft.advancements.AdvancementNode#root", "net.minecraft.advancements.AdvancementNode#parent", "net.minecraft.advancements.AdvancementNode#children", "net.minecraft.advancements.AdvancementNode#x", "net.minecraft.advancements.AdvancementNode#y", "net.minecraft.advancements.AdvancementNode#equals", "net.minecraft.advancements.AdvancementTree#get", "net.minecraft.advancements.AdvancementTree#roots", "net.minecraft.advancements.AdvancementTree#nodes", "net.minecraft.advancements.AdvancementTree#tasks", "net.minecraft.advancements.AdvancementTree#<init>", "net.minecraft.advancements.AdvancementTree#addAll", "net.minecraft.advancements.AdvancementTree#clear"]
+
+[to]
+host = "host.advancement"
+
+[info]
+status = "partial"
+notes = "No tree of advancements. On the server, host.advancement(&id) reads one: parent names the one above (None for a root), so follow parent up to find the root; host.list_resources(PackType::ServerData, \"advancement\", \".json\") lists them all. The place of each in the advancements screen (x and y) isn't given."
+since_api = "0.2"

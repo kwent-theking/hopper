@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.entries.AlternativesEntry"
+aliases = ["net.minecraft.world.level.storage.loot.entries.AlternativesEntry$Builder", "net.minecraft.world.level.storage.loot.entries.CompositeEntryBase$Builder", "net.minecraft.world.level.storage.loot.entries.CompositeEntryBase$CompositeEntryConstructor", "net.minecraft.world.level.storage.loot.entries.CompositeEntryBase", "net.minecraft.world.level.storage.loot.entries.SequentialEntry$Builder", "net.minecraft.world.level.storage.loot.entries.SequentialEntry", "net.minecraft.world.level.storage.loot.entries.EntryGroup$Builder", "net.minecraft.world.level.storage.loot.entries.EntryGroup"]
+
+[to]
+rust = "minecraft:alternatives, minecraft:sequence and minecraft:group in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "An entry of a pool in the loot table JSON: {\"type\": \"minecraft:alternatives\", \"children\": [...]} gives the first child whose condition holds. minecraft:sequence gives the children up to the first that fails, minecraft:group all of them. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

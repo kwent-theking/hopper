@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.advancements.triggers.SimpleCriterionTrigger"
 member = "<init>"
+aliases = ["net.minecraft.advancements.criterion.SimpleCriterionTrigger#<init>"]
 
 [to]
 api = "PlayerRef::trigger_criterion"

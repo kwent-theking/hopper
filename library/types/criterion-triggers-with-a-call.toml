@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.triggers.ConsumeItemTrigger"
+member = "trigger"
+aliases = ["net.minecraft.advancements.criterion.ConsumeItemTrigger#trigger"]
+
+[to]
+api = "PlayerRef::trigger_consume_item"
+
+[info]
+status = "partial"
+notes = "Server side: player.trigger_consume_item(host, &stack) fires minecraft:consume_item for the player, without using up the stack."
+since_api = "0.2"
