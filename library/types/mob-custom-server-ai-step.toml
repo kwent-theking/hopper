@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "customServerAiStep"
+aliases = ["net.minecraft.world.entity.Mob#serverAiStep", "net.minecraft.world.entity.monster.Monster#customServerAiStep", "net.minecraft.world.entity.PathfinderMob#customServerAiStep", "net.minecraft.world.entity.AgeableMob#customServerAiStep", "net.minecraft.world.entity.animal.Animal#customServerAiStep", "net.minecraft.world.entity.animal.equine.AbstractChestedHorse#customServerAiStep", "net.minecraft.world.entity.monster.spider.Spider#customServerAiStep"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "entity_tick_post (or entity_tick_pre) with event.kind: run your code once a server tick for that mob; implement entity_tick_listened too. Behaviour that must take turns with the mob's own is a goal: add it in register_goals on an entity Part."
+since_api = "0.2"
+
+[sunrise]
+notes = "entity_tick_post (or entity_tick_pre) with event.kind: run your code once a server tick for that mob. Behaviour that must take turns with the mob's own is a goal: add it in register_goals on an entity Part."

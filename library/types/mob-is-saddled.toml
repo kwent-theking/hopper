@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "isSaddled"
+aliases = ["net.minecraft.world.entity.monster.Strider#isSaddled", "net.minecraft.world.entity.animal.equine.AbstractHorse#isSaddled"]
+
+[to]
+api = "LivingRef::equipment"
+
+[info]
+status = "partial"
+notes = "The saddle is an equipment slot: living.equipment(host, EquipmentSlot::Saddle).is_some(). set_equipment puts one on, on the server."
+since_api = "0.2"
+
+[sunrise]
+api = "LivingRef::with_equipment"
+notes = "The saddle is an equipment slot: living.with_equipment(host, EquipmentSlot::Saddle, |stack| ...) lends it. set_equipment puts one on, on the server."

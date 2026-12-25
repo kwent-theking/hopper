@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "hurtTime"
+aliases = ["net.minecraft.server.level.ServerPlayer#hurtTime", "net.minecraft.client.player.RemotePlayer#hurtTime", "net.minecraft.client.player.AbstractClientPlayer#hurtTime", "net.minecraft.world.entity.Avatar#hurtTime"]
+
+[to]
+api = "EntityRef::hurt_time"
+
+[info]
+status = "partial"
+notes = "entity.hurt_time(host) is the ticks left of the red flash (10 after a hit), and set_hurt_time changes it on the server."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::damage_cooldown_time"
+notes = "No read of hurtTime. entity.damage_cooldown_time(host) counts down from 20 after a hit, so the red flash is while it is above 10."

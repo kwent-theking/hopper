@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "getMaxHeadXRot"
+aliases = ["net.minecraft.world.entity.Mob#getMaxHeadYRot", "net.minecraft.world.entity.Mob#getHeadRotSpeed", "net.minecraft.world.entity.PathfinderMob#getMaxHeadXRot", "net.minecraft.world.entity.PathfinderMob#getMaxHeadYRot"]
+
+[to]
+rust = "a number of your own"
+
+[info]
+status = "partial"
+notes = "No call: it is 40 degrees up and down for most mobs and 75 left and right. Give the look to mob.look_at and the game keeps it within what the mob can do."
+since_api = "0.2"

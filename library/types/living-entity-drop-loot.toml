@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "dropCustomDeathLoot"
+aliases = ["net.minecraft.world.entity.LivingEntity#dropAllDeathLoot", "net.minecraft.world.entity.LivingEntity#dropFromLootTable", "net.minecraft.world.entity.LivingEntity#dropEquipment", "net.minecraft.world.entity.PathfinderMob#dropCustomDeathLoot", "net.minecraft.world.entity.monster.Monster#dropAllDeathLoot", "net.minecraft.world.entity.monster.Monster#dropCustomDeathLoot", "net.minecraft.world.entity.AgeableMob#dropAllDeathLoot", "net.minecraft.world.entity.PathfinderMob#dropAllDeathLoot", "net.minecraft.world.entity.PathfinderMob#dropEquipment", "net.minecraft.world.entity.animal.Animal#dropAllDeathLoot", "net.minecraft.world.entity.animal.Animal#dropEquipment"]
+
+[to]
+hook = "living_drops"
+
+[info]
+status = "partial"
+notes = "living_drops: a mob or player died and event.drops holds everything it is about to drop: add to it, change it, or cancel for none. For its loot table alone, use loot_table_load or a data file. living_experience_drop is for the experience."
+since_api = "0.2"

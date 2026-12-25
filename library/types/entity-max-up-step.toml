@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "maxUpStep"
+aliases = ["net.minecraft.world.entity.vehicle.VehicleEntity#maxUpStep", "net.minecraft.client.player.AbstractClientPlayer#maxUpStep", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#maxUpStep"]
+
+[to]
+api = "LivingRef::attribute_value"
+
+[info]
+status = "partial"
+notes = "A living entity's step height is the attribute minecraft:step_height: living.attribute_value(host, \"minecraft:step_height\"), and add_attribute_modifier or set_attribute_base changes it. Things that aren't alive have no call for it."
+since_api = "0.2"

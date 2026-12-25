@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "startRiding"
+aliases = ["net.minecraft.world.entity.monster.zombie.Zombie#startRiding", "net.minecraft.world.entity.monster.Monster#startRiding", "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#startRiding", "net.minecraft.world.entity.monster.PatrollingMonster#startRiding", "net.minecraft.world.entity.monster.skeleton.Skeleton#startRiding"]
+
+[to]
+api = "EntityRef::start_riding"
+
+[info]
+status = "partial"
+notes = "Server side: entity.start_riding(host, vehicle, force) puts it on the vehicle, and stop_riding takes it off. To hear or stop it, use the entity_mount hook."
+since_api = "0.2"

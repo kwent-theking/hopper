@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.player.RemotePlayer"
+member = "remove"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#remove", "net.minecraft.world.entity.monster.breeze.Breeze#remove", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#remove", "net.minecraft.world.entity.monster.skeleton.Skeleton#remove", "net.minecraft.world.entity.animal.equine.TraderLlama#remove", "net.minecraft.world.entity.monster.Silverfish#remove", "net.minecraft.world.entity.monster.cubemob.Slime#remove", "net.minecraft.world.entity.monster.skeleton.Bogged#remove", "net.minecraft.world.entity.monster.skeleton.Stray#remove", "net.minecraft.world.entity.monster.spider.CaveSpider#remove", "net.minecraft.world.entity.monster.zombie.Husk#remove", "net.minecraft.world.entity.Display$BlockDisplay#remove", "net.minecraft.server.level.ServerPlayer#remove", "net.minecraft.world.entity.Display$ItemDisplay#remove", "net.minecraft.world.entity.Interaction#remove", "net.minecraft.world.entity.decoration.HangingEntity#remove"]
+
+[to]
+api = "EntityRef::remove"
+
+[info]
+status = "partial"
+notes = "Server side: entity.remove(host, RemovalReason::Discarded) takes it out of the world with no death and no loot. To hear one go, use entity_leave_level."
+since_api = "0.2"

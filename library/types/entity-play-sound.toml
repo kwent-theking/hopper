@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "playSound"
+aliases = ["net.minecraft.world.entity.Entity#playStepSound", "net.minecraft.world.entity.projectile.ShulkerBullet#playSound", "net.minecraft.client.player.AbstractClientPlayer#playSound", "net.minecraft.world.entity.PathfinderMob#playStepSound", "net.minecraft.world.entity.item.FallingBlockEntity#playSound", "net.minecraft.world.entity.npc.villager.Villager#playSound", "net.minecraft.world.entity.animal.equine.AbstractChestedHorse#playSound", "net.minecraft.world.entity.animal.bee.Bee#playSound", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#playSound", "net.minecraft.world.entity.PathfinderMob#playSound", "net.minecraft.world.entity.monster.Vex#playSound", "net.minecraft.world.entity.monster.Monster#playSound", "net.minecraft.world.entity.monster.spider.Spider#playSound", "net.minecraft.world.entity.animal.golem.CopperGolem#playSound", "net.minecraft.world.entity.item.ItemEntity#playSound"]
+
+[to]
+api = "EntityRef::play_sound"
+
+[info]
+status = "partial"
+notes = "Server side: entity.play_sound(host, \"minecraft:entity.bee.sting\", volume, pitch) plays it where the entity is, for the players in range. A silent entity plays nothing, and a player doesn't hear one played on themself: use player.play_sound for that. The entity_footstep hook hears steps."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: entity.play_sound(host, \"minecraft:entity.bee.sting\", volume, pitch) plays it where the entity is, for the players in range. A silent entity plays nothing, and a player doesn't hear one played on themself: use player.play_sound for that."

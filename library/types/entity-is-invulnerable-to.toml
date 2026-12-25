@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "isInvulnerableTo"
+aliases = ["net.minecraft.world.entity.PathfinderMob#isInvulnerableTo", "net.minecraft.server.level.ServerPlayer#isInvulnerableTo", "net.minecraft.world.entity.monster.Monster#isInvulnerableTo", "net.minecraft.world.entity.monster.Vex#isInvulnerableTo", "net.minecraft.world.entity.monster.cubemob.Slime#isInvulnerableTo", "net.minecraft.world.entity.monster.breeze.Breeze#isInvulnerableTo", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#isInvulnerableTo", "net.minecraft.world.entity.monster.skeleton.Skeleton#isInvulnerableTo", "net.minecraft.world.entity.animal.golem.IronGolem#isInvulnerableTo", "net.minecraft.world.entity.monster.Silverfish#isInvulnerableTo", "net.minecraft.world.entity.monster.skeleton.Bogged#isInvulnerableTo", "net.minecraft.world.entity.monster.skeleton.Stray#isInvulnerableTo", "net.minecraft.world.entity.monster.spider.CaveSpider#isInvulnerableTo", "net.minecraft.world.entity.monster.spider.Spider#isInvulnerableTo", "net.minecraft.world.entity.monster.zombie.Husk#isInvulnerableTo", "net.minecraft.world.entity.monster.Creeper#isInvulnerableTo", "net.minecraft.world.entity.monster.zombie.Zombie#isInvulnerableTo", "net.minecraft.world.entity.monster.skeleton.Parched#isInvulnerableTo", "net.minecraft.world.entity.Entity#isInvulnerableToBase", "net.minecraft.world.entity.Entity#isInvulnerable", "net.minecraft.world.entity.PathfinderMob#isInvulnerable", "net.minecraft.server.level.ServerPlayer#isInvulnerable"]
+
+[to]
+hook = "entity_invulnerability_check"
+
+[info]
+status = "partial"
+notes = "entity_invulnerability_check: asked when damage is about to hit an entity (check event.kind). Set event.invulnerable to refuse the hit. To ask, server side: entity.invulnerable_to_damage(host, \"minecraft:lava\"); to make one immune to nearly everything, set_invulnerable(host, true)."
+since_api = "0.2"

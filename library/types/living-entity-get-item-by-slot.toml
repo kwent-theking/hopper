@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "getItemBySlot"
+aliases = ["net.minecraft.world.entity.LivingEntity#hasItemInSlot", "net.minecraft.world.entity.LivingEntity#getOffhandItem", "net.minecraft.world.entity.decoration.ArmorStand#hasItemInSlot", "net.minecraft.world.entity.monster.zombie.Zombie#getItemBySlot", "net.minecraft.world.entity.monster.zombie.Zombie#hasItemInSlot", "net.minecraft.world.entity.monster.cubemob.SulfurCube#getItemBySlot", "net.minecraft.world.entity.PathfinderMob#getOffhandItem", "net.minecraft.world.entity.monster.Monster#getItemBySlot", "net.minecraft.world.entity.animal.equine.AbstractHorse#getItemBySlot", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#getItemBySlot", "net.minecraft.world.entity.animal.wolf.Wolf#getItemBySlot", "net.minecraft.world.entity.animal.happyghast.HappyGhast#getItemBySlot", "net.minecraft.world.entity.monster.piglin.Piglin#getOffhandItem", "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#getItemBySlot", "net.minecraft.world.entity.PathfinderMob#getItemBySlot", "net.minecraft.world.entity.EquipmentUser#getItemBySlot"]
+
+[to]
+api = "LivingRef::equipment"
+
+[info]
+status = "partial"
+notes = "living.equipment(host, EquipmentSlot::Head) is the stack in that slot, None when it is empty: hasItemInSlot is .is_some(), and getOffhandItem the slot EquipmentSlot::OffHand."
+since_api = "0.2"
+
+[sunrise]
+api = "LivingRef::with_equipment"
+notes = "living.with_equipment(host, EquipmentSlot::Head, |stack| ...) lends the stack in that slot, None when it is empty. getOffhandItem is the slot EquipmentSlot::OffHand."

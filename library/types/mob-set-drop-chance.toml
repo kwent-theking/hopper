@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "setDropChance"
+aliases = ["net.minecraft.world.entity.Mob#setGuaranteedDrop", "net.minecraft.world.entity.monster.Monster#setDropChance", "net.minecraft.world.entity.monster.skeleton.Skeleton#setDropChance", "net.minecraft.world.entity.monster.zombie.Zombie#setDropChance", "net.minecraft.world.entity.PathfinderMob#setGuaranteedDrop", "net.minecraft.world.entity.EquipmentUser#setDropChance"]
+
+[to]
+hook = "get_equipment_drop_chance"
+
+[info]
+status = "partial"
+notes = "get_equipment_drop_chance: asked when a mob dies with something in a slot; answer with your own chance. On one mob, server side: entity.merge_nbt(host, compound) with drop_chances, such as {mainhand: 2.0f} for always and undamaged."
+since_api = "0.2"

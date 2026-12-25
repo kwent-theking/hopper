@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "setId"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#setId", "net.minecraft.client.player.RemotePlayer#setId", "net.minecraft.world.entity.animal.feline.Cat#setId", "net.minecraft.world.entity.Display$BlockDisplay#setId", "net.minecraft.world.entity.animal.wolf.Wolf#setId", "net.minecraft.world.entity.animal.Animal#setId", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#setId", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#setId"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't choose an entity's number: the game gives one when the entity joins the level. entity.id reads it. To draw an entity that isn't in the world, no number is needed."
+since_api = "0.2"

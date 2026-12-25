@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "problemPath"
+aliases = ["net.minecraft.world.entity.decoration.painting.Painting#problemPath", "net.minecraft.world.entity.decoration.ItemFrame#problemPath"]
+
+[to]
+rust = "nothing to write"
+
+[info]
+status = "partial"
+notes = "It only names the entity in the game's log when its data can't be read. Reading a compound yourself gives you an Option or a Result: write your own message with the entity's kind and position."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "handleEntityEvent"
+aliases = ["net.minecraft.world.entity.PathfinderMob#handleEntityEvent", "net.minecraft.world.entity.monster.Monster#handleEntityEvent", "net.minecraft.world.entity.animal.Animal#handleEntityEvent"]
+
+[to]
+hook = "entity_event_received"
+
+[info]
+status = "partial"
+notes = "Client side, entity_event_received: a server sent entity event event.event for event.entity, before the client acts on it (2 hurt, 3 death, 35 totem). Send one from the server with entity.broadcast_event(host, id). For an event of your own, send a payload to the players who track the entity."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "No hook hears vanilla's entity events on a client. The server can send one with entity.broadcast_event(host, id), and the client does what vanilla does for it. For an event of your own, send a payload to the players who track the entity (entity.visit_trackers)."

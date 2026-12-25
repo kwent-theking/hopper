@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "registryAccess"
+aliases = ["net.minecraft.world.entity.item.ItemEntity#registryAccess", "net.minecraft.world.entity.animal.feline.Cat#registryAccess", "net.minecraft.world.entity.decoration.painting.Painting#registryAccess", "net.minecraft.world.entity.decoration.ItemFrame#registryAccess", "net.minecraft.world.entity.Display#registryAccess", "net.minecraft.world.entity.npc.villager.Villager#registryAccess", "net.minecraft.world.entity.monster.cubemob.SulfurCube#registryAccess"]
+
+[to]
+rust = "ids, and host.tags()"
+
+[info]
+status = "partial"
+notes = "No registries to fetch through an entity. Name what you would look up by its id (\"minecraft:sharpness\"), test tags with host.tags(), and read a data-driven entry with host.resource or the call for its kind."
+since_api = "0.2"
+
+[sunrise]
+notes = "No registries to fetch through an entity. Name what you would look up by its id (\"minecraft:sharpness\"), test tags with host.tags(), and read a data-driven entry with host.open_resource or the call for its kind."

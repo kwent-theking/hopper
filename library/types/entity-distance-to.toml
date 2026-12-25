@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "distanceTo"
+aliases = ["net.minecraft.world.entity.Entity#closerThan", "net.minecraft.world.entity.decoration.ArmorStand#distanceTo", "net.minecraft.world.entity.item.ItemEntity#closerThan", "net.minecraft.world.entity.item.ItemEntity#distanceTo", "net.minecraft.world.entity.monster.zombie.Zombie#distanceTo", "net.minecraft.client.player.AbstractClientPlayer#distanceTo", "net.minecraft.world.entity.decoration.ArmorStand#closerThan", "net.minecraft.server.level.ServerPlayer#distanceTo", "net.minecraft.world.entity.npc.villager.Villager#distanceTo", "net.minecraft.world.entity.monster.spider.Spider#distanceTo", "net.minecraft.world.entity.decoration.HangingEntity#distanceTo"]
+
+[to]
+api = "EntityRef::distance_to_sqr"
+
+[info]
+status = "partial"
+notes = "Server side: entity.distance_to_sqr(host, point) is the squared distance to a point: take its .sqrt() for distanceTo, or compare it with range * range for closerThan. For another entity, pass its position(host). On a client, work it out from the two positions."
+since_api = "0.2"

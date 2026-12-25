@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "rotate"
+aliases = ["net.minecraft.world.entity.Entity#mirror", "net.minecraft.world.entity.decoration.painting.Painting#rotate", "net.minecraft.world.entity.decoration.ItemFrame#rotate", "net.minecraft.world.entity.decoration.HangingEntity#rotate", "net.minecraft.world.entity.decoration.HangingEntity#mirror"]
+
+[to]
+api = "EntityRef::set_rotation"
+
+[info]
+status = "partial"
+notes = "Structures turn the entities in them by themselves. To turn one yourself on the server, entity.set_rotation(host, yaw, pitch), adding 90, 180 or 270 to the yaw; for a painting or an item frame, entity.set_hanging_direction(host, direction)."
+since_api = "0.2"

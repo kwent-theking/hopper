@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "startSeenByPlayer"
+aliases = ["net.minecraft.world.entity.Entity#stopSeenByPlayer", "net.minecraft.world.entity.monster.Monster#startSeenByPlayer", "net.minecraft.world.entity.monster.Monster#stopSeenByPlayer", "net.minecraft.world.entity.decoration.ItemFrame#startSeenByPlayer", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#startSeenByPlayer", "net.minecraft.world.entity.PathfinderMob#startSeenByPlayer", "net.minecraft.world.entity.PathfinderMob#stopSeenByPlayer", "net.minecraft.world.entity.decoration.HangingEntity#startSeenByPlayer"]
+
+[to]
+hook = "player_start_tracking"
+
+[info]
+status = "partial"
+notes = "player_start_tracking and player_stop_tracking: a player's client starts or stops being sent an entity, with event.player, event.entity and event.kind. Send your own data from there, as a startSeenByPlayer override does. Boss bars of your own can be shown and hidden there too."
+since_api = "0.2"

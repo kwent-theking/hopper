@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "getAttributes"
+aliases = ["net.minecraft.world.entity.animal.equine.AbstractHorse#getAttributes", "net.minecraft.server.level.ServerPlayer#getAttributes"]
+
+[to]
+api = "LivingRef::attributes"
+
+[info]
+status = "partial"
+notes = "living.attributes(host) lists them all; for one, living.attribute_value(host, id) and attribute_base read it, and set_attribute_base, add_attribute_modifier and remove_attribute_modifier change it on the server."
+since_api = "0.2"
+
+[sunrise]
+api = "LivingRef::visit_attributes"
+notes = "living.visit_attributes(host, ...) goes through them all; for one, living.attribute_value(host, id) and attribute_base read it, and set_attribute_base, add_attribute_modifier and remove_attribute_modifier change it on the server."

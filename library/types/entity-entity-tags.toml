@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "entityTags"
+aliases = ["net.minecraft.world.entity.item.ItemEntity#entityTags", "net.minecraft.world.entity.animal.equine.SkeletonHorse#entityTags", "net.minecraft.server.level.ServerPlayer#entityTags", "net.minecraft.world.entity.npc.villager.Villager#entityTags", "net.minecraft.world.entity.Display#entityTags", "net.minecraft.world.entity.Interaction#entityTags"]
+
+[to]
+api = "EntityRef::tags"
+
+[info]
+status = "partial"
+notes = "entity.tags(host) lists the entity's scoreboard tags; add_tag and remove_tag change them. Server side."
+since_api = "0.2"

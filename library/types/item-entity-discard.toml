@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.item.ItemEntity"
 member = "discard"
+aliases = ["net.minecraft.world.entity.boss.enderdragon.EndCrystal#discard", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#discard", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#discard", "net.minecraft.world.entity.ambient.Bat#discard", "net.minecraft.world.entity.animal.wolf.Wolf#discard", "net.minecraft.server.level.ServerPlayer#discard", "net.minecraft.world.entity.monster.skeleton.Skeleton#discard", "net.minecraft.world.entity.monster.cubemob.Slime#discard", "net.minecraft.world.entity.projectile.FireworkRocketEntity#discard", "net.minecraft.world.entity.AreaEffectCloud#discard"]
 
 [to]
 api = "EntityRef::discard"

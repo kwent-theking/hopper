@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "getBbHeight"
+aliases = ["net.minecraft.world.entity.Entity#getBbWidth", "net.minecraft.world.entity.animal.squid.Squid#getBbHeight", "net.minecraft.world.entity.decoration.ArmorStand#getBbHeight", "net.minecraft.world.entity.monster.zombie.Zombie#getBbHeight", "net.minecraft.client.player.AbstractClientPlayer#getBbHeight", "net.minecraft.server.level.ServerPlayer#getBbWidth", "net.minecraft.world.entity.item.ItemEntity#getBbHeight", "net.minecraft.world.entity.PathfinderMob#getBbHeight", "net.minecraft.server.level.ServerPlayer#getBbHeight", "net.minecraft.world.entity.decoration.HangingEntity#getBbHeight", "net.minecraft.world.entity.decoration.HangingEntity#getBbWidth", "net.minecraft.client.player.AbstractClientPlayer#getBbWidth", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#getBbHeight", "net.minecraft.world.entity.animal.Animal#getBbHeight", "net.minecraft.world.entity.monster.spider.Spider#getBbHeight", "net.minecraft.world.entity.monster.Creeper#getBbHeight"]
+
+[to]
+api = "EntityRef::dimensions"
+
+[info]
+status = "partial"
+notes = "Server side: entity.dimensions(host) is [width, height], a baby's or a scaled entity's own. On a client, take it from entity.bounding_box(host): the highest corner less the lowest."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "canHoldItem"
+aliases = ["net.minecraft.world.entity.Mob#wantsToPickUp", "net.minecraft.world.entity.Mob#canPickUpLoot", "net.minecraft.world.entity.animal.fox.Fox#canHoldItem"]
+
+[to]
+api = "MobRef::set_can_pick_up_loot"
+
+[info]
+status = "partial"
+notes = "Server side: mob.can_pick_up_loot(host) and set_can_pick_up_loot say whether a mob takes items off the ground. Which items it likes can't be changed."
+since_api = "0.2"

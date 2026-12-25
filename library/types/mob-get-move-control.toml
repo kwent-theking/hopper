@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "getMoveControl"
+aliases = ["net.minecraft.world.entity.Mob#moveControl", "net.minecraft.world.entity.Mob#lookControl", "net.minecraft.world.entity.Mob#getJumpControl", "net.minecraft.world.entity.Mob#jumpControl", "net.minecraft.world.entity.animal.bee.Bee#getJumpControl", "net.minecraft.world.entity.animal.bee.Bee#getMoveControl", "net.minecraft.world.entity.PathfinderMob#getMoveControl", "net.minecraft.world.entity.monster.Vex#getMoveControl"]
+
+[to]
+api = "MobRef::set_wanted_position"
+
+[info]
+status = "partial"
+notes = "Server side: mob.set_wanted_position(host, ...) is MoveControl.setWantedPosition, mob.look_at turns its head, and mob.jump(host) jumps. The control itself can't be replaced by a class of your own."
+since_api = "0.2"

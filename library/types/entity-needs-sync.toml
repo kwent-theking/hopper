@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "needsSync"
+aliases = ["net.minecraft.world.entity.Entity#hurtMarked", "net.minecraft.world.entity.Entity#markHurt", "net.minecraft.world.entity.Entity#syncVelocity", "net.minecraft.server.level.ServerPlayer#hurtMarked", "net.minecraft.world.entity.ExperienceOrb#needsSync", "net.minecraft.server.level.ServerPlayer#needsSync", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#hurtMarked", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#needsSync", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#hurtMarked", "net.minecraft.world.entity.item.ItemEntity#hurtMarked", "net.minecraft.server.level.ServerPlayer#syncVelocity"]
+
+[to]
+api = "EntityRef::set_velocity"
+
+[info]
+status = "partial"
+notes = "Nothing to mark: a velocity set with entity.set_velocity(host, ...), or player.set_velocity for a player, is sent to the clients by itself."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::sync_velocity"
+notes = "Server side: entity.sync_velocity(host) has the velocity sent to every client that sees the entity, and to the player itself, on the next update. set_delta_movement alone doesn't tell a player's own client."

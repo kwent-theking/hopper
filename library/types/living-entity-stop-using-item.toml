@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "stopUsingItem"
+aliases = ["net.minecraft.server.level.ServerPlayer#stopUsingItem", "net.minecraft.world.entity.npc.villager.Villager#stopUsingItem", "net.minecraft.world.entity.monster.Monster#stopUsingItem"]
+
+[to]
+api = "LivingRef::set_item_use_remaining"
+
+[info]
+status = "partial"
+notes = "Server side: living.release_using_item(host) ends the use as letting go does (a drawn bow shoots). To end it with nothing happening, cancel it in living_entity_use_item_tick."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "hasPassenger"
+aliases = ["net.minecraft.world.entity.Entity#getFirstPassenger", "net.minecraft.world.entity.Entity#getPassengers", "net.minecraft.world.entity.PathfinderMob#hasPassenger", "net.minecraft.world.entity.monster.zombie.Zombie#getFirstPassenger", "net.minecraft.client.player.RemotePlayer#getPassengers", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#hasPassenger", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#getFirstPassenger", "net.minecraft.world.entity.monster.spider.Spider#getFirstPassenger", "net.minecraft.server.level.ServerPlayer#getFirstPassenger", "net.minecraft.world.entity.Avatar#hasPassenger", "net.minecraft.world.entity.Avatar#getFirstPassenger", "net.minecraft.world.entity.Display$ItemDisplay#getPassengers", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#hasPassenger"]
+
+[to]
+api = "EntityRef::passengers"
+
+[info]
+status = "partial"
+notes = "entity.passengers(host) lists who rides it, first the first passenger: hasPassenger(e) is .contains(&e), getFirstPassenger the first item. is_vehicle(host) asks whether anyone does; indirect_passengers goes further up."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::visit_passengers"
+notes = "entity.visit_passengers(host, ...) goes through who rides it, the first passenger first: compare each for hasPassenger, or stop at the first for getFirstPassenger. is_vehicle(host) asks whether anyone does; visit_indirect_passengers goes further up."

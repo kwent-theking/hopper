@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.TamableAnimal"
+member = "isOwnedBy"
+aliases = ["net.minecraft.world.entity.animal.wolf.Wolf#isOwnedBy", "net.minecraft.world.entity.animal.feline.Cat#isOwnedBy"]
+
+[to]
+api = "LivingRef::owner"
+
+[info]
+status = "partial"
+notes = "Server side: living.owner(host) == player.uuid(host): owner is the UUID of a tame animal's owner, None when it is wild."
+since_api = "0.2"

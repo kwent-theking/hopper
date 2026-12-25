@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "hurtServer"
+aliases = ["net.minecraft.world.entity.Entity#hurt", "net.minecraft.world.entity.Entity#hurtClient", "net.minecraft.world.entity.Entity#hurtOrSimulate", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#hurtServer", "net.minecraft.server.level.ServerPlayer#hurt", "net.minecraft.world.entity.item.ItemEntity#hurt", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#hurtServer", "net.minecraft.world.entity.monster.breeze.Breeze#actuallyHurt", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#actuallyHurt", "net.minecraft.world.entity.animal.bee.Bee#actuallyHurt", "net.minecraft.world.entity.animal.golem.IronGolem#actuallyHurt", "net.minecraft.world.entity.animal.goat.Goat#actuallyHurt", "net.minecraft.world.entity.ambient.Bat#hurt", "net.minecraft.world.entity.monster.Monster#actuallyHurt", "net.minecraft.world.entity.AgeableMob#actuallyHurt", "net.minecraft.world.entity.animal.Animal#hurtClient", "net.minecraft.world.entity.animal.Animal#actuallyHurt"]
+
+[to]
+api = "EntityRef::hurt"
+
+[info]
+status = "partial"
+notes = "To deal damage, server side: entity.hurt(host, \"minecraft:mob_attack\", amount, direct, causing). To hear or change damage to a mob or a player, use living_incoming_damage (new_damage, or Flow::Cancel) and living_damage_pre after armour. For things that aren't alive, entity_invulnerability_check can refuse the hit."
+since_api = "0.2"

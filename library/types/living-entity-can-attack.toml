@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "canAttack"
+aliases = ["net.minecraft.world.entity.monster.Monster#canAttack", "net.minecraft.world.entity.monster.Enderman#canAttack"]
+
+[to]
+hook = "living_change_target"
+
+[info]
+status = "partial"
+notes = "living_change_target: a mob is about to pick a target; cancel it, or change the target, to say whom it may attack. living_visibility makes a target harder to notice."
+since_api = "0.2"

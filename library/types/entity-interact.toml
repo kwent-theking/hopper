@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "interact"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#interact", "net.minecraft.world.entity.PathfinderMob#interact"]
+
+[to]
+hook = "entity_interact"
+
+[info]
+status = "partial"
+notes = "entity_interact: a player right-clicks an entity, before the entity's own answer. Check event.kind and the hand, and return Some(result) to answer yourself. Runs on both sides."
+since_api = "0.2"

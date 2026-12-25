@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "getBrain"
+aliases = ["net.minecraft.world.entity.PathfinderMob#getBrain", "net.minecraft.world.entity.npc.villager.Villager#getBrain", "net.minecraft.world.entity.animal.sniffer.Sniffer#getBrain", "net.minecraft.world.entity.AgeableMob#getBrain", "net.minecraft.world.entity.animal.bee.Bee#getBrain", "net.minecraft.world.entity.animal.Animal#getBrain", "net.minecraft.world.entity.monster.Monster#getBrain"]
+
+[to]
+api = "MobRef::set_brain_target"
+
+[info]
+status = "partial"
+notes = "No Brain object. Add behaviours of your own to a mob with a brain in register_behaviors on an entity Part. Server side: mob.set_brain_target(host, target) sets who it attacks, and living.entity().nbt(host) has the memories it saves under Brain."
+since_api = "0.2"

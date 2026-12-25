@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "travel"
+aliases = ["net.minecraft.world.entity.animal.Animal#travel", "net.minecraft.world.entity.monster.Monster#travel"]
+
+[to]
+hook = "entity_move"
+
+[info]
+status = "partial"
+notes = "entity_move: an entity is about to move, with a delta you can replace; check event.kind and that the cause is the entity itself. For its speed and jumps, living_speed, living_flying_speed and living_jump_velocity are easier."
+since_api = "0.2"
+
+[sunrise]
+hook = "living_travel"
+notes = "living_travel: a living entity picks how to move this tick (on ground, in a fluid, gliding), with event.kind and event.mode. entity_move comes later, with the distance it is about to go, which you can replace."

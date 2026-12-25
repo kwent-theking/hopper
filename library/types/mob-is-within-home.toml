@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "isWithinHome"
+aliases = ["net.minecraft.world.entity.Mob#hasHome", "net.minecraft.world.entity.Mob#getHomePosition", "net.minecraft.world.entity.Mob#getHomeRadius", "net.minecraft.world.entity.Mob#setHomeTo", "net.minecraft.world.entity.Mob#clearHome", "net.minecraft.world.entity.PathfinderMob#isWithinHome", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#setHomeTo", "net.minecraft.world.entity.monster.spider.Spider#setHomeTo"]
+
+[to]
+api = "MobRef::restrict_to"
+
+[info]
+status = "partial"
+notes = "Server side: mob.restrict_to(host, pos, radius) sets the area a mob keeps to, mob.is_within_restriction(host, pos) tests a block (any place is inside when the mob has none), has_restriction, restrict_center and restrict_radius read it and clear_restriction removes it."
+since_api = "0.2"

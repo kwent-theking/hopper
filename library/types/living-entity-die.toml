@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "die"
+aliases = ["net.minecraft.world.entity.monster.Monster#die", "net.minecraft.world.entity.monster.Vex#die", "net.minecraft.world.entity.monster.cubemob.Slime#die", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#die", "net.minecraft.world.entity.PathfinderMob#die"]
+
+[to]
+hook = "living_death"
+
+[info]
+status = "partial"
+notes = "living_death: a mob or player is about to die, before its loot. Check event.kind; cancel to stop it (and give it some health). living_death_post comes after, and living_drops can change the loot."
+since_api = "0.2"

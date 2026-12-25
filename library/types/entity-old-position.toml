@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "xo"
+aliases = ["net.minecraft.world.entity.Entity#yo", "net.minecraft.world.entity.Entity#zo", "net.minecraft.world.entity.Entity#xOld", "net.minecraft.world.entity.Entity#yOld", "net.minecraft.world.entity.Entity#zOld", "net.minecraft.world.entity.item.ItemEntity#xo", "net.minecraft.world.entity.item.ItemEntity#yo", "net.minecraft.world.entity.item.ItemEntity#zo", "net.minecraft.world.entity.item.FallingBlockEntity#xo", "net.minecraft.world.entity.item.FallingBlockEntity#yo", "net.minecraft.world.entity.item.FallingBlockEntity#zo", "net.minecraft.world.entity.Avatar#xo", "net.minecraft.world.entity.Avatar#yo", "net.minecraft.world.entity.Avatar#zo", "net.minecraft.client.player.AbstractClientPlayer#xo", "net.minecraft.client.player.AbstractClientPlayer#zo", "net.minecraft.world.entity.Display#xOld", "net.minecraft.world.entity.Display#yOld", "net.minecraft.world.entity.Display#zOld", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#xOld", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#yOld", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#zOld", "net.minecraft.world.entity.item.ItemEntity#xOld", "net.minecraft.world.entity.item.ItemEntity#yOld", "net.minecraft.world.entity.item.ItemEntity#zOld", "net.minecraft.world.entity.animal.Animal#xOld", "net.minecraft.world.entity.animal.Animal#yOld", "net.minecraft.world.entity.animal.Animal#zOld", "net.minecraft.client.player.AbstractClientPlayer#yo", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#xOld", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#xo", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#yOld", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#zOld", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#zo", "net.minecraft.world.entity.animal.equine.AbstractHorse#xo", "net.minecraft.world.entity.animal.equine.AbstractHorse#zo"]
+
+[to]
+api = "EntityRef::previous_position"
+
+[info]
+status = "partial"
+notes = "entity.previous_position(host) is where it was when this tick began, as [x, y, z]. For drawing between ticks, entity.position_at(host, partial) does the lerp. They can't be set."
+since_api = "0.2"

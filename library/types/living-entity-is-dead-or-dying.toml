@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "isDeadOrDying"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#isDeadOrDying", "net.minecraft.client.player.AbstractClientPlayer#isDeadOrDying", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#isDeadOrDying"]
+
+[to]
+api = "LivingRef::alive"
+
+[info]
+status = "partial"
+notes = "living.health(host) is 0 or below. On the server, living.alive(host) is the opposite."
+since_api = "0.2"

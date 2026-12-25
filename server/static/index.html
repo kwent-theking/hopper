@@ -366,10 +366,13 @@ const CANT = {
   "ask which villager type a biome gives": ["missing/villager-type-by-biome"],
   "tell when an enderman is screaming": ["missing/enderman-is-creepy"],
   "tell how far a creeper has swollen": ["missing/creeper-get-swelling"],
-  "read where riders sit on an entity": ["missing/entity-attachments-get"],
+  "read where riders sit on an entity": ["missing/entity-attachments-get", "types/entity-get-attachments"],
   "add a surface rule of its own": ["missing/material-rule-context"],
   "tell whether the server checks accounts": ["types/minecraft-server-uses-authentication"],
   "change the server's description or port": ["missing/dedicated-server-get-motd"],
+  "hear entity events on the client": ["types/entity-handle-entity-event"],
+  "change whether entities push each other": ["types/entity-is-pushable"],
+  "choose an entity's number": ["types/entity-set-id"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

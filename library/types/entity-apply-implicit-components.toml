@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "applyImplicitComponent"
+aliases = ["net.minecraft.world.entity.Entity#applyImplicitComponents", "net.minecraft.world.entity.Entity#applyComponentsFromItemStack", "net.minecraft.world.entity.Entity#castComponentValue", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#applyImplicitComponent", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#applyImplicitComponents", "net.minecraft.world.entity.PathfinderMob#applyImplicitComponent", "net.minecraft.world.entity.PathfinderMob#applyImplicitComponents"]
+
+[to]
+api = "EntityRef::set_custom_name"
+
+[info]
+status = "partial"
+notes = "The game copies an item's components (name, variant) to the entity it places by itself. For an entity of your own, read the stack where you make the entity and set what you need: set_custom_name, and your own values in an attachment."
+since_api = "0.2"

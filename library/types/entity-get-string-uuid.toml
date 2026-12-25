@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "getStringUUID"
+aliases = ["net.minecraft.server.level.ServerPlayer#getStringUUID", "net.minecraft.world.entity.Display#getStringUUID", "net.minecraft.world.entity.Avatar#getStringUUID"]
+
+[to]
+api = "EntityRef::uuid"
+
+[info]
+status = "partial"
+notes = "entity.uuid(host) is the UUID as a u128. Write it with dashes yourself, 8-4-4-4-12 hex digits of format!(\"{:032x}\", uuid)."
+since_api = "0.2"

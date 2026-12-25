@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "canAddPassenger"
+aliases = ["net.minecraft.world.entity.Entity#canRide", "net.minecraft.world.entity.Entity#couldAcceptPassenger", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#canAddPassenger"]
+
+[to]
+hook = "entity_mount"
+
+[info]
+status = "partial"
+notes = "entity_mount: an entity is about to get on another, or off it. Return Flow::Cancel to refuse. It can only refuse: more seats than vanilla gives can't be allowed."
+since_api = "0.2"

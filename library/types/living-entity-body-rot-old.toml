@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "yBodyRotO"
+aliases = ["net.minecraft.world.entity.LivingEntity#yHeadRotO", "net.minecraft.client.player.AbstractClientPlayer#yHeadRotO", "net.minecraft.world.entity.Avatar#yBodyRotO", "net.minecraft.client.player.AbstractClientPlayer#yBodyRotO", "net.minecraft.world.entity.decoration.ArmorStand#yBodyRotO", "net.minecraft.world.entity.decoration.ArmorStand#yHeadRotO"]
+
+[to]
+api = "EntityRef::body_yaw"
+
+[info]
+status = "partial"
+notes = "entity.body_yaw(host) and head_yaw(host) are the current ones. The last tick's aren't kept for you: keep them yourself in client_tick_post if you need to go smoothly between the two."
+since_api = "0.2"
