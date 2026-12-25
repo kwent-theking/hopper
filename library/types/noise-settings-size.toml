@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.NoiseSettings"
+member = "height"
+aliases = ["net.minecraft.world.level.levelgen.NoiseSettings#minY", "net.minecraft.world.level.levelgen.NoiseSettings#clampToHeightAccessor"]
+
+[to]
+rust = "\"noise\" in data/<ns>/worldgen/noise_settings/<name>.json"
+
+[info]
+status = "partial"
+notes = "minY and height are \"min_y\" and \"height\" under \"noise\" in a noise settings file, data/<ns>/worldgen/noise_settings/<name>.json. In a running world, level.height(host) gives the level's own bounds."
+since_api = "0.2"

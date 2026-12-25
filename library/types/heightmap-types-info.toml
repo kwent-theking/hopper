@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.Heightmap$Types"
+member = "isOpaque"
+aliases = ["net.minecraft.world.level.levelgen.Heightmap$Types#keepAfterWorldgen", "net.minecraft.world.level.levelgen.Heightmap$Types#sendToClient", "net.minecraft.world.level.levelgen.Heightmap$Usage"]
+
+[to]
+api = "mod_api::Heightmap"
+
+[info]
+status = "partial"
+notes = "Heightmap names the four maps of a running world. Which ones are sent to the client or kept is the game's own business: read them on either side and check that you got an answer."
+since_api = "0.2"

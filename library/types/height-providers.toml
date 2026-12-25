@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.VerticalAnchor"
+aliases = ["net.minecraft.world.level.levelgen.VerticalAnchor$Context", "net.minecraft.world.level.levelgen.WorldGenerationContext", "net.minecraft.world.level.levelgen.heightproviders.HeightProvider", "net.minecraft.world.level.levelgen.heightproviders.UniformHeight", "net.minecraft.world.level.levelgen.heightproviders.ConstantHeight", "net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight"]
+
+[to]
+rust = "a height inside a placed feature or carver file"
+
+[info]
+status = "partial"
+notes = "Heights are written in the files that use them: \"height\": {\"type\": \"minecraft:uniform\", \"min_inclusive\": {\"above_bottom\": 8}, \"max_inclusive\": {\"below_top\": 0}}. VerticalAnchor.absolute(64) is {\"absolute\": 64}. In a feature type of your own, count from context.min_y() and context.max_y()."
+since_api = "0.2"

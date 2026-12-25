@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.StructureCheck"
+member = "onStructureLoad"
+aliases = ["net.minecraft.world.level.levelgen.structure.StructureCheckResult"]
+
+[to]
+api = "LevelRef::structures_at"
+
+[info]
+status = "partial"
+notes = "Server side: level.structures_at(host, pos) lists the structures that stand at a place, and level.find_nearest_structure looks for one. Whether a chunk not made yet would start a structure can't be asked."
+since_api = "0.2"

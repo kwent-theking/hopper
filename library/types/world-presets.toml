@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.presets.WorldPresets"
+aliases = ["net.minecraft.world.level.levelgen.presets.WorldPreset"]
+
+[to]
+rust = "a world preset file: data/<ns>/worldgen/world_preset/<name>.json"
+
+[info]
+status = "partial"
+notes = "A world preset is a file, data/<ns>/worldgen/world_preset/<name>.json, with a \"dimensions\" map; the constants are its names, such as \"minecraft:normal\", \"minecraft:flat\" and \"minecraft:amplified\". List yours in data/minecraft/tags/worldgen/world_preset/normal.json to show it when a world is made."
+since_api = "0.2"

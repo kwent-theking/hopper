@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.WorldOptions"
+member = "<init>"
+aliases = ["net.minecraft.world.level.levelgen.WorldOptions#defaultWithRandomSeed"]
+
+[to]
+api = "LevelRef::seed"
+
+[info]
+status = "partial"
+notes = "Server side: level.seed(host) is the seed of a running world. The options a new world is made with (seed, structures, bonus chest) can't be read or set by a mod."
+since_api = "0.2"

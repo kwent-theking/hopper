@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.BasaltColumnsFeature"
+member = "canPlaceAt"
+aliases = ["net.minecraft.world.level.levelgen.feature.BonusChestFeature#place", "net.minecraft.world.level.levelgen.feature.DeltaFeature#place", "net.minecraft.world.level.levelgen.feature.EndGatewayFeature#place", "net.minecraft.world.level.levelgen.feature.EndPlatformFeature#createEndPlatform", "net.minecraft.world.level.levelgen.feature.EndPlatformFeature#place", "net.minecraft.world.level.levelgen.feature.EndPodiumFeature#place", "net.minecraft.world.level.levelgen.feature.EndSpikeFeature#getSpikesForLevel", "net.minecraft.world.level.levelgen.feature.EndSpikeFeature#placeSpike", "net.minecraft.world.level.levelgen.feature.EndSpikeFeature$EndSpike#getHeight", "net.minecraft.world.level.levelgen.feature.GeodeFeature#place", "net.minecraft.world.level.levelgen.feature.SnowAndFreezeFeature#place", "net.minecraft.world.level.levelgen.feature.TreeFeature#getMaxFreeTreeHeight", "net.minecraft.world.level.levelgen.feature.UnderwaterMagmaFeature#place", "net.minecraft.world.level.levelgen.feature.VegetationPatchFeature#place", "net.minecraft.world.level.levelgen.feature.VegetationPatchFeature#placeGroundPatch", "net.minecraft.world.level.levelgen.feature.VinesFeature#place", "net.minecraft.world.level.levelgen.feature.configurations.EndGatewayConfiguration#getExit"]
+
+[to]
+rust = "your own file for the same id: data/minecraft/worldgen/feature/<name>.json"
+
+[info]
+status = "partial"
+notes = "No hook inside a vanilla feature. Give the game your own file for the same id, data/minecraft/worldgen/feature/<name>.json: change its keys there, or name a FeatureType of your own as its \"type\" and place what you want."
+since_api = "0.2"

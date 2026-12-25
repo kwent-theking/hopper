@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.BlockColumnFeature"
+aliases = ["net.minecraft.world.level.levelgen.feature.VegetationPatchFeature#<init>", "net.minecraft.world.level.levelgen.feature.VegetationPatchFeature#distributeVegetation", "net.minecraft.world.level.levelgen.feature.VegetationPatchFeature#placeVegetation", "net.minecraft.world.level.levelgen.feature.RandomSelectorFeature", "net.minecraft.world.level.levelgen.feature.SimpleBlockFeature", "net.minecraft.world.level.levelgen.feature.SimpleRandomSelectorFeature", "net.minecraft.world.level.levelgen.feature.EndPodiumFeature#<init>", "net.minecraft.world.level.levelgen.feature.AbstractHugeMushroomFeature", "net.minecraft.world.level.levelgen.feature.ChorusPlantFeature", "net.minecraft.world.level.levelgen.feature.CoralClawFeature", "net.minecraft.world.level.levelgen.feature.HugeFungusFeature", "net.minecraft.world.level.levelgen.feature.SpikeFeature", "net.minecraft.world.level.levelgen.feature.WeightedRandomSelectorFeature", "net.minecraft.world.level.levelgen.feature.NoOpFeature", "net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature", "net.minecraft.world.level.levelgen.feature.LargeDripstoneFeature", "net.minecraft.world.level.levelgen.feature.SpeleothemClusterFeature", "net.minecraft.world.level.levelgen.feature.SpeleothemFeature", "net.minecraft.world.level.levelgen.feature.BlockColumnFeature$Layer"]
+
+[to]
+rust = "a feature file: data/<ns>/worldgen/feature/<name>.json"
+
+[info]
+status = "partial"
+notes = "A vanilla feature class is a \"type\" in a feature file, data/<ns>/worldgen/feature/<name>.json: SimpleBlockFeature is \"minecraft:simple_block\", GeodeFeature \"minecraft:geode\". Its fields are the other keys. level.place_feature(host, id, pos) places one. You can't extend a vanilla one: write a FeatureType of your own."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.placement.PlacementContext"
+aliases = ["net.minecraft.world.level.levelgen.placement.FeaturePlacer"]
+
+[to]
+api = "mod_api::PlacementModifierType"
+
+[info]
+status = "partial"
+notes = "A PlacementModifierType of your own gets its context in positions: read heights and blocks there. To place a finished placed feature at a position, server side, level.place_placed_feature(host, id, pos)."
+since_api = "0.2"

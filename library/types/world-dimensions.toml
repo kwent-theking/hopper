@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.WorldDimensions"
+member = "dimensions"
+aliases = ["net.minecraft.world.level.levelgen.WorldDimensions#replaceOverworldGenerator", "net.minecraft.world.level.levelgen.WorldDimensions#<init>", "net.minecraft.world.level.levelgen.WorldDimensions#overworld", "net.minecraft.world.level.levelgen.WorldDimensions#get", "net.minecraft.world.level.levelgen.WorldDimensions$Complete"]
+
+[to]
+api = "Registrar::register_dimension"
+
+[info]
+status = "partial"
+notes = "The set of dimensions a world opens with isn't given to mods. Add your own with r.register_dimension(name, settings) in register, or in a data pack's dimension file. host.levels().list_levels() lists the ones that run."
+since_api = "0.2"
+
+[sunrise]
+api = "Registrar::register_dimension"
+notes = "The set of dimensions a world opens with isn't given to mods. Add your own with r.register_dimension(name, settings) in register, or in a data pack's dimension file. host.levels().visit_levels goes through the ones that run."

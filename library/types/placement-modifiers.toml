@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.placement.BiomeFilter"
-aliases = ["net.minecraft.world.level.levelgen.placement.InSquarePlacement", "net.minecraft.world.level.levelgen.placement.CountPlacement", "net.minecraft.world.level.levelgen.placement.PlacedFeature"]
+aliases = ["net.minecraft.world.level.levelgen.placement.InSquarePlacement", "net.minecraft.world.level.levelgen.placement.CountPlacement", "net.minecraft.world.level.levelgen.placement.PlacedFeature", "net.minecraft.world.level.levelgen.placement.SurfaceRelativeThresholdFilter", "net.minecraft.world.level.levelgen.placement.NoiseThresholdCountPlacement", "net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter", "net.minecraft.world.level.levelgen.placement.RepeatingPlacement", "net.minecraft.world.level.levelgen.placement.HeightmapPlacement", "net.minecraft.world.level.levelgen.placement.CountOnEveryLayerPlacement", "net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement"]
 
 [to]
 rust = "a file: data/<id>/worldgen/placed_feature/<name>.json"

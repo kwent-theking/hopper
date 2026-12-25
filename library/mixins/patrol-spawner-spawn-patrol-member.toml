@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.PatrolSpawner"
+member = "spawnPatrolMember"
+
+[to]
+hook = "finalize_spawn"
+
+[info]
+status = "partial"
+notes = "finalize_spawn: a mob is about to get its equipment; event.reason says when it is a patrol's. Set event.spawn_cancelled to stop it, or change event.mob."
+since_api = "0.2"

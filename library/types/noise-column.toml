@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.NoiseColumn"
+
+[to]
+api = "mod_api::NoiseColumn"
+
+[info]
+status = "partial"
+notes = "In a structure type, context.noise_column(x, z) gives a NoiseColumn: get(y) tells what stands there, and .is_solid() on it whether it is solid. It has no block states, only whether a place is air, water, lava or solid."
+since_api = "0.2"

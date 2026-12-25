@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext"
 member = "chunkPos"
-aliases = ["net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#seed", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#random", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#heightAccessor", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#<init>"]
+aliases = ["net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#seed", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#random", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#heightAccessor", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#<init>", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#registryAccess", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#noiseBiomeResolver", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#biomeResolver", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#biomeSource", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#validBiome", "net.minecraft.world.level.levelgen.structure.Structure$GenerationContext#couldStructureExistInColumn"]
 
 [to]
 api = "mod_api::GenerationContext"

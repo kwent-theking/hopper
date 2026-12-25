@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.structure.placement.StructurePlacement"
+aliases = ["net.minecraft.world.level.levelgen.structure.placement.StructurePlacement$FrequencyReductionMethod", "net.minecraft.world.level.levelgen.structure.placement.StructurePlacement$ExclusionZone", "net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType"]
 
 [to]
 api = "mod_api::StructurePlacementType"

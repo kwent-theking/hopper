@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.StructureSpawnOverride"
+aliases = ["net.minecraft.world.level.levelgen.structure.StructureSpawnOverride$BoundingBoxType"]
+
+[to]
+rust = "\"spawn_overrides\" in a structure file"
+
+[info]
+status = "partial"
+notes = "In data/<ns>/worldgen/structure/<name>.json, \"spawn_overrides\" gives the mobs for a category: {\"monster\": {\"bounding_box\": \"piece\", \"spawns\": [{\"type\": \"mymod:guard\", \"weight\": 1, \"count\": 1}]}}. \"full\" is the whole structure's box."
+since_api = "0.2"
