@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.border.WorldBorder"
+member = "getMinX"
+aliases = ["net.minecraft.world.level.border.WorldBorder#getMinZ", "net.minecraft.world.level.border.WorldBorder#getMaxX", "net.minecraft.world.level.border.WorldBorder#getMaxZ", "net.minecraft.world.level.border.WorldBorder#getDistanceToBorder", "net.minecraft.world.level.border.WorldBorder#getCollisionShape", "net.minecraft.world.level.border.WorldBorder#isInsideCloseToBorder"]
+
+[to]
+api = "LevelRef::world_border"
+
+[info]
+status = "partial"
+notes = "Server side: level.world_border(host) is [min_x, min_z, max_x, max_z]. The distance to it is the smallest of x - min_x, max_x - x, z - min_z and max_z - z, and clamping keeps x and z between those numbers."
+since_api = "0.2"

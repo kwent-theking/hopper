@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.saveddata.SavedDataType"
-aliases = ["net.minecraft.world.level.storage.SavedDataStorage#computeIfAbsent", "net.minecraft.server.level.ServerLevel#getDataStorage"]
+aliases = ["net.minecraft.world.level.storage.SavedDataStorage#computeIfAbsent", "net.minecraft.server.level.ServerLevel#getDataStorage", "net.minecraft.server.MinecraftServer#getDataStorage", "net.minecraft.server.level.ServerChunkCache#getDataStorage"]
 
 [to]
 api = "mod_api::AttachmentType"

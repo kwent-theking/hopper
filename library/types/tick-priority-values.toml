@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.ticks.TickPriority"
+member = "getValue"
+aliases = ["net.minecraft.world.ticks.TickPriority#byValue", "net.minecraft.world.ticks.TickPriority#ordinal", "net.minecraft.world.ticks.TickPriority#EXTREMELY_HIGH", "net.minecraft.world.ticks.TickPriority#VERY_HIGH", "net.minecraft.world.ticks.TickPriority#HIGH", "net.minecraft.world.ticks.TickPriority#NORMAL", "net.minecraft.world.ticks.TickPriority#LOW", "net.minecraft.world.ticks.TickPriority#VERY_LOW", "net.minecraft.world.ticks.TickPriority#EXTREMELY_LOW", "net.minecraft.world.ticks.TickPriority"]
+
+[to]
+api = "LevelTicksHost::schedule_block_tick"
+
+[info]
+status = "partial"
+notes = "No priority: every tick you schedule is NORMAL. Ticks due together run in the order they were scheduled."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::TickPriority"
+notes = "TickPriority, with the same steps from ExtremelyHigh to ExtremelyLow. level.schedule_block_tick takes it last."

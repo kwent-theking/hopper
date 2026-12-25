@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "END_SPAWN_POINT"
+
+[to]
+rust = "[100, 50, 0]"
+
+[info]
+status = "direct"
+notes = "The place players arrive in the End: [100, 50, 0]."
+since_api = "0.2"

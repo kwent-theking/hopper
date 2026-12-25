@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getMapData"
+aliases = ["net.minecraft.server.level.ServerLevel#getMapData", "net.minecraft.server.level.ServerLevel#setMapData"]
+
+[to]
+api = "LevelRef::map_data"
+
+[info]
+status = "partial"
+notes = "Server side: level.map_data(host, id) reads a map by its number, and level.set_map_data(host, id, colors) paints all 128 by 128 of it."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::set_map_data"
+notes = "Server side: level.set_map_data(host, id, colors) paints all 128 by 128 of a map, by its number. See the map_decorations hook for its icons."

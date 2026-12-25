@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.storage.LevelData$RespawnData"
 member = "pos"
+aliases = ["net.minecraft.world.level.storage.LevelData$RespawnData#globalPos", "net.minecraft.world.level.storage.LevelData$RespawnData#yaw", "net.minecraft.world.level.storage.LevelData$RespawnData#pitch"]
 
 [to]
 api = "LevelRef::respawn_data"

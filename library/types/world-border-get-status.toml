@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.border.WorldBorder"
+member = "getStatus"
+aliases = ["net.minecraft.world.level.border.WorldBorder#getLerpTime", "net.minecraft.world.level.border.WorldBorder#getLerpTarget", "net.minecraft.world.level.border.BorderStatus", "net.minecraft.world.level.border.BorderStatus#GROWING", "net.minecraft.world.level.border.BorderStatus#SHRINKING", "net.minecraft.world.level.border.BorderStatus#STATIONARY"]
+
+[to]
+hook = "world_border_bounds_changed"
+
+[info]
+status = "partial"
+notes = "No status to read. The world_border_bounds_changed hook hears the border start to move, and world_border_bounds_change_finish hears it stop; between the two, compare two reads of level.world_border(host) to see which way it goes."
+since_api = "0.2"

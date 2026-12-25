@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "addDestroyBlockEffect"
+aliases = ["net.minecraft.server.level.ServerLevel#addDestroyBlockEffect"]
+
+[to]
+api = "LevelRef::block_break_effect"
+
+[info]
+status = "partial"
+notes = "Server side: level.block_break_effect(host, pos, state) plays a block's break particles and sound for the players near it."
+since_api = "0.2"

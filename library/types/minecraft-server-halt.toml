@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "halt"
+
+[to]
+host = "host.commands"
+
+[info]
+status = "partial"
+notes = "No call. On a dedicated server, host.commands().run_command(\"stop\") does it."
+since_api = "0.2"

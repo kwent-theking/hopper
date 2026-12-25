@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.LevelResource"
+member = "<init>"
+aliases = ["net.minecraft.world.level.storage.LevelResource#id", "net.minecraft.world.level.storage.LevelResource#LEVEL_DATA_FILE", "net.minecraft.world.level.storage.LevelResource#PLAYER_STATS_DIR", "net.minecraft.world.level.storage.LevelResource#PLAYER_ADVANCEMENTS_DIR", "net.minecraft.world.level.storage.LevelResource#PLAYER_DATA_DIR", "net.minecraft.world.level.storage.LevelResource#DATA", "net.minecraft.world.level.storage.LevelResource#DATAPACK_DIR", "net.minecraft.world.level.storage.LevelResource#ICON_FILE", "net.minecraft.world.level.storage.LevelResource#GENERATED_DIR", "net.minecraft.world.level.storage.LevelResource#LOCK_FILE", "net.minecraft.world.level.storage.LevelResource#OLD_LEVEL_DATA_FILE", "net.minecraft.world.level.storage.LevelResource"]
+
+[to]
+host = "host.world_dir"
+
+[info]
+status = "partial"
+notes = "Server side: join a name to host.world_dir(). LEVEL_DATA_FILE is level.dat, DATAPACK_DIR datapacks, DATA data, ICON_FILE icon.png, PLAYER_STATS_DIR players/stats, PLAYER_ADVANCEMENTS_DIR players/advancements and PLAYER_DATA_DIR players/data."
+since_api = "0.2"

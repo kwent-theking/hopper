@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "dimensionTypeRegistration"
+aliases = ["net.minecraft.server.level.ServerLevel#dimensionTypeRegistration"]
+
+[to]
+api = "LevelRef::dimension_type"
+
+[info]
+status = "partial"
+notes = "level.dimension_type(host) gives the dimension type: its id, min_y, height, has_skylight, has_ceiling, coordinate_scale, ambient_light and the rest."
+since_api = "0.2"

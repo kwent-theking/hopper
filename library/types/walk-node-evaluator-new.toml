@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.pathfinder.WalkNodeEvaluator"
+member = "<init>"
+aliases = ["net.minecraft.world.level.pathfinder.WalkNodeEvaluator#prepare", "net.minecraft.world.level.pathfinder.WalkNodeEvaluator#done", "net.minecraft.world.level.pathfinder.WalkNodeEvaluator#checkNeighbourBlocks", "net.minecraft.world.level.pathfinder.WalkNodeEvaluator#setCanOpenDoors", "net.minecraft.world.level.pathfinder.WalkNodeEvaluator#setCanPassDoors"]
+
+[to]
+api = "MobRef::move_to_path"
+
+[info]
+status = "partial"
+notes = "No evaluator of your own. Work out the path yourself and hand it over with mob.move_to_path(host, nodes, speed), server side, or change what a mob avoids with mob.set_pathfinding_malus(host, PathType::Water, malus)."
+since_api = "0.2"

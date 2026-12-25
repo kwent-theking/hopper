@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "playSeededSound"
+aliases = ["net.minecraft.server.level.ServerLevel#playSeededSound"]
+
+[to]
+api = "LevelRef::play_seeded_sound"
+
+[info]
+status = "partial"
+notes = "Server side: level.play_seeded_sound(host, sound, at, source, volume, pitch, except, seed), with the sound as its id and the player who shouldn't hear it as except."
+since_api = "0.2"

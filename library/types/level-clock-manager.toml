@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "clockManager"
-aliases = ["net.minecraft.server.level.ServerLevel#clockManager", "net.minecraft.world.level.Level#getDayTime", "net.minecraft.server.level.ServerLevel#getDayTime"]
+aliases = ["net.minecraft.server.level.ServerLevel#clockManager", "net.minecraft.world.level.Level#getDayTime", "net.minecraft.server.level.ServerLevel#getDayTime", "net.minecraft.server.MinecraftServer#clockManager"]
 
 [to]
 api = "LevelRef::day_time"

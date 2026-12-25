@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.NaturalSpawner$SpawnState"
+aliases = ["net.minecraft.world.level.NaturalSpawner$SpawnState#getMobCategoryCounts", "net.minecraft.world.level.NaturalSpawner$SpawnState#getSpawnableChunkCount", "net.minecraft.server.level.ServerChunkCache#getLastSpawnState"]
+
+[to]
+api = "LevelRef::spawn_limits"
+
+[info]
+status = "partial"
+notes = "The game's mob counts can't be read. Server side, level.spawn_limits(host) gives the limit of each category and level.set_spawn_limits changes them; to count mobs, go through the level's entities yourself."
+since_api = "0.2"

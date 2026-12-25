@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "getUncachedNoiseBiome"
+aliases = ["net.minecraft.world.level.LevelReader#getUncachedNoiseBiome"]
+
+[to]
+api = "LevelRef::biome_at"
+
+[info]
+status = "partial"
+notes = "Server side: level.biome_at(host, pos) answers for loaded chunks; there is no call that works the biome out for a place not made yet."
+since_api = "0.2"

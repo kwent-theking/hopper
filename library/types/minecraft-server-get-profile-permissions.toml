@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "getProfilePermissions"
+
+[to]
+api = "PlayerRef::permission_level"
+
+[info]
+status = "partial"
+notes = "For a player who is online, player.permission_level(host), 0 to 4. While someone is still joining, host.pre_login_permission_level."
+since_api = "0.2"
+
+[sunrise]
+notes = "For a player who is online, player.permission_level(host), 0 to 4. For anyone else, host.players().profile_permission_level, server side."

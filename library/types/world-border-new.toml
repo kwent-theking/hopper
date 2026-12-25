@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.border.WorldBorder"
+member = "<init>"
+
+[to]
+api = "LevelRef::world_border"
+
+[info]
+status = "partial"
+notes = "You can't make a border of your own: each level has one. For an area of yours, keep its four numbers and test positions in your hooks."
+since_api = "0.2"

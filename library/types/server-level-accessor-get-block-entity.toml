@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.ServerLevelAccessor"
+member = "getBlockEntity"
+
+[to]
+api = "PieceContext::block_entity"
+
+[info]
+status = "partial"
+notes = "In a structure piece, set the block and then its data with context.block_entity(pos, nbt). A feature can't write one yet. Outside world generation, host.block_entity(level, pos)."
+since_api = "0.2"
+
+[sunrise]
+notes = "In a structure piece, set the block and then its data with context.block_entity(pos, nbt); a feature has context.block_entity too. Outside world generation, host.block_entity(level, pos)."

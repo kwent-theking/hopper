@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getBlockStates"
+aliases = ["net.minecraft.world.level.Level#getBlockStatesIfLoaded", "net.minecraft.server.level.ServerLevel#getBlockStates", "net.minecraft.server.level.ServerLevel#getBlockStatesIfLoaded", "net.minecraft.world.level.LevelReader#getBlockStates", "net.minecraft.world.level.LevelReader#getBlockStatesIfLoaded"]
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "Go through the box yourself and call level.block_state(host, pos) for each block: it gives None where nothing is loaded."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.pathfinder.WalkNodeEvaluator"
+member = "getPathTypeFromState"
+aliases = ["net.minecraft.world.level.pathfinder.WalkNodeEvaluator#getPathTypeStatic", "net.minecraft.world.level.pathfinder.PathfindingContext", "net.minecraft.world.level.pathfinder.PathfindingContext#getPathTypeFromState", "net.minecraft.world.level.pathfinder.PathfindingContext#getBlockState", "net.minecraft.world.level.pathfinder.PathfindingContext#level"]
+
+[to]
+api = "BlockStates::path_type"
+
+[info]
+status = "partial"
+notes = "host.block_states().path_type(state) gives a state's PathType, without a look at the blocks around it."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.ColorResolver"
+aliases = ["net.minecraft.world.level.ColorResolver#getColor"]
+
+[to]
+api = "mod_api::BiomeColorResolver"
+
+[info]
+status = "partial"
+notes = "Implement BiomeColorResolver, whose color(biome_id, biome, x, z) gives a colour as 0xRRGGBB, and add it in the register_color_resolvers hook. The game blends it over the biomes around, as it does grass."
+since_api = "0.2"

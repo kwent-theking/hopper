@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.network.chat.ClickEvent"
-aliases = ["net.minecraft.network.chat.ClickEvent$OpenFile", "net.minecraft.network.chat.ClickEvent$OpenUrl", "net.minecraft.network.chat.ClickEvent$RunCommand", "net.minecraft.network.chat.ClickEvent$SuggestCommand", "net.minecraft.network.chat.ClickEvent$CopyToClipboard"]
+aliases = ["net.minecraft.network.chat.ClickEvent$OpenFile", "net.minecraft.network.chat.ClickEvent$OpenUrl", "net.minecraft.network.chat.ClickEvent$RunCommand", "net.minecraft.network.chat.ClickEvent$SuggestCommand", "net.minecraft.network.chat.ClickEvent$CopyToClipboard", "net.minecraft.network.chat.ClickEvent$Action", "net.minecraft.network.chat.ClickEvent$Action#OPEN_URL", "net.minecraft.network.chat.ClickEvent$Action#RUN_COMMAND", "net.minecraft.network.chat.ClickEvent$Action#SUGGEST_COMMAND", "net.minecraft.network.chat.ClickEvent$Action#COPY_TO_CLIPBOARD", "net.minecraft.network.chat.ClickEvent$Action#CHANGE_PAGE"]
 
 [to]
 api = "mod_api::text::TextClick"

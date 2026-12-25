@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.IdMapper"
+aliases = ["net.minecraft.core.IdMapper#<init>", "net.minecraft.core.IdMapper#add", "net.minecraft.core.IdMapper#addMapping", "net.minecraft.core.IdMapper#getId", "net.minecraft.core.IdMapper#byId", "net.minecraft.core.IdMapper#size", "net.minecraft.core.IdMapper#iterator", "net.minecraft.core.IdMapper#forEach"]
+
+[to]
+rust = "a Vec and a HashMap"
+
+[info]
+status = "partial"
+notes = "For a table of your own, a Vec gives the value of a number and a HashMap the number of a value. The game's own number tables aren't readable: name blocks, items and states by id or key."
+since_api = "0.2"

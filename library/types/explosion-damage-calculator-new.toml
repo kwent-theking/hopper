@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.ExplosionDamageCalculator"
+member = "<init>"
+aliases = ["net.minecraft.world.level.ExplosionDamageCalculator#shouldBlockExplode", "net.minecraft.world.level.ExplosionDamageCalculator#getEntityDamageAmount", "net.minecraft.world.level.ExplosionDamageCalculator#shouldDamageEntity", "net.minecraft.world.level.ExplosionDamageCalculator#getKnockbackMultiplier"]
+
+[to]
+hook = "explosion_detonate"
+
+[info]
+status = "partial"
+notes = "No calculator to hand to an explosion. Use hooks: explosion_detonate has the blocks and entities it is about to hit, to take some away, explosion_knockback the push, and explosion_resistance on your block's part how hard it is to blow up. living_incoming_damage changes the harm done."
+since_api = "0.2"

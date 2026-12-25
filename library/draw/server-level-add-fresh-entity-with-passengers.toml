@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "addFreshEntityWithPassengers"
-aliases = ["net.minecraft.world.level.ServerLevelAccessor#addFreshEntityWithPassengers"]
+aliases = ["net.minecraft.world.level.ServerLevelAccessor#addFreshEntityWithPassengers", "net.minecraft.server.level.ServerLevel#tryAddFreshEntityWithPassengers"]
 
 [to]
 api = "EntityRef::start_riding"

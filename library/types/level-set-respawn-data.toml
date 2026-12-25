@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "setRespawnData"
+aliases = ["net.minecraft.server.level.ServerLevel#setRespawnData", "net.minecraft.server.MinecraftServer#setRespawnData"]
+
+[to]
+api = "LevelRef::set_respawn_data"
+
+[info]
+status = "partial"
+notes = "Server side: level.set_respawn_data(host, pos, yaw, pitch) moves the world spawn, as /setworldspawn does."
+since_api = "0.2"

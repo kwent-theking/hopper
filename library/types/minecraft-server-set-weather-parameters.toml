@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "setWeatherParameters"
+
+[to]
+api = "LevelRef::set_weather"
+
+[info]
+status = "partial"
+notes = "Server side: level.set_weather(host, clear_ticks, weather_ticks, raining, thundering), the same numbers in the same order. False for a level it can't be set in."
+since_api = "0.2"

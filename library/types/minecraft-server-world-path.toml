@@ -5,13 +5,9 @@ member = "getWorldPath"
 aliases = ["net.minecraft.world.level.storage.LevelResource#ROOT", "net.minecraft.client.server.IntegratedServer#getWorldPath"]
 
 [to]
-host = "host.config_files"
+host = "host.world_dir"
 
 [info]
 status = "partial"
-notes = "No world folder access: keep per-world data in attachments on the level (saved with the world), and the mod's own files in host.config_files()."
+notes = "Server side: host.world_dir() is the open world's folder, None with no world open (and never one in a wasm build on Horizon). For a LevelResource, join its path to it. Keep your data in a folder of your own there, or in attachments on the level, which are saved with the world."
 since_api = "0.2"
-
-[sunrise]
-host = "host.config_dir"
-notes = "No world folder access: keep per-world data in attachments on the level, and the mod's own files in host.config_dir()."

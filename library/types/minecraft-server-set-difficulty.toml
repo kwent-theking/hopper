@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "setDifficulty"
+aliases = ["net.minecraft.server.MinecraftServer#setDifficultyLocked"]
+
+[to]
+host = "host.commands"
+
+[info]
+status = "partial"
+notes = "No call: run the command, host.commands().run_command(\"difficulty hard\"), server side. level.difficulty(host) reads it. The lock can't be set."
+since_api = "0.2"

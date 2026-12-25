@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Explosion$BlockInteraction"
+aliases = ["net.minecraft.world.level.Explosion$BlockInteraction#KEEP", "net.minecraft.world.level.Explosion$BlockInteraction#DESTROY", "net.minecraft.world.level.Explosion$BlockInteraction#DESTROY_WITH_DECAY", "net.minecraft.world.level.Explosion$BlockInteraction#TRIGGER_BLOCK"]
+
+[to]
+api = "mod_api::ExplosionInteraction"
+
+[info]
+status = "partial"
+notes = "level.explode takes an ExplosionInteraction, which says who causes it, as Level.ExplosionInteraction does; the game then picks what happens to the blocks from the game rules."
+since_api = "0.2"
