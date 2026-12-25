@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry"
+
+[to]
+api = "Registrar::register_tooltip_appender"
+
+[info]
+status = "partial"
+notes = "r.register_tooltip_appender(component, placement, appender) in register. addFirst is TooltipPlacement::BeforeAll, addLast AfterAll, addBefore and addAfter are Before(id) and After(id), with another component's id. The appender writes the lines from the stack."
+since_api = "0.2"

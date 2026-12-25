@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback"
+
+[to]
+hook = "interaction_key_mapping_triggered"
+
+[info]
+status = "partial"
+notes = "interaction_key_mapping_triggered: the attack, use or pick key is about to act; event.key says which. Return Flow::Cancel to stop it (returning true in Fabric)."
+since_api = "0.2"

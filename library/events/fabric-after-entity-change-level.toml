@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents"
+member = "AFTER_ENTITY_CHANGE_LEVEL"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents$AfterEntityChange"]
+
+[to]
+hook = "entity_travel_to_dimension"
+
+[info]
+status = "partial"
+notes = "entity_travel_to_dimension: an entity is about to go to another dimension, heard before and not after. entity_join_level hears it arrive."
+since_api = "0.2"

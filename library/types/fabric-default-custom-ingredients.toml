@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients"
+
+[to]
+api = "mod_api::Ingredient"
+
+[info]
+status = "partial"
+notes = "Write it as JSON in the recipe file: neoforge:components, neoforge:difference, neoforge:intersection and neoforge:compound (any) are read there. host.recipe_ingredient(json) makes one in code."
+since_api = "0.2"

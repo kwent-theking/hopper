@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents"
 member = "MODIFY"
-aliases = ["net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents", "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyCallback", "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyContext", "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyContext#modify"]
+aliases = ["net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents", "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyCallback", "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyContext", "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyContext#modify", "net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents$ModifyConsumer", "net.fabricmc.fabric.api.item.v1.FabricComponentMapBuilder"]
 
 [to]
 hook = "modify_default_components"

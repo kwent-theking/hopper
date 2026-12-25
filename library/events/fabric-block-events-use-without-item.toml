@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.player.BlockEvents"
+member = "USE_WITHOUT_ITEM"
+aliases = ["net.fabricmc.fabric.api.event.player.BlockEvents$UseWithoutItemCallback"]
+
+[to]
+hook = "right_click_block"
+
+[info]
+status = "partial"
+notes = "right_click_block: a player right clicks a block, once per hand. The use without an item comes after the item's: check the stack is empty, or act on the main hand. For a block of your own, answer use_without_item on its BlockPart."
+since_api = "0.2"

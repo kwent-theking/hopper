@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents"
+member = "GAME_CANCELED"
+aliases = ["net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents#CHAT_CANCELED", "net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$GameCanceled", "net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$ChatCanceled"]
+
+[to]
+hook = "client_chat_received"
+
+[info]
+status = "partial"
+notes = "Mark the method #[listener(receive_cancelled)] to hear client_chat_received for a message another mod hid."
+since_api = "0.2"

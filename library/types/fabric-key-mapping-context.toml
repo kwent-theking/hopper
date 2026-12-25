@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext"
+
+[to]
+api = "mod_api::KeyConflictContext"
+
+[info]
+status = "partial"
+notes = "KeyRegistration's .context(...) takes KeyConflictContext: IN_GAME is InGame, IN_SCREEN is Gui and ALL is Universal. A context of your own isn't possible."
+since_api = "0.2"

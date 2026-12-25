@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents"
+member = "INIT"
+aliases = ["net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Init"]
+
+[to]
+hook = "player_logged_in"
+
+[info]
+status = "partial"
+notes = "player_logged_in: the player has joined. There is no hook between the end of the configuration and that."
+since_api = "0.2"

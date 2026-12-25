@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking"
+member = "registerReceiver"
+
+[to]
+api = "PayloadRegistrar::play_to_server_typed"
+
+[info]
+status = "partial"
+notes = "No handler for one connection: declare the payload once in register with play_to_server_typed, and check context.player() in the handler."
+since_api = "0.2"

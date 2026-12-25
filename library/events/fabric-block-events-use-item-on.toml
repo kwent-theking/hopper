@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.player.BlockEvents"
+member = "USE_ITEM_ON"
+aliases = ["net.fabricmc.fabric.api.event.player.BlockEvents$UseItemOnCallback"]
+
+[to]
+hook = "use_item_on_block"
+
+[info]
+status = "partial"
+notes = "use_item_on_block: a held item is used on a block, before the block's own behaviour. Cancel to skip that and answer with your own result."
+since_api = "0.2"

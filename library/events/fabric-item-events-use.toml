@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.player.ItemEvents"
+member = "USE"
+aliases = ["net.fabricmc.fabric.api.event.player.ItemEvents$UseCallback"]
+
+[to]
+hook = "right_click_item"
+
+[info]
+status = "partial"
+notes = "right_click_item: a player right clicks with an item in the air, on both sides. Return Flow::Cancel to stop the item's own use."
+since_api = "0.2"

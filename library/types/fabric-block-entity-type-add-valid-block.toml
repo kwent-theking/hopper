@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntityType"
+member = "addValidBlock"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntityType#getValidBlocks"]
+
+[to]
+api = "Registrar::block_entity_type"
+
+[info]
+status = "partial"
+notes = "Name every block in the type's own list, in r.block_entity_type. A block can't be added to a vanilla type."
+since_api = "0.2"

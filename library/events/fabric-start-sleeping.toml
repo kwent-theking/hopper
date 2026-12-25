@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents"
+member = "START_SLEEPING"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$StartSleeping"]
+
+[to]
+hook = "player_bed_enter"
+
+[info]
+status = "partial"
+notes = "player_bed_enter: a player is about to get into a bed, after every check passed. Players only."
+since_api = "0.2"

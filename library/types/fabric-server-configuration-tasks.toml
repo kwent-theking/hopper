@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerConfigurationPacketListenerImpl"
+member = "completeTask"
+aliases = ["net.minecraft.server.network.ServerConfigurationPacketListenerImpl#addTask", "net.fabricmc.fabric.api.networking.v1.FabricServerConfigurationPacketListenerImpl"]
+
+[to]
+hook = "player_logged_in"
+
+[info]
+status = "partial"
+notes = "No tasks while a player connects. Send what the task sent in player_logged_in, with a play payload."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_configuration_tasks"
+notes = "register_configuration_tasks: add a task of your own for the player who connects. The game waits until the task says it is finished."

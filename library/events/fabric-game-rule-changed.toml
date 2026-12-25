@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.gamerule.v1.GameRuleEvents"
+aliases = ["net.fabricmc.fabric.api.gamerule.v1.GameRuleEvents$ValueUpdate"]
+
+[to]
+hook = "game_rule_changed"
+
+[info]
+status = "partial"
+notes = "game_rule_changed: a game rule was set, with event.rule (its id) and event.value. It is heard for every rule: check the id."
+since_api = "0.2"

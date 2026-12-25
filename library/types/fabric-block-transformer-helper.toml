@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.item.v1.BlockTransformerHelper"
+
+[to]
+hook = "block_tool_modification"
+
+[info]
+status = "partial"
+notes = "No list to add to. In block_tool_modification, look at event.tool (the action, such as an axe's stripping or a hoe's tilling) and set event.final_state to the block it becomes. For a block of your own, answer tool_modified_state on its part."
+since_api = "0.2"

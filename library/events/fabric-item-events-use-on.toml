@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.player.ItemEvents"
+member = "USE_ON"
+aliases = ["net.fabricmc.fabric.api.event.player.ItemEvents$UseOnCallback"]
+
+[to]
+hook = "right_click_block"
+
+[info]
+status = "partial"
+notes = "right_click_block: a player right clicks a block with an item in hand, once per hand, on both sides. For an item of your own, answer use_on on its ItemPart."
+since_api = "0.2"

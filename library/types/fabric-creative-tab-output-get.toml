@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput"
+member = "getDisplayStacks"
+aliases = ["net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput#getSearchTabStacks", "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput#acceptAll", "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput#getContext", "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput#getEnabledFeatures", "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput#shouldShowOpRestrictedItems", "net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTabOutput#<init>"]
+
+[to]
+hook = "build_creative_mode_tab_contents"
+
+[info]
+status = "partial"
+notes = "In build_creative_mode_tab_contents, event.items holds the tab's stacks in order: read it, push to it, or take some out. event.has_permissions is shouldShowOpRestrictedItems."
+since_api = "0.2"
+
+[sunrise]
+hook = "build_creative_mode_tab_contents"
+notes = "In build_creative_mode_tab_contents, event.output holds the tab's stacks, to read and change. event.permissions says whether operator items show, and event.features which features are on."

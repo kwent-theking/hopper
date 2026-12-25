@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent"
+
+[to]
+hook = "recipes_received"
+
+[info]
+status = "partial"
+notes = "recipes_received: the server's recipes arrived; host.recipes_of_type(id) reads them. The server sends only the types a mod asked for in datapack_sync."
+since_api = "0.2"

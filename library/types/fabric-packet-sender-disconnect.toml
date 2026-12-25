@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.networking.v1.PacketSender"
+member = "disconnect"
+
+[to]
+api = "PlayerRef::disconnect"
+
+[info]
+status = "partial"
+notes = "On the server, player.disconnect(host, reason) ends a player's connection. On a client there is no call for it."
+since_api = "0.2"

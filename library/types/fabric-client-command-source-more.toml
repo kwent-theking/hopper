@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource"
+member = "getLevel"
+aliases = ["net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource#getPosition", "net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource#getRotation", "net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource#getEntity", "net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource#attended", "net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource#suggestRegistryElements"]
+
+[to]
+host = "host.local_player"
+
+[info]
+status = "partial"
+notes = "In the command's code, host.local_player() is the player; its entity() has pos(host) and the rotation, and its level is the client's one. A client command always comes from the player."
+since_api = "0.2"

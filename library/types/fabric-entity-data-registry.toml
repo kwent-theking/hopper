@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry"
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "No serializers to register. Data a mod keeps on an entity is an attachment, with sync on when clients need it."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "No serializers to register. Data a mod keeps on an entity is an attachment, an AttachmentDescriptor with .sync(codec) when clients need it."

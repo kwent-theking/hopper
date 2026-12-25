@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents"
+aliases = ["net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents$Load", "net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents$Unload"]
+
+[to]
+hook = "client_chunk_load"
+
+[info]
+status = "partial"
+notes = "No hook for one block entity. In client_chunk_load, level.block_entities(host, from, to) lists the ones in the chunk, and client_block_changed hears a block placed or removed."
+since_api = "0.2"
+
+[sunrise]
+hook = "client_chunk_load"
+notes = "No hook for one block entity, and a client can't list them. client_chunk_load hears a chunk arrive and client_block_changed a block placed or removed: check the blocks yourself."

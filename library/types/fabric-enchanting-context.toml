@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.item.v1.EnchantingContext"
+aliases = ["net.minecraft.world.item.Item#canBeEnchantedWith", "net.minecraft.world.item.Item#supportsEnchantment", "net.minecraft.world.item.BlockItem#canBeEnchantedWith"]
+
+[to]
+hook = "supports_enchantment"
+
+[info]
+status = "partial"
+notes = "Two questions, answered on your item's ItemPart: supports_enchantment (ACCEPTABLE: may it carry it, as on an anvil) and is_primary_item_for (PRIMARY: may the enchanting table offer it)."
+since_api = "0.2"

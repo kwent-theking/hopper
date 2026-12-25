@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.message.v1.ServerMessageEvents"
+member = "ALLOW_CHAT_MESSAGE"
+aliases = ["net.fabricmc.fabric.api.message.v1.ServerMessageEvents#CHAT_MESSAGE", "net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowChatMessage", "net.fabricmc.fabric.api.message.v1.ServerMessageEvents$ChatMessage"]
+
+[to]
+hook = "server_chat"
+
+[info]
+status = "partial"
+notes = "server_chat: a player's line, before it is sent out. Return Flow::Cancel to drop it (ALLOW_CHAT_MESSAGE returning false)."
+since_api = "0.2"

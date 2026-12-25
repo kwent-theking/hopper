@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents"
+member = "STOP_SLEEPING"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$StopSleeping"]
+
+[to]
+hook = "player_bed_leave"
+
+[info]
+status = "partial"
+notes = "player_bed_leave: a player gets out of a bed, heard first, while they still read as sleeping. Players only."
+since_api = "0.2"

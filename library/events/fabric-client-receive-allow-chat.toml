@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents"
+member = "ALLOW_CHAT"
+aliases = ["net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents$AllowChat"]
+
+[to]
+hook = "client_chat_received"
+
+[info]
+status = "direct"
+notes = "client_chat_received with event.system false: a player's message is about to show. Return Flow::Cancel to hide it."
+since_api = "0.2"

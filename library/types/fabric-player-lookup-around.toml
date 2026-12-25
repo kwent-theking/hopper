@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.networking.v1.PlayerLookup"
+member = "level"
+aliases = ["net.fabricmc.fabric.api.networking.v1.PlayerLookup#around"]
+
+[to]
+api = "ToClient::send_near"
+
+[info]
+status = "partial"
+notes = "Send straight to them: token.send_in_level(host, level, &value) reaches everyone in a level, and token.send_near(host, level, pos, radius, except, &value) those near a point. For something else, go through host.players().server_players()."
+since_api = "0.2"

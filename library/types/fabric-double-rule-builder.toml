@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder$DoubleRuleBuilder"
+aliases = ["net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder#forDouble"]
+
+[to]
+api = "Registrar::game_rule_int"
+
+[info]
+status = "partial"
+notes = "Only true or false and whole number rules: declare r.game_rule_int(id, category, default, smallest, largest) in percent or thousandths, and divide when you read it."
+since_api = "0.2"

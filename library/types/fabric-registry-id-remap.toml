@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.registry.RegistryIdRemapCallback"
+aliases = ["net.fabricmc.fabric.api.event.registry.RegistryIdRemapCallback$RemapState", "net.fabricmc.fabric.api.event.registry.RegistryAttribute", "net.fabricmc.fabric.api.event.registry.FabricRegistry"]
+
+[to]
+rust = "ids as strings"
+
+[info]
+status = "partial"
+notes = "Nothing to remap or mark: keep and send your things by their id string. The game matches the two sides' numbers by itself."
+since_api = "0.2"

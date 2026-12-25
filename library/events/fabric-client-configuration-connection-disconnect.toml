@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents"
+member = "DISCONNECT"
+aliases = ["net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Disconnect"]
+
+[to]
+hook = "client_player_logging_out"
+
+[info]
+status = "partial"
+notes = "client_player_logging_out: the connection to a server ended. A connection that fails before the player joins isn't heard, so also clear your state when the next one starts."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.item.v1.EnchantmentEvents"
+aliases = ["net.fabricmc.fabric.api.item.v1.EnchantmentEvents$ModifyWithLookup"]
+
+[to]
+rust = "a file: data/<namespace>/enchantment/<name>.json"
+
+[info]
+status = "partial"
+notes = "An enchantment is a data file. Ship your changed copy of it, in data/minecraft/enchantment/ for a vanilla one: the last pack wins, so two mods that change the same one don't add up."
+since_api = "0.2"
