@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.biome.v1.TheEndBiomes"
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "No call adds a biome to the End's own map. A dimension of your own can have a biome source of its own, and a biome modifier can change the End's biomes."
+since_api = "0.2"

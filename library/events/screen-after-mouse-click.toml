@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseClick"
+aliases = ["net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents#afterMouseClick"]
 
 [to]
 hook = "screen_mouse_button_pressed_post"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$EffectsContext"
+aliases = ["net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$WeatherContext"]
+
+[to]
+api = "mod_api::BiomeModifierOperation"
+
+[info]
+status = "partial"
+notes = "One biome modifier with BiomeModifierOperation::ModifyBiome sets a biome's looks and weather: water_color, grass_color, foliage_color, dry_foliage_color, temperature, downfall, has_precipitation, temperature_modifier and more. Leave a field None to keep it. To change the plants' colours on this client only, use the biome_colors hook."
+since_api = "0.2"

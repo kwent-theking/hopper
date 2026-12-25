@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.fabricmc.fabric.api.resource.v1.ResourceLoader"
 member = "registerReloadListener"
-aliases = ["net.fabricmc.fabric.api.resource.v1.ResourceLoader#get", "net.fabricmc.fabric.api.resource.ResourceManagerHelper#registerReloadListener", "net.fabricmc.fabric.api.resource.ResourceManagerHelper#get", "net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener", "net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener", "net.fabricmc.fabric.api.resource.SimpleResourceReloadListener", "net.minecraft.server.packs.resources.PreparableReloadListener"]
+aliases = ["net.fabricmc.fabric.api.resource.v1.ResourceLoader#get", "net.fabricmc.fabric.api.resource.ResourceManagerHelper#registerReloadListener", "net.fabricmc.fabric.api.resource.ResourceManagerHelper#get", "net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener", "net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener", "net.fabricmc.fabric.api.resource.SimpleResourceReloadListener", "net.minecraft.server.packs.resources.PreparableReloadListener", "net.fabricmc.fabric.api.resource.v1.reloader.SimpleReloadListener", "net.fabricmc.fabric.api.resource.v1.DataResourceLoader#registerReloadListener", "net.fabricmc.fabric.api.resource.v1.DataResourceLoader#get"]
 
 [to]
 hook = "add_server_reload_listeners"

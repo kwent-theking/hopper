@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.tag.convention.v2.ConventionalFluidTags"
+aliases = ["net.fabricmc.fabric.api.tag.convention.v2.ConventionalEntityTypeTags", "net.fabricmc.fabric.api.tag.convention.v2.ConventionalEnchantmentTags", "net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockItemTags"]
+
+[to]
+rust = "tag ids (ConventionalFluidTags.LAVA is c:lava)"
+
+[info]
+status = "partial"
+notes = "A tag is its id: LAVA is c:lava and BOSSES is c:bosses, #c:lava in data files. Check in game that the tag has the entries you expect; add your own in data/c/tags/."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.screen.v1.ScreenEvents"
+member = "afterTick"
+aliases = ["net.fabricmc.fabric.api.client.screen.v1.ScreenEvents$AfterTick"]
+
+[to]
+hook = "client_tick_post"
+
+[info]
+status = "partial"
+notes = "No tick for one screen: in client_tick_post, host.observed_screen_id() says which screen is open, if any."
+since_api = "0.2"

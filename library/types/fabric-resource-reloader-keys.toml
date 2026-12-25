@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys"
+aliases = ["net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys$Client", "net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys$Server", "net.fabricmc.fabric.api.resource.v1.ResourceLoader#addListenerOrdering"]
+
+[to]
+hook = "add_client_reload_listeners"
+
+[info]
+status = "partial"
+notes = "In add_client_reload_listeners or add_server_reload_listeners, event.listeners.add_dependency(first, then) says which of two listeners runs first, by id. get_registry() lists the ids there are, the game's own included, and get_last_vanilla_listener() is the last of those (AFTER_VANILLA)."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$GenerationSettingsContext"
+
+[to]
+api = "mod_api::BiomeModifierOperation"
+
+[info]
+status = "partial"
+notes = "Each change is one biome modifier: r.declare_biome_modifier(path, BiomeModifier { biomes, operation }) with BiomeModifierOperation::AddFeatures { features, step }, RemoveFeatures { features, steps }, AddCarvers or RemoveCarvers. A modifier can't look at what a biome already has."
+since_api = "0.2"

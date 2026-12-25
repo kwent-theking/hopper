@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents"
+member = "afterMouseDrag"
+aliases = ["net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$AfterMouseDrag"]
+
+[to]
+hook = "screen_mouse_dragged_post"
+
+[info]
+status = "partial"
+notes = "screen_mouse_dragged_post: after the screen's own drag handlers. It is only heard when the screen and its widgets didn't use it. One hook for every screen: check event.screen yourself."
+since_api = "0.2"

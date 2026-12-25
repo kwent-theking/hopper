@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents"
+member = "afterKeyPress"
+aliases = ["net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents$AfterKeyPress"]
+
+[to]
+hook = "screen_key_pressed_post"
+
+[info]
+status = "partial"
+notes = "screen_key_pressed_post: a key press after the screen. It is only heard when the screen and its widgets didn't use it. To hear every press, use screen_key_pressed_pre and don't cancel. One hook for every screen: check event.screen yourself."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.tag.client.v1.ClientTags"
+
+[to]
+host = "host.tags"
+
+[info]
+status = "partial"
+notes = "host.tags() works on a client too, with the tags the server sent. A tag only your mod's files have isn't there on a server without the mod: keep your own list of ids for that case."
+since_api = "0.2"

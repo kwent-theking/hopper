@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext$AttributesContext"
+
+[to]
+api = "mod_api::BiomeModifierOperation"
+
+[info]
+status = "partial"
+notes = "BiomeModifierOperation::ModifyBiome has named fields for the common ones: sky_color, fog_color, water_fog_color, ambient_particles, ambient_loop, ambient_additions and ambient_mood. No other environment attribute of a biome can be changed by a modifier."
+since_api = "0.2"
