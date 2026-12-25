@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.gui.widget.ExtendedSlider"
+
+[to]
+api = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "For a setting, a SettingSpec::range gives a slider with a smallest and largest value and a step. On a screen of your own, turn the mouse's place on the bar into the value."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry"
+
+[to]
+hook = "hud_status_layout"
+
+[info]
+status = "partial"
+notes = "hud_status_layout: where the health, armor, food and air rows are drawn this frame. Move them to make room for a bar of your own."
+since_api = "0.2"
+
+[sunrise]
+hook = "gui_layer_pre"
+notes = "The rows' heights can't be read. Draw your bar around the vanilla layer in gui_layer_pre or gui_layer_post, in a place that is free."

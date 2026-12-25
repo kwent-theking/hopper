@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.world.chunk.TicketHelper"
+aliases = ["net.neoforged.neoforge.common.world.chunk.TicketSet"]
+
+[to]
+api = "mod_api::TicketController"
+
+[info]
+status = "partial"
+notes = "A TicketController keeps your chunk tickets by owner. The validate_tickets hook runs as the world loads: there, drop the tickets whose block or entity is gone."
+since_api = "0.2"
+
+[sunrise]
+notes = "r.register_ticket_controller(name, callback) in register gives a TicketController, which keeps your chunk tickets by owner. The callback runs as the world loads: there, drop the tickets whose block or entity is gone."

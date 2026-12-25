@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.event.lifecycle.InterModEnqueueEvent"
+aliases = ["net.neoforged.fml.event.lifecycle.InterModProcessEvent", "net.neoforged.fml.InterModComms", "net.neoforged.fml.InterModComms$IMCMessage"]
+
+[to]
+api = "mod_api::CapabilityKey"
+
+[info]
+status = "partial"
+notes = "No messages between mods as they load. Offer something others can ask for, such as a capability, or read a data file that other mods add to."
+since_api = "0.2"

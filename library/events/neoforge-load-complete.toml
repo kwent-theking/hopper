@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent"
+aliases = ["net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent"]
+
+[to]
+hook = "client_setup"
+
+[info]
+status = "partial"
+notes = "client_setup runs once on a client when everything is loaded. On a server, use server_starting. There is no hook for both."
+since_api = "0.2"

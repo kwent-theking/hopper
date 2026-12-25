@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.crafting.IngredientType"
+
+[to]
+hook = "ingredient"
+
+[info]
+status = "partial"
+notes = "The ingredient hook reads an ingredient of your own type (mymod:something) from a recipe file; no type object to register."
+since_api = "0.2"

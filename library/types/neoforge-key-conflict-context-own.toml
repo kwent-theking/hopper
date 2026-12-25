@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.settings.IKeyConflictContext"
+aliases = ["net.neoforged.neoforge.client.extensions.IKeyMappingExtension"]
+
+[to]
+api = "mod_api::KeyConflictContext"
+
+[info]
+status = "partial"
+notes = "KeyConflictContext::Universal, InGame or Gui. A context of your own isn't possible: check in the code that handles the key."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.entity.IEntityWithComplexSpawn"
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "Data the client needs from the start goes in an attachment with sync on: it is sent to each player who begins to see the entity."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "Data the client needs from the start goes in an attachment with .sync(codec): it is sent to each player who begins to see the entity."

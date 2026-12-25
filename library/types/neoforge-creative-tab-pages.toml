@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.gui.CreativeTabsScreenPage"
+aliases = ["net.neoforged.neoforge.client.gui.CreativeModeTabPageManager"]
+
+[to]
+host = "host.built_creative_tabs"
+
+[info]
+status = "partial"
+notes = "host.built_creative_tabs() lists the creative tabs and what is in them. Which page the screen shows can't be read or changed."
+since_api = "0.2"

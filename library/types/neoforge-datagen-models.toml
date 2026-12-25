@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplateBuilder"
+aliases = ["net.neoforged.neoforge.client.model.generators.template.TransformVecBuilder", "net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplate", "net.neoforged.neoforge.client.model.generators.template.CustomLoaderBuilder", "net.neoforged.neoforge.client.model.generators.blockstate.UnbakedMutator", "net.neoforged.neoforge.client.model.generators.blockstate.UnbakedMutator$Builder", "net.neoforged.neoforge.client.model.generators.blockstate.CustomBlockStateModelBuilder", "net.neoforged.neoforge.client.model.generators.blockstate.CustomBlockStateModelBuilder$Simple", "net.neoforged.neoforge.client.data.ParticleDescriptionProvider"]
+
+[to]
+rust = "files: assets/<id>/models/ and assets/<id>/blockstates/"
+
+[info]
+status = "partial"
+notes = "Data generation runs when the original is built: ship the model and block state files it wrote. A file with a \"loader\" needs that loader: register yours in register_model_loaders."
+since_api = "0.2"

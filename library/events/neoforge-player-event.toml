@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.event.entity.player.PlayerEvent"
+aliases = ["net.neoforged.neoforge.event.entity.living.LivingEvent", "net.neoforged.neoforge.event.entity.EntityEvent", "net.neoforged.neoforge.event.level.LevelEvent"]
+
+[to]
+rust = "the fields of the hook's event"
+
+[info]
+status = "partial"
+notes = "No common class for events: each hook's event has its own fields, such as event.player or event.entity."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.server.level.ServerLevel"
+member = "isAreaLoaded"
+aliases = ["net.minecraft.world.level.LevelAccessor#isAreaLoaded"]
+
+[to]
+api = "LevelRef::is_loaded"
+
+[info]
+status = "partial"
+notes = "level.is_loaded(host, pos) asks for one position: ask it for the corners of your area, and every 16 blocks between them."
+since_api = "0.2"

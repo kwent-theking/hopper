@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.i18n.FMLTranslations"
+
+[to]
+api = "mod_api::text::Text"
+
+[info]
+status = "partial"
+notes = "Text::translate(key, vec![]) with the lang key; host.translate turns a key into a string on a client."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.fluids.crafting.display.FluidStackSlotDisplay"
+aliases = ["net.neoforged.neoforge.fluids.crafting.display.FluidStackContentsFactory"]
+
+[to]
+hook = "recipe_book_categories"
+
+[info]
+status = "partial"
+notes = "recipe_book_categories gives a recipe type of your own its shape in the recipe book. A fluid can't be shown there."
+since_api = "0.2"

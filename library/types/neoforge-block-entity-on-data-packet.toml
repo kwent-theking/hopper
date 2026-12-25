@@ -1,0 +1,17 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
+member = "onDataPacket"
+aliases = ["net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#onDataPacket", "net.minecraft.world.level.block.entity.DispenserBlockEntity#onDataPacket"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "Synced data arrives by itself: put it in an attachment with sync on, and read it when you need it."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "Synced data arrives by itself: put it in an attachment with .sync(codec), and read it when you need it."

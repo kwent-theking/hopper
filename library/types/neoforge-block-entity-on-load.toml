@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
+member = "onLoad"
+aliases = ["net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#onLoad", "net.minecraft.world.level.block.entity.DispenserBlockEntity#onLoad"]
+
+[to]
+hook = "chunk_load"
+
+[info]
+status = "partial"
+notes = "chunk_load hears a chunk arrive, with its block entities; your own block's part hears on_place. A vanilla block entity has no hook of its own as it loads."
+since_api = "0.2"

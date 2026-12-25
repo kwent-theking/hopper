@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.conditions.ConditionalOps"
+aliases = ["net.neoforged.neoforge.common.conditions.WithConditions", "net.neoforged.neoforge.common.conditions.ConditionContext"]
+
+[to]
+rust = "\"neoforge:conditions\" in the data file"
+
+[info]
+status = "partial"
+notes = "The game reads the conditions of its own data files. For JSON that your mod reads itself, look for \"neoforge:conditions\" in it and check it in your code, with host.is_loaded for mods."
+since_api = "0.2"

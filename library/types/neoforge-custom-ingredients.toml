@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.crafting.DataComponentIngredient"
+aliases = ["net.neoforged.neoforge.common.crafting.CompoundIngredient", "net.neoforged.neoforge.common.crafting.DifferenceIngredient", "net.neoforged.neoforge.common.crafting.IntersectionIngredient", "net.neoforged.neoforge.common.crafting.CustomDisplayIngredient"]
+
+[to]
+api = "mod_api::Ingredient"
+
+[info]
+status = "partial"
+notes = "Write it as JSON in the recipe file: neoforge:components, neoforge:compound, neoforge:difference and neoforge:intersection are read there. host.recipe_ingredient(json) makes one in code."
+since_api = "0.2"

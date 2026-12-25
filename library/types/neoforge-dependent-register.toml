@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.registries.DependentDeferredRegister"
+aliases = ["net.neoforged.neoforge.client.registries.DependentDeferredRegister$MenuScreen", "net.neoforged.neoforge.client.registries.DependentDeferredRegister$BlockEntityRenderers", "net.neoforged.neoforge.client.registries.DependentDeferredRegister$EntityRenderers", "net.neoforged.neoforge.client.registries.DependentDeferredRegister$ParticleProviders", "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries", "net.neoforged.neoforge.client.registries.NeoForgeClientRegistries$Keys", "net.neoforged.neoforge.client.event.InitializeClientRegistriesEvent"]
+
+[to]
+rust = "a client hook for each kind"
+
+[info]
+status = "partial"
+notes = "No client registers: each kind has its hook, such as register_entity_renderers, register_particle_providers and register_model_loaders."
+since_api = "0.2"

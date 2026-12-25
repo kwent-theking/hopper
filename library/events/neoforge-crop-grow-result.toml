@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.event.level.block.CropGrowEvent$Pre$Result"
+
+[to]
+hook = "crop_grow_pre"
+
+[info]
+status = "partial"
+notes = "In crop_grow_pre, the event's answer says to grow, not to grow, or to leave it to the game."
+since_api = "0.2"

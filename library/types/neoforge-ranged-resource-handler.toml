@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.RangedResourceHandler"
+
+[to]
+api = "mod_api::ResourceHandler"
+
+[info]
+status = "partial"
+notes = "Write a small struct that holds the inner handler and the range, and implements ResourceHandler: size is the range's length, and each index is moved by its start."
+since_api = "0.2"
+
+[sunrise]
+api = "content::resource_util::RangedResourceHandler"
+notes = "content::resource_util::RangedResourceHandler::of(host, handler, 0..9) shows only some slots, and of_single_index shows one."

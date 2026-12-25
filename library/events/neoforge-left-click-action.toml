@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$LeftClickBlock$Action"
+
+[to]
+hook = "left_click_block"
+
+[info]
+status = "partial"
+notes = "left_click_block is heard as the dig starts (START). block_break_progress_update follows it."
+since_api = "0.2"

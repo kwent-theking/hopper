@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.fluid.FluidTintSources"
+aliases = ["net.neoforged.neoforge.client.fluid.CustomFluidRenderer"]
+
+[to]
+rust = "a fluid look file"
+
+[info]
+status = "partial"
+notes = "The still texture and the tint of your fluid are in its look file, data/<id>/horizon/fluid/<name>.json; flowing sprites go in register_fluid_models."
+since_api = "0.2"
+
+[sunrise]
+notes = "The still texture and the tint of your fluid are in its look file, data/<id>/sunrise/fluid/<name>.json; flowing sprites go in register_fluid_models."

@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.world.AuxiliaryLightManager"
+aliases = ["net.minecraft.world.level.Level#getAuxLightManager", "net.minecraft.world.level.BlockGetter#getAuxLightManager", "net.minecraft.world.level.LevelAccessor#getAuxLightManager", "net.minecraft.world.level.block.DispenserBlock#getLightEmission", "net.minecraft.world.level.block.DoorBlock#getLightEmission", "net.minecraft.world.level.block.ChestBlock#getLightEmission"]
+
+[to]
+hook = "light_emission"
+
+[info]
+status = "partial"
+notes = "Set dynamic_light on your block, and answer light_emission on its part with the light at that place. There is no store of light values to fill."
+since_api = "0.2"

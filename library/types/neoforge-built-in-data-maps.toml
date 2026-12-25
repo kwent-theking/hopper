@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps"
+aliases = ["net.neoforged.neoforge.registries.datamaps.builtin.RaidHeroGift", "net.neoforged.neoforge.common.DataMapHooks"]
+
+[to]
+rust = "files: data/neoforge/data_maps/<registry folder>/<name>.json"
+
+[info]
+status = "partial"
+notes = "Ship the data map file the original has, in data/neoforge/data_maps/. Burn times and compost chances are item components since 26.3: host.item_burn_time(item) and host.item_compost_chance(item) read them. Check in game that a map is used."
+since_api = "0.2"

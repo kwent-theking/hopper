@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.ModLoader"
+aliases = ["net.neoforged.fml.ModLoadingIssue", "net.neoforged.fml.ModLoadingIssue$Severity", "net.neoforged.fml.loading.LoadingModList#getModLoadingIssues", "net.neoforged.fml.loading.LoadingModList#hasErrors"]
+
+[to]
+rust = "return an Err from register"
+
+[info]
+status = "partial"
+notes = "Mods can't post loading events or add loading errors. When your mod can't work, log why, and leave its parts out."
+since_api = "0.2"

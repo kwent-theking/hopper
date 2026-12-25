@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.util.ObfuscationReflectionHelper"
+
+[to]
+rust = "a host call"
+
+[info]
+status = "partial"
+notes = "No reflection into the game: look for the host call or the hook that does what the private method did."
+since_api = "0.2"

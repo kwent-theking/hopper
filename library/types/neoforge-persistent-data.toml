@@ -1,0 +1,17 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.entity.item.ItemEntity"
+member = "getPersistentData"
+aliases = ["net.minecraft.server.level.ServerPlayer#getPersistentData", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#getPersistentData"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "No shared tag on the entity: keep your data in an attachment of your own, with a codec so it is saved."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "No shared tag on the entity: keep your data in an attachment of your own, with .serialize(codec) so it is saved."

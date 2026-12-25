@@ -2,7 +2,7 @@
 loader = "neoforge"
 class = "net.neoforged.neoforge.registries.DeferredItem"
 member = "get"
-aliases = ["net.neoforged.neoforge.registries.DeferredItem#asItem", "net.neoforged.neoforge.registries.DeferredItem#getId"]
+aliases = ["net.neoforged.neoforge.registries.DeferredItem#asItem", "net.neoforged.neoforge.registries.DeferredItem#getId", "net.neoforged.neoforge.registries.DeferredItem#value", "net.neoforged.neoforge.registries.DeferredItem#key", "net.neoforged.neoforge.registries.DeferredItem#createItem"]
 
 [to]
 rust = "the id (mymod:ruby)"

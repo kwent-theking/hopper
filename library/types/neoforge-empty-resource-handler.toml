@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.EmptyResourceHandler"
+aliases = ["net.neoforged.neoforge.transfer.energy.EmptyEnergyHandler"]
+
+[to]
+rust = "None"
+
+[info]
+status = "partial"
+notes = "Answer None from the capability's provider: there is no empty handler to give."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.common.asm.enumextension.EnumProxy"
+
+[to]
+rust = "a declaration of your own"
+
+[info]
+status = "partial"
+notes = "Vanilla enums can't be added to. Each thing that NeoForge extends this way (a rarity, a boat, a recipe book tab) has its own declaration or field here, or none."
+since_api = "0.2"

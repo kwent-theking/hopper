@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.gui.widget.ScrollPanel"
+
+[to]
+rust = "your own scroll offset"
+
+[info]
+status = "partial"
+notes = "Keep an offset in your screen's state, change it in the mouse wheel hook, and draw each row at its y minus the offset, inside a clip."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.capabilities.EntityCapability"
+aliases = ["net.neoforged.neoforge.capabilities.ICapabilityProvider", "net.neoforged.neoforge.capabilities.IBlockCapabilityProvider", "net.neoforged.neoforge.capabilities.BaseCapability", "net.neoforged.neoforge.capabilities.CapabilityHooks"]
+
+[to]
+api = "mod_api::EntityCapabilityKey"
+
+[info]
+status = "partial"
+notes = "Your own is a static EntityCapabilityKey::new(\"mymod:name\"); ask with entity.capability(host, &KEY, context). A provider is the closure given to r.entity_capability, r.block_capability or r.item_capability."
+since_api = "0.2"

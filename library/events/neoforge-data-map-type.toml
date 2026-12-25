@@ -1,7 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.registries.datamaps.DataMapType"
-aliases = ["net.neoforged.neoforge.registries.datamaps.DataMapType$Builder"]
+aliases = ["net.neoforged.neoforge.registries.datamaps.DataMapType$Builder", "net.neoforged.neoforge.registries.datamaps.AdvancedDataMapType", "net.neoforged.neoforge.registries.datamaps.AdvancedDataMapType$Builder", "net.neoforged.neoforge.registries.datamaps.DataMapValueRemover", "net.neoforged.neoforge.registries.datamaps.DataMapValueRemover$Default"]
 
 [to]
 api = "mod_api::DataMap"

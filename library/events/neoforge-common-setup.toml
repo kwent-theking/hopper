@@ -1,6 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent"
+aliases = ["net.neoforged.fml.event.lifecycle.ParallelDispatchEvent", "net.neoforged.fml.event.lifecycle.FMLConstructModEvent", "net.neoforged.fml.event.IModBusEvent", "net.neoforged.fml.DeferredWorkQueue", "net.neoforged.fml.ModWorkManager"]
 
 [to]
 api = "mod_api::Registrar"

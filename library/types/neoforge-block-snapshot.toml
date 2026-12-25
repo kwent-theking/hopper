@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.util.BlockSnapshot"
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "Keep the block's state yourself, from level.block_state(host, pos), and put it back with level.set_block. A block entity's contents aren't part of it: keep those from its handler or your own attachment."
+since_api = "0.2"

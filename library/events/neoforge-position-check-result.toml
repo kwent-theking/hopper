@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.event.entity.living.MobSpawnEvent$PositionCheck$Result"
+
+[to]
+hook = "mob_spawn_position_check"
+
+[info]
+status = "partial"
+notes = "Write Default, Succeed or Fail to the event's answer in mob_spawn_position_check."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.level.Level"
+member = "invalidateCapabilities"
+aliases = ["net.minecraft.server.level.ServerLevel#invalidateCapabilities", "net.minecraft.server.level.ServerLevel#registerCapabilityListener", "net.minecraft.world.level.block.entity.BlockEntity#invalidateCapabilities"]
+
+[to]
+host = "level.invalidate_capabilities"
+
+[info]
+status = "partial"
+notes = "level.invalidate_capabilities(host, pos): caches of what the block offers look again."
+since_api = "0.2"

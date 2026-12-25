@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.registries.GameData"
+aliases = ["net.neoforged.neoforge.registries.NeoForgeRegistryCallbacks$BlockCallbacks"]
+
+[to]
+host = "host.block_states"
+
+[info]
+status = "partial"
+notes = "A BlockState is a handle, and its network number isn't needed. host.block_states() turns states to text and back; save the text."
+since_api = "0.2"

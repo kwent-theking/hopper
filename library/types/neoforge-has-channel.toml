@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.client.multiplayer.ClientPacketListener"
+member = "hasChannel"
+aliases = ["net.minecraft.server.network.ServerGamePacketListenerImpl#hasChannel", "net.minecraft.server.network.ServerGamePacketListenerImpl#getConnectionType", "net.neoforged.neoforge.network.connection.ConnectionType", "net.neoforged.neoforge.network.registration.NetworkRegistry"]
+
+[to]
+api = "PayloadSendError::UnsupportedPeer"
+
+[info]
+status = "partial"
+notes = "Just send: token.send gives Err(PayloadSendError::UnsupportedPeer) when the other side doesn't have your channel. On a client, host.has_channel(&id) asks first."
+since_api = "0.2"
