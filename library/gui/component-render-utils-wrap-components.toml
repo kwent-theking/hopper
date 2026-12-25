@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.ComponentRenderUtils"
+member = "wrapComponents"
+
+[to]
+host = "host.text_split"
+
+[info]
+status = "partial"
+notes = "host.text_split(&text, width) wraps a text into lines as this does, without the space vanilla puts before each line after the first."
+since_api = "0.2"

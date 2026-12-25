@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "setWidth"
-aliases = ["net.minecraft.client.gui.components.AbstractButton#setWidth", "net.minecraft.client.gui.components.Button#setWidth", "net.minecraft.client.gui.components.ImageButton#setWidth", "net.minecraft.client.gui.components.AbstractSliderButton#setWidth", "net.minecraft.client.gui.components.MultiLineEditBox#setWidth", "net.minecraft.client.gui.components.EditBox#setWidth"]
+aliases = ["net.minecraft.client.gui.components.AbstractButton#setWidth", "net.minecraft.client.gui.components.Button#setWidth", "net.minecraft.client.gui.components.ImageButton#setWidth", "net.minecraft.client.gui.components.AbstractSliderButton#setWidth", "net.minecraft.client.gui.components.MultiLineEditBox#setWidth", "net.minecraft.client.gui.components.EditBox#setWidth", "net.minecraft.client.gui.components.MultiLineTextWidget#setWidth"]
 
 [to]
 api = "Button::rect"

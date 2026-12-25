@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.DebugScreenOverlay"
+member = "toggleFpsCharts"
+aliases = ["net.minecraft.client.gui.components.DebugScreenOverlay#toggleNetworkCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#toggleProfilerChart", "net.minecraft.client.gui.components.DebugScreenOverlay#showNetworkCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#showProfilerChart", "net.minecraft.client.gui.components.DebugScreenOverlay#renderFpsCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#getPingLogger", "net.minecraft.client.gui.components.DebugScreenOverlay#clearChunkCache"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "F3's charts can't be switched, read or drawn by a mod, and the ping samples behind them can't be read. The player opens them with F3 + 1, 2 and 3."
+since_api = "0.2"

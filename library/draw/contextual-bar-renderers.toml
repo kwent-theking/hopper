@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.contextualbar.ContextualBar"
+member = "extractRenderState"
+aliases = ["net.minecraft.client.gui.contextualbar.ExperienceBar", "net.minecraft.client.gui.contextualbar.ExperienceBar#<init>", "net.minecraft.client.gui.contextualbar.ExperienceBar#left", "net.minecraft.client.gui.contextualbar.ExperienceBar#top", "net.minecraft.client.gui.contextualbar.LocatorBar#<init>"]
+
+[to]
+hook = "gui_layer_pre"
+
+[info]
+status = "partial"
+notes = "The bars over the hotbar are one layer, minecraft:contextual_info_bar: cancel it in gui_layer_pre and draw your own there. The bar is 182 by 5 pixels, its left at (width - 182) / 2 and its top at height - 29."
+since_api = "0.2"

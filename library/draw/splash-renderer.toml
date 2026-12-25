@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.SplashRenderer"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.Gui#splashManager"]
+
+[to]
+hook = "screen_render_post"
+
+[info]
+status = "partial"
+notes = "No splash object to replace: draw your own line in screen_render_post when event.screen.id is \"title\". Vanilla's splash still shows unless the player hides it."
+since_api = "0.2"

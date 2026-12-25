@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.inventory.SlotGroup"
+aliases = ["net.minecraft.client.gui.components.inventory.SlotGroup#children", "net.minecraft.client.gui.components.inventory.SlotGroup#updateX", "net.minecraft.client.gui.components.inventory.SlotGroup#<init>"]
+
+[to]
+api = "MenuRef::slot_boxes"
+
+[info]
+status = "partial"
+notes = "A Minecraft 26.4 name: the widget that holds a menu's slots. No widget objects here: menu.slot_boxes(host) gives the rectangle of every slot, or None for one that isn't shown."
+since_api = "0.2"

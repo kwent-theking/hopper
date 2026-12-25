@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.Tooltip"
+member = "toCharSequence"
+aliases = ["net.minecraft.client.gui.components.Tooltip#splitTooltip", "net.minecraft.client.gui.components.Tooltip#message", "net.minecraft.client.gui.components.Tooltip#<init>"]
+
+[to]
+host = "host.text_split"
+
+[info]
+status = "partial"
+notes = "host.text_split(&text, 170) wraps a text into lines at vanilla's tooltip width. Pass the lines to draw.gui_tooltip."
+since_api = "0.2"

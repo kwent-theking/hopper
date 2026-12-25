@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.GuiEventListener"
+member = "capturesInput"
+
+[to]
+api = "Widgets::focused"
+
+[info]
+status = "partial"
+notes = "Ask widgets.focused() and widgets.text_field(id): when a text field has the focus, keys are being typed into it."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::captures_input"
+status = "direct"
+notes = "captures_input() in your ScreenWidget is the same question. host.is_input_captured() asks it of the open screen."

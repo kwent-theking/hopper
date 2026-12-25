@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.Hud"
+member = "extractBossOverlay"
+aliases = ["net.minecraft.client.gui.Hud#bossOverlay"]
+
+[to]
+hook = "gui_layer_pre"
+
+[info]
+status = "partial"
+notes = "Boss bars are the minecraft:boss_overlay layer: draw under it or cancel it in gui_layer_pre, and draw over it in gui_layer_post. host.client_session().client_boss_bars() reads the bars."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.events.GuiEventListener"
 member = "charTyped"
-aliases = ["net.minecraft.client.gui.screens.inventory.AbstractContainerScreen#charTyped", "net.minecraft.client.gui.components.AbstractWidget#charTyped"]
+aliases = ["net.minecraft.client.gui.screens.inventory.AbstractContainerScreen#charTyped", "net.minecraft.client.gui.components.AbstractWidget#charTyped", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#charTyped"]
 
 [to]
 hook = "screen_char_typed_pre"

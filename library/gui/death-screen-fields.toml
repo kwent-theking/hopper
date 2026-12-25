@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.DeathScreen"
+member = "causeOfDeath"
+aliases = ["net.minecraft.client.gui.screens.DeathScreen#hardcore"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The death message and the hardcore flag of the death screen can't be read. living_death gives the cause on the server, and client_packet hears the death message packet as it arrives."
+since_api = "0.2"

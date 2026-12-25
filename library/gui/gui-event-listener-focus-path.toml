@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.GuiEventListener"
+member = "nextFocusPath"
+aliases = ["net.minecraft.client.gui.components.events.GuiEventListener#getCurrentFocusPath", "net.minecraft.client.gui.components.AbstractButton#nextFocusPath", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#nextFocusPath", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#getCurrentFocusPath", "net.minecraft.client.gui.ComponentPath$Path#childPath", "net.minecraft.client.gui.ComponentPath$Path#component", "net.minecraft.client.gui.ComponentPath$Leaf", "net.minecraft.client.gui.navigation.FocusNavigationEvent$TabNavigation", "net.minecraft.client.gui.navigation.FocusNavigationEvent$TabNavigation#forward", "net.minecraft.client.gui.navigation.FocusNavigationEvent$TabNavigation#<init>", "net.minecraft.client.gui.navigation.FocusNavigationEvent$InitialFocus", "net.minecraft.client.gui.navigation.FocusNavigationEvent$InitialFocus#<init>", "net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation", "net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation#<init>", "net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation#direction", "net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation#previousFocus", "net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation#with", "net.minecraft.client.gui.navigation.FocusNavigationEvent", "net.minecraft.client.gui.navigation.FocusNavigationEvent#getVerticalDirectionForInitialFocus", "net.minecraft.client.gui.components.AbstractWidget#nextFocusPath"]
+
+[to]
+api = "Widgets::key_pressed"
+
+[info]
+status = "partial"
+notes = "No focus paths. Widgets moves the focus with Tab when you pass it the key from screen_key_pressed_pre, and widgets.focused() says where it is. It has no arrow keys: check for key.keyboard.up and the others yourself and call widgets.set_focus."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::set_focused"
+notes = "No focus paths: the game moves the focus between mounted widgets with Tab and the arrow keys, and tells yours with set_focused(focused). host.screen_focus() gives the focused widget's rectangle."

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "visible"
-aliases = ["net.minecraft.client.gui.screens.inventory.PageButton#visible", "net.minecraft.client.gui.components.ImageButton#visible", "net.minecraft.client.gui.components.MultiLineEditBox#visible", "net.minecraft.client.gui.components.AbstractButton#visible", "net.minecraft.client.gui.components.SpriteIconButton#visible", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#visible", "net.minecraft.client.gui.components.AbstractWidget#setVisible"]
+aliases = ["net.minecraft.client.gui.screens.inventory.PageButton#visible", "net.minecraft.client.gui.components.ImageButton#visible", "net.minecraft.client.gui.components.MultiLineEditBox#visible", "net.minecraft.client.gui.components.AbstractButton#visible", "net.minecraft.client.gui.components.SpriteIconButton#visible", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#visible", "net.minecraft.client.gui.components.AbstractWidget#setVisible", "net.minecraft.client.gui.components.SpriteIconButton#setVisible", "net.minecraft.client.gui.components.ImageButton#setVisible", "net.minecraft.client.gui.screens.inventory.BeaconScreen$BeaconPowerButton#visible"]
 
 [to]
 api = "mod_api::client::widgets::Widgets"

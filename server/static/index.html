@@ -377,6 +377,16 @@ const CANT = {
   "change whether entities push each other": ["types/entity-is-pushable"],
   "choose an entity's number": ["types/entity-set-id"],
   "change how far a lead stretches": ["types/leashable-snap-distance"],
+  "read or draw F3's charts": ["draw/debug-screen-overlay-toggles"],
+  "open the player list": ["draw/player-tab-overlay-set-visible"],
+  "stop the game from connecting to a server": ["gui/connect-screen-fields"],
+  "change the create world screen's tabs and game rules": ["gui/create-world-screen-tabs"],
+  "read what the death screen says": ["gui/death-screen-fields"],
+  "choose or sort resource packs": ["gui/pack-selection-model"],
+  "change the server list's rows": ["gui/server-selection-list"],
+  "change the spectator menu": ["gui/spectator-menu"],
+  "change how the game draws letters": ["types/baked-glyph"],
+  "choose which F3 lines are on": ["types/debug-screen-entry-status"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

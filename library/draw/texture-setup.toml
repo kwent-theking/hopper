@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.render.TextureSetup"
+member = "texure0"
+aliases = ["net.minecraft.client.gui.render.TextureSetup#hashCode", "net.minecraft.client.gui.render.TextureSetup#sampler0", "net.minecraft.client.gui.render.TextureSetup#doubleTexture", "net.minecraft.client.gui.render.TextureSetup#sampler2", "net.minecraft.client.gui.render.TextureSetup#texure1", "net.minecraft.client.gui.render.TextureSetup#texure2", "net.minecraft.client.gui.render.TextureSetup#sampler1", "net.minecraft.client.gui.render.TextureSetup#singleTextureWithLightmap"]
+
+[to]
+host = "draw.sprite"
+
+[info]
+status = "partial"
+notes = "No texture slots in the GUI: each call names one picture, as draw.sprite does. A shader that mixes several textures can't be used for GUI drawing."
+since_api = "0.2"

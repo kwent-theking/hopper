@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.IMEPreeditOverlay"
+aliases = ["net.minecraft.client.gui.components.IMEPreeditOverlay#<init>", "net.minecraft.client.gui.components.IMEPreeditOverlay#updateInputPosition"]
+
+[to]
+hook = "screen_preedit_pre"
+
+[info]
+status = "partial"
+notes = "No overlay object to place. The text being composed is event.full_text in screen_preedit_pre, with the caret at byte event.caret_position (empty text when it ends): keep it and draw it by your own text box in screen_render_post."
+since_api = "0.2"

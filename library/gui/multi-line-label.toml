@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.MultiLineLabel"
+aliases = ["net.minecraft.client.gui.components.MultiLineLabel#create", "net.minecraft.client.gui.components.MultiLineLabel#getLineCount", "net.minecraft.client.gui.components.MultiLineLabel#visitLines", "net.minecraft.client.gui.components.MultiLineLabel#getWidth", "net.minecraft.client.gui.components.MultiLineLabel#EMPTY"]
+
+[to]
+host = "host.text_split"
+
+[info]
+status = "partial"
+notes = "host.text_split(&text, width) gives the lines: lines.len() is getLineCount, and the widest host.text_width of a line is getWidth. Draw each with draw.text, 9 pixels apart, moved left by half its width to centre it."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::client::widgets::MultiLineTextWidget"
+notes = "MultiLineTextWidget::new(rect, text).centered(true) draws the label. Without a widget, host.text_split(&text, width) gives the lines."

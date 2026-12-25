@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.GuiPipeline"
+member = "INVERT"
+aliases = ["net.minecraft.client.gui.GuiPipeline#VIGNETTE", "net.minecraft.client.gui.GuiPipeline#NAUSEA_OVERLAY", "net.minecraft.client.gui.GuiPipeline#CROSSHAIR"]
+
+[to]
+api = "GuiDraw::Blit"
+
+[info]
+status = "partial"
+notes = "In draw.gui_paint, GuiDraw::Blit and GuiDraw::Sprite take a blend: Blend::Crosshair inverts what is under it (INVERT and CROSSHAIR), Blend::Vignette is VIGNETTE and Blend::Nausea is NAUSEA_OVERLAY."
+since_api = "0.2"
+
+[sunrise]
+api = "GuiCanvas::blit"
+notes = "Inside draw.draw_gui, canvas.blit takes a blend: Blend::Crosshair inverts what is under it (INVERT and CROSSHAIR), Blend::Vignette is VIGNETTE and Blend::Nausea is NAUSEA_OVERLAY. canvas.blit_sprite only takes Textured and Crosshair."

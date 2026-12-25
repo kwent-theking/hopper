@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "getMenu"
-aliases = ["net.minecraft.client.gui.screens.inventory.MerchantScreen#getMenu", "net.minecraft.client.gui.screens.inventory.ContainerScreen#getMenu", "net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen#getMenu", "net.minecraft.client.gui.screens.inventory.InventoryScreen#getMenu", "net.minecraft.client.gui.screens.inventory.MenuAccess#getMenu", "net.minecraft.client.gui.screens.inventory.AnvilScreen#getMenu", "net.minecraft.client.gui.screens.inventory.EnchantmentScreen#getMenu", "net.minecraft.client.gui.screens.inventory.StonecutterScreen#getMenu"]
+aliases = ["net.minecraft.client.gui.screens.inventory.MerchantScreen#getMenu", "net.minecraft.client.gui.screens.inventory.ContainerScreen#getMenu", "net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen#getMenu", "net.minecraft.client.gui.screens.inventory.InventoryScreen#getMenu", "net.minecraft.client.gui.screens.inventory.MenuAccess#getMenu", "net.minecraft.client.gui.screens.inventory.AnvilScreen#getMenu", "net.minecraft.client.gui.screens.inventory.EnchantmentScreen#getMenu", "net.minecraft.client.gui.screens.inventory.StonecutterScreen#getMenu", "net.minecraft.client.gui.screens.inventory.SmithingScreen#getMenu", "net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen#getMenu", "net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#getMenu"]
 
 [to]
 host = "host.screen_menu"

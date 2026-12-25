@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.WinScreen"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.DeathScreen#<init>", "net.minecraft.client.gui.screens.DeathScreen$TitleConfirmScreen", "net.minecraft.client.gui.screens.advancements.AdvancementsScreen#<init>", "net.minecraft.client.gui.screens.advancements.AdvancementsScreen#keyPressed", "net.minecraft.client.gui.screens.achievement.StatsScreen#<init>", "net.minecraft.client.gui.screens.WorldOptionsScreen#<init>", "net.minecraft.client.gui.screens.social.SocialInteractionsScreen", "net.minecraft.client.gui.screens.debug.GameModeSwitcherScreen", "net.minecraft.client.gui.screens.debug.DebugOptionsScreen", "net.minecraft.client.gui.screens.debug.DebugOptionsScreen#<init>", "net.minecraft.client.gui.screens.inventory.CommandBlockEditScreen", "net.minecraft.client.gui.screens.inventory.MinecartCommandBlockEditScreen", "net.minecraft.client.gui.screens.inventory.JigsawBlockEditScreen", "net.minecraft.client.gui.screens.inventory.StructureBlockEditScreen", "net.minecraft.client.gui.screens.inventory.BookSignScreen#<init>", "net.minecraft.client.gui.screens.inventory.LecternScreen", "net.minecraft.client.gui.screens.inventory.LecternScreen#<init>", "net.minecraft.client.gui.screens.InBedChatScreen", "net.minecraft.client.gui.screens.DisconnectedScreen#<init>", "net.minecraft.client.gui.screens.DisconnectedScreen#getTitle"]
+
+[to]
+api = "ScreenView::id"
+
+[info]
+status = "partial"
+notes = "No screen object to build. Tell the open screen by event.screen.id in the screen hooks: win, dead, advancements, stats, world_options, social, game_mode_switcher, debug_options, command_block, block_editor (structure and jigsaw blocks), book_sign, lectern, chat (in bed too) and disconnected. In screen_opening, ScreenOpening::Vanilla can answer with ScreenTarget::Advancements or Stats."
+since_api = "0.2"

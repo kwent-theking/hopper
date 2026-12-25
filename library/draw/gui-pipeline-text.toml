@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.GuiPipeline"
+member = "TEXT"
+aliases = ["net.minecraft.client.gui.GuiPipeline#TEXT_GRAYSCALE"]
+
+[to]
+host = "draw.text"
+
+[info]
+status = "partial"
+notes = "No pipeline to pass: draw.text draws text, whatever kind of font it uses."
+since_api = "0.2"

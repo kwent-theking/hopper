@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.GuiPipeline"
+member = "DEFAULT"
+aliases = ["net.minecraft.client.gui.GuiPipeline#TEXT_HIGHLIGHT"]
+
+[to]
+host = "draw.fill"
+
+[info]
+status = "partial"
+notes = "No pipeline to pass: draw.fill draws a plain coloured rectangle, as DEFAULT does. For TEXT_HIGHLIGHT, draw a see-through blue one such as 0x800000FF behind the text: there is no highlight blend."
+since_api = "0.2"

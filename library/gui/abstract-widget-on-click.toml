@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "onClick"
+aliases = ["net.minecraft.client.gui.components.AbstractButton#onPress", "net.minecraft.client.gui.components.Button$Plain#onPress", "net.minecraft.client.gui.components.ImageButton#onClick", "net.minecraft.client.gui.components.AbstractSliderButton#onClick", "net.minecraft.client.gui.screens.inventory.PageButton#onPress", "net.minecraft.client.gui.components.AbstractButton#onClick"]
+
+[to]
+api = "mod_api::client::widgets::Outcome"
+
+[info]
+status = "partial"
+notes = "No method to override: widgets.mouse_pressed (and key_pressed for Enter and Space) answers Outcome::Pressed(id) for the button pressed. For a widget you draw yourself, do it in screen_mouse_button_pressed_pre when event.screen.mouse is over it."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::mouse_clicked"
+notes = "For a Button, the closure given to Button::new runs when it is pressed. For your own ScreenWidget, act in mouse_clicked, which is only called for a press on it."

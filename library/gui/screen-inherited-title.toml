@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.AlertScreen"
+member = "getTitle"
+aliases = ["net.minecraft.client.gui.screens.BackupConfirmScreen#getTitle", "net.minecraft.client.gui.screens.GenericMessageScreen#getTitle", "net.minecraft.client.gui.screens.packs.PackSelectionScreen#getTitle"]
+
+[to]
+api = "ScreenView::id"
+
+[info]
+status = "partial"
+notes = "No title to read on these screens: event.screen.title is only set for a container the server opened. Tell the screen by event.screen.id."
+since_api = "0.2"

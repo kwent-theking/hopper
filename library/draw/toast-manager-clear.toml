@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.toasts.ToastManager"
+member = "clear"
+aliases = ["net.minecraft.client.gui.components.toasts.ToastManager#hideNowPlayingToast"]
+
+[to]
+host = "host.set_toasts_held"
+
+[info]
+status = "partial"
+notes = "No call takes toasts away. host.set_toasts_held(true) keeps new ones waiting, and Flow::Cancel in toast_add drops one before it shows."
+since_api = "0.2"

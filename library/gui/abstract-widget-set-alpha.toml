@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "setAlpha"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#alpha", "net.minecraft.client.gui.components.FocusableTextWidget#setAlpha", "net.minecraft.client.gui.components.ImageWidget#setAlpha"]
+
+[to]
+rust = "the top byte of an argb colour"
+
+[info]
+status = "partial"
+notes = "Buttons and text fields have no see-through setting. For what you draw yourself, alpha is the top byte of the argb colour or tint you pass: ((a * 255.0) as u32) << 24 | 0xFFFFFF."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidgets::set_alpha"
+notes = "Button and TextField take .alpha(a), and host.screen_widgets()?.set_alpha(id, a) changes a widget on the screen. In your own ScreenWidget, alpha is the top byte of the argb you draw with."

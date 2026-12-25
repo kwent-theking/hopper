@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.PauseScreen"
+member = "showsPauseMenu"
+aliases = ["net.minecraft.client.gui.screens.PauseScreen#onClose"]
+
+[to]
+api = "ScreenView::id"
+
+[info]
+status = "partial"
+notes = "event.screen.id is \"paused\" for the pause menu. The empty pause of F3 + Esc has no way to be told apart. host.close_screen() closes it and goes back to the game."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.AlertScreen"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.AlertScreen#callback", "net.minecraft.client.gui.screens.AlertScreen#messageText", "net.minecraft.client.gui.screens.AlertScreen#shouldCloseOnEsc", "net.minecraft.client.gui.screens.GenericMessageScreen#<init>", "net.minecraft.client.gui.screens.GenericWaitingScreen", "net.minecraft.client.gui.screens.GenericWaitingScreen#<init>", "net.minecraft.client.gui.screens.GenericWaitingScreen#onClose", "net.minecraft.client.gui.screens.GenericWaitingScreen#extractBackground", "net.minecraft.client.gui.screens.BackupConfirmScreen", "net.minecraft.client.gui.screens.BackupConfirmScreen#<init>", "net.minecraft.client.gui.screens.BackupConfirmScreen#init", "net.minecraft.client.gui.screens.BackupConfirmScreen$Listener", "net.minecraft.client.gui.screens.BackupConfirmScreen$Listener#proceed", "net.minecraft.client.gui.screens.multiplayer.WarningScreen", "net.minecraft.client.gui.screens.multiplayer.WarningScreen#<init>", "net.minecraft.client.gui.screens.OutOfMemoryScreen"]
+
+[to]
+host = "host.mod_screen_open"
+
+[info]
+status = "partial"
+notes = "No ready-made message screen: open your own with host.mod_screen_open(mod_id), draw the title and the lines (host.text_split wraps them), and add the Buttons. host.mod_screen_close(mod_id) closes it."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.BossHealthOverlay"
+member = "events"
+
+[to]
+host = "host.client_session"
+
+[info]
+status = "partial"
+notes = "host.client_session().client_boss_bars() gives each bar's name and progress, in the server's order. There is no map to change: customize_boss_event_progress sees each bar as it is drawn."
+since_api = "0.2"

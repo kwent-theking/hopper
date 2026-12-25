@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.debug.DebugScreenEntries"
+member = "CHUNK_RENDER_STATS"
+aliases = ["net.minecraft.client.gui.components.debug.DebugScreenEntries#ENTITY_RENDER_STATS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#MEMORY", "net.minecraft.client.gui.components.debug.DebugScreenEntries#PARTICLE_RENDER_STATS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#SYSTEM_SPECS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#PROFILES", "net.minecraft.client.gui.components.debug.DebugScreenEntries#register", "net.minecraft.client.gui.components.debug.DebugScreenEntries#ENTITY_HITBOXES", "net.minecraft.client.gui.components.debug.DebugScreenEntries#CHUNK_BORDERS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#BIOME", "net.minecraft.client.gui.components.debug.DebugScreenEntries#CHUNK_GENERATION_STATS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#CHUNK_SOURCE_STATS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#DAY_COUNT", "net.minecraft.client.gui.components.debug.DebugScreenEntries#ENTITY_SPAWN_COUNTS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#FPS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#GAME_VERSION", "net.minecraft.client.gui.components.debug.DebugScreenEntries#GPU_UTILIZATION", "net.minecraft.client.gui.components.debug.DebugScreenEntries#LIGHT_LEVELS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#LOCAL_DIFFICULTY", "net.minecraft.client.gui.components.debug.DebugScreenEntries#LOOKING_AT_BLOCK_STATE", "net.minecraft.client.gui.components.debug.DebugScreenEntries#LOOKING_AT_ENTITY", "net.minecraft.client.gui.components.debug.DebugScreenEntries#LOOKING_AT_FLUID_STATE", "net.minecraft.client.gui.components.debug.DebugScreenEntries#PLAYER_POSITION", "net.minecraft.client.gui.components.debug.DebugScreenEntries#PLAYER_SECTION_POSITION", "net.minecraft.client.gui.components.debug.DebugScreenEntries#PLAYER_SPEED", "net.minecraft.client.gui.components.debug.DebugScreenEntries#POST_EFFECTS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#SOUND_CACHE", "net.minecraft.client.gui.components.debug.DebugScreenEntries#SOUND_MOOD", "net.minecraft.client.gui.components.debug.DebugScreenEntries#TPS", "net.minecraft.client.gui.components.debug.DebugScreenEntries#THREE_DIMENSIONAL_CROSSHAIR", "net.minecraft.client.gui.components.debug.DebugEntryNoop", "net.minecraft.client.gui.components.debug.DebugEntryNoop#<init>"]
+
+[to]
+hook = "register_debug_entries"
+
+[info]
+status = "partial"
+notes = "register_debug_entries is register: push a DebugEntry with your id, mymod:name, and a group. The constants are vanilla's own entries: a mod can't switch, replace or read them."
+since_api = "0.2"
+
+[sunrise]
+notes = "register_debug_entries is register: push DebugEntry::text(id, group, lines). The constants are vanilla's own entries: a mod can't switch or replace them, but event.is_debug_entry_enabled(id) in register_debug_renderers asks if one is on."

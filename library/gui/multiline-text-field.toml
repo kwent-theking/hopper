@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.MultilineTextField"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.components.MultilineTextField#characterLimit", "net.minecraft.client.gui.components.MultilineTextField#cursor", "net.minecraft.client.gui.components.MultilineTextField#getLineAtCursor", "net.minecraft.client.gui.components.MultilineTextField#getLineCount", "net.minecraft.client.gui.components.MultilineTextField#getLineView", "net.minecraft.client.gui.components.MultilineTextField#getSelected", "net.minecraft.client.gui.components.MultilineTextField#hasCharacterLimit", "net.minecraft.client.gui.components.MultilineTextField#hasSelection", "net.minecraft.client.gui.components.MultilineTextField#insertText", "net.minecraft.client.gui.components.MultilineTextField#iterateLines", "net.minecraft.client.gui.components.MultilineTextField#seekCursor", "net.minecraft.client.gui.components.MultilineTextField#seekCursorToPoint", "net.minecraft.client.gui.components.MultilineTextField#selectWordAtCursor", "net.minecraft.client.gui.components.MultilineTextField#setCharacterLimit", "net.minecraft.client.gui.components.MultilineTextField#setCursorListener", "net.minecraft.client.gui.components.MultilineTextField#setLineLimit", "net.minecraft.client.gui.components.MultilineTextField#setSelecting", "net.minecraft.client.gui.components.MultilineTextField#setValue", "net.minecraft.client.gui.components.MultilineTextField#setValueListener", "net.minecraft.client.gui.components.MultilineTextField#value", "net.minecraft.client.gui.components.MultilineTextField#keyPressed", "net.minecraft.client.gui.components.MultilineTextField$StringView", "net.minecraft.client.gui.components.MultilineTextField$StringView#<init>", "net.minecraft.client.gui.components.MultilineTextField$StringView#beginIndex", "net.minecraft.client.gui.components.MultilineTextField$StringView#endIndex", "net.minecraft.client.gui.components.Whence", "net.minecraft.client.gui.components.Whence#ABSOLUTE", "net.minecraft.client.gui.components.Whence#END", "net.minecraft.client.gui.components.Whence#RELATIVE", "net.minecraft.client.gui.components.Whence#values"]
+
+[to]
+api = "mod_api::TextEdit"
+
+[info]
+status = "partial"
+notes = "TextEdit with multiline = true is the editing core: value, cursor, highlight (the other end of the selection), max_length, set_value, insert_text and key. It counts characters and knows no wrapped lines: get those from host.text_split, and work out Up and Down yourself."
+since_api = "0.2"

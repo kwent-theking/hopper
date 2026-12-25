@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.PlayerTabOverlay"
+member = "setVisible"
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't open or close the Tab list: it shows while key.playerlist is held. To show a list of players another way, draw your own from host.client_session().client_tab_list()."
+since_api = "0.2"

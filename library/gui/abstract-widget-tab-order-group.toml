@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "setTabOrderGroup"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#getTabOrderGroup", "net.minecraft.client.gui.components.events.GuiEventListener#getTabOrderGroup", "net.minecraft.client.gui.components.inventory.SlotGroup#setTabOrderGroup", "net.minecraft.client.gui.components.PlainTextButton#setTabOrderGroup"]
+
+[to]
+api = "Widgets::add_button"
+
+[info]
+status = "partial"
+notes = "No groups: Tab goes through the widgets in the order you add them with add_button and add_text_field. Add them in the order you want."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::tab_order_group"
+notes = "Button and TextField take .tab_order_group(n), your own ScreenWidget returns it from tab_order_group(), and host.screen_widgets()?.set_tab_order_group(id, n) changes it later."

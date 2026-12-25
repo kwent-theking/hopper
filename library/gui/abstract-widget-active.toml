@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "active"
-aliases = ["net.minecraft.client.gui.components.AbstractSliderButton#active", "net.minecraft.client.gui.components.ImageButton#active", "net.minecraft.client.gui.components.SpriteIconButton#active", "net.minecraft.client.gui.components.AbstractButton#active", "net.minecraft.client.gui.components.MultiLineEditBox#active"]
+aliases = ["net.minecraft.client.gui.components.AbstractSliderButton#active", "net.minecraft.client.gui.components.ImageButton#active", "net.minecraft.client.gui.components.SpriteIconButton#active", "net.minecraft.client.gui.components.AbstractButton#active", "net.minecraft.client.gui.components.MultiLineEditBox#active", "net.minecraft.client.gui.components.MultiLineTextWidget#active", "net.minecraft.client.gui.components.inventory.EnchantmentOptionButton#active", "net.minecraft.client.gui.screens.inventory.BeaconScreen$BeaconPowerButton#active"]
 
 [to]
 api = "Button::active"

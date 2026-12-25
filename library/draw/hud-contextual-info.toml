@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.Hud$ContextualInfo"
+aliases = ["net.minecraft.client.gui.Hud$ContextualInfo#EMPTY", "net.minecraft.client.gui.Hud$ContextualInfo#EXPERIENCE", "net.minecraft.client.gui.Hud$ContextualInfo#LOCATOR", "net.minecraft.client.gui.Hud$ContextualInfo#JUMPABLE_VEHICLE"]
+
+[to]
+api = "mod_api::ContextualBar"
+
+[info]
+status = "partial"
+notes = "ContextualBar has Empty, Experience, Locator and JumpableVehicle. host.current_contextual_bar() is the one shown now, and hud_status_layout can change it with event.layout.contextual_bar."
+since_api = "0.2"
+
+[sunrise]
+hook = "gui_layer_pre"
+notes = "No read of which bar is shown. They share one layer, minecraft:contextual_info_bar: hide it in gui_layer_pre. host.jumpable_vehicle() and host.has_waypoints() tell you what vanilla chooses from."

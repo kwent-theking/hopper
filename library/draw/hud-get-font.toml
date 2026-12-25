@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.Hud"
+member = "getFont"
+
+[to]
+host = "host.text_width"
+
+[info]
+status = "partial"
+notes = "No Font object: draw.text draws and host.text_width(&text) measures."
+since_api = "0.2"

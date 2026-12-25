@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.recipebook.RecipeButton"
+member = "SLOT_CRAFTABLE_SPRITE"
+aliases = ["net.minecraft.client.gui.screens.recipebook.RecipeButton#getWidth", "net.minecraft.client.gui.screens.recipebook.RecipeButton#getCurrentRecipe", "net.minecraft.client.gui.screens.recipebook.RecipeButton#isOnlyOption", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#SPRITES", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#<init>", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#getCategory", "net.minecraft.client.gui.screens.recipebook.RecipeCollection$CraftableStatus", "net.minecraft.client.gui.screens.recipebook.RecipeCollection$CraftableStatus#ANY", "net.minecraft.client.gui.screens.recipebook.RecipeCollection$CraftableStatus#CRAFTABLE"]
+
+[to]
+hook = "recipe_book_render"
+
+[info]
+status = "partial"
+notes = "The book's buttons can't be read. recipe_book_render lets you draw over the book, inside event.rect. Its pictures are recipe_book/slot_craftable, slot_uncraftable, tab and tab_selected."
+since_api = "0.2"
+
+[sunrise]
+host = "host.recipe_book"
+notes = "host.recipe_book() gives the recipe button the mouse is on as hovered; the others can't be read. The book's pictures are recipe_book/slot_craftable, slot_uncraftable, tab and tab_selected."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.worldselection.SwitchGrid"
+aliases = ["net.minecraft.client.gui.screens.worldselection.SwitchGrid#builder", "net.minecraft.client.gui.screens.worldselection.SwitchGrid#layout", "net.minecraft.client.gui.screens.worldselection.SwitchGrid$Builder", "net.minecraft.client.gui.screens.worldselection.SwitchGrid$Builder#addSwitch", "net.minecraft.client.gui.screens.worldselection.SwitchGrid$Builder#build", "net.minecraft.client.gui.screens.worldselection.SwitchGrid$Builder#withInfoUnderneath", "net.minecraft.client.gui.screens.worldselection.SwitchGrid$Builder#withRowSpacing", "net.minecraft.client.gui.screens.worldselection.SwitchGrid$SwitchBuilder#withInfo", "net.minecraft.client.gui.screens.worldselection.WorldCreationGameRulesScreen", "net.minecraft.client.gui.screens.worldselection.WorldCreationGameRulesScreen#<init>", "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen", "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$GameRuleEntry", "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$GameRuleEntry#<init>", "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$EntryFactory", "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$RuleEntry", "net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$RuleList", "net.minecraft.client.gui.screens.options.InWorldGameRulesScreen", "net.minecraft.client.gui.screens.worldselection.ExperimentsScreen", "net.minecraft.client.gui.screens.worldselection.ConfirmExperimentalFeaturesScreen"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't add to or change the tabs, switches and game rule rows of the create world screen, or read what the player chose there."
+since_api = "0.2"

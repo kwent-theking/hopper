@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.toasts.Toast"
+member = "width"
+aliases = ["net.minecraft.client.gui.components.toasts.Toast#height", "net.minecraft.client.gui.components.toasts.Toast#occcupiedSlotCount", "net.minecraft.client.gui.components.toasts.Toast#NO_TOKEN"]
+
+[to]
+host = "host.add_toast"
+
+[info]
+status = "partial"
+notes = "A toast of yours is host.add_toast(ModToast::new(title)): its size comes from the text, 200 pixels wide before it wraps. Vanilla's Toast is 160 by 32. A toast you draw yourself is a rectangle in render_gui_post."
+since_api = "0.2"

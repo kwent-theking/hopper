@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.SmithingScreen"
+member = "EMPTY_SLOT_SMITHING_TEMPLATES"
+aliases = ["net.minecraft.client.gui.screens.inventory.SmithingScreen#ERROR_TOOLTIP", "net.minecraft.client.gui.screens.inventory.SmithingScreen#MISSING_TEMPLATE_TOOLTIP", "net.minecraft.client.gui.screens.inventory.SmithingScreen#ARMOR_STAND_ANGLE", "net.minecraft.client.gui.screens.inventory.SmithingScreen#ARMOR_STAND_TRANSLATION", "net.minecraft.client.gui.screens.inventory.CyclingSlotBackground#<init>", "net.minecraft.client.gui.screens.inventory.CyclingSlotBackground#extractRenderState", "net.minecraft.client.gui.screens.inventory.CyclingSlotBackground#tick"]
+
+[to]
+host = "draw.sprite"
+
+[info]
+status = "partial"
+notes = "Draw a hint picture in an empty slot yourself, in screen_render_background: draw.sprite with container/slot/smithing_template_armor_trim or container/slot/ingot, and change it every 30 ticks. The texts are the lang keys container.upgrade.error_tooltip and container.upgrade.missing_template_tooltip."
+since_api = "0.2"

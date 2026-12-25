@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.render.GuiItemAtlas"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.render.GuiItemAtlas#endFrame", "net.minecraft.client.gui.render.GuiItemAtlas#close", "net.minecraft.client.gui.render.GuiItemAtlas#computeTextureSizeFor", "net.minecraft.client.gui.render.GuiItemAtlas#textureSize", "net.minecraft.client.gui.render.GuiItemAtlas#getOrUpdate", "net.minecraft.client.gui.render.GuiItemAtlas#tryPrepareFor", "net.minecraft.client.gui.render.GuiItemAtlas$SlotView", "net.minecraft.client.gui.render.GuiItemAtlas$SlotView#textureView", "net.minecraft.client.gui.render.GuiItemAtlas$SlotView#u0", "net.minecraft.client.gui.render.GuiItemAtlas$SlotView#u1", "net.minecraft.client.gui.render.GuiItemAtlas$SlotView#v0", "net.minecraft.client.gui.render.GuiItemAtlas$SlotView#v1", "net.minecraft.client.gui.render.pip.OversizedItemRenderer", "net.minecraft.client.gui.render.pip.OversizedItemRenderer#<init>", "net.minecraft.client.gui.render.pip.OversizedItemRenderer#invalidateTexture", "net.minecraft.client.gui.render.pip.OversizedItemRenderer#prepare"]
+
+[to]
+host = "draw.item_stack"
+
+[info]
+status = "partial"
+notes = "The atlas that keeps drawn items is the game's own. draw.item_stack(&stack, [x, y], size) draws an item at any size, and the game keeps its picture."
+since_api = "0.2"

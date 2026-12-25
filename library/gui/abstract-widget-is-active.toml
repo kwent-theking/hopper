@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "isActive"
+aliases = ["net.minecraft.client.gui.components.AbstractStringWidget#isActive"]
+
+[to]
+api = "Button::active"
+
+[info]
+status = "partial"
+notes = "button.active, read through widgets.button(id). isActive is active and visible, and every widget in Widgets is drawn, so active is the whole answer."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenChild::is_active"
+notes = "host.screen_widgets()?.child(id) gives the widget; is_active() is active and visible, as in vanilla."

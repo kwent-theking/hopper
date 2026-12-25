@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent"
+aliases = ["net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent#getWidth", "net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent#getHeight", "net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent#extractImage", "net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent#extractText", "net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent#showTooltipWithItemInHand", "net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip#contents"]
+
+[to]
+hook = "tooltip_component"
+
+[info]
+status = "partial"
+notes = "For a picture in an item's tooltip, use an ItemPart: tooltip_component answers its width and height, and tooltip_component_draw draws it at event.origin. Text lines go in item_tooltip. There is one picture for each item, and it can't show while an item is held."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::ClientTooltipComponent"
+status = "direct"
+notes = "The ClientTooltipComponent trait has the same methods: width, height, draw_text, draw_image and show_tooltip_with_item_in_hand. Register one for your data type in register_client_tooltip_component_factories."

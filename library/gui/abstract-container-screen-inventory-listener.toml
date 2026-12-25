@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.CreativeInventoryListener"
+aliases = ["net.minecraft.client.gui.screens.inventory.CreativeInventoryListener#<init>"]
+
+[to]
+hook = "client_tick_post"
+
+[info]
+status = "partial"
+notes = "No listener for the creative inventory: compare the player's stacks with the ones you kept, in client_tick_post."
+since_api = "0.2"

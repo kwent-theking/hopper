@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.font.providers.GlyphProviderDefinition"
+aliases = ["net.minecraft.client.gui.font.providers.GlyphProviderDefinition#type", "net.minecraft.client.gui.font.providers.GlyphProviderDefinition#unpack", "net.minecraft.client.gui.font.providers.GlyphProviderDefinition$Loader", "net.minecraft.client.gui.font.providers.GlyphProviderDefinition$Loader#load", "net.minecraft.client.gui.font.providers.GlyphProviderDefinition$Reference", "net.minecraft.client.gui.font.providers.BitmapProvider", "net.minecraft.client.gui.font.providers.BitmapProvider#<init>", "net.minecraft.client.gui.font.providers.BitmapProvider$Glyph#<init>", "net.minecraft.client.gui.font.providers.UnihexProvider", "net.minecraft.client.gui.font.providers.UnihexProvider$LineData", "net.minecraft.client.gui.font.providers.UnihexProvider$LineData#line", "net.minecraft.client.gui.font.providers.FreeTypeUtil", "net.minecraft.client.gui.font.providers.FreeTypeUtil#LIBRARY_LOCK", "net.minecraft.client.gui.font.providers.FreeTypeUtil#getLibrary", "net.minecraft.client.gui.font.CodepointMap", "net.minecraft.client.gui.font.CodepointMap#<init>", "net.minecraft.client.gui.font.CodepointMap#put"]
+
+[to]
+rust = "a font file in your assets"
+
+[info]
+status = "partial"
+notes = "No font provider in code. Describe your font in assets/<id>/font/<name>.json with vanilla's providers (bitmap, ttf, space, unihex, reference), and name it in the text style's font."
+since_api = "0.2"

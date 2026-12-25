@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.PopupScreen"
+aliases = ["net.minecraft.client.gui.components.PopupScreen#onClose", "net.minecraft.client.gui.components.PopupScreen$Builder", "net.minecraft.client.gui.components.PopupScreen$Builder#<init>", "net.minecraft.client.gui.components.PopupScreen$Builder#addButton", "net.minecraft.client.gui.components.PopupScreen$Builder#addMessage", "net.minecraft.client.gui.components.PopupScreen$Builder#build", "net.minecraft.client.gui.components.PopupScreen$Builder#onClose", "net.minecraft.client.gui.components.PopupScreen$Builder#setWidth"]
+
+[to]
+host = "host.mod_screen_open"
+
+[info]
+status = "partial"
+notes = "No pop-up builder: draw a box with draw.gui_nine_slice(\"popup/background\", rect, 0xFFFFFFFF) on your own screen, the text and the Buttons over it, and give input only to those Buttons while it is open."
+since_api = "0.2"

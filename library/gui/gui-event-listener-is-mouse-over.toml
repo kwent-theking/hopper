@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.events.GuiEventListener"
 member = "isMouseOver"
-aliases = ["net.minecraft.client.gui.components.AbstractWidget#isMouseOver", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#isMouseOver", "net.minecraft.client.gui.components.AbstractButton#isMouseOver", "net.minecraft.client.gui.components.MultiLineEditBox#isMouseOver", "net.minecraft.client.gui.components.AbstractSliderButton#isMouseOver"]
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#isMouseOver", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#isMouseOver", "net.minecraft.client.gui.components.AbstractButton#isMouseOver", "net.minecraft.client.gui.components.MultiLineEditBox#isMouseOver", "net.minecraft.client.gui.components.AbstractSliderButton#isMouseOver", "net.minecraft.client.gui.components.SpriteIconButton#isMouseOver", "net.minecraft.client.gui.components.Button$Plain#isMouseOver"]
 
 [to]
 rust = "a rectangle check"

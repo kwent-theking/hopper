@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "mouseScrolled"
+aliases = ["net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#mouseScrolled"]
 
 [to]
 hook = "screen_mouse_scrolled_pre"

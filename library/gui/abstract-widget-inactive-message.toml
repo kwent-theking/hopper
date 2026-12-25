@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget$WithInactiveMessage"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget$WithInactiveMessage#defaultInactiveMessage"]
+
+[to]
+api = "Button::label"
+
+[info]
+status = "partial"
+notes = "No second label for a button that is off: when you set button.active to false, set button.label to the text you want too, and put the old one back later. Vanilla's default is the same text in gray."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidgets::set_message"
+notes = "No second label for a button that is off: when you call set_active(id, false), call set_message(id, text) too. Vanilla's default is the same text in gray."

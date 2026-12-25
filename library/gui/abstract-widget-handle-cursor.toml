@@ -1,0 +1,18 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "handleCursor"
+aliases = ["net.minecraft.client.gui.components.ImageButton#handleCursor"]
+
+[to]
+host = "draw.request_cursor"
+
+[info]
+status = "partial"
+minor = true
+notes = "draw.request_cursor(CursorShape::PointingHand) in each frame the mouse is over your widget."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "A mod can't change the mouse cursor's shape on Sunrise: leave the call out."

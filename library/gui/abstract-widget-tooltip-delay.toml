@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "setTooltipDelay"
+aliases = ["net.minecraft.client.gui.components.ImageButton#setTooltipDelay", "net.minecraft.client.gui.components.SpriteIconButton#setTooltipDelay", "net.minecraft.client.gui.components.WidgetTooltipHolder#setDelay"]
+
+[to]
+host = "host.millis"
+
+[info]
+status = "partial"
+notes = "No widget tooltips, so no delay to set: remember host.millis() when the mouse comes over your widget, and draw the tooltip once enough time has passed."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidgets::set_tooltip_delay"
+notes = "Button and TextField take .tooltip_delay(duration), and host.screen_widgets()?.set_tooltip_delay(id, duration) changes it later."

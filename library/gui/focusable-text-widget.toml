@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.FocusableTextWidget"
+aliases = ["net.minecraft.client.gui.components.FocusableTextWidget#builder", "net.minecraft.client.gui.components.FocusableTextWidget#setMaxWidth", "net.minecraft.client.gui.components.FocusableTextWidget$Builder", "net.minecraft.client.gui.components.FocusableTextWidget$Builder#backgroundFill", "net.minecraft.client.gui.components.FocusableTextWidget$Builder#build", "net.minecraft.client.gui.components.FocusableTextWidget$Builder#alwaysShowBorder", "net.minecraft.client.gui.components.FocusableTextWidget$Builder#maxWidth", "net.minecraft.client.gui.components.FocusableTextWidget$BackgroundFill", "net.minecraft.client.gui.components.FocusableTextWidget$BackgroundFill#NEVER", "net.minecraft.client.gui.components.FocusableTextWidget$BackgroundFill#ALWAYS", "net.minecraft.client.gui.components.FocusableTextWidget$BackgroundFill#ON_FOCUS", "net.minecraft.client.gui.components.FittingMultiLineTextWidget", "net.minecraft.client.gui.components.FittingMultiLineTextWidget#<init>"]
+
+[to]
+host = "host.text_split"
+
+[info]
+status = "partial"
+notes = "No text box widget: host.text_split(&text, width) gives the lines. Draw a background with draw.fill, then the lines with draw.text, 9 pixels apart, in screen_render_post."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::client::widgets::MultiLineTextWidget"
+notes = "MultiLineTextWidget::new([x, y, w, h], text) wraps the text and can centre it. It never takes the focus and has no border: draw one behind it with draw.fill in screen_render_background."

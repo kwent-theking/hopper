@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.GuiEventListener"
+member = "preeditUpdated"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#preeditUpdated"]
+
+[to]
+hook = "screen_preedit_pre"
+
+[info]
+status = "partial"
+notes = "screen_preedit_pre: text an input method (IME) is still composing, before the screen handles it: event.full_text and event.caret_position. The game's own text fields show it by themselves."
+since_api = "0.2"

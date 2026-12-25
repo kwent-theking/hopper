@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.options.OptionsSubScreen"
+member = "onClose"
+aliases = ["net.minecraft.client.gui.screens.options.OptionsSubScreen#init", "net.minecraft.client.gui.screens.options.OptionsSubScreen#repositionElements", "net.minecraft.client.gui.screens.options.OptionsSubScreen#extractRenderState", "net.minecraft.client.gui.screens.options.OptionsSubScreen#addFooter", "net.minecraft.client.gui.screens.options.OptionsSubScreen#added", "net.minecraft.client.gui.screens.options.OptionsSubScreen#clearWidgets"]
+
+[to]
+hook = "screen_render_post"
+
+[info]
+status = "partial"
+notes = "No screen class to extend. For your own settings, register SettingSpecs and the game makes the page. For a screen of your own: screen_init_post when it opens or changes size, screen_render_post to draw, screen_closing when it closes."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.PlainTextButton"
+member = "<init>"
+
+[to]
+host = "draw.text"
+
+[info]
+status = "partial"
+notes = "No text-only button: draw the text with draw.text in screen_render_post, underlined while the mouse is over it, and take the click in screen_mouse_button_pressed_pre."
+since_api = "0.2"

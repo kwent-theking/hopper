@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.FaviconTexture"
+aliases = ["net.minecraft.client.gui.screens.FaviconTexture#forWorld", "net.minecraft.client.gui.screens.FaviconTexture#forServer", "net.minecraft.client.gui.screens.FaviconTexture#upload", "net.minecraft.client.gui.screens.FaviconTexture#clear", "net.minecraft.client.gui.screens.FaviconTexture#close", "net.minecraft.client.gui.screens.FaviconTexture#textureLocation"]
+
+[to]
+host = "host.create_dynamic_texture"
+
+[info]
+status = "partial"
+notes = "No icon texture object: read the PNG yourself (a world's is icon.png in its folder), decode it to rgba, and register it with host.create_dynamic_texture(&id, width, height, &rgba). host.free_dynamic_texture(&id) is close."
+since_api = "0.2"
+
+[sunrise]
+notes = "No icon texture object: read the PNG yourself (a world's is icon.png in its folder), decode it to rgba, and register it with host.create_dynamic_texture. host.release_dynamic_texture(&id) is close."

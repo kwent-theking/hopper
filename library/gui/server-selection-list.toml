@@ -1,0 +1,18 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry"
+member = "getServerData"
+aliases = ["net.minecraft.client.gui.screens.multiplayer.ServerSelectionList#getSelected", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList#updateOnlineServers", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$Entry", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$Entry#<init>", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$LANHeader", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$NetworkServerEntry", "net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen#getServers"]
+
+[to]
+hook = "server_list_row_decorations"
+
+[info]
+status = "partial"
+notes = "The list's rows can't be read or changed. server_list_row_decorations runs for each saved server on the screen with event.name, event.address and event.rect: draw over the row there."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+api = "ScreenView::id"
+notes = "The rows of the server list can't be read, changed or drawn over."

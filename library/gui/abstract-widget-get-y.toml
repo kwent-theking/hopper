@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "getY"
-aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getY", "net.minecraft.client.gui.components.AbstractButton#getY", "net.minecraft.client.gui.components.ImageButton#getY", "net.minecraft.client.gui.components.MultiLineEditBox#getY", "net.minecraft.client.gui.components.SpriteIconButton#getY", "net.minecraft.client.gui.screens.recipebook.RecipeButton#getY", "net.minecraft.client.gui.components.AbstractSelectionList#getY", "net.minecraft.client.gui.components.FriendsButton#getY"]
+aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getY", "net.minecraft.client.gui.components.AbstractButton#getY", "net.minecraft.client.gui.components.ImageButton#getY", "net.minecraft.client.gui.components.MultiLineEditBox#getY", "net.minecraft.client.gui.components.SpriteIconButton#getY", "net.minecraft.client.gui.screens.recipebook.RecipeButton#getY", "net.minecraft.client.gui.components.AbstractSelectionList#getY", "net.minecraft.client.gui.components.FriendsButton#getY", "net.minecraft.client.gui.components.Button$Plain#getY", "net.minecraft.client.gui.components.OptionsList#getY", "net.minecraft.client.gui.components.inventory.EnchantmentOptionButton#getY", "net.minecraft.client.gui.components.AbstractSliderButton#getY", "net.minecraft.client.gui.components.AbstractOptionSliderButton#getY", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#getY"]
 
 [to]
 api = "Button::rect"

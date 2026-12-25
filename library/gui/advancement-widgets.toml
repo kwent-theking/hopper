@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.advancements.AdvancementTab"
+member = "getRootAdvancement"
+aliases = ["net.minecraft.client.gui.screens.advancements.AdvancementTab#isMouseOver", "net.minecraft.client.gui.screens.advancements.AdvancementWidget#getAdvancement", "net.minecraft.client.gui.screens.advancements.AdvancementWidget#createWidget", "net.minecraft.client.gui.screens.advancements.AdvancementWidget#setProgress", "net.minecraft.client.gui.screens.advancements.AdvancementTabType#ABOVE", "net.minecraft.client.gui.screens.advancements.AdvancementTabType#BELOW", "net.minecraft.client.gui.screens.advancements.AdvancementTabType#LEFT", "net.minecraft.client.gui.screens.advancements.AdvancementTabType#RIGHT", "net.minecraft.client.gui.screens.advancements.AdvancementTabType#getMax", "net.minecraft.client.gui.screens.advancements.AdvancementTabType#values", "net.minecraft.client.gui.screens.advancements.AdvancementWidgetType", "net.minecraft.client.gui.screens.advancements.AdvancementWidgetType#OBTAINED", "net.minecraft.client.gui.screens.advancements.AdvancementWidgetType#UNOBTAINED", "net.minecraft.client.gui.screens.advancements.AdvancementWidgetType#frameSprite"]
+
+[to]
+hook = "screen_render_post"
+
+[info]
+status = "partial"
+notes = "The advancements screen's tabs and boxes can't be read or changed. Draw over it in screen_render_post when event.screen.id is \"advancements\". Its pictures are advancements/box_obtained, advancements/task_frame_obtained, advancements/tab_above_left and so on."
+since_api = "0.2"

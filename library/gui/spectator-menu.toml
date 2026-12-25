@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.spectator.SpectatorGui"
+member = "isMenuActive"
+aliases = ["net.minecraft.client.gui.components.spectator.SpectatorGui#onHotbarActionKeyPressed", "net.minecraft.client.gui.components.spectator.SpectatorGui#onMouseScrolled", "net.minecraft.client.gui.spectator.SpectatorMenu", "net.minecraft.client.gui.spectator.SpectatorMenu#EMPTY_SLOT", "net.minecraft.client.gui.spectator.SpectatorMenu#getSelectedCategory", "net.minecraft.client.gui.spectator.SpectatorMenu#getSelectedItem", "net.minecraft.client.gui.spectator.SpectatorMenu#getSelectedSlot", "net.minecraft.client.gui.spectator.SpectatorMenuCategory", "net.minecraft.client.gui.spectator.SpectatorMenuCategory#getPrompt", "net.minecraft.client.gui.spectator.SpectatorMenuItem", "net.minecraft.client.gui.spectator.SpectatorMenuItem#getName", "net.minecraft.client.gui.spectator.categories.SpectatorPage", "net.minecraft.client.gui.spectator.categories.SpectatorPage#getSelectedSlot", "net.minecraft.client.gui.Hud#getSpectatorGui"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The spectator's hotbar menu can't be read, opened or added to. Draw your own choices in render_gui_post and take the keys in input_key."
+since_api = "0.2"

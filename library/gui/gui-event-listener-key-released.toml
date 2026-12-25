@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.GuiEventListener"
+member = "keyReleased"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#keyReleased", "net.minecraft.client.gui.components.AbstractButton#keyReleased", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#keyReleased", "net.minecraft.client.gui.screens.options.OptionsSubScreen#keyReleased", "net.minecraft.client.gui.components.AbstractSelectionList#keyReleased"]
+
+[to]
+hook = "screen_key_released_pre"
+
+[info]
+status = "partial"
+notes = "screen_key_released_pre: a key let go while a screen is open. Check event.screen is yours, and return Flow::Cancel when you used it."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::key_released"
+notes = "key_released in your ScreenWidget: a key let go. Return true when you used it. For a whole screen, use the screen_key_released_pre hook."

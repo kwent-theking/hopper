@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "extractLabels"
+aliases = ["net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen#extractLabels"]
 
 [to]
 hook = "screen_render_foreground"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil"
+member = "BACKGROUND_SPRITE"
+aliases = ["net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil#FRAME_SPRITE", "net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil#extractTooltipBackground", "net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil#getBackgroundSprite", "net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil#getFrameSprite"]
+
+[to]
+host = "draw.gui_nine_slice"
+
+[info]
+status = "partial"
+notes = "draw.gui_nine_slice(\"tooltip/background\", rect, 0xFFFFFFFF), then the same with \"tooltip/frame\". Vanilla makes that rectangle 12 pixels larger than the text on each side. draw.gui_tooltip(&lines, at) draws a whole tooltip."
+since_api = "0.2"

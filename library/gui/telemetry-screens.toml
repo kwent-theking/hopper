@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget"
+member = "onOptInChanged"
+aliases = ["net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$Content", "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$ContentBuilder", "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$ContentBuilder#addHeader", "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$ContentBuilder#addLine"]
+
+[to]
+rust = "nothing to port"
+
+[info]
+status = "partial"
+notes = "Horizon has no telemetry screen: leave the code out."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "getX"
-aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getX", "net.minecraft.client.gui.components.AbstractButton#getX", "net.minecraft.client.gui.components.ImageButton#getX", "net.minecraft.client.gui.components.SpriteIconButton#getX", "net.minecraft.client.gui.components.MultiLineEditBox#getX", "net.minecraft.client.gui.screens.recipebook.RecipeButton#getX"]
+aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getX", "net.minecraft.client.gui.components.AbstractButton#getX", "net.minecraft.client.gui.components.ImageButton#getX", "net.minecraft.client.gui.components.SpriteIconButton#getX", "net.minecraft.client.gui.components.MultiLineEditBox#getX", "net.minecraft.client.gui.screens.recipebook.RecipeButton#getX", "net.minecraft.client.gui.components.Button$Plain#getX", "net.minecraft.client.gui.components.inventory.EnchantmentOptionButton#getX", "net.minecraft.client.gui.components.AbstractSelectionList#getX", "net.minecraft.client.gui.components.AbstractSliderButton#getX", "net.minecraft.client.gui.components.AbstractOptionSliderButton#getX", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#getX"]
 
 [to]
 api = "Button::rect"

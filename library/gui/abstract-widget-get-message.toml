@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "getMessage"
-aliases = ["net.minecraft.client.gui.components.AbstractWidget#setMessage", "net.minecraft.client.gui.components.AbstractButton#getMessage", "net.minecraft.client.gui.components.AbstractButton#setMessage", "net.minecraft.client.gui.components.Button#getMessage", "net.minecraft.client.gui.components.Button#setMessage", "net.minecraft.client.gui.components.AbstractSliderButton#getMessage", "net.minecraft.client.gui.components.AbstractSliderButton#setMessage"]
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#setMessage", "net.minecraft.client.gui.components.AbstractButton#getMessage", "net.minecraft.client.gui.components.AbstractButton#setMessage", "net.minecraft.client.gui.components.Button#getMessage", "net.minecraft.client.gui.components.Button#setMessage", "net.minecraft.client.gui.components.AbstractSliderButton#getMessage", "net.minecraft.client.gui.components.AbstractSliderButton#setMessage", "net.minecraft.client.gui.components.Button$Plain#getMessage", "net.minecraft.client.gui.components.MultiLineTextWidget#setMessage", "net.minecraft.client.gui.components.MultiLineTextWidget#getMessage", "net.minecraft.client.gui.components.AbstractStringWidget#getMessage", "net.minecraft.client.gui.components.AbstractStringWidget#setMessage", "net.minecraft.client.gui.components.Button$Plain#setMessage", "net.minecraft.client.gui.components.PlainTextButton#getMessage"]
 
 [to]
 api = "Button::label"

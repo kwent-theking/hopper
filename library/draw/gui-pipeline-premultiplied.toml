@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.GuiPipeline"
+member = "TEXTURED_PREMULTIPLIED_ALPHA"
+aliases = ["net.minecraft.client.gui.GuiPipeline#OPAQUE_TEXTURED_BACKGROUND", "net.minecraft.client.gui.GuiPipeline#MOJANG_LOGO"]
+
+[to]
+host = "draw.sprite"
+
+[info]
+status = "partial"
+notes = "No pipeline to pass, and no such blend for GUI pictures: draw.sprite blends a normal picture. Save the picture with plain alpha, not multiplied into its colours. For a solid picture, use one without see-through pixels."
+since_api = "0.2"

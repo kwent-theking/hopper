@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.ItemCombinerScreen"
+aliases = ["net.minecraft.client.gui.screens.inventory.ItemCombinerScreen#<init>"]
+
+[to]
+api = "ScreenView::menu"
+
+[info]
+status = "partial"
+notes = "No screen class to extend. For the anvil and the smithing table, check event.screen.menu in the screen hooks. For a menu of your own, menu_screen places its slots."
+since_api = "0.2"
+
+[sunrise]
+notes = "No screen class to extend. For the anvil and the smithing table, check event.screen.menu in the screen hooks. For a menu of your own, use r.register_menu_screen(menu, factory)."

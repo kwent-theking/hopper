@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.Hud"
+member = "getMobEffectSprite"
+
+[to]
+host = "draw.sprite"
+
+[info]
+status = "partial"
+notes = "The picture's name is mob_effect/ and the effect's name: draw.sprite(\"mob_effect/speed\", [0.0, 0.0, 18.0, 18.0], dst, None). For a mod's effect, put its namespace first: mymod:mob_effect/name."
+since_api = "0.2"

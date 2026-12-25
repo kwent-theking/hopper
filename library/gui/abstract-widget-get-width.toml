@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "getWidth"
-aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getWidth", "net.minecraft.client.gui.components.MultiLineTextWidget#getWidth", "net.minecraft.client.gui.components.AbstractButton#getWidth", "net.minecraft.client.gui.components.MultiLineEditBox#getWidth", "net.minecraft.client.gui.components.SpriteIconButton#getWidth", "net.minecraft.client.gui.components.AbstractSliderButton#getWidth", "net.minecraft.client.gui.components.FocusableTextWidget#getWidth", "net.minecraft.client.gui.components.ImageButton#getWidth"]
+aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getWidth", "net.minecraft.client.gui.components.MultiLineTextWidget#getWidth", "net.minecraft.client.gui.components.AbstractButton#getWidth", "net.minecraft.client.gui.components.MultiLineEditBox#getWidth", "net.minecraft.client.gui.components.SpriteIconButton#getWidth", "net.minecraft.client.gui.components.AbstractSliderButton#getWidth", "net.minecraft.client.gui.components.FocusableTextWidget#getWidth", "net.minecraft.client.gui.components.ImageButton#getWidth", "net.minecraft.client.gui.components.Button$Plain#getWidth", "net.minecraft.client.gui.components.inventory.EnchantmentOptionButton#getWidth", "net.minecraft.client.gui.components.AbstractStringWidget#getWidth", "net.minecraft.client.gui.components.AbstractSelectionList#getWidth"]
 
 [to]
 api = "Button::rect"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.options.controls.KeyBindsList"
+member = "resetMappingAndUpdateButtons"
+aliases = ["net.minecraft.client.gui.screens.options.controls.KeyBindsList#<init>", "net.minecraft.client.gui.screens.options.controls.KeyBindsList$Entry", "net.minecraft.client.gui.screens.options.controls.KeyBindsList$Entry#<init>"]
+
+[to]
+host = "host.all_keybinds"
+
+[info]
+status = "partial"
+notes = "The Key Binds list can't be changed or added to. host.all_keybinds() gives every binding with its label, category, key and default, for a list on your own screen, and host.set_keybind changes one."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::ModKeyMappingRef"
+notes = "The Key Binds list can't be changed or added to. host.mod_key_mapping and host.vanilla_key_mapping give one mapping by its name, for a list on your own screen."

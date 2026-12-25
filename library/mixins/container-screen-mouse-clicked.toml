@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "mouseClicked"
+aliases = ["net.minecraft.client.gui.screens.inventory.InventoryScreen#mouseClicked", "net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#mouseClicked"]
 
 [to]
 hook = "screen_mouse_button_pressed_pre"

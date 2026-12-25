@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.worldselection.OptimizeWorldScreen", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#openFresh", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#<init>", "net.minecraft.client.gui.screens.multiplayer.SafetyScreen#<init>", "net.minecraft.client.gui.screens.ManageServerScreen#<init>", "net.minecraft.client.gui.screens.AccessibilityOnboardingScreen", "net.minecraft.client.gui.screens.CreateBuffetWorldScreen", "net.minecraft.client.gui.screens.CreateFlatWorldScreen", "net.minecraft.client.gui.screens.ErrorScreen"]
+
+[to]
+api = "ScreenView::id"
+
+[info]
+status = "partial"
+notes = "No screen object to build. Tell the open screen by event.screen.id in the screen hooks: world_select, world_edit, world_optimize, world_create, world_create_flat, world_create_buffet, multiplayer_warning, direct_connect, add_server or edit_server, onboarding and error. On the title's main page, host.request_title opens the world list, the create screen or the server list."
+since_api = "0.2"
+
+[sunrise]
+notes = "No screen object to build. Tell the open screen by event.screen.id in the screen hooks: world_select, world_edit, world_optimize, world_create, world_create_flat, world_create_buffet, multiplayer_warning, direct_connect, add_server or edit_server, onboarding and error. On the title, host.open_vanilla_screen_child opens the world list, the create screen, the server list or the direct connect screen."

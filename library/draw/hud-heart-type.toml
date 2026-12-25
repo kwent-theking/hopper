@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.Hud$HeartType"
+member = "ABSORBING"
+aliases = ["net.minecraft.client.gui.Hud$HeartType#CONTAINER", "net.minecraft.client.gui.Hud$HeartType#FROZEN", "net.minecraft.client.gui.Hud$HeartType#NORMAL", "net.minecraft.client.gui.Hud$HeartType#getSprite", "net.minecraft.client.gui.Hud$HeartType#valueOf"]
+
+[to]
+hook = "player_heart_type"
+
+[info]
+status = "partial"
+notes = "player_heart_type changes which hearts the health bar draws: HeartKind::Normal, Poisoned, Withered or Frozen. To draw hearts yourself, use draw.sprite with hud/heart/container, hud/heart/full, half, absorbing_full, poisoned_full and so on."
+since_api = "0.2"

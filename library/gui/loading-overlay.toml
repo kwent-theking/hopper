@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.LoadingOverlay"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.LoadingOverlay#reload", "net.minecraft.client.gui.screens.LoadingOverlay#fadeOutStart", "net.minecraft.client.gui.screens.Overlay#<init>", "net.minecraft.client.gui.screens.Overlay#isPausing", "net.minecraft.client.gui.Gui#setOverlay"]
+
+[to]
+host = "host.reload_overlay_visible"
+
+[info]
+status = "partial"
+notes = "A mod can't put up or remove an overlay. host.reload_overlay_visible() says if the resource reload's is showing, loading_overlay_style changes its look, and on Horizon a mod can cancel the reload_overlay hook to hide it."
+since_api = "0.2"
+
+[sunrise]
+notes = "A mod can't put up, restyle or remove an overlay. host.reload_overlay_visible() says if the resource reload's is showing."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "playButtonClickSound"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#playDownSound", "net.minecraft.client.gui.components.AbstractButton#playDownSound"]
+
+[to]
+host = "host.play_local_sound"
+
+[info]
+status = "partial"
+notes = "host.play_local_sound(sound, delay) with the sound event minecraft:ui.button.click in the master category: only this player hears it."
+since_api = "0.2"

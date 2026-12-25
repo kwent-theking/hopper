@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.ActiveTextCollector$Parameters"
+aliases = ["net.minecraft.client.gui.ActiveTextCollector$Parameters#pose", "net.minecraft.client.gui.ActiveTextCollector$Parameters#opacity", "net.minecraft.client.gui.ActiveTextCollector$Parameters#scissor", "net.minecraft.client.gui.ActiveTextCollector$Parameters#withPose", "net.minecraft.client.gui.ActiveTextCollector$Parameters#withScale", "net.minecraft.client.gui.ActiveTextCollector$Parameters#withOpacity", "net.minecraft.client.gui.ActiveTextCollector$Parameters#withScissor", "net.minecraft.client.gui.ActiveTextCollector$Parameters#<init>"]
+
+[to]
+host = "draw.text"
+
+[info]
+status = "partial"
+notes = "No parameters object. Opacity is the top byte of the argb colour, the clip is draw.push_clip(rect), and moving or scaling text is a GuiDraw::Push step in draw.gui_paint."
+since_api = "0.2"
+
+[sunrise]
+host = "draw.draw_gui"
+notes = "No parameters object. Opacity is the top byte of the argb colour. The pose and the clip are the first two arguments of canvas.scope, inside draw.draw_gui."

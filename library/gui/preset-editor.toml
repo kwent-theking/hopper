@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.worldselection.PresetEditor"
+member = "createEditScreen"
+aliases = ["net.minecraft.client.gui.screens.worldselection.PresetEditor#fixedBiomeConfigurator", "net.minecraft.client.gui.screens.worldselection.PresetEditor#flatWorldConfigurator"]
+
+[to]
+hook = "register_preset_editors"
+
+[info]
+status = "partial"
+notes = "register_preset_editors gives a world preset its Customize button. Your screen then reads host.preset_editor_dimensions() and writes them back with host.set_preset_editor_dimensions(..)."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen"
+member = "HEADER_SEPARATOR"
+aliases = ["net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#FOOTER_SEPARATOR", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#TAB_HEADER_BACKGROUND"]
+
+[to]
+api = "GuiDraw::Texture"
+
+[info]
+status = "partial"
+notes = "Picture ids: minecraft:textures/gui/header_separator.png and footer_separator.png, 32 by 2 pixels and repeated along the edge, and tab_header_background.png. Draw them with GuiDraw::Texture in draw.gui_paint."
+since_api = "0.2"
+
+[sunrise]
+api = "GuiCanvas::texture"
+notes = "Picture ids: minecraft:textures/gui/header_separator.png and footer_separator.png, 32 by 2 pixels and repeated along the edge, and tab_header_background.png. Draw them with canvas.texture inside draw.draw_gui."

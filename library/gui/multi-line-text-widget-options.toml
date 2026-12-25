@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.MultiLineTextWidget"
+member = "setMaxRows"
+aliases = ["net.minecraft.client.gui.components.MultiLineTextWidget#setComponentClickHandler", "net.minecraft.client.gui.components.MultiLineTextWidget#visitLines", "net.minecraft.client.gui.components.AbstractStringWidget#getFont"]
+
+[to]
+host = "host.text_split"
+
+[info]
+status = "partial"
+notes = "host.text_split(&text, width) gives the lines: draw only the first few for setMaxRows. For a link in the text, remember where you drew its line and take the click in screen_mouse_button_pressed_pre."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::client::widgets::MultiLineTextWidget"
+notes = "MultiLineTextWidget has .max_rows(n), and lines(draw, width) gives the wrapped lines. It takes no clicks: for a link in the text, take the click in screen_mouse_button_pressed_pre."

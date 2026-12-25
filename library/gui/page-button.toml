@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.PageButton"
+aliases = ["net.minecraft.client.gui.screens.inventory.PageButton#<init>"]
+
+[to]
+host = "draw.sprite"
+
+[info]
+status = "partial"
+notes = "Draw widget/page_forward or widget/page_backward (with _highlighted under the mouse), 23 by 13 pixels, with draw.sprite, and take the click in screen_mouse_button_pressed_pre. The sound is minecraft:item.book.page_turn."
+since_api = "0.2"

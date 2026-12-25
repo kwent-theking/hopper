@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "keyPressed"
+aliases = ["net.minecraft.client.gui.screens.inventory.InventoryScreen#keyPressed", "net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#keyPressed"]
 
 [to]
 hook = "screen_key_pressed_pre"

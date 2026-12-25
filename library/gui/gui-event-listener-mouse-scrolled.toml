@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.events.GuiEventListener"
 member = "mouseScrolled"
-aliases = ["net.minecraft.client.gui.components.AbstractWidget#mouseScrolled", "net.minecraft.client.gui.components.AbstractSelectionList#mouseScrolled", "net.minecraft.client.gui.components.AbstractSliderButton#mouseScrolled", "net.minecraft.client.gui.components.MultiLineEditBox#mouseScrolled"]
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#mouseScrolled", "net.minecraft.client.gui.components.AbstractSelectionList#mouseScrolled", "net.minecraft.client.gui.components.AbstractSliderButton#mouseScrolled", "net.minecraft.client.gui.components.MultiLineEditBox#mouseScrolled", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#mouseScrolled"]
 
 [to]
 hook = "screen_mouse_scrolled_pre"

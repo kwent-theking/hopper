@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus"
+aliases = ["net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#IN_OVERLAY", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#NEVER", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#ALWAYS_ON", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#values", "net.minecraft.client.gui.components.debug.DebugScreenProfile", "net.minecraft.client.gui.components.debug.DebugScreenProfile#DEFAULT", "net.minecraft.client.gui.components.debug.DebugScreenProfile#PERFORMANCE", "net.minecraft.client.gui.components.debug.DebugScreenProfile#values"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't read or set which F3 entries are on, or pick a profile: the player does that in the debug options (F3 + F6). Yours starts as the game decides."
+since_api = "0.2"
+
+[sunrise]
+notes = "A mod can't set which F3 entries are on, or pick a profile: the player does that in the debug options (F3 + F6)."

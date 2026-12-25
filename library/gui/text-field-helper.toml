@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.font.TextFieldHelper"
+aliases = ["net.minecraft.client.gui.font.TextFieldHelper#setClipboardContents", "net.minecraft.client.gui.font.TextFieldHelper#insertText", "net.minecraft.client.gui.font.TextFieldHelper#removeCharsFromCursor", "net.minecraft.client.gui.font.TextFieldHelper#charTyped", "net.minecraft.client.gui.font.TextFieldHelper#keyPressed", "net.minecraft.client.gui.font.TextFieldHelper#setCursorToEnd", "net.minecraft.client.gui.font.TextFieldHelper#getCursorPos", "net.minecraft.client.gui.components.TextCursorUtils", "net.minecraft.client.gui.components.TextCursorUtils#extractAppendCursor", "net.minecraft.client.gui.components.TextCursorUtils#extractInsertCursor", "net.minecraft.client.gui.components.TextCursorUtils#isCursorVisible"]
+
+[to]
+api = "mod_api::TextEdit"
+
+[info]
+status = "partial"
+notes = "TextEdit keeps the text, the cursor and the selection, and its key and insert_text do the editing. Draw the cursor yourself, on for half of the time: host.millis() / 300 % 2 == 0."
+since_api = "0.2"

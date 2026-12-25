@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#recipeBookComponent", "net.minecraft.client.gui.screens.inventory.InventoryScreen#recipeBookComponent", "net.minecraft.client.gui.screens.inventory.InventoryScreen#rebuildWidgets", "net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener", "net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent", "net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent#<init>", "net.minecraft.client.gui.screens.recipebook.RecipeBookComponent$TabInfo", "net.minecraft.client.gui.screens.recipebook.RecipeBookComponent$TabInfo#<init>", "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory", "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory#CRAFTING", "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory#FURNACE", "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory#BLAST_FURNACE", "net.minecraft.client.gui.screens.recipebook.SearchRecipeBookCategory#SMOKER"]
+
+[to]
+api = "MenusRegistrar::menu_recipe_book"
+
+[info]
+status = "partial"
+notes = "To give your own menu a recipe book, call r.menu_recipe_book(..) in register and set recipe_book on the Screen you answer. Its tabs come from recipe_book_categories. Vanilla's books can't be taken out or rebuilt."
+since_api = "0.2"
+
+[sunrise]
+notes = "To give your own menu a recipe book, call r.menu_recipe_book(..) in register and set recipe_book on your MenuScreenLayout. Its tabs come from recipe_book_categories. Vanilla's books can't be taken out or rebuilt."

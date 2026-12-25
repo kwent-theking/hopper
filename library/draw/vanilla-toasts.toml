@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.toasts.AdvancementToast"
+member = "getSoundEvent"
+
+[to]
+hook = "toast_add"
+
+[info]
+status = "partial"
+notes = "Vanilla's toasts can't be made or changed as objects. toast_add hears each one before it shows: event.kind says which it is, and you can change its texts or cancel it."
+since_api = "0.2"

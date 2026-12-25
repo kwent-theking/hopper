@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.ItemSlotMouseAction"
+aliases = ["net.minecraft.client.gui.ItemSlotMouseAction#matches"]
+
+[to]
+hook = "screen_mouse_scrolled_pre"
+
+[info]
+status = "partial"
+notes = "screen_mouse_scrolled_pre: when host.screen_hovered_stack() is your item, act on the wheel there and return Flow::Cancel."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "getHeight"
-aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getHeight", "net.minecraft.client.gui.components.MultiLineTextWidget#getHeight", "net.minecraft.client.gui.components.MultiLineEditBox#getHeight", "net.minecraft.client.gui.components.AbstractButton#getHeight", "net.minecraft.client.gui.components.ImageButton#getHeight", "net.minecraft.client.gui.components.AbstractSliderButton#getHeight"]
+aliases = ["net.minecraft.client.gui.layouts.LayoutElement#getHeight", "net.minecraft.client.gui.components.MultiLineTextWidget#getHeight", "net.minecraft.client.gui.components.MultiLineEditBox#getHeight", "net.minecraft.client.gui.components.AbstractButton#getHeight", "net.minecraft.client.gui.components.ImageButton#getHeight", "net.minecraft.client.gui.components.AbstractSliderButton#getHeight", "net.minecraft.client.gui.components.Button$Plain#getHeight", "net.minecraft.client.gui.components.inventory.EnchantmentOptionButton#getHeight", "net.minecraft.client.gui.screens.recipebook.RecipeButton#getHeight", "net.minecraft.client.gui.components.SpriteIconButton#getHeight", "net.minecraft.client.gui.components.AbstractSelectionList#getHeight", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#getHeight"]
 
 [to]
 api = "Button::rect"
