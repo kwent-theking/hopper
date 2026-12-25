@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.fluid.CauldronFluidContent"
+
+[to]
+host = "host.cauldron_content_for_block"
+
+[info]
+status = "partial"
+notes = "host.cauldron_content_for_block(block) says which fluid a cauldron block holds and how much, and cauldron_content_for_fluid(fluid) the other way round. For a cauldron of your own, use the register_cauldron_fluid_content hook."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_cauldron_fluid_content"
+notes = "register_cauldron_fluid_content: say which fluid a cauldron block of yours holds, and how much. Any cauldron answers FLUIDS: level.capability(host, &FLUIDS, pos, side)."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder"
+aliases = ["net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder$RegistrationBuilder", "net.fabricmc.fabric.api.client.datagen.v1.provider.FabricSoundsProvider", "net.fabricmc.fabric.api.client.datagen.v1.provider.FabricSoundsProvider$SoundExporter"]
+
+[to]
+rust = "a file: assets/<id>/sounds.json"
+
+[info]
+status = "partial"
+notes = "Data generation runs when the original is built: ship the assets/<id>/sounds.json it wrote."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage"
+aliases = ["net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedSlottedStorage"]
+
+[to]
+api = "mod_api::ResourceHandler"
+
+[info]
+status = "partial"
+notes = "A ResourceHandler works by slot already: size(host) is getSlotCount, and a slot is its index in resource, amount, insert and extract."
+since_api = "0.2"

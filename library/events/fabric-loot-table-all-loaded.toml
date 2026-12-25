@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.loot.v3.LootTableEvents"
+member = "ALL_LOADED"
+aliases = ["net.fabricmc.fabric.api.loot.v3.LootTableEvents$Loaded"]
+
+[to]
+hook = "loot_tables_all_loaded"
+
+[info]
+status = "partial"
+notes = "loot_tables_all_loaded: every loot table of a load is there."
+since_api = "0.2"
+
+[sunrise]
+hook = "tags_updated"
+notes = "tags_updated runs after the data packs are in, on the first load and after /reload."

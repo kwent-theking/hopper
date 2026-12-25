@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.attachment.v1.AttachmentType"
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "The fields of your static AttachmentType<T>: identifier is namespace and name, initializer is default, isPersistent is having a codec, isSynced is sync and copyOnDeath is copy_on_death."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "AttachmentDescriptor::new(\"mymod:name\", default) has the id and the starting value; .serialize(codec) keeps it in the save, .sync(codec) sends it to clients and .copy_on_death() keeps it after a death."

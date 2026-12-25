@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup"
+aliases = ["net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup$EntityApiProvider"]
+
+[to]
+api = "mod_api::EntityCapabilityKey"
+
+[info]
+status = "partial"
+notes = "A lookup is an EntityCapabilityKey::new(\"mymod:name\"). registerForType is r.entity_capability(&KEY, type, provider) in register, and find is entity.capability(host, &KEY, context)."
+since_api = "0.2"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering"
+aliases = ["net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRenderHandler"]
+
+[to]
+host = "host.fluid_look"
+
+[info]
+status = "partial"
+notes = "host.fluid_look(&stack) gives a fluid's still sprite, tint and light on a client, and draw.fluid draws it. The fluid_tooltip hook adds lines to its tooltip. There is no handler to register: a mod's fluid has a look file."
+since_api = "0.2"
+
+[sunrise]
+host = "host.fluid_name"
+notes = "draw.fluid draws a fluid in a screen with its own colour, and host.fluid_name(id) is its name. The fluid_tooltip hook adds lines to its tooltip. Its colour can't be read."

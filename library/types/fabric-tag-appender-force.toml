@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.data.tags.BlockItemTagAppender"
+member = "forceAddTag"
+aliases = ["net.minecraft.data.tags.BlockItemTagAppender#setReplace"]
+
+[to]
+rust = "a file: data/<id>/tags/<registry folder>/<name>.json"
+
+[info]
+status = "partial"
+notes = "Ship the tag file the data generation wrote. In it, \"replace\": true is setReplace, and forceAddTag is a plain \"#c:x\" line."
+since_api = "0.2"

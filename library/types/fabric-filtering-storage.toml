@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.storage.base.FilteringStorage"
+
+[to]
+api = "mod_api::ResourceHandler"
+
+[info]
+status = "partial"
+notes = "Write a small struct that holds the inner handler and implements ResourceHandler: answer 0 from insert or extract for what you refuse, and pass the rest on."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.ClientRecipeContainer"
+member = "getSynchronizedRecipes"
+aliases = ["net.fabricmc.fabric.api.recipe.v1.FabricRecipeAccess"]
+
+[to]
+host = "host.recipes_of_type"
+
+[info]
+status = "partial"
+notes = "host.recipes_of_type(\"minecraft:smelting\") on a client, once a mod had the server send that type in datapack_sync."
+since_api = "0.2"

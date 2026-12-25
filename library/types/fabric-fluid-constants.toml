@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants"
+
+[to]
+rust = "millibuckets"
+
+[info]
+status = "partial"
+notes = "Amounts are in millibuckets, not Fabric's droplets: a bucket is 1000 here and 81000 there. Divide your droplet numbers by 81."
+since_api = "0.2"

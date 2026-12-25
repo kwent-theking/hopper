@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.loot.v3.LootTableEvents"
+member = "MODIFY_DROPS"
+aliases = ["net.fabricmc.fabric.api.loot.v3.LootTableEvents$ModifyDrops"]
+
+[to]
+hook = "loot_drops"
+
+[info]
+status = "partial"
+notes = "loot_drops: a block broke or a mob died, and event.drops is what is about to drop; change the list. Chests are container_loot_filled and fishing is item_fished."
+since_api = "0.2"

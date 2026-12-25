@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions"
+
+[to]
+rust = "assert!"
+
+[info]
+status = "partial"
+notes = "Write the check yourself: assert!(amount > 0, \"...\"), or return 0. Amounts are u32 here, so they can't be negative."
+since_api = "0.2"

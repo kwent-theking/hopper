@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.storage.base.SingleVariantStorage"
+aliases = ["net.fabricmc.fabric.api.transfer.v1.fluid.base.SingleFluidStorage", "net.fabricmc.fabric.api.transfer.v1.item.base.SingleItemStorage", "net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage"]
+
+[to]
+api = "mod_api::AttachedItems"
+
+[info]
+status = "partial"
+notes = "One slot of your own is an AttachedItems of size 1, or for a mod block, a slot declared with r.block_container and a tank with r.block_fluids. The game saves it, and puts it back when a transaction fails."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::ResourceHandler"
+notes = "For a mod block, declare a slot with r.block_container and a tank with r.block_fluids: the game saves them, and puts them back when a transaction fails. Otherwise implement ResourceHandler with a size of 1."

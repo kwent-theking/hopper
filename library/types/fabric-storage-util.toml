@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil"
+
+[to]
+api = "mod_api::move_resources"
+
+[info]
+status = "partial"
+notes = "move is move_resources(host, &from, &to, filter, max, tx), inside host.transaction. Fabric's other helpers (findExtractableResource, insertStacking) are a loop over the handler's slots."
+since_api = "0.2"
+
+[sunrise]
+api = "content::resource_util::move_resources"
+notes = "content::resource_util has them: move_resources(host, from, to, filter, max, tx), insert_stacking and find_extractable_resource. For simulateInsert, insert in a host.transaction that ends in Err."

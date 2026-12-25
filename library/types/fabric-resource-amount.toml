@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.storage.base.ResourceAmount"
+
+[to]
+rust = "(resource, amount)"
+
+[info]
+status = "partial"
+notes = "A pair: (ItemResource, u32), or an ItemStack or a FluidStack, which hold both already."
+since_api = "0.2"
