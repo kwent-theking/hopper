@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "<init>"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#<init>", "net.minecraft.world.level.chunk.ImposterProtoChunk", "net.minecraft.world.level.chunk.ImposterProtoChunk#<init>", "net.minecraft.world.level.chunk.ImposterProtoChunk#getWrapped"]
+
+[to]
+api = "mod_api::ChunkRef"
+
+[info]
+status = "partial"
+notes = "You don't build chunk objects. host.chunk(level, [x, z]) or level.chunk_ref(host, [x, z]) names a chunk of the level, and world generation lends you the one being made."
+since_api = "0.2"

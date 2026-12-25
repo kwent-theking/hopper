@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.SectionPos"
+member = "sectionRelativePos"
+aliases = ["net.minecraft.core.SectionPos#sectionRelativeX", "net.minecraft.core.SectionPos#sectionRelativeY", "net.minecraft.core.SectionPos#sectionRelativeZ"]
+
+[to]
+api = "BlockPos::section_relative"
+
+[info]
+status = "partial"
+notes = "BlockPos::section_relative packs a block's place in its section the same way, as a u16. Unpack it with (p >> 8) & 15 for x, p & 15 for y and (p >> 4) & 15 for z."
+since_api = "0.2"

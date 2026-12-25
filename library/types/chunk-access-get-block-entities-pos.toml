@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "getBlockEntitiesPos"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#getBlockEntitiesPos", "net.minecraft.world.level.chunk.ProtoChunk#getBlockEntities"]
+
+[to]
+api = "LevelRef::block_entities"
+
+[info]
+status = "partial"
+notes = "level.block_entities(host, min, max) lists the block entities in a box, each with its position; the upper corner isn't included. For one chunk, go from [x * 16, min_y, z * 16] to [x * 16 + 16, min_y + height, z * 16 + 16]."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: level.block_entities(host, min, max) lists the block entities in a box, each with its position; the upper corner isn't included. For one chunk, go from [x * 16, min_y, z * 16] to [x * 16 + 16, min_y + height, z * 16 + 16]."

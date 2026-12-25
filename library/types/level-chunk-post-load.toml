@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.LevelChunk$PostLoadProcessor"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#runPostLoad", "net.minecraft.world.level.chunk.LevelChunk#postProcessGeneration", "net.minecraft.world.level.chunk.LevelChunk#setLoaded", "net.minecraft.world.level.chunk.LevelChunk#setFullStatus", "net.minecraft.world.level.chunk.LevelChunk#registerTickContainerInLevel", "net.minecraft.world.level.chunk.LevelChunk#unpackTicks"]
+
+[to]
+hook = "chunk_load"
+
+[info]
+status = "partial"
+notes = "These are the game's own steps as a chunk becomes whole. To run something then, use the chunk_load hook."
+since_api = "0.2"

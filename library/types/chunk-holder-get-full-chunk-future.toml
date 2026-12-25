@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkHolder"
+member = "getFullChunkFuture"
+aliases = ["net.minecraft.server.level.ChunkHolder#getTickingChunkFuture", "net.minecraft.server.level.ChunkHolder#getEntityTickingChunkFuture", "net.minecraft.server.level.ChunkHolder#getLatestChunk", "net.minecraft.server.level.ChunkHolder#scheduleChunkGenerationTask", "net.minecraft.server.level.ChunkHolder#getSaveSyncFuture", "net.minecraft.server.level.ChunkHolder#getSendSyncFuture", "net.minecraft.server.level.ChunkHolder#isReadyForSaving", "net.minecraft.server.level.ServerChunkCache#getChunkFuture", "net.minecraft.server.level.ServerChunkCache#addTicketAndLoadWithRadius"]
+
+[to]
+api = "LevelRef::request_chunk"
+
+[info]
+status = "partial"
+notes = "No future to wait on. Server side, level.request_chunk(host, [x, z], controller, generate) asks for a chunk without stopping the game; ask its ticket's state(host) in a later tick, or listen to the chunk_load hook. host.chunk(level, [x, z]) names one that may be loaded already."
+since_api = "0.2"
+
+[sunrise]
+notes = "No future to wait on. Server side, level.request_chunk(host, [x, z]) asks for a chunk without stopping the game; level.drain_chunk_requests(host), in a later tick, hands over the finished ones as snapshots, and the chunk goes again. To keep one loaded, chunk.set_forced(host, true). host.chunk(level, [x, z]) names one that may be loaded already."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.SectionPos"
+member = "getX"
+aliases = ["net.minecraft.core.SectionPos#getY", "net.minecraft.core.SectionPos#getZ", "net.minecraft.core.SectionPos#chunk", "net.minecraft.core.SectionPos#equals"]
+
+[to]
+rust = "plain section numbers: [i32; 3]"
+
+[info]
+status = "partial"
+notes = "Keep the three section numbers in a [i32; 3]: getX, getY and getZ are [0], [1] and [2], chunk() is [s[0], s[2]], and equals is ==. BlockPos::section gives a block's section with x, y and z fields."
+since_api = "0.2"

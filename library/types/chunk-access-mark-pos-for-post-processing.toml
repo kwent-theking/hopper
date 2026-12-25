@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "markPosForPostProcessing"
+aliases = ["net.minecraft.world.level.chunk.ChunkAccess#getPostProcessing", "net.minecraft.world.level.chunk.ProtoChunk#markPosForPostProcessing", "net.minecraft.world.level.chunk.ProtoChunk#getPostProcessing"]
+
+[to]
+api = "FeatureContext::set_block"
+
+[info]
+status = "partial"
+notes = "No call. Placing with context.set_block marks only the blocks that ask for it themselves, as in vanilla; a fluid you place stays still until something next to it changes. In a level that is already loaded, level.set_block updates the neighbours."
+since_api = "0.2"

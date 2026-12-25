@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.DataLayer"
+aliases = ["net.minecraft.world.level.chunk.DataLayer#<init>", "net.minecraft.world.level.chunk.DataLayer#get", "net.minecraft.world.level.chunk.DataLayer#getData", "net.minecraft.world.level.chunk.DataLayer#set", "net.minecraft.world.level.chunk.DataLayer#isEmpty", "net.minecraft.world.level.chunk.DataLayer#copy", "net.minecraft.world.level.chunk.DataLayer#isDefinitelyHomogenous", "net.minecraft.world.level.chunk.DataLayer#isDefinitelyFilledWith", "net.minecraft.world.level.lighting.LayerLightEventListener", "net.minecraft.world.level.lighting.LayerLightEventListener#getLightValue", "net.minecraft.world.level.lighting.LayerLightEventListener#getDataLayerData"]
+
+[to]
+api = "LevelRef::brightness"
+
+[info]
+status = "partial"
+notes = "For one block, level.brightness(host, LightLayer::Sky, pos). For a whole section, chunk.sections(host) has sky_light and block_light: 2048 bytes with two blocks in each, at i = (y << 8) | (z << 4) | x in byte i / 2, an even i in the low half. Light is read only."
+since_api = "0.2"
+
+[sunrise]
+notes = "For one block, level.brightness(host, LightLayer::Sky, pos). For a whole chunk, chunk.snapshot(host) and its light(x, y, z), which gives (sky, block). Light is read only."

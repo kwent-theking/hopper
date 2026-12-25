@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "getOrCreateHeightmapUnprimed"
+aliases = ["net.minecraft.world.level.chunk.ChunkAccess#getHeightmaps", "net.minecraft.world.level.chunk.ProtoChunk#getOrCreateHeightmapUnprimed", "net.minecraft.world.level.chunk.ProtoChunk#getHeightmaps", "net.minecraft.world.level.chunk.LevelChunk#getHeightmaps", "net.minecraft.world.level.chunk.LevelChunk#getOrCreateHeightmapUnprimed", "net.minecraft.world.level.levelgen.Heightmap#getFirstAvailable", "net.minecraft.world.level.levelgen.Heightmap#getRawData"]
+
+[to]
+api = "ChunkRef::heightmap"
+
+[info]
+status = "partial"
+notes = "chunk.heightmap(host, Heightmap::MotionBlocking) gives a loaded chunk's 256 heights, the one of column x, z (0 to 15) at x + z * 16. In a feature or a structure piece, context.height answers for one column."
+since_api = "0.2"
+
+[sunrise]
+api = "ChunkSnapshot::heightmap"
+notes = "chunk.snapshot(host) copies a loaded chunk, and snapshot.heightmap(Heightmap::MotionBlocking, x, z) is the height of one column (0 to 15). In a feature or a structure piece, context.height answers for one column."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkHolder"
+member = "blockChanged"
+aliases = ["net.minecraft.server.level.ChunkHolder#broadcastChanges", "net.minecraft.server.level.ChunkHolder#sectionLightChanged", "net.minecraft.server.level.ServerChunkCache#blockChanged"]
+
+[to]
+api = "LevelRef::set_block"
+
+[info]
+status = "partial"
+notes = "Players are told by themselves of any block set through the level. If you need a chunk sent again whole, with its light, chunk.resend(host), server side."
+since_api = "0.2"

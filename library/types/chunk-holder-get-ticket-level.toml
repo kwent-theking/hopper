@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkHolder"
+member = "getTicketLevel"
+aliases = ["net.minecraft.server.level.ChunkHolder#getQueueLevel", "net.minecraft.server.level.Ticket", "net.minecraft.server.level.Ticket#getType", "net.minecraft.server.level.Ticket#getTicketLevel"]
+
+[to]
+api = "ChunkRef::tickets"
+
+[info]
+status = "partial"
+notes = "Server side: chunk.tickets(host) lists the tickets that hold a loaded chunk, each with its kind and level; the lowest level counts. Those a neighbour spreads to it aren't listed. The chunk_ticket_level_updated hook hears the level change."
+since_api = "0.2"
+
+[sunrise]
+hook = "chunk_ticket_level_updated"
+notes = "No list of a chunk's tickets. The chunk_ticket_level_updated hook hears a chunk's level change, with the old and new one; chunk.forced(host) says if /forceload holds it."

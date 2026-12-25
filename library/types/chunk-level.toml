@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkLevel"
+aliases = ["net.minecraft.server.level.ChunkLevel#byStatus", "net.minecraft.server.level.ChunkLevel#fullStatus", "net.minecraft.server.level.ChunkLevel#isLoaded", "net.minecraft.server.level.ChunkLevel#isEntityTicking", "net.minecraft.server.level.ChunkLevel#isBlockTicking", "net.minecraft.server.level.ChunkLevel#generationStatus", "net.minecraft.server.level.ChunkLevel#MAX_LEVEL"]
+
+[to]
+api = "ChunkTicketLevel::level"
+
+[info]
+status = "partial"
+notes = "Plain numbers: 33 or less is loaded, 32 or less ticks blocks, 31 or less ticks entities. The chunk_ticket_level_updated hook gives the old and new ChunkTicketLevel of a chunk, and level() is that number, None when unloaded."
+since_api = "0.2"

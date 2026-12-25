@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "getNoiseBiome"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#getNoiseBiome"]
+
+[to]
+api = "LevelRef::biome_at"
+
+[info]
+status = "partial"
+notes = "Server side: level.biome_at(host, pos) is the biome at a block, with the level's soft borders. The stored one, for each 4 by 4 by 4 cell, is in chunk.sections(host), in a section's biome palette and biomes."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: level.biome_at(host, pos) is the biome at a block, with the level's soft borders. The stored one, for each 4 by 4 by 4 cell, is snapshot.section(i) and its biome_quart(x, y, z), from chunk.snapshot(host)."

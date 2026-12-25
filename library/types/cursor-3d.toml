@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.Cursor3D"
+aliases = ["net.minecraft.core.Cursor3D#<init>", "net.minecraft.core.Cursor3D#advance", "net.minecraft.core.Cursor3D#nextX", "net.minecraft.core.Cursor3D#nextY", "net.minecraft.core.Cursor3D#nextZ"]
+
+[to]
+rust = "three nested for loops"
+
+[info]
+status = "partial"
+notes = "A walk over a box of blocks: write three nested for loops over the ranges, for z, for y, for x to keep vanilla's order. getNextType counts the axes on which the block is at the box's edge: 0 inside, 1 a face, 2 an edge, 3 a corner."
+since_api = "0.2"

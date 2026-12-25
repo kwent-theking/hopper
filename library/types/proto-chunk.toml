@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ProtoChunk"
+aliases = ["net.minecraft.world.level.chunk.ProtoChunk#<init>"]
+
+[to]
+api = "mod_api::ChunkAccess"
+
+[info]
+status = "partial"
+notes = "A half-made chunk is only seen from inside world generation: ChunkAccess in a chunk generator, FeatureContext in a feature, PieceContext in a structure piece. Nothing else can reach one, or build one."
+since_api = "0.2"

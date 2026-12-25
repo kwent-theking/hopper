@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "hasChunksAt"
+aliases = ["net.minecraft.server.level.ServerLevel#hasChunksAt", "net.minecraft.world.level.LevelReader#hasChunksAt"]
+
+[to]
+api = "LevelRef::is_loaded"
+
+[info]
+status = "partial"
+notes = "Ask level.is_loaded(host, pos) for one block of each chunk of the area."
+since_api = "0.2"

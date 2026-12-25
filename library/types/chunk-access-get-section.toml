@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "getSection"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#getSection", "net.minecraft.world.level.chunk.ProtoChunk#getSection", "net.minecraft.world.level.chunk.ProtoChunk#getSections"]
+
+[to]
+api = "ChunkRef::sections"
+
+[info]
+status = "partial"
+notes = "chunk.sections(host) copies a loaded chunk's sections, bottom to top, so section i is [i]. To change blocks, write through the level."
+since_api = "0.2"
+
+[sunrise]
+api = "ChunkRef::snapshot"
+notes = "chunk.snapshot(host) copies a loaded chunk, and snapshot.section(i) is section i, from the bottom. To change blocks, write through the level."

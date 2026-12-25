@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "level"
+aliases = ["net.minecraft.server.level.ServerChunkCache#getLevel"]
+
+[to]
+api = "mod_api::LevelRef"
+
+[info]
+status = "partial"
+notes = "There is no chunk map or chunk cache to come from: the call or event that brought you there has the level. chunk.level() is a chunk's."
+since_api = "0.2"

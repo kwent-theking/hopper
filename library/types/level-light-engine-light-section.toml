@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.lighting.LevelLightEngine"
+member = "getMinLightSection"
+aliases = ["net.minecraft.world.level.lighting.LevelLightEngine#getMaxLightSection", "net.minecraft.world.level.lighting.LevelLightEngine#getLightSectionCount", "net.minecraft.server.level.ThreadedLevelLightEngine#getMinLightSection", "net.minecraft.server.level.ThreadedLevelLightEngine#getMaxLightSection", "net.minecraft.server.level.ThreadedLevelLightEngine#getLightSectionCount"]
+
+[to]
+api = "LevelRef::height"
+
+[info]
+status = "partial"
+notes = "Light goes one section past the level at each end. With (min_y, height) from level.height(host): the lowest is (min_y >> 4) - 1, there are height / 16 + 2, and the end, not included, is the lowest plus that number."
+since_api = "0.2"

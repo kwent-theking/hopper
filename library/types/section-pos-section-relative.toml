@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.SectionPos"
+member = "sectionRelative"
+aliases = ["net.minecraft.core.SectionPos#posToSectionCoord"]
+
+[to]
+rust = "v & 15 and v >> 4"
+
+[info]
+status = "partial"
+notes = "Plain arithmetic on a block number: sectionRelative(v) is v & 15, blockToSectionCoord(v) is v >> 4. For an f64, take the floor first: posToSectionCoord(v) is (v.floor() as i32) >> 4."
+since_api = "0.2"
