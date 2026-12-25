@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.brigadier.Message"
+aliases = ["com.mojang.brigadier.LiteralMessage"]
+
+[to]
+api = "mod_api::Text"
+
+[info]
+status = "direct"
+notes = "A message is a Text: Text::literal(string). getString() is host.text_string(&text)."
+since_api = "0.2"

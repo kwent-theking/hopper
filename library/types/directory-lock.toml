@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.DirectoryLock"
+member = "isValid"
+aliases = ["net.minecraft.util.DirectoryLock#close"]
+
+[to]
+host = "host.world_dir"
+
+[info]
+status = "partial"
+notes = "The game locks an open world's folder by itself. host.world_dir() is the folder of the world open on this server, None when there is none."
+since_api = "0.2"

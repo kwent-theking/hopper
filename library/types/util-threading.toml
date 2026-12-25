@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.thread.ConsecutiveExecutor"
+aliases = ["net.minecraft.util.thread.AbstractConsecutiveExecutor", "net.minecraft.util.thread.ParallelMapTransform", "net.minecraft.util.ThreadingDetector", "net.minecraft.util.thread.TaskScheduler", "net.minecraft.TracingExecutor#forName"]
+
+[to]
+rust = "std::thread and a channel"
+
+[info]
+status = "partial"
+notes = "Do slow work of your own on a std::thread and send the result back through an mpsc channel, which you read in a tick hook. The game's own workers aren't open to mods, and no host may leave its hook."
+since_api = "0.2"

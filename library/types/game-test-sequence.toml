@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.gametest.framework.GameTestSequence"
+aliases = ["net.minecraft.gametest.framework.TestData"]
+
+[to]
+api = "mod_api::GameTestResult"
+
+[info]
+status = "partial"
+notes = "No sequence of steps: GameTestFunction::run is called once, at the start of the test. Do the steps there one after the other and return GameTestResult::Pass or Fail."
+since_api = "0.2"

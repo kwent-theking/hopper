@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.DevUtil"
+member = "IS_RUNNING_IN_IDE"
+aliases = ["net.minecraft.util.DevUtil#pauseInIde", "net.minecraft.SharedConstants#IS_RUNNING_IN_IDE", "net.minecraft.SharedConstants#debugFlag", "net.minecraft.SharedConstants#DEBUG_SHOW_LOCAL_SERVER_ENTITY_HIT_BOXES", "net.minecraft.SharedConstants#DEBUG_DUMP_TEXTURE_ATLAS", "net.minecraft.SharedConstants#DEBUG_CALCULATE_SOLID", "net.minecraft.SharedConstants#DEBUG_AQUIFERS", "net.minecraft.SharedConstants#CHECK_DATA_FIXER_SCHEMA", "net.minecraft.util.ModCheck"]
+
+[to]
+rust = "cfg!(debug_assertions)"
+
+[info]
+status = "partial"
+notes = "No such switch in the game. For code that only a development build runs, use cfg!(debug_assertions), or an environment variable of your own."
+since_api = "0.2"

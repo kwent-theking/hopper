@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.util.UndashedUuid"
+
+[to]
+rust = "u128::from_str_radix(text, 16)"
+
+[info]
+status = "direct"
+notes = "UUIDs are u128: take the dashes out and call u128::from_str_radix(&text, 16), and write one with format!(\"{uuid:032x}\")."
+since_api = "0.2"

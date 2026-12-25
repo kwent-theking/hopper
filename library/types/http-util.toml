@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.HttpUtil"
+member = "isPortAvailable"
+aliases = ["net.minecraft.util.CommonLinks"]
+
+[to]
+rust = "std::net::TcpListener::bind"
+
+[info]
+status = "partial"
+notes = "A native mod can test a port with std::net::TcpListener::bind((\"127.0.0.1\", port)): port 0 gives a free one, read with local_addr()."
+since_api = "0.2"

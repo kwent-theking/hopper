@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.jtracy.TracyClient"
+aliases = ["com.mojang.jtracy.Zone"]
+
+[to]
+rust = "leave it out"
+
+[info]
+status = "partial"
+notes = "No Tracy zones to open: leave the calls out."
+since_api = "0.2"

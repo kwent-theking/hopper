@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.StrictJsonParser"
+
+[to]
+rust = "serde_json::from_str"
+
+[info]
+status = "direct"
+notes = "serde_json::from_str is strict by itself: an error comes back as an Err."
+since_api = "0.2"

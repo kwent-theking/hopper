@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.Continuation"
+aliases = ["net.minecraft.util.AbortableIterationConsumer"]
+
+[to]
+rust = "ControlFlow<()>"
+
+[info]
+status = "partial"
+notes = "In Rust, a callback that can stop returns ControlFlow: Continue(()) for CONTINUE and Break(()) for ABORT. Where a call gives you a Vec or an iterator, use break."
+since_api = "0.2"

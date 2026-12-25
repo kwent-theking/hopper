@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.CubicSpline"
+aliases = ["net.minecraft.util.CubicSpline$Multipoint", "net.minecraft.util.CubicSpline$Constant", "net.minecraft.util.KeyframeTrack", "net.minecraft.util.KeyframeTrack$Builder"]
+
+[to]
+rust = "a list of points and your own interpolation"
+
+[info]
+status = "partial"
+notes = "No spline type for a mod. World generation splines are JSON in data/<id>/worldgen/density_function; for an animation, keep (time, value) points and blend the two around the current time."
+since_api = "0.2"

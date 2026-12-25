@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.sounds.SimpleSoundInstance"
+member = "forJukeboxSong"
+aliases = ["net.minecraft.client.resources.sounds.SimpleSoundInstance#forLocalAmbience", "net.minecraft.client.resources.sounds.SimpleSoundInstance#forAmbientMood", "net.minecraft.client.resources.sounds.SimpleSoundInstance#getIdentifier", "net.minecraft.client.resources.sounds.SimpleSoundInstance#pitch", "net.minecraft.client.resources.sounds.AbstractSoundInstance#<init>", "net.minecraft.client.resources.sounds.EntityBoundSoundInstance#<init>", "net.minecraft.client.resources.sounds.EntityBoundSoundInstance#tick", "net.minecraft.client.resources.sounds.BiomeAmbientSoundsHandler$LoopSoundInstance", "net.minecraft.client.sounds.Weighted"]
+
+[to]
+host = "host.play_local_sound"
+
+[info]
+status = "partial"
+notes = "No sound instances to build: host.play_local_sound(&sound, delay) takes a SoundPlay with the event, category, volume, pitch, place and looping, and returns a SoundRef. To follow an entity, move it each tick in client_tick_post."
+since_api = "0.2"

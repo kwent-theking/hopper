@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.DisconnectionDetails"
+
+[to]
+hook = "client_player_logging_out"
+
+[info]
+status = "partial"
+notes = "client_player_logging_out tells the client that it leaves, for any reason; the reason's text isn't given. On the server, player.disconnect(host, reason) sends one."
+since_api = "0.2"

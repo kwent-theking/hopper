@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.LightCoordsUtil$BrightnessGetter"
+member = "DEFAULT"
+
+[to]
+api = "LevelRef::brightness"
+
+[info]
+status = "partial"
+notes = "No getter object: level.brightness(host, LightLayer::Block, pos) and LightLayer::Sky give the two light levels at a position, 0 to 15."
+since_api = "0.2"

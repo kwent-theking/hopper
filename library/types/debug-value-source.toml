@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.debug.DebugValueAccess"
+aliases = ["net.minecraft.util.debug.DebugValueSource", "net.minecraft.util.debug.DebugValueSource$Registration", "net.minecraft.util.debug.DebugValueSource$ValueGetter"]
+
+[to]
+hook = "register_debug_renderers"
+
+[info]
+status = "partial"
+notes = "The game's own debug data isn't open to mods. For yours, send a payload and draw it in register_debug_renderers."
+since_api = "0.2"

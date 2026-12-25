@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.valueproviders.FloatProvider"
+aliases = ["net.minecraft.util.valueproviders.UniformFloat", "net.minecraft.util.valueproviders.ConstantFloat", "net.minecraft.util.valueproviders.ClampedNormalFloat", "net.minecraft.util.valueproviders.TrapezoidFloat"]
+
+[to]
+rust = "provider JSON, or draw the number yourself"
+
+[info]
+status = "partial"
+notes = "In a data file, write the provider as JSON: {\"type\": \"minecraft:uniform\", \"min_inclusive\": 0.5, \"max_exclusive\": 1.5}. In code keep the two ends and draw: on the server, level.with_random(host, |random| ..) lends the level's random."
+since_api = "0.2"

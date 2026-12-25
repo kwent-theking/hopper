@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.language.ClientLanguage"
+member = "storage"
+aliases = ["net.minecraft.client.resources.language.ClientLanguage#getInstance", "net.minecraft.client.resources.language.LanguageManager#getLanguages", "net.minecraft.client.resources.language.LanguageManager#getLanguage", "net.minecraft.client.resources.language.LanguageManager#setSelected", "net.minecraft.client.resources.language.LanguageInfo"]
+
+[to]
+host = "host.client_session"
+
+[info]
+status = "partial"
+notes = "host.client_session().client_language() is the code of the language in use, and host.translate(key) reads a line of it. The list of languages isn't given, and a mod can't choose another."
+since_api = "0.2"

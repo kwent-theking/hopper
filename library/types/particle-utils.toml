@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.ParticleUtils"
+member = "spawnParticles"
+aliases = ["net.minecraft.util.ParticleUtils#spawnParticleInBlock", "net.minecraft.util.ParticleUtils#spawnParticleBelow", "net.minecraft.util.ParticleUtils#spawnParticlesOnBlockFaces", "net.minecraft.util.ParticleUtils#spawnParticlesOnBlockFace", "net.minecraft.util.ParticleUtils#spawnParticlesAlongAxis"]
+
+[to]
+api = "LevelRef::send_particles"
+
+[info]
+status = "partial"
+notes = "No helper: work out the positions and, on the server, call level.send_particles(host, &options, None, pos, spread, speed, count). In the client, host.add_particle(&options, pos, velocity) shows one."
+since_api = "0.2"

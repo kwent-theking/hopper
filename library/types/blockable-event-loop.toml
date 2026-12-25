@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.thread.BlockableEventLoop"
+member = "execute"
+aliases = ["net.minecraft.util.thread.BlockableEventLoop#relayDelayCrash", "net.minecraft.util.thread.BlockableEventLoop#<init>", "net.minecraft.util.thread.BlockableEventLoop#managedBlock", "net.minecraft.util.thread.BlockableEventLoop#runAllTasks", "net.minecraft.util.thread.BlockableEventLoop#schedule", "net.minecraft.util.thread.ReentrantBlockableEventLoop", "net.minecraft.network.PacketProcessor", "net.minecraft.server.RunningOnDifferentThreadException"]
+
+[to]
+rust = "the hook you are in"
+
+[info]
+status = "partial"
+notes = "Hooks and payload handlers already run on the game's thread, so there is nothing to hand over. From a thread of your own, send the result through a channel and read it in client_tick_post or server_tick. host.schedule_task(delay, token) runs something later on the server."
+since_api = "0.2"

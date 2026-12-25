@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.FileUtil"
+member = "createDirectoriesSafe"
+aliases = ["net.minecraft.util.FileUtil#validatePath", "net.minecraft.util.FileUtil#isPathPartPortable", "net.minecraft.util.FileUtil#sanitizeName", "net.minecraft.util.FileUtil#findAvailableName", "net.minecraft.util.PngInfo", "net.minecraft.util.MemoryReserve", "net.minecraft.util.FastBufferedInputStream"]
+
+[to]
+rust = "std::fs and std::path"
+
+[info]
+status = "partial"
+notes = "Use std::fs: create_dir_all, a loop with Path::exists to find a free name, and a check that keeps letters, digits, _ and - for a safe one. A wasm mod has no files."
+since_api = "0.2"

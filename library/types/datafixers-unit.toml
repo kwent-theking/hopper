@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.datafixers.util.Unit"
+
+[to]
+rust = "()"
+
+[info]
+status = "direct"
+notes = "Rust has it built in: ()."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.datafixers.DataFixUtils"
+
+[to]
+rust = "Option methods"
+
+[info]
+status = "partial"
+notes = "orElse(a, b) is a.unwrap_or(b), orElseGet takes a closure, and make is a block that builds the value."
+since_api = "0.2"

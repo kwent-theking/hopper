@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.context.ContextMap$Builder"
+aliases = ["net.minecraft.util.context.ContextKeySet", "net.minecraft.util.context.ContextKeySet$Builder", "net.minecraft.util.context.ContextKey#name", "net.minecraft.util.context.ContextKey#toString"]
+
+[to]
+rust = "a plain struct"
+
+[info]
+status = "partial"
+notes = "No context map to fill: a call that needs a tool, a position or an entity takes them as arguments. Your own keyed values go in a struct with Option fields."
+since_api = "0.2"

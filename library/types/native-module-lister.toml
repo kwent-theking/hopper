@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.NativeModuleLister"
+aliases = ["net.minecraft.SystemReport#setDetail"]
+
+[to]
+api = "Registrar::crash_section"
+
+[info]
+status = "partial"
+notes = "In register, r.crash_section(label, Arc::new(section)) adds lines of your own to the system details of a crash report."
+since_api = "0.2"

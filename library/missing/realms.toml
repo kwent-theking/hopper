@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.realmsclient.dto.RealmsServer"
+aliases = ["com.mojang.realmsclient.dto.RealmsServer$WorldType", "com.mojang.realmsclient.dto.PlayerInfo", "com.mojang.realmsclient.RealmsMainScreen#<init>", "com.mojang.realmsclient.gui.screens.RealmsNotificationsScreen#init", "com.mojang.realmsclient.RealmsAvailability", "com.mojang.realmsclient.RealmsAvailability$Result", "com.mojang.realmsclient.client.RealmsClient", "com.mojang.realmsclient.gui.RealmsDataFetcher", "com.mojang.realmsclient.gui.screens.RealmsLongRunningMcoTaskScreen", "com.mojang.realmsclient.gui.screens.RealmsConfirmScreen", "com.mojang.realmsclient.gui.screens.configuration.RealmsBackupScreen", "com.mojang.realmsclient.gui.screens.configuration.RealmsInviteScreen", "com.mojang.realmsclient.gui.screens.configuration.RealmsBackupInfoScreen", "com.mojang.realmsclient.gui.screens.configuration.RealmsConfigureWorldScreen", "com.mojang.realmsclient.gui.screens.configuration.RealmsSlotOptionsScreen", "com.mojang.realmsclient.gui.screens.RealmsBrokenWorldScreen", "com.mojang.realmsclient.gui.screens.RealmsClientOutdatedScreen", "com.mojang.realmsclient.gui.screens.RealmsCreateRealmScreen", "com.mojang.realmsclient.gui.screens.RealmsDownloadLatestWorldScreen", "com.mojang.realmsclient.gui.screens.RealmsParentalConsentScreen", "com.mojang.realmsclient.gui.screens.RealmsPendingInvitesScreen", "com.mojang.realmsclient.gui.screens.RealmsResetWorldScreen", "com.mojang.realmsclient.gui.screens.RealmsSelectFileToUploadScreen", "com.mojang.realmsclient.gui.screens.RealmsSelectWorldTemplateScreen", "com.mojang.realmsclient.gui.screens.RealmsTermsScreen", "com.mojang.realmsclient.gui.screens.RealmsUploadScreen", "com.mojang.realmsclient.util.task.GetServerDetailsTask", "com.mojang.realmsclient.util.task.LongRunningTask", "com.mojang.realmsclient.util.JsonUtils"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "Realms isn't open to mods: neither its list of worlds nor its screens."
+since_api = "0.2"

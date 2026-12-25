@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.SmoothDouble"
+
+[to]
+rust = "a small struct that eases towards a target"
+
+[info]
+status = "partial"
+notes = "Keep the value and the target, and each frame move by (target - value) * (1.0 - (-speed * seconds).exp())."
+since_api = "0.2"

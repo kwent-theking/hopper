@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.serialization.DataResult$Success"
+
+[to]
+rust = "Result::Ok"
+
+[info]
+status = "direct"
+notes = "A successful DataResult is the Ok of a Result, and value() is what is in it."
+since_api = "0.2"

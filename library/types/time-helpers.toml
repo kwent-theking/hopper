@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.TimeSource"
+aliases = ["net.minecraft.util.TimeSource$NanoTimeSource", "net.minecraft.util.TimeUtil#rangeOfSeconds", "net.minecraft.util.TickThrottler", "net.minecraft.util.SpecialDates"]
+
+[to]
+rust = "std::time::Instant"
+
+[info]
+status = "partial"
+notes = "Use std::time::Instant for real time and count ticks for game time (20 a second). rangeOfSeconds(a, b) is a number between a * 20 and b * 20 that you draw yourself."
+since_api = "0.2"

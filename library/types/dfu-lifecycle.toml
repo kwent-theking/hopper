@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "com.mojang.serialization.Lifecycle"
+member = "experimental"
+aliases = ["com.mojang.serialization.Lifecycle#deprecated"]
+
+[to]
+rust = "leave it out"
+
+[info]
+status = "partial"
+notes = "Nothing carries a lifecycle in the mod API: leave it out."
+since_api = "0.2"

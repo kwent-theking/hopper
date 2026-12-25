@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.crypto.StreamCryptoUtils"
+aliases = ["net.minecraft.util.crypto.StreamCryptoUtils$IVPair"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't touch the connection's encryption: the game sets it up by itself."
+since_api = "0.2"

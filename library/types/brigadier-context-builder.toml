@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.brigadier.context.CommandContextBuilder"
+aliases = ["com.mojang.brigadier.context.ParsedCommandNode", "com.mojang.brigadier.context.ContextChain#getTopContext", "com.mojang.brigadier.context.ParsedArgument", "com.mojang.brigadier.ResultConsumer", "com.mojang.brigadier.ImmutableStringReader"]
+
+[to]
+hook = "player_command"
+
+[info]
+status = "partial"
+notes = "No parse tree to look at: player_command has the line a player typed, on the server, and client_chat a line this player sends, a command included."
+since_api = "0.2"

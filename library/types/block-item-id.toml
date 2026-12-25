@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.references.BlockItemId"
+
+[to]
+rust = "ids (mymod:ruby)"
+
+[info]
+status = "direct"
+notes = "A block and its item share one id string, \"mymod:ruby_block\": use the same string for both."
+since_api = "0.2"

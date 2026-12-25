@@ -394,6 +394,12 @@ const CANT = {
   "make a fake player": ["missing/server-player-new"],
   "add to the server's management protocol": ["types/json-rpc-rules"],
   "load a world's data outside a world": ["types/world-loader"],
+  "add steps to the game's data upgrades": ["missing/datafix-schemas", "missing/file-fixes", "missing/data-fixer-builder"],
+  "change how the connection is encrypted": ["types/crypto-streams"],
+  "handle a server's resource pack downloads": ["types/server-pack-manager"],
+  "read the player's Microsoft account settings": ["types/user-api-service"],
+  "use Realms": ["missing/realms"],
+  "read the title screen's splash text": ["types/splash-manager"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

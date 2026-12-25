@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.StringRepresentable"
+aliases = ["net.minecraft.util.StringRepresentable#fromValues", "net.minecraft.util.StringRepresentable#keys", "net.minecraft.util.StringRepresentable#createNameLookup"]
+
+[to]
+rust = "&'static str / Display"
+
+[info]
+status = "partial"
+notes = "Plain Rust: a method or Display that gives each variant's name, and a match or serde's rename_all to read it back."
+since_api = "0.2"

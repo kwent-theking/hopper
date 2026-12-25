@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.SplashManager"
+member = "user"
+aliases = ["net.minecraft.client.resources.SplashManager#splashes", "net.minecraft.client.resources.SplashManager#literalSplash"]
+
+[to]
+host = "host.title_splash"
+
+[info]
+status = "partial"
+notes = "host.title_splash() reads the splash text picked for the title screen; the list of splashes isn't given. A resource pack can replace texts/splashes.txt."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "The splash text can't be read. A resource pack can replace texts/splashes.txt with lines of its own."

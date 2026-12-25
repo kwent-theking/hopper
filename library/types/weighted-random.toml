@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.random.WeightedRandom"
+
+[to]
+rust = "Vec<(T, u32)>"
+
+[info]
+status = "partial"
+notes = "Add up the weights, draw a number below the total and walk the list, taking each weight off until it goes below zero."
+since_api = "0.2"
