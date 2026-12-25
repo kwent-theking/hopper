@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.boss.wither.WitherBoss"
+member = "getInvulnerableTicks"
+aliases = ["net.minecraft.world.entity.boss.wither.WitherBoss#setInvulnerableTicks"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Invul, the ticks left of its charging up. entity.merge_nbt(host, compound) sets it."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AnimationState"
+member = "isStarted"
+aliases = ["net.minecraft.world.entity.AnimationState#getTimeInMillis", "net.minecraft.world.entity.AnimationState#fastForward"]
+
+[to]
+api = "AnimationState::is_started"
+
+[info]
+status = "direct"
+notes = "The same: state.is_started(), state.time_in_millis(age_in_ticks), 50 ms a tick, and state.fast_forward(ticks, speed)."
+since_api = "0.2"

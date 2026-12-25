@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.chicken.Chicken"
+member = "getVariant"
+aliases = ["net.minecraft.world.entity.animal.chicken.Chicken#setVariant", "net.minecraft.world.entity.animal.cow.Cow#getVariant", "net.minecraft.world.entity.animal.cow.Cow#setVariant", "net.minecraft.world.entity.animal.pig.Pig#getVariant", "net.minecraft.world.entity.animal.pig.Pig#setVariant", "net.minecraft.world.entity.animal.frog.Frog#getVariant", "net.minecraft.world.entity.animal.frog.Frog#setVariant", "net.minecraft.world.entity.animal.feline.Cat#getVariant", "net.minecraft.world.entity.animal.feline.Cat#setVariant", "net.minecraft.world.entity.animal.wolf.Wolf#getVariant", "net.minecraft.world.entity.animal.wolf.Wolf#setVariant"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has variant, the id of its variant file (\"minecraft:warm\"). entity.merge_nbt(host, compound) with another id changes it."
+since_api = "0.2"

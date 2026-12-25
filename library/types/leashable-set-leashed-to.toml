@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Leashable"
+member = "setLeashedTo"
+aliases = ["net.minecraft.world.entity.Leashable#dropLeash", "net.minecraft.world.entity.Leashable#removeLeash", "net.minecraft.world.entity.animal.equine.TraderLlama#setLeashedTo"]
+
+[to]
+api = "EntityRef::leash_to"
+
+[info]
+status = "partial"
+notes = "Server side: entity.leash_to(host, holder) gives the holder its lead, leash_to_knot(host, pos) ties it to a fence, and detach_leash(host, drop_lead) takes it off, true to drop the lead item."
+since_api = "0.2"

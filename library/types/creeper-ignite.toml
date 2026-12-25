@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Creeper"
+member = "ignite"
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with ignited: 1 lights the fuse; entity.detonate(host) blows it up now. isIgnited is ignited in entity.nbt(host)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: entity.merge_nbt(host, compound) with ignited: 1 lights the fuse. isIgnited is ignited in entity.nbt(host)."

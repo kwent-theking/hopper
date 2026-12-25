@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.ChatVisiblity"
+member = "HIDDEN"
+aliases = ["net.minecraft.world.entity.player.ChatVisiblity#SYSTEM", "net.minecraft.world.entity.player.ChatVisiblity#FULL"]
+
+[to]
+hook = "client_information_updated"
+
+[info]
+status = "partial"
+notes = "client_information_updated tells a server when a player changes their client settings, chat visibility with them. On a client it is the game option chatVisibility."
+since_api = "0.2"

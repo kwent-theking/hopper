@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.Projectile"
+member = "shoot"
+aliases = ["net.minecraft.world.entity.projectile.Projectile#shootFromRotation", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#shoot", "net.minecraft.world.entity.projectile.arrow.Arrow#shoot", "net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion#shootFromRotation", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion#shootFromRotation", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#shootFromRotation", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion#shoot"]
+
+[to]
+api = "EntityRef::set_velocity"
+
+[info]
+status = "partial"
+notes = "Server side: work out the direction times the power and give it with entity.set_velocity(host, [x, y, z]). For one just thrown, host.spawn_projectile_from_rotation(owner, &type_id, &stack, offset, power, inaccuracy) makes it and shoots it the way the owner looks."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::set_delta_movement"
+notes = "Server side: work out the direction times the power and give it with entity.set_delta_movement(host, [x, y, z]). For one just thrown, host.spawn_projectile_from_rotation makes it and shoots it the way the owner looks."

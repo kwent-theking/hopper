@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.ItemEntity"
+member = "pickupDelay"
+
+[to]
+api = "ItemEntityRef::pickup_delay"
+
+[info]
+status = "partial"
+notes = "Server side: item.pickup_delay(host) is the ticks before it can be picked up, and item.set_pickup_delay changes it."
+since_api = "0.2"

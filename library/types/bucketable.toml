@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Bucketable"
+aliases = ["net.minecraft.world.entity.Bucketable#saveDefaultDataToBucketTag", "net.minecraft.world.entity.Bucketable#loadDefaultDataFromBucketTag", "net.minecraft.world.entity.Bucketable#saveToBucketTag", "net.minecraft.world.entity.Bucketable#loadFromBucketTag", "net.minecraft.world.entity.Bucketable#bucketMobPickup", "net.minecraft.world.entity.Bucketable#getBucketItemStack", "net.minecraft.world.entity.Bucketable#fromBucket", "net.minecraft.world.entity.Bucketable#setFromBucket", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#loadFromBucketTag", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#saveToBucketTag", "net.minecraft.world.entity.animal.fish.AbstractFish#loadFromBucketTag", "net.minecraft.world.entity.animal.fish.AbstractFish#saveToBucketTag"]
+
+[to]
+hook = "player_bucket_entity"
+
+[info]
+status = "partial"
+notes = "player_bucket_entity: a player scoops up a fish, axolotl or tadpole; change the bucket it gives or cancel. What is kept inside is the bucket's minecraft:bucket_entity_data component."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ArmorStand"
+member = "setHeadPose"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#setBodyPose", "net.minecraft.world.entity.decoration.ArmorStand#setLeftArmPose", "net.minecraft.world.entity.decoration.ArmorStand#setRightArmPose", "net.minecraft.world.entity.decoration.ArmorStand#setLeftLegPose", "net.minecraft.world.entity.decoration.ArmorStand#setRightLegPose", "net.minecraft.world.entity.decoration.ArmorStand#getArmorStandPose", "net.minecraft.world.entity.decoration.ArmorStand#setArmorStandPose"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with Pose: {Head: [x, y, z], Body: .., LeftArm: .., RightArm: .., LeftLeg: .., RightLeg: ..}, in degrees as floats. Give the parts you change and the rest stays."
+since_api = "0.2"

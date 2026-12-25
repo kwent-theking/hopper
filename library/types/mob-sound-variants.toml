@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.feline.CatSoundVariant"
+aliases = ["net.minecraft.world.entity.animal.feline.CatSoundVariants", "net.minecraft.world.entity.animal.feline.CatSoundVariant$CatSoundSet", "net.minecraft.world.entity.animal.wolf.WolfSoundVariant", "net.minecraft.world.entity.animal.wolf.WolfSoundVariants", "net.minecraft.world.entity.animal.wolf.WolfSoundVariant$WolfSoundSet", "net.minecraft.world.entity.animal.chicken.ChickenSoundVariant", "net.minecraft.world.entity.animal.chicken.ChickenSoundVariants", "net.minecraft.world.entity.animal.cow.CowSoundVariant", "net.minecraft.world.entity.animal.cow.CowSoundVariants", "net.minecraft.world.entity.animal.pig.PigSoundVariant", "net.minecraft.world.entity.animal.pig.PigSoundVariants"]
+
+[to]
+rust = "data/<id>/cat_sound_variant/<name>.json"
+
+[info]
+status = "partial"
+notes = "The voices a mob can have are files: data/<id>/cat_sound_variant/<name>.json (wolf_, chicken_, cow_ and pig_ the same way), each naming a sound for every occasion. A live mob's is sound_variant in entity.nbt(host), server side."
+since_api = "0.2"

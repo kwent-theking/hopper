@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.InterpolationHandler"
+member = "interpolate"
+aliases = ["net.minecraft.world.entity.InterpolationHandler#<init>", "net.minecraft.world.entity.InterpolationHandler#cancel", "net.minecraft.world.entity.InterpolationHandler#hasActiveInterpolation", "net.minecraft.world.entity.InterpolationHandler#position", "net.minecraft.world.entity.InterpolationHandler#xRot", "net.minecraft.world.entity.InterpolationHandler#yRot", "net.minecraft.world.entity.InterpolationHandler#target", "net.minecraft.world.entity.PositionPath", "net.minecraft.world.entity.InterpolationHandler$InterpolationData", "net.minecraft.world.entity.InterpolationHandler#interpolateTo", "net.minecraft.world.entity.InterpolationHandler#setInterpolationLength", "net.minecraft.world.entity.PositionPath#endPosition", "net.minecraft.world.entity.PositionPath#of", "net.minecraft.world.entity.PositionPath#stepped", "net.minecraft.world.entity.PositionPath#type"]
+
+[to]
+rust = "the game moves entities smoothly itself"
+
+[info]
+status = "partial"
+notes = "The client moves every entity smoothly to where the server puts it, also a type of your own: nothing to write. For drawing, entity.position_at(host, partial) is the smooth place. For a display, set_teleport_duration gives the ticks it takes."
+since_api = "0.2"

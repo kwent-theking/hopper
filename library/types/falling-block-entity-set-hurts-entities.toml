@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.FallingBlockEntity"
+member = "setHurtsEntities"
+aliases = ["net.minecraft.world.entity.item.FallingBlockEntity#disableDrop", "net.minecraft.world.entity.item.FallingBlockEntity#dropItem", "net.minecraft.world.entity.item.FallingBlockEntity#cancelDrop", "net.minecraft.world.entity.item.FallingBlockEntity#blockData", "net.minecraft.world.entity.item.FallingBlockEntity#time", "net.minecraft.world.entity.item.FallingBlockEntity#<init>"]
+
+[to]
+host = "host.spawn_falling_block"
+
+[info]
+status = "partial"
+notes = "Say it when you make the block fall: the Falling you pass to host.spawn_falling_block has hurts (as an anvil) and drop_item. For the rest, host.summon a minecraft:falling_block with BlockState, FallHurtAmount, FallHurtMax, CancelDrop or TileEntityData in its data. For your own block, falling_tick hears it fall."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::spawn_falling_block"
+notes = "Say it when you make the block fall: the Falling you pass to level.spawn_falling_block has hurts (as an anvil) and drop_item. For the rest, level.summon a minecraft:falling_block with BlockState, FallHurtAmount, FallHurtMax, CancelDrop or TileEntityData in its data. For your own block, falling_tick hears it fall."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob"
+member = "setSize"
+aliases = ["net.minecraft.world.entity.monster.cubemob.Slime#setSize", "net.minecraft.world.entity.monster.cubemob.MagmaCube#setSize"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with Size, one less than the size you want (0 is the smallest)."
+since_api = "0.2"

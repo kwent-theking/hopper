@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AnimationState"
+member = "copyFrom"
+aliases = ["net.minecraft.world.entity.AnimationState#ifStarted"]
+
+[to]
+rust = "*state = other.clone()"
+
+[info]
+status = "partial"
+notes = "Nothing to call: AnimationState is a plain value, so assign a clone of the other one. ifStarted(f) is if state.is_started() { .. }."
+since_api = "0.2"

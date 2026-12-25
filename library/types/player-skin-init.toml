@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.PlayerSkin"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.player.PlayerSkin#secure", "net.minecraft.world.entity.player.PlayerSkin#insecure", "net.minecraft.world.entity.player.PlayerSkin#elytra"]
+
+[to]
+hook = "resolve_player_skin"
+
+[info]
+status = "partial"
+notes = "No PlayerSkin to make. resolve_player_skin chooses the local player's own drawn skin: set selection to a PlayerSkinOverride with a texture you made and the model, Wide or Slim. To read the skins the client was sent, host.client_session().client_player_skins()."
+since_api = "0.2"

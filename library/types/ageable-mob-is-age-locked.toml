@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AgeableMob"
+member = "isAgeLocked"
+aliases = ["net.minecraft.world.entity.AgeableMob#setAgeLocked"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has AgeLocked, 1 for a baby that a golden dandelion keeps small; entity.merge_nbt sets it. player_toggle_entity_age_lock hears a player do it."
+since_api = "0.2"

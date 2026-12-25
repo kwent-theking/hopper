@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityEquipment"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.EntityEquipment#isEmpty", "net.minecraft.world.entity.EntityEquipment#setAll", "net.minecraft.world.entity.EntityEquipment#items", "net.minecraft.world.entity.EntityEquipment#clear", "net.minecraft.world.entity.EntityEquipment#CODEC"]
+
+[to]
+api = "LivingRef::equipment"
+
+[info]
+status = "partial"
+notes = "No equipment object: go through the slots you care about with living.equipment(host, slot), and set_equipment(host, slot, stack) for setAll or clear. A client only knows what the server sent it. To keep a set of your own, save a list of (slot, stack)."
+since_api = "0.2"
+
+[sunrise]
+api = "LivingRef::with_equipment"
+notes = "No equipment object: go through the slots you care about with living.with_equipment(host, slot, ...), and set_equipment(host, slot, stack) for setAll or clear. To keep a set of your own, save a list of (slot, stack)."

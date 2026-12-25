@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Leashable"
+member = "leashSnapDistance"
+aliases = ["net.minecraft.world.entity.Leashable#leashElasticDistance", "net.minecraft.world.entity.Leashable#leashableLeashedTo", "net.minecraft.world.entity.Leashable#supportQuadLeash", "net.minecraft.world.entity.Leashable#onElasticLeashPull", "net.minecraft.world.entity.Leashable#whenLeashedTo"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't change how long a lead stretches or how it pulls. entity_unleash hears one snap; you can put a new lead on with entity.leash_to."
+since_api = "0.2"

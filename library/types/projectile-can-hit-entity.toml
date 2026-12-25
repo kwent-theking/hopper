@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.Projectile"
+member = "canHitEntity"
+aliases = ["net.minecraft.world.entity.projectile.Projectile#onHitEntity", "net.minecraft.world.entity.projectile.Projectile#onHitBlock", "net.minecraft.world.entity.projectile.Projectile#hitTargetOrDeflectSelf", "net.minecraft.world.entity.projectile.ThrowableProjectile#onHitBlock", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#canHitEntity", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#findHitEntity", "net.minecraft.world.entity.projectile.ThrowableProjectile#canHitEntity", "net.minecraft.world.entity.projectile.ThrowableProjectile#onHitEntity", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#canHitEntity"]
+
+[to]
+hook = "projectile_impact"
+
+[info]
+status = "partial"
+notes = "projectile_impact: a projectile is about to hit an entity or a block. Cancel it to let it fly on, or do your own thing there. The entity types tagged minecraft:deflects_projectiles bounce them off."
+since_api = "0.2"

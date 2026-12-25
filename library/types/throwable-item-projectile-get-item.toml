@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile"
+member = "getItem"
+aliases = ["net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#setItem", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#getDefaultItem", "net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion#setItem", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion#setItem", "net.minecraft.world.entity.projectile.hurtingprojectile.Fireball#getItem", "net.minecraft.world.entity.projectile.hurtingprojectile.Fireball#setItem", "net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball#setItem", "net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball#setItem", "net.minecraft.world.entity.projectile.ItemSupplier#getItem"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Item, the stack a thrown item or a fireball shows. To choose it, pass the stack to host.spawn_projectile_from_rotation, or summon the entity with Item in its data."
+since_api = "0.2"

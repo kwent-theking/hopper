@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.bee.Bee"
+member = "hasNectar"
+aliases = ["net.minecraft.world.entity.animal.bee.Bee#hasStung", "net.minecraft.world.entity.animal.bee.Bee#hasHive", "net.minecraft.world.entity.animal.bee.Bee#getHivePos"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has HasNectar and HasStung, 1 for yes, and hive_pos, not there without a hive."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Shulker"
+member = "getRawPeekAmount"
+aliases = ["net.minecraft.world.entity.monster.Shulker#getClientPeekAmount", "net.minecraft.world.entity.monster.Shulker#getAttachFace"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Peek (0 shut to 100 open), AttachFace and Color (a dye's number, 16 for none)."
+since_api = "0.2"

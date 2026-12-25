@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityEquipment"
+member = "dropAll"
+
+[to]
+api = "LivingRef::drop"
+
+[info]
+status = "partial"
+notes = "Server side: for each slot, read the stack, empty the slot with living.set_equipment(host, slot, None) and throw it with living.drop(host, stack, true, false)."
+since_api = "0.2"

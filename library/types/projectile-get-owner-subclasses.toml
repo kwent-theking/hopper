@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.TraceableEntity"
+member = "getOwner"
+aliases = ["net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl#getOwner", "net.minecraft.world.entity.projectile.EvokerFangs#getOwner", "net.minecraft.world.entity.projectile.ThrowableProjectile#getOwner", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#getOwner", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#getOwner", "net.minecraft.world.entity.item.PrimedTnt#getOwner", "net.minecraft.world.entity.projectile.ShulkerBullet#getOwner"]
+
+[to]
+api = "ProjectileRef::owner"
+
+[info]
+status = "partial"
+notes = "Server side: projectile.owner(host) is who shot or threw it, None when they are gone. For primed TNT, evoker fangs and a vex, read owner or Owner, a UUID, in entity.nbt(host)."
+since_api = "0.2"

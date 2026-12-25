@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.PlayerRideable"
+aliases = ["net.minecraft.world.entity.PlayerRideableJumping", "net.minecraft.world.entity.ItemSteerable", "net.minecraft.world.entity.ItemBasedSteering", "net.minecraft.world.entity.HasCustomInventoryScreen", "net.minecraft.world.entity.PlayerRideableJumping#getJumpCooldown", "net.minecraft.world.entity.PlayerRideableJumping#canJump", "net.minecraft.world.entity.PlayerRideableJumping#onPlayerJump", "net.minecraft.world.entity.PlayerRideableJumping#handleStartJump", "net.minecraft.world.entity.PlayerRideableJumping#handleStopJump"]
+
+[to]
+rust = "the entity's kind"
+
+[info]
+status = "partial"
+notes = "A mod can't ask for these by interface: compare entity.kind(host) with the kinds you mean (horses, camels, the nautilus, striders, pigs). player.open_mount_inventory(host, mount) opens a mount's screen, server side."
+since_api = "0.2"
+
+[sunrise]
+notes = "A mod can't ask for these by interface: compare entity.kind(host) with the kinds you mean (horses, camels, the nautilus, striders, pigs)."

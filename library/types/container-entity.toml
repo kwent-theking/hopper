@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.ContainerEntity"
+aliases = ["net.minecraft.world.entity.vehicle.ContainerEntity#unpackChestVehicleLootTable", "net.minecraft.world.entity.vehicle.ContainerEntity#isChestVehicleStillValid", "net.minecraft.world.entity.vehicle.ContainerEntity#getItemStacks", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#getItemStacks"]
+
+[to]
+api = "EntityRef::capability"
+
+[info]
+status = "partial"
+notes = "No interface: a chest minecart's or chest boat's items are entity.capability(host, &ENTITY_ITEMS, ()), on the server."
+since_api = "0.2"

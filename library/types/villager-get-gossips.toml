@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.villager.Villager"
+member = "getGossips"
+aliases = ["net.minecraft.world.entity.npc.villager.Villager#setGossips", "net.minecraft.world.entity.npc.villager.Villager#getPlayerReputation"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Gossips, a list of {Target, Type, Value}. entity.merge_nbt(host, compound) with a whole new list replaces it."
+since_api = "0.2"

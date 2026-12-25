@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "setSelectedItem"
+
+[to]
+api = "PlayerRef::set_inventory_slot"
+
+[info]
+status = "partial"
+notes = "Server side: player.set_inventory_slot(host, player.selected_slot(host)?, Some(stack)), or living.set_hand_item(host, Hand::Main, ..)."
+since_api = "0.2"

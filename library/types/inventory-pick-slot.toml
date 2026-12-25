@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "pickSlot"
+aliases = ["net.minecraft.world.entity.player.Inventory#addAndPickItem"]
+
+[to]
+api = "PlayerRef::set_selected_slot"
+
+[info]
+status = "partial"
+notes = "Server side: swap the stack into the chosen hotbar slot with player.set_inventory_slot, then player.set_selected_slot(host, slot)."
+since_api = "0.2"

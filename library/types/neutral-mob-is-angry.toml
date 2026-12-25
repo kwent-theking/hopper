@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.NeutralMob"
+member = "isAngry"
+aliases = ["net.minecraft.world.entity.NeutralMob#isAngryAt", "net.minecraft.world.entity.NeutralMob#getPersistentAngerTarget", "net.minecraft.world.entity.animal.bee.Bee#isAngry"]
+
+[to]
+api = "MobRef::target"
+
+[info]
+status = "partial"
+notes = "Server side: host.mob(entity) and mob.target(host): a neutral mob that is after someone is angry at them. mob.set_target(host, None) calms it for now."
+since_api = "0.2"

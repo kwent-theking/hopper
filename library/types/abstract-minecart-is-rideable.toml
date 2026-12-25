@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart"
+member = "isRideable"
+aliases = ["net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#isFurnace"]
+
+[to]
+api = "MinecartRef::kind"
+
+[info]
+status = "partial"
+notes = "Server side: host.minecart(entity) gives a MinecartRef; its kind(host) tells the plain one, which can be ridden, from the chest, hopper, furnace and TNT ones."
+since_api = "0.2"

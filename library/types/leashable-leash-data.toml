@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Leashable$LeashData"
+aliases = ["net.minecraft.world.entity.Leashable$LeashData#delayedLeashInfo", "net.minecraft.world.entity.Leashable$LeashData#setLeashHolder", "net.minecraft.world.entity.Leashable#getLeashHolder"]
+
+[to]
+api = "EntityRef::leash_holder"
+
+[info]
+status = "partial"
+notes = "Server side: entity.leash_holder(host) says who holds the lead: LeashHolder::Unleashed, Entity(entity) or Knot(pos)."
+since_api = "0.2"

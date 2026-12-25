@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AreaEffectCloud"
+member = "setOwner"
+aliases = ["net.minecraft.world.entity.AreaEffectCloud#addEffect", "net.minecraft.world.entity.AreaEffectCloud#setPotionContents", "net.minecraft.world.entity.AreaEffectCloud#setRadiusOnUse", "net.minecraft.world.entity.AreaEffectCloud#setDurationOnUse", "net.minecraft.world.entity.AreaEffectCloud#setPotionDurationScale", "net.minecraft.world.entity.AreaEffectCloud#setCustomParticle"]
+
+[to]
+host = "host.summon"
+
+[info]
+status = "partial"
+notes = "Give it when you make the cloud: host.summon(dimension, \"minecraft:area_effect_cloud\", pos, nbt) with Owner (a UUID), potion_contents (its custom_effects list for addEffect), RadiusOnUse, DurationOnUse, potion_duration_scale or custom_particle."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::summon"
+notes = "Give it when you make the cloud: level.summon(host, \"minecraft:area_effect_cloud\", pos, nbt) with Owner (a UUID), potion_contents (its custom_effects list for addEffect), RadiusOnUse, DurationOnUse, potion_duration_scale or custom_particle. entity.merge_nbt changes one that is there."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.InventoryCarrier"
+member = "getInventory"
+aliases = ["net.minecraft.world.entity.npc.villager.Villager#getInventory", "net.minecraft.world.entity.npc.InventoryCarrier"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Inventory, the list of stacks a villager, piglin, pillager or allay carries. entity.merge_nbt(host, compound) with a new list replaces it."
+since_api = "0.2"

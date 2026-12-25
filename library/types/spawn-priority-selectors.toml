@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.variant.SpawnPrioritySelectors"
+aliases = ["net.minecraft.world.entity.variant.PriorityProvider#pick", "net.minecraft.world.entity.variant.PriorityProvider$Selector", "net.minecraft.world.entity.variant.PriorityProvider$SelectorCondition", "net.minecraft.world.entity.variant.SpawnCondition", "net.minecraft.world.entity.variant.SpawnConditions", "net.minecraft.world.entity.variant.SpawnContext", "net.minecraft.world.entity.variant.BiomeCheck", "net.minecraft.world.entity.variant.StructureCheck", "net.minecraft.world.entity.variant.MoonBrightnessCheck", "net.minecraft.world.entity.variant.ModelAndTexture", "net.minecraft.world.entity.variant.VariantUtils"]
+
+[to]
+rust = "spawn_conditions in the variant's file"
+
+[info]
+status = "partial"
+notes = "Part of a mob variant's file: spawn_conditions is a list like {\"priority\": 1, \"condition\": {\"type\": \"minecraft:biome\", \"biomes\": \"#minecraft:spawns_warm_variant_farm_animals\"}}. The game picks the variant; finalize_spawn hears the spawn."
+since_api = "0.2"

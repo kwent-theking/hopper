@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity$MoveFunction"
+aliases = ["net.minecraft.world.entity.Entity$MoveFunction#accept", "net.minecraft.world.entity.Entity#positionRider"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The game puts riders on their vehicle itself, at the height its type gives. A mod can't place them elsewhere."
+since_api = "0.2"
+
+[sunrise]
+hook = "rider_position"
+status = "partial"
+notes = "rider_position on the Part of a vehicle type of yours: give the place of each rider. For vanilla's vehicles the game does it itself."

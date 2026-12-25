@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AgeableMob$AgeableMobGroupData"
+aliases = ["net.minecraft.world.entity.monster.zombie.Zombie$ZombieGroupData", "net.minecraft.world.entity.AgeableMob$AgeableMobGroupData#<init>", "net.minecraft.world.entity.monster.zombie.Zombie$ZombieGroupData#<init>"]
+
+[to]
+hook = "finalize_spawn"
+
+[info]
+status = "partial"
+notes = "The game carries these from one mob of a spawning group to the next. In finalize_spawn, set each mob as you want it: mob.set_baby(host, true), its equipment, its attributes."
+since_api = "0.2"

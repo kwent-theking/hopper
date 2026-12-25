@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Vex"
+member = "isCharging"
+aliases = ["net.minecraft.world.entity.monster.Vex#setIsCharging", "net.minecraft.world.entity.monster.Guardian#getActiveAttackTarget", "net.minecraft.world.entity.monster.Guardian#hasActiveAttackTarget"]
+
+[to]
+api = "MobRef::target"
+
+[info]
+status = "partial"
+notes = "Not given as such. Server side, mob.target(host) says whom the vex or guardian is after, and entity.velocity(host) how fast it goes; a guardian with a target it can see is beaming at it."
+since_api = "0.2"
+
+[sunrise]
+notes = "Not given as such. Server side, mob.target(host) says whom the vex or guardian is after, and entity.delta_movement(host) how fast it goes; a guardian with a target it can see is beaming at it."

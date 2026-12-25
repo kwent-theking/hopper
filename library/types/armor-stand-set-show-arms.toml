@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ArmorStand"
+member = "setShowArms"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#setSmall", "net.minecraft.world.entity.decoration.ArmorStand#setNoBasePlate", "net.minecraft.world.entity.decoration.ArmorStand#setMarker"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with ShowArms, Small, NoBasePlate or Marker set to 1 or 0. For an armor stand of yours, give the same data to the summon call that makes it."
+since_api = "0.2"
