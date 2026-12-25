@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.common.custom.BrandPayload"
+
+[to]
+host = "host.client_session"
+
+[info]
+status = "partial"
+notes = "The brand is the game's own payload. In the client, host.client_session().client_server_brand() reads the server's."
+since_api = "0.2"
+
+[sunrise]
+notes = "The brand is the game's own payload, and the server's can't be read in the client."

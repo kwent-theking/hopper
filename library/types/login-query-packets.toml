@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.login.ClientboundCustomQueryPacket"
+member = "<init>"
+aliases = ["net.minecraft.network.protocol.login.ClientboundCustomQueryPacket#payload", "net.minecraft.network.protocol.login.ClientboundCustomQueryPacket#transactionId", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#<init>", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#payload", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#transactionId", "net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket", "net.minecraft.network.protocol.login.ServerboundHelloPacket", "net.minecraft.network.protocol.login.custom.CustomQueryPayload", "net.minecraft.network.protocol.login.custom.CustomQueryAnswerPayload"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't ask or answer anything while a player logs in. Send a payload of your own once they are in the world, in player_logged_in, and disconnect them if the answer is wrong or never comes."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundDebugBlockValuePacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundDebugChunkValuePacket", "net.minecraft.network.protocol.game.ClientboundDebugEntityValuePacket", "net.minecraft.network.protocol.game.ClientboundDebugEventPacket", "net.minecraft.network.protocol.game.ClientboundDebugSamplePacket", "net.minecraft.network.protocol.game.ClientboundLowDiskSpaceWarningPacket", "net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus"]
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. These carry the game's own debug data. For yours, send a payload of your own and draw it in register_debug_renderers. The packet itself: client_packet sees minecraft:debug/block_value, minecraft:debug/chunk_value, minecraft:debug/entity_value, minecraft:debug/event, minecraft:debug_sample, minecraft:low_disk_space_warning and minecraft:test_instance_block_status in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. These carry the game's own debug data. For yours, send a payload of your own and draw it in register_debug_renderers. The packet itself: client_packet sees minecraft:debug/block_value, minecraft:debug/chunk_value, minecraft:debug/entity_value, minecraft:debug/event, minecraft:debug_sample, minecraft:low_disk_space_warning and minecraft:test_instance_block_status in the client, without its fields. A server mod can't send or see raw packets."

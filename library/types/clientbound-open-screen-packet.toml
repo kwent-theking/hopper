@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundOpenScreenPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundMountScreenOpenPacket", "net.minecraft.network.protocol.game.ClientboundOpenBookPacket", "net.minecraft.network.protocol.game.ClientboundOpenSignEditorPacket"]
+
+[to]
+hook = "screen_opening"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, screen_opening is told before any screen opens and can stop it; event.new.menu is the menu's type and event.new.title its title. The packet itself: client_packet sees minecraft:open_screen, minecraft:mount_screen_open, minecraft:open_book and minecraft:open_sign_editor in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, screen_opening is told before any screen opens and can stop it; event.new.menu is the menu's type and event.new.title its title. The packet itself: client_packet sees minecraft:open_screen, minecraft:mount_screen_open, minecraft:open_book and minecraft:open_sign_editor in the client, without its fields. A server mod can't send or see raw packets."

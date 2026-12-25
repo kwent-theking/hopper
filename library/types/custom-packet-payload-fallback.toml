@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.common.custom.CustomPacketPayload$FallbackProvider"
+
+[to]
+hook = "serverbound_packet"
+
+[info]
+status = "partial"
+notes = "A payload on a channel nobody declared is heard as bytes: event.packet.custom_payload in serverbound_packet on the server and client_packet in the client."
+since_api = "0.2"
+
+[sunrise]
+hook = "client_packet"
+notes = "In the client, client_packet gives a payload nobody declared as bytes, in event.packet.custom_payload. A server mod only gets the payloads it declares."

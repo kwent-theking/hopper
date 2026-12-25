@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket", "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket", "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$Pos", "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$PosRot", "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$Rot", "net.minecraft.network.protocol.game.ClientboundRotateHeadPacket", "net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket", "net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket", "net.minecraft.network.protocol.game.ClientboundProjectilePowerPacket"]
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. Move the real entity on the server with entity.teleport_to(host, ..) and the game tells the clients. In the client, read where an entity is in client_tick_post. The packet itself: client_packet sees minecraft:entity_position_sync, minecraft:teleport_entity, minecraft:move_entity_pos, minecraft:move_entity_pos_rot, minecraft:move_entity_rot, minecraft:rotate_head, minecraft:move_minecart_along_track, minecraft:move_vehicle and minecraft:projectile_power in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. Move the real entity on the server with entity.teleport_to(host, ..) and the game tells the clients. In the client, read where an entity is in client_tick_post. The packet itself: client_packet sees minecraft:entity_position_sync, minecraft:teleport_entity, minecraft:move_entity_pos, minecraft:move_entity_pos_rot, minecraft:move_entity_rot, minecraft:rotate_head, minecraft:move_minecart_along_track, minecraft:move_vehicle and minecraft:projectile_power in the client, without its fields. A server mod can't send or see raw packets."

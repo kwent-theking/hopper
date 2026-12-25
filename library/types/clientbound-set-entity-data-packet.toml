@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket"
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. The server sends an entity's data when it changes: change the real entity there. Data of your own on an entity is an attachment with sync on. In the client, read the entity in client_tick_post. The packet itself: client_packet sees minecraft:set_entity_data in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. The server sends an entity's data when it changes: change the real entity there. Data of your own on an entity is an attachment with sync on. In the client, read the entity in client_tick_post. The packet itself: client_packet sees minecraft:set_entity_data in the client, without its fields. A server mod can't send or see raw packets."

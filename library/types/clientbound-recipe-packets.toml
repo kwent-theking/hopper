@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket$Entry", "net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket", "net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket", "net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket", "net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket"]
+
+[to]
+hook = "recipe_book_changed"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, recipe_book_changed runs when the book's recipes change, and host.known_recipes() lists what it holds. On the server, player.award_recipes(host, &ids) gives recipes. The packet itself: client_packet sees minecraft:recipe_book_add, minecraft:recipe_book_remove, minecraft:recipe_book_settings, minecraft:update_recipes and minecraft:place_ghost_recipe in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, host.known_recipes() lists the recipes the book holds now; compare it from tick to tick. On the server, player.award_recipes(host, &ids) gives recipes. The packet itself: client_packet sees minecraft:recipe_book_add, minecraft:recipe_book_remove, minecraft:recipe_book_settings, minecraft:update_recipes and minecraft:place_ghost_recipe in the client, without its fields. A server mod can't send or see raw packets."
+host = "host.known_recipes"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundPlayerChatPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundDisguisedChatPacket", "net.minecraft.network.protocol.game.ClientboundDeleteChatPacket", "net.minecraft.network.protocol.game.ClientboundCustomChatCompletionsPacket"]
+
+[to]
+hook = "client_chat_received"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, client_chat_received has each chat line, its sender and the signed message, and can hide it. On the server, player.tell(host, text) sends a line. The packet itself: client_packet sees minecraft:player_chat, minecraft:disguised_chat, minecraft:delete_chat and minecraft:custom_chat_completions in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, client_chat_received has each chat line, its sender and the signed message, and can hide it. On the server, player.tell(host, text) sends a line. The packet itself: client_packet sees minecraft:player_chat, minecraft:disguised_chat, minecraft:delete_chat and minecraft:custom_chat_completions in the client, without its fields. A server mod can't send or see raw packets."

@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket"
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. A block entity's attachment with sync on is sent by itself. In the client, block_entity_data_received tells when your own block entity got its data. The packet itself: client_packet sees minecraft:block_entity_data in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. A block entity's attachment with sync on is sent by itself. In the client, block_entity_data_received tells when your own block entity got its data. The packet itself: client_packet sees minecraft:block_entity_data in the client, without its fields. A server mod can't send or see raw packets."

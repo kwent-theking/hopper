@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundEntityEventPacket"
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, EntityRef::broadcast_event sends one. In the client, entity_event_received hears it, with event.entity and event.event. The packet itself: client_packet sees minecraft:entity_event in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, EntityRef::broadcast_event sends one. The packet itself: client_packet sees minecraft:entity_event in the client, without its fields. A server mod can't send or see raw packets."

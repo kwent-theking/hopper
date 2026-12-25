@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ServerboundContainerClickPacket"
+member = "buttonNum"
+aliases = ["net.minecraft.network.protocol.game.ServerboundContainerClickPacket#containerInput", "net.minecraft.network.protocol.game.ServerboundContainerClickPacket#slotNum", "net.minecraft.network.protocol.game.ServerboundContainerClosePacket", "net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket", "net.minecraft.network.protocol.game.ServerboundSelectTradePacket", "net.minecraft.network.protocol.game.ServerboundRenameItemPacket", "net.minecraft.network.protocol.game.ServerboundRecipeBookChangeSettingsPacket"]
+
+[to]
+hook = "client_packet_send"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, menu.click(host, ..) clicks a slot the way a player does. On the server, container_click hears a click in a chest or an inventory, and creative_slot a creative one. The packet itself: host.send_packet sends minecraft:container_click, minecraft:container_close, minecraft:set_creative_mode_slot, minecraft:select_trade, minecraft:rename_item and minecraft:recipe_book_change_settings from the client as its id and bytes, client_packet_send can stop one there, and serverbound_packet can on the server."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, menu.click(host, ..) clicks a slot the way a player does. On the server, creative_slot hears a creative one. The packet itself: host.send_packet sends minecraft:container_click, minecraft:container_close, minecraft:set_creative_mode_slot, minecraft:select_trade, minecraft:rename_item and minecraft:recipe_book_change_settings from the client as its id and bytes, and client_packet_send can stop one there. A server mod can't see raw packets."

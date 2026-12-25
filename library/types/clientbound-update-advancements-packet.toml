@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundSelectAdvancementsTabPacket"]
+
+[to]
+api = "PlayerRef::award_advancement"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, player.award_advancement(host, &id, None) and revoke_advancement change one, and the game tells the client. In the client, host.local_advancement_progress(&id) reads this player's. The packet itself: client_packet sees minecraft:update_advancements, minecraft:select_advancements_tab and minecraft:award_stats in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, player.award_advancement(host, &id, None) and revoke_advancement change one, and the game tells the client. The packet itself: client_packet sees minecraft:update_advancements, minecraft:select_advancements_tab and minecraft:award_stats in the client, without its fields. A server mod can't send or see raw packets."

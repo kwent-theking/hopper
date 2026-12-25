@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundCooldownPacket", "net.minecraft.network.protocol.game.ClientboundSetCameraPacket", "net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket", "net.minecraft.network.protocol.game.ClientboundGameRuleValuesPacket", "net.minecraft.network.protocol.game.ClientboundClearTitlesPacket"]
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. The server sends these by itself when you change the real thing: player.set_item_cooldown(host, item, ticks), level.set_game_rule(host, rule, value), player.set_camera_entity(host, entity), player.clear_title(host, true). The packet itself: client_packet sees minecraft:player_abilities, minecraft:cooldown, minecraft:set_camera, minecraft:change_difficulty, minecraft:game_rule_values and minecraft:clear_titles in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. The server sends these by itself when you change the real thing: player.set_item_cooldown(host, item, ticks), level.set_game_rule(host, rule, value). The packet itself: client_packet sees minecraft:player_abilities, minecraft:cooldown, minecraft:set_camera, minecraft:change_difficulty, minecraft:game_rule_values and minecraft:clear_titles in the client, without its fields. A server mod can't send or see raw packets."

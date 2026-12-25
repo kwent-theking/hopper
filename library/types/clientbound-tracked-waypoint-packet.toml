@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundTrackedWaypointPacket"
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, host.client_session().client_waypoints() reads the locator bar's waypoints. On the server they follow players and mobs by themselves: living.set_waypoint_color(host, colour) changes how one looks. The packet itself: client_packet sees minecraft:waypoint in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, host.client_session().client_waypoints() reads the locator bar's waypoints. On the server they follow players and mobs by themselves: living.set_waypoint_color(host, colour) changes how one looks. The packet itself: client_packet sees minecraft:waypoint in the client, without its fields. A server mod can't send or see raw packets."

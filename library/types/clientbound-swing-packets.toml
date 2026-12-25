@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundAnimatePacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket"]
+
+[to]
+api = "LivingRef::swing"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, living.swing(host, hand, true) swings an arm for everyone. The packet itself: client_packet sees minecraft:animate and minecraft:swing_animation in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, living.swing(host, hand, true) swings an arm for everyone. The packet itself: client_packet sees minecraft:animate and minecraft:swing_animation in the client, without its fields. A server mod can't send or see raw packets."

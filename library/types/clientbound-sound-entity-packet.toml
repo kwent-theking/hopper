@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundSoundEntityPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundStopSoundPacket"]
+
+[to]
+hook = "play_sound"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, entity.play_sound(host, sound, volume, pitch) plays a sound that follows an entity. In the client, play_sound is asked before each sound. The packet itself: client_packet sees minecraft:sound_entity and minecraft:stop_sound in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, player.stop_sound(host, ..) stops one. In the client, play_sound is asked before each sound. The packet itself: client_packet sees minecraft:sound_entity and minecraft:stop_sound in the client, without its fields. A server mod can't send or see raw packets."

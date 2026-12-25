@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundTickingStatePacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundTickingStepPacket"]
+
+[to]
+host = "host.tick_rate"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, host.tick_rate() reads the tick speed and whether it is frozen. On the server, host.set_tick_rate(rate) sets it. The packet itself: client_packet sees minecraft:ticking_state and minecraft:ticking_step in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, host.tick_rate() reads the tick speed and whether it is frozen. On the server, host.set_tick_rate(rate) sets it. The packet itself: client_packet sees minecraft:ticking_state and minecraft:ticking_step in the client, without its fields. A server mod can't send or see raw packets."

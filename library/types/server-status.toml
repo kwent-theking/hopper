@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.status.ServerStatus"
+member = "version"
+aliases = ["net.minecraft.network.protocol.status.ServerStatus#description", "net.minecraft.network.protocol.status.ServerStatus#<init>", "net.minecraft.network.protocol.status.ServerStatus#enforcesSecureChat", "net.minecraft.network.protocol.status.ServerStatus#players", "net.minecraft.network.protocol.status.ServerStatus#CODEC", "net.minecraft.network.protocol.status.ServerStatus#favicon", "net.minecraft.network.protocol.status.ServerStatus$Players", "net.minecraft.network.protocol.status.ServerStatus$Players#<init>", "net.minecraft.network.protocol.status.ServerStatus$Players#max", "net.minecraft.network.protocol.status.ServerStatus$Players#online", "net.minecraft.network.protocol.status.ServerStatus$Players#sample", "net.minecraft.network.protocol.status.ServerStatus$Version#protocol", "net.minecraft.network.protocol.status.ServerStatus$Favicon", "net.minecraft.network.protocol.status.ServerStatus$Favicon#CODEC", "net.minecraft.network.protocol.status.ServerStatus$Favicon#iconBytes", "net.minecraft.network.protocol.status.ServerStatus$Favicon#<init>", "net.minecraft.network.protocol.status.ClientboundStatusResponsePacket"]
+
+[to]
+hook = "server_list_ping"
+
+[info]
+status = "partial"
+notes = "Server side: server_list_ping lets you change what the server list shows (the description, the player counts and names) before it is sent. A client mod can't ping another server or read its answer."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "What the server list shows can't be changed by a server mod, and a client mod can't ping another server or read its answer."

@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundSetTimePacket"
+
+[to]
+api = "LevelRef::clock_time"
+
+[info]
+status = "partial"
+notes = "No packet object. level.game_time(host) and level.clock_time(host) read the times on both sides. On the server, level.set_clock_time(host, time) sets the time of day, and player.set_time(host, time, true) for one player. The packet itself: client_packet sees minecraft:set_time in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. level.game_time(host) and level.clock_time(host) read the times on both sides. On the server, level.set_clock_time(host, time) sets the time of day. The packet itself: client_packet sees minecraft:set_time in the client, without its fields. A server mod can't send or see raw packets."

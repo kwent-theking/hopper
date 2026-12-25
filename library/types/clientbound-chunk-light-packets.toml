@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundLightUpdatePacket", "net.minecraft.network.protocol.game.ClientboundLightUpdatePacketData", "net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData#blockEntitiesData", "net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData#buffer", "net.minecraft.network.protocol.game.ClientboundLevelChunkPacketData$BlockEntityInfo", "net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket", "net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket$ChunkBiomeData"]
+
+[to]
+hook = "client_chunk_load"
+
+[info]
+status = "partial"
+notes = "No packet object. client_chunk_load tells the client that a chunk is in its level, with its blocks readable; the server sends chunks and light by itself. The packet itself: client_packet sees minecraft:level_chunk_with_light, minecraft:light_update and minecraft:chunks_biomes in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. client_chunk_load tells the client that a chunk is in its level, with its blocks readable; the server sends chunks and light by itself. The packet itself: client_packet sees minecraft:level_chunk_with_light, minecraft:light_update and minecraft:chunks_biomes in the client, without its fields. A server mod can't send or see raw packets."

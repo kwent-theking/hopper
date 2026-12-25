@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundSetObjectivePacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundSetScorePacket", "net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket", "net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket", "net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket$Parameters"]
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, host.client_session().client_sidebar() reads the sidebar. On the server, player.set_sidebar(host, sidebar) shows one player a sidebar, and host.team_packet_body(spec) makes a team packet's bytes. The packet itself: client_packet sees minecraft:set_objective, minecraft:set_score, minecraft:set_display_objective and minecraft:set_player_team in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, host.client_scoreboard() reads the objectives, scores and teams. On the server, change the real scoreboard, with host.add_objective(..) and the calls beside it. The packet itself: client_packet sees minecraft:set_objective, minecraft:set_score, minecraft:set_display_objective and minecraft:set_player_team in the client, without its fields. A server mod can't send or see raw packets."

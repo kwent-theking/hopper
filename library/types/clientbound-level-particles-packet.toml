@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket"
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, level.send_particles(host, ..) shows particles to the players near by. In the client, client_particle_added is asked for each particle, with its options and position. The packet itself: client_packet sees minecraft:level_particles in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, level.send_particles(host, ..) shows particles to the players near by. In the client, client_particle_add is asked for each particle. The packet itself: client_packet sees minecraft:level_particles in the client, without its fields. A server mod can't send or see raw packets."
