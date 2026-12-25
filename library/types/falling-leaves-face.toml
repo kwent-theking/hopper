@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.MultifaceSpreadeableBlock"
+member = "availableFaces"
+aliases = ["net.minecraft.world.level.block.FallingParticlesLeavesBlock#isFaceFull"]
+
+[to]
+api = "LevelRef::block_face_sturdy"
+
+[info]
+status = "partial"
+notes = "level.block_face_sturdy(host, pos, face, support) tells whether a side of a block is full. The faces a glow lichen or vein covers are its \"north\", \"up\" and other properties."
+since_api = "0.2"

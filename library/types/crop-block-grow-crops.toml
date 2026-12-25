@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CropBlock"
+member = "growCrops"
+aliases = ["net.minecraft.world.level.block.CropBlock#getBonemealAgeIncrease", "net.minecraft.world.level.block.GrowingPlantHeadBlock#getGrowIntoState", "net.minecraft.world.level.block.SpeleothemBlock#canGrow", "net.minecraft.world.level.block.BambooStalkBlock#growBamboo", "net.minecraft.world.level.block.BambooStalkBlock#getHeightAboveUpToMax", "net.minecraft.world.level.block.BambooStalkBlock#getHeightBelowUpToMax", "net.minecraft.world.level.block.IceBlock#melt", "net.minecraft.world.level.block.BuddingAmethystBlock#canClusterGrowAtState", "net.minecraft.world.level.block.ChorusFlowerBlock#generatePlant", "net.minecraft.world.level.block.BambooSaplingBlock#growBamboo", "net.minecraft.world.level.block.SpreadingSnowyBlock#canPropagate"]
+
+[to]
+api = "LevelRef::bone_meal"
+
+[info]
+status = "partial"
+notes = "Server side: level.bone_meal(host, pos) grows a plant as bone meal does, and level.block_random_tick(host, pos) gives a block one random tick, which is how it grows, spreads or melts. A plant's own growth steps can't be called one by one."
+since_api = "0.2"

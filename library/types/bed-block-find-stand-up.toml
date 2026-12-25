@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BedBlock"
+member = "findStandUpPosition"
+aliases = ["net.minecraft.world.level.block.RespawnAnchorBlock#findStandUpPosition", "net.minecraft.world.level.block.RespawnAnchorBlock#canSetSpawn", "net.minecraft.world.level.block.AbstractBedBlock#findStandUpPosition"]
+
+[to]
+hook = "respawn_position"
+
+[info]
+status = "partial"
+notes = "The game finds the free place beside a bed or a respawn anchor by itself, and no call does it for you. For your own bed, answer respawn_position on its part with the place to stand."
+since_api = "0.2"

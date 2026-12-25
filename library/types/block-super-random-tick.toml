@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CropBlock"
+member = "randomTick"
+aliases = ["net.minecraft.world.level.block.GrowingPlantHeadBlock#randomTick", "net.minecraft.world.level.block.SpeleothemBlock#randomTick", "net.minecraft.world.level.block.GrowingPlantBodyBlock#randomTick"]
+
+[to]
+hook = "random_tick"
+
+[info]
+status = "partial"
+notes = "random_tick on your block's part, server side, for blocks that tick at random; BlockProperties.random_ticks turns it on. The template's own random tick follows unless you return Flow::Cancel."
+since_api = "0.2"

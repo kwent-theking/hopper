@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "getId"
+
+[to]
+api = "BlockKey::id"
+
+[info]
+status = "partial"
+notes = "key.id(host) is a block's id, such as minecraft:chest. The game's own numbers aren't given."
+since_api = "0.2"

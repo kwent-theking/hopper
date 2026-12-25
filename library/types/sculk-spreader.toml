@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.SculkSpreader"
+member = "getCursors"
+aliases = ["net.minecraft.world.level.block.SculkSpreader#chargeDecayRate", "net.minecraft.world.level.block.SculkSpreader$ChargeCursor", "net.minecraft.world.level.block.entity.SculkCatalystBlockEntity#getListener", "net.minecraft.world.level.block.entity.SculkCatalystBlockEntity$CatalystListener", "net.minecraft.world.level.block.SculkBehaviour"]
+
+[to]
+hook = "sculk_bloom"
+
+[info]
+status = "partial"
+notes = "How sculk spreads can't be called or steered. sculk_bloom hears a catalyst start, and a block that sculk may replace is one in the block tag minecraft:sculk_replaceable."
+since_api = "0.2"

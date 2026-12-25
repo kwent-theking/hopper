@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "getAnalogOutputSignal"
+
+[to]
+hook = "analog_output"
+
+[info]
+status = "partial"
+notes = "has_analog_output on your block's part says that comparators read it, and analog_output gives the number, 0 to 15."
+since_api = "0.2"

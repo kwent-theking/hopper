@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.RotatedPillarBlock"
+member = "getToolModifiedState"
+
+[to]
+hook = "block_tool_modification"
+
+[info]
+status = "partial"
+notes = "block_tool_modification: a tool is about to change a block (strip a log, make a path, till soil). Set the state it turns into for your own block."
+since_api = "0.2"

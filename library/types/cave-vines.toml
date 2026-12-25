@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CaveVines"
+
+[to]
+rust = "the \"berries\" property"
+
+[info]
+status = "partial"
+notes = "minecraft:cave_vines and minecraft:cave_vines_plant have \"berries\", \"true\" or \"false\". They light 14 with berries: set state_light for your own."
+since_api = "0.2"

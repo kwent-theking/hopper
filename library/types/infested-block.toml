@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.InfestedBlock"
+
+[to]
+rust = "the block's id"
+
+[info]
+status = "partial"
+notes = "The block it hides in is in the id: minecraft:infested_stone is minecraft:stone, minecraft:infested_stone_bricks minecraft:stone_bricks. For your own, copy one as the Block's template: silverfish come out of it as they do of vanilla's."
+since_api = "0.2"

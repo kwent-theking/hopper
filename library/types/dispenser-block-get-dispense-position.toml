@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.DispenserBlock"
+member = "getDispensePosition"
+
+[to]
+rust = "arithmetic"
+
+[info]
+status = "partial"
+notes = "The place in front of the dispenser: the block's middle plus 0.7 times the direction it faces, as [x + 0.5 + 0.7 * dx, y + 0.5 + 0.7 * dy, z + 0.5 + 0.7 * dz]."
+since_api = "0.2"

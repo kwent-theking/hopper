@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BaseEntityBlock"
 member = "playerWillDestroy"
-aliases = ["net.minecraft.world.level.block.CeilingHangingSignBlock#playerWillDestroy", "net.minecraft.world.level.block.StandingSignBlock#playerWillDestroy", "net.minecraft.world.level.block.WallHangingSignBlock#playerWillDestroy"]
+aliases = ["net.minecraft.world.level.block.CeilingHangingSignBlock#playerWillDestroy", "net.minecraft.world.level.block.StandingSignBlock#playerWillDestroy", "net.minecraft.world.level.block.WallHangingSignBlock#playerWillDestroy", "net.minecraft.world.level.block.HorizontalDirectionalBlock#playerWillDestroy", "net.minecraft.world.level.block.CropBlock#playerWillDestroy", "net.minecraft.world.level.block.DoorBlock#playerWillDestroy", "net.minecraft.world.level.block.LeverBlock#playerWillDestroy", "net.minecraft.world.level.block.ButtonBlock#playerWillDestroy", "net.minecraft.world.level.block.TurtleEggBlock#playerWillDestroy", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#playerWillDestroy", "net.minecraft.world.level.block.PressurePlateBlock#playerWillDestroy"]
 
 [to]
 hook = "on_destroyed_by_player"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.ChiseledBookShelfBlock"
+member = "getHitSlot"
+aliases = ["net.minecraft.world.level.block.SelectableSlotContainer"]
+
+[to]
+rust = "arithmetic"
+
+[info]
+status = "partial"
+notes = "Work it out from the hit on the front face: x goes from 0 to 1 left to right and y from 0 to 1 upwards. The slot is (x * 3.0) as usize, plus 3 in the lower half."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.properties.DripstoneThickness"
+aliases = ["net.minecraft.world.level.block.state.properties.BlockSetType$PressurePlateSensitivity", "net.minecraft.world.level.block.state.properties.NoteBlockInstrument$Type", "net.minecraft.world.level.block.BannerBlock$AttachmentType"]
+
+[to]
+rust = "state property values as strings"
+
+[info]
+status = "partial"
+notes = "A value in a block state is the constant's name in lower case: DripstoneThickness.TIP_MERGE is \"tip_merge\". Read it with level.block_property and set it with state.with. A pressure plate's sensitivity comes with its template: a wooden one takes everything, a stone one only mobs and players."
+since_api = "0.2"

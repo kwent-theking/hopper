@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.ChestBlock"
+member = "getContainer"
+
+[to]
+api = "LevelRef::capability"
+
+[info]
+status = "partial"
+notes = "Server side: level.capability(host, &ITEMS, pos, side) gives the items of a chest, both halves together for a double one."
+since_api = "0.2"

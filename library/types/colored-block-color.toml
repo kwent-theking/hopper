@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BedBlock"
+member = "color"
+aliases = ["net.minecraft.world.level.block.StainedGlassPaneBlock#getColor", "net.minecraft.world.level.block.StainedGlassPaneBlock#color", "net.minecraft.world.level.block.StainedGlassBlock#getColor", "net.minecraft.world.level.block.StainedGlassBlock#color", "net.minecraft.world.level.block.WoolCarpetBlock#getColor", "net.minecraft.world.level.block.WoolCarpetBlock#color", "net.minecraft.world.level.block.AbstractBannerBlock#getColor"]
+
+[to]
+rust = "the block's id"
+
+[info]
+status = "partial"
+notes = "The colour is in the id: minecraft:red_stained_glass, minecraft:red_carpet, minecraft:red_bed and minecraft:red_banner. Take the part before _stained_glass and the like, and keep a table of the sixteen names if you need numbers."
+since_api = "0.2"

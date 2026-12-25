@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "getStateForPlacement"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#getStateForPlacement", "net.minecraft.world.level.block.DoorBlock#getStateForPlacement", "net.minecraft.world.level.block.DispenserBlock#getStateForPlacement", "net.minecraft.world.level.block.AbstractCandleBlock#getStateForPlacement", "net.minecraft.world.level.block.CrossCollisionBlock#getStateForPlacement", "net.minecraft.world.level.block.ButtonBlock#getStateForPlacement", "net.minecraft.world.level.block.MultifaceBlock#getStateForPlacement", "net.minecraft.world.level.block.MultifaceSpreadeableBlock#getStateForPlacement", "net.minecraft.world.level.block.SpeleothemBlock#getStateForPlacement", "net.minecraft.world.level.block.FenceGateBlock#getStateForPlacement", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#getStateForPlacement", "net.minecraft.world.level.block.FarmlandBlock#getStateForPlacement", "net.minecraft.world.level.block.ChorusPlantBlock#getStateWithConnections"]
+
+[to]
+hook = "state_for_placement"
+
+[info]
+status = "partial"
+notes = "state_for_placement on your block's part: event.state is the block's default state and event.context tells the click. Answer Some(Some(state)) to choose the state, Some(None) to refuse, or None to keep the template's own."
+since_api = "0.2"

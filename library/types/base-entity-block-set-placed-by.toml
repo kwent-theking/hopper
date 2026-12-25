@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BaseEntityBlock"
 member = "setPlacedBy"
-aliases = ["net.minecraft.world.level.block.DispenserBlock#setPlacedBy", "net.minecraft.world.level.block.ChestBlock#setPlacedBy"]
+aliases = ["net.minecraft.world.level.block.DispenserBlock#setPlacedBy", "net.minecraft.world.level.block.ChestBlock#setPlacedBy", "net.minecraft.world.level.block.HorizontalDirectionalBlock#setPlacedBy", "net.minecraft.world.level.block.DoorBlock#setPlacedBy", "net.minecraft.world.level.block.BedBlock#setPlacedBy", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#setPlacedBy", "net.minecraft.world.level.block.piston.PistonHeadBlock#setPlacedBy", "net.minecraft.world.level.block.piston.PistonBaseBlock#setPlacedBy"]
 
 [to]
 hook = "set_placed_by"

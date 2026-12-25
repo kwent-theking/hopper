@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BrushableBlock"
+member = "getTurnsInto"
+aliases = ["net.minecraft.world.level.block.BrushableBlock#getBrushSound", "net.minecraft.world.level.block.BrushableBlock#getBrushCompletedSound"]
+
+[to]
+rust = "block ids"
+
+[info]
+status = "partial"
+notes = "minecraft:suspicious_sand turns into minecraft:sand and minecraft:suspicious_gravel into minecraft:gravel. The sounds are minecraft:item.brush.brushing.sand and .gravel, with .complete at the end."
+since_api = "0.2"

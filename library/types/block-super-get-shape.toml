@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "getShape"
+aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#getCollisionShape", "net.minecraft.world.level.block.HorizontalDirectionalBlock#getOcclusionShape", "net.minecraft.world.level.block.HorizontalDirectionalBlock#isCollisionShapeFullBlock", "net.minecraft.world.level.block.HorizontalDirectionalBlock#getShadeBrightness", "net.minecraft.world.level.block.ChestBlock#getShape", "net.minecraft.world.level.block.ChestBlock#getShadeBrightness", "net.minecraft.world.level.block.CropBlock#box", "net.minecraft.world.level.block.DoorBlock#getShape", "net.minecraft.world.level.block.DoorBlock#getShadeBrightness", "net.minecraft.world.level.block.DispenserBlock#getShape", "net.minecraft.world.level.block.DispenserBlock#getShadeBrightness", "net.minecraft.world.level.block.AbstractCandleBlock#box", "net.minecraft.world.level.block.AbstractCauldronBlock#SHAPE", "net.minecraft.world.level.block.ScaffoldingBlock#getShape", "net.minecraft.world.level.block.ScaffoldingBlock#getCollisionShape", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#getShape", "net.minecraft.world.level.block.DecoratedPotBlock#getShape", "net.minecraft.world.level.block.RailBlock#SHAPE", "net.minecraft.world.level.block.DetectorRailBlock#SHAPE"]
+
+[to]
+api = "mod_api::BlockShapes"
+
+[info]
+status = "partial"
+notes = "Shapes are data on the Block: shapes for the outline, collision_shapes for what stops entities, each a list of boxes in pixels for the states you name. BlockProperties.occludes says whether it hides its neighbours' faces. For a shape that follows a block entity, set shapes_from_block_entity."
+since_api = "0.2"

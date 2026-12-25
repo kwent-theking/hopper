@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.AbstractSkullBlock"
+member = "getType"
+
+[to]
+rust = "the block's id"
+
+[info]
+status = "partial"
+notes = "The kind of head is in the block's id: minecraft:zombie_head, minecraft:creeper_wall_head, minecraft:player_head."
+since_api = "0.2"

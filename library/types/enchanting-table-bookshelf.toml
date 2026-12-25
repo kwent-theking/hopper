@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.EnchantingTableBlock"
+member = "isValidBookShelf"
+
+[to]
+api = "BlockStates::enchant_power_bonus"
+
+[info]
+status = "partial"
+notes = "Walk the blocks two away from the table and add host.block_states().enchant_power_bonus(state) for each, where the block between is free. The hook enchant_power_bonus on your block's part makes it count as a bookshelf."
+since_api = "0.2"
+
+[sunrise]
+hook = "is_valid_book_shelf"
+notes = "is_valid_book_shelf decides for each place around a table whether it counts. level.get_enchant_power_bonus reads what a block at a place gives."

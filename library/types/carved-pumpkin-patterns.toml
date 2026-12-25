@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CarvedPumpkinBlock"
+member = "clearPatternBlocks"
+aliases = ["net.minecraft.world.level.block.CarvedPumpkinBlock#updatePatternBlocks", "net.minecraft.world.level.block.state.predicate.BlockStatePredicate"]
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "No block patterns: check the shape yourself with level.block_state around the placed block, and take the blocks away with level.remove_block when it matches. on_place on the block's part is a good moment to look."
+since_api = "0.2"

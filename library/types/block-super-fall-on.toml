@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "fallOn"
+aliases = ["net.minecraft.world.level.block.TurtleEggBlock#fallOn", "net.minecraft.world.level.block.SpeleothemBlock#fallOn"]
+
+[to]
+hook = "fall_on"
+
+[info]
+status = "partial"
+notes = "fall_on on your block's part: an entity landed on it. event.distance is how far it fell, and event.damage the damage it is about to take: set it to 0.0 for a soft landing."
+since_api = "0.2"
+
+[sunrise]
+hook = "fall_on"
+notes = "fall_on on your block's part: an entity landed on it. event.distance is how far it fell, and event.damage_multiplier how much it hurts: set it to 0.0 for a soft landing."

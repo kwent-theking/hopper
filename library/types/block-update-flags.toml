@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.Block$UpdateFlags"
+
+[to]
+api = "mod_api::BlockUpdateFlags"
+
+[info]
+status = "partial"
+notes = "BlockUpdateFlags names the same bits, such as BlockUpdateFlags::MOVE_BY_PISTON; join them with |. level.set_block takes them."
+since_api = "0.2"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.JigsawBlock"
+member = "getFrontFacing"
+
+[to]
+api = "LevelRef::block_property"
+
+[info]
+status = "partial"
+notes = "\"orientation\" holds both ways, such as \"north_up\": the first word is the front and the second the top."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::JigsawBlock"
+notes = "\"orientation\" holds both ways, such as \"north_up\": the front and the top. In a structure type, a JigsawBlock has front and top, and jigsaw.can_attach(&other) tests two."

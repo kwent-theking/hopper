@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BellBlock"
+member = "attemptToRing"
+
+[to]
+api = "LevelRef::block_event"
+
+[info]
+status = "partial"
+notes = "Server side: level.block_event(host, pos, bell, 1, direction) swings a bell, and level.play_sound plays minecraft:block.bell.use. bell_ring hears a bell about to ring."
+since_api = "0.2"

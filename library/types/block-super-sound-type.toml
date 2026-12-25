@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.ChestBlock"
+member = "getSoundType"
+aliases = ["net.minecraft.world.level.block.DoorBlock#getSoundType", "net.minecraft.world.level.block.DispenserBlock#getSoundType"]
+
+[to]
+hook = "sound_type"
+
+[info]
+status = "partial"
+notes = "BlockProperties.sounds gives a block the sounds of a vanilla one. To choose by place or state, sound_type on your block's part sets event.sound. host.block_states().sound(state) reads them."
+since_api = "0.2"

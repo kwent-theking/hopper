@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "getCloneItemStack"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#getCloneItemStack", "net.minecraft.world.level.block.ChestBlock#getCloneItemStack", "net.minecraft.world.level.block.DoorBlock#getCloneItemStack", "net.minecraft.world.level.block.DispenserBlock#getCloneItemStack", "net.minecraft.world.level.block.TurtleEggBlock#getCloneItemStack", "net.minecraft.world.level.block.CreakingHeartBlock#getCloneItemStack", "net.minecraft.world.level.block.DecoratedPotBlock#getCloneItemStack"]
+
+[to]
+hook = "clone_item_stack"
+
+[info]
+status = "partial"
+notes = "Set the Block's pick_item when another item stands for it. For more than that, clone_item_stack on your block's part answers the stack the middle button gives, on the server."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "useWithoutItem"
+aliases = ["net.minecraft.world.level.block.CropBlock#useWithoutItem", "net.minecraft.world.level.block.LeverBlock#useWithoutItem", "net.minecraft.world.level.block.ButtonBlock#useWithoutItem", "net.minecraft.world.level.block.GrowingPlantHeadBlock#useWithoutItem", "net.minecraft.world.level.block.BedBlock#useWithoutItem", "net.minecraft.world.level.block.ChiseledBookShelfBlock#useWithoutItem"]
+
+[to]
+hook = "use_without_item"
+
+[info]
+status = "partial"
+notes = "use_without_item on your block's part: a player clicks it with nothing to use, on either side. None keeps the template's own behaviour. For a vanilla block, right_click_block hears the click first and can cancel it."
+since_api = "0.2"

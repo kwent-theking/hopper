@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "useItemOn"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#useItemOn", "net.minecraft.world.level.block.CropBlock#useItemOn", "net.minecraft.world.level.block.AbstractCandleBlock#useItemOn", "net.minecraft.world.level.block.MultifaceBlock#useItemOn", "net.minecraft.world.level.block.AbstractCauldronBlock#useItemOn", "net.minecraft.world.level.block.ChiseledBookShelfBlock#useItemOn", "net.minecraft.world.level.block.HayBlock#useItemOn"]
+
+[to]
+hook = "use_item_on"
+
+[info]
+status = "partial"
+notes = "use_item_on on your block's part: a player uses an item on it, on either side. None keeps the template's own behaviour, and TryWithEmptyHand goes on to use_without_item. For a vanilla block, right_click_block hears the click first and can cancel it."
+since_api = "0.2"

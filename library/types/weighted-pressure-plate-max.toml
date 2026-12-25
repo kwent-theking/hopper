@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.WeightedPressurePlateBlock"
+member = "maxWeight"
+
+[to]
+rust = "the block's id"
+
+[info]
+status = "partial"
+notes = "minecraft:light_weighted_pressure_plate gives its full signal at 15 entities, and minecraft:heavy_weighted_pressure_plate at 150."
+since_api = "0.2"

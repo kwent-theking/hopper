@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.AbstractCandleBlock"
+member = "extinguish"
+aliases = ["net.minecraft.world.level.block.AbstractCandleBlock#canBeLit", "net.minecraft.world.level.block.CandleCakeBlock#canLight"]
+
+[to]
+api = "LevelRef::set_block"
+
+[info]
+status = "partial"
+notes = "A candle burns when \"lit\" is \"true\": server side, set the state with \"lit\" changed through level.set_block, and play minecraft:block.candle.extinguish. A waterlogged one can't be lit."
+since_api = "0.2"

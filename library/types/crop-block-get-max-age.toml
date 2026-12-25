@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CropBlock"
+member = "getMaxAge"
+aliases = ["net.minecraft.world.level.block.CropBlock#getAge"]
+
+[to]
+api = "LevelRef::block_property"
+
+[info]
+status = "partial"
+notes = "The age is the \"age\" property as text: level.block_property(host, pos, \"age\"). The last one is 7 for wheat, carrots and potatoes and 3 for beetroots; host.block_states().definition(block) lists every value it can take."
+since_api = "0.2"

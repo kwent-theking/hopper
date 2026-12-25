@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "shouldRedstoneWireConnectTo"
+
+[to]
+hook = "should_redstone_wire_connect_to"
+
+[info]
+status = "partial"
+notes = "should_redstone_wire_connect_to on your block's part: set event.connected to say whether wire joins it on a side."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.SuspiciousEffectHolder"
+
+[to]
+api = "mod_api::Block"
+
+[info]
+status = "partial"
+notes = "For your own flower, set the Block's suspicious_stew_effects. The effects of a vanilla flower can't be asked for: keep a small table."
+since_api = "0.2"
