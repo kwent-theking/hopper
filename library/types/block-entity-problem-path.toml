@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "problemPath"
-aliases = ["net.minecraft.world.level.block.entity.BlockEntity#fillCrashReportCategory", "net.minecraft.world.level.block.entity.ChestBlockEntity#problemPath"]
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#fillCrashReportCategory", "net.minecraft.world.level.block.entity.ChestBlockEntity#problemPath", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#problemPath", "net.minecraft.world.level.block.entity.BarrelBlockEntity#problemPath"]
 
 [to]
 api = "BlockEntityRef::kind"

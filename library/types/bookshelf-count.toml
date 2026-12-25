@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity"
+member = "getItems"
+aliases = ["net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity#count", "net.minecraft.world.level.block.entity.ShelfBlockEntity#getItems", "net.minecraft.world.level.block.entity.ListBackedContainer#getItem"]
+
+[to]
+api = "LevelRef::capability"
+
+[info]
+status = "partial"
+notes = "Server side: level.capability(host, &ITEMS, pos, None) gives its slots; go through them and count the ones with an amount. be.data(host) has the same in \"Items\"."
+since_api = "0.2"

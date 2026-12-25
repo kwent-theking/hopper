@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BrewingStandBlockEntity"
+member = "serverTick"
+aliases = ["net.minecraft.world.level.block.entity.CrafterBlockEntity#serverTick", "net.minecraft.world.level.block.entity.SculkCatalystBlockEntity#serverTick", "net.minecraft.world.level.block.entity.BellBlockEntity#tick", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#tick", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#tick", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#finalTick"]
+
+[to]
+hook = "block_entity_tick_post"
+
+[info]
+status = "partial"
+notes = "block_entity_tick_post, on a part attached with r.block_entity_part_on_block, runs after each server tick of a vanilla block entity and can read and write its data. The tick itself can't be stopped."
+since_api = "0.2"
+
+[sunrise]
+api = "Registrar::block_entity_part"
+notes = "No hook runs on each tick of a vanilla block entity. Look at the ones you know from server_tick, or use the hooks for what they do: furnace_smelt, brewing_complete, bell_ring, vault_change_state."

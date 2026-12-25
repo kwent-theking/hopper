@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SignBlockEntity"
+member = "isWaxed"
+aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#setWaxed"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "\"is_waxed\" in be.data(host): 1 when a honeycomb was used on the sign. Server side, be.merge_data(host, compound) changes it."
+since_api = "0.2"

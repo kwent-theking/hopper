@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "collectComponents"
-aliases = ["net.minecraft.world.level.block.entity.BlockEntity#components", "net.minecraft.world.level.block.entity.BlockEntity#applyComponentsFromItemStack", "net.minecraft.world.level.block.entity.BlockEntity#applyComponents", "net.minecraft.world.level.block.entity.BlockEntity#removeComponentsFromTag", "net.minecraft.world.level.block.entity.EnderChestBlockEntity#components"]
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#components", "net.minecraft.world.level.block.entity.BlockEntity#applyComponentsFromItemStack", "net.minecraft.world.level.block.entity.BlockEntity#applyComponents", "net.minecraft.world.level.block.entity.BlockEntity#removeComponentsFromTag", "net.minecraft.world.level.block.entity.EnderChestBlockEntity#components", "net.minecraft.world.level.block.entity.ChestBlockEntity#removeComponentsFromTag"]
 
 [to]
 hook = "block_entity_collect_components"

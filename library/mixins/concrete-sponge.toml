@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.SpongeBlock"
+member = "removeWaterBreadthFirstSearch"
+
+[to]
+hook = "sponge_absorb"
+
+[info]
+status = "partial"
+notes = "sponge_absorb hears a sponge once it has soaked up water. How far it reaches can't be changed."
+since_api = "0.2"

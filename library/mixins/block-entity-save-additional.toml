@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BannerBlockEntity"
+member = "loadAdditional"
+aliases = ["net.minecraft.world.level.block.entity.BrewingStandBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.CampfireBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.CrafterBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.SculkCatalystBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.SculkSensorBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.SculkShriekerBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.SkullBlockEntity#loadAdditional", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#loadAdditional", "net.minecraft.world.level.block.entity.BannerBlockEntity#saveAdditional", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#saveAdditional", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#saveAdditional", "net.minecraft.world.level.block.entity.BannerBlockEntity#getUpdateTag", "net.minecraft.world.level.block.entity.SignBlockEntity#getUpdateTag", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#applyImplicitComponents", "net.minecraft.world.level.block.entity.SignBlockEntity#applyImplicitComponents", "net.minecraft.world.level.block.entity.SkullBlockEntity#applyImplicitComponents", "net.minecraft.world.level.block.entity.BannerBlockEntity#removeComponentsFromTag"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "Extra data on a vanilla block entity is an attachment: a static AttachmentType with a codec saves with it, with Holder::BlockEntity, and sync sends it to clients. There is no need to touch its own saving."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "Extra data on a vanilla block entity is an attachment: register an AttachmentDescriptor with .serialize(codec) through r.register_attachment_type, and set it with Holder::BlockEntity; .sync(codec) sends it to clients. There is no need to touch its own saving."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ComparatorBlockEntity"
+member = "getOutputSignal"
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "\"OutputSignal\" in be.data(host), 0 to 15. level.signal(host, pos, direction) reads what it gives, too."
+since_api = "0.2"

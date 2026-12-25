@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.AbstractBedBlock"
+member = "useWithoutItem"
+aliases = ["net.minecraft.world.level.block.CakeBlock#useWithoutItem", "net.minecraft.world.level.block.ChestBlock#useWithoutItem", "net.minecraft.world.level.block.ComparatorBlock#useWithoutItem", "net.minecraft.world.level.block.CraftingTableBlock#useWithoutItem", "net.minecraft.world.level.block.DaylightDetectorBlock#useWithoutItem", "net.minecraft.world.level.block.DoorBlock#useWithoutItem", "net.minecraft.world.level.block.FenceGateBlock#useWithoutItem", "net.minecraft.world.level.block.LoomBlock#useWithoutItem", "net.minecraft.world.level.block.RepeaterBlock#useWithoutItem", "net.minecraft.world.level.block.StonecutterBlock#useWithoutItem", "net.minecraft.world.level.block.TrapDoorBlock#useWithoutItem", "net.minecraft.world.level.block.DecoratedPotBlock#useItemOn", "net.minecraft.world.level.block.PumpkinBlock#useItemOn", "net.minecraft.world.level.block.RespawnAnchorBlock#useItemOn", "net.minecraft.world.level.block.TntBlock#useItemOn", "net.minecraft.world.level.block.WeatheringCopperGolemStatueBlock#useItemOn", "net.minecraft.world.level.block.entity.CampfireBlockEntity#placeFood", "net.minecraft.world.level.block.ChiseledBookShelfBlock#addBook", "net.minecraft.world.level.block.SmallDripleafBlock#setPlacedBy", "net.minecraft.world.level.block.WitherSkullBlock#setPlacedBy", "net.minecraft.world.level.block.TrapDoorBlock#toggle"]
+
+[to]
+hook = "right_click_block"
+
+[info]
+status = "partial"
+notes = "right_click_block hears a click on any block, before the block sees it, on both sides: event.click says where, by whom and with what. Return Flow::Cancel to stop it, then do your own. For one block, use_item_on and use_without_item on a part from r.block_part answer in its place."
+since_api = "0.2"

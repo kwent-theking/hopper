@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.DetectorRailBlock"
+member = "rotate"
+aliases = ["net.minecraft.world.level.block.PoweredRailBlock#rotate", "net.minecraft.world.level.block.RailBlock#rotate", "net.minecraft.world.level.block.ChestBlock#mirror", "net.minecraft.world.level.block.RailState#place", "net.minecraft.world.level.block.RailState#connectTo", "net.minecraft.world.level.block.FenceBlock#isSameFence"]
+
+[to]
+hook = "rotate"
+
+[info]
+status = "partial"
+notes = "The rotate and mirror hooks on a block's part answer how a state turns with a structure. rail_valid_shape says which shapes a rail may take. How fences and chests join can't be changed for vanilla blocks."
+since_api = "0.2"

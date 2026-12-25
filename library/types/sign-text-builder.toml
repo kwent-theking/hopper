@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SignText$Mutable"
+aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#setText", "net.minecraft.world.level.block.entity.SignBlockEntity#updateText", "net.minecraft.world.level.block.entity.SignBlockEntity#getFrontText", "net.minecraft.world.level.block.entity.SignBlockEntity#getBackText"]
+
+[to]
+api = "BlockEntityRef::merge_data"
+
+[info]
+status = "partial"
+notes = "Server side: be.merge_data(host, compound) with \"front_text\" or \"back_text\", each a compound of messages (four texts), color (a dye's name) and has_glowing_text. be.data(host) reads them. There is no SignText to build."
+since_api = "0.2"

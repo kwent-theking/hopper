@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BambooSaplingBlock"
+member = "randomTick"
+aliases = ["net.minecraft.world.level.block.BambooStalkBlock#randomTick", "net.minecraft.world.level.block.CactusBlock#randomTick", "net.minecraft.world.level.block.ChorusFlowerBlock#randomTick", "net.minecraft.world.level.block.CocoaBlock#randomTick", "net.minecraft.world.level.block.FarmlandBlock#randomTick", "net.minecraft.world.level.block.NetherPortalBlock#randomTick", "net.minecraft.world.level.block.NetherWartBlock#randomTick", "net.minecraft.world.level.block.CropBlock#getGrowthSpeed", "net.minecraft.world.level.block.FarmlandBlock#isNearWater", "net.minecraft.world.level.block.FarmlandBlock#turnToBaseBlock"]
+
+[to]
+hook = "random_tick"
+
+[info]
+status = "partial"
+notes = "random_tick on a part attached with r.block_part to the vanilla block: it runs before the block's own random tick, server side. Return Flow::Cancel to replace it. crop_grow_pre lets you allow or refuse one step of growth, and is_fertile says whether soil is wet."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BaseContainerBlockEntity"
+member = "createMenu"
+
+[to]
+api = "PlayerRef::open_mod_menu"
+
+[info]
+status = "partial"
+notes = "Server side: player.open_mod_menu opens a menu of your own. For a vanilla container, the game opens its menu when a player clicks the block."
+since_api = "0.2"

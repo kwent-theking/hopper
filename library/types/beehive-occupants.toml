@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BeehiveBlockEntity"
+member = "isFull"
+aliases = ["net.minecraft.world.level.block.entity.BeehiveBlockEntity#getOccupantCount", "net.minecraft.world.level.block.entity.BeehiveBlockEntity#addOccupant", "net.minecraft.world.level.block.entity.BeehiveBlockEntity#isFireNearby", "net.minecraft.world.level.block.entity.BeehiveBlockEntity$Occupant"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "\"bees\" in be.data(host) is the list, three at most, each with entity_data, ticks_in_hive and min_ticks_in_hive. Server side, be.merge_data(host, compound) changes the list. A hive is calm with a lit campfire up to five blocks under it."
+since_api = "0.2"

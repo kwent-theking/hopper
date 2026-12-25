@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner"
+member = "canSpawnInLevel"
+aliases = ["net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#getStateData", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#activeConfig", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#getTargetCooldownLength", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#removeOminous", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#setState", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#getState", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#getEntitySelector", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#getPlayerDetector", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#getRequiredPlayerRange", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerConfig$Builder", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData#cooldownEndsAt", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData#getOrCreateDisplayEntity", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData#reset", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData#pack", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData#detectedPlayers", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerConfig", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState$ParticleEmission", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData$Packed", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner$FullConfig", "net.minecraft.world.level.block.entity.trialspawner.PlayerDetector", "net.minecraft.world.level.block.entity.trialspawner.PlayerDetector$EntitySelector", "net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity#getTrialSpawner", "net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity#getState", "net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity#setChanged"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "The state is the block's \"trial_spawner_state\", such as \"waiting_for_players\" or \"active\", and \"ominous\". be.data(host) has the rest: cooldown_ends_at, registered_players, current_mobs, and the normal_config and ominous_config. Server side, be.merge_data(host, compound) changes them."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner"
+member = "applyOminous"
+aliases = ["net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#spawnMob", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawner#tickServer", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#emitParticles", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#tickAndGetNext", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerStateData#tryDetectPlayers"]
+
+[to]
+hook = "finalize_spawn"
+
+[info]
+status = "partial"
+notes = "No hook in a trial spawner's own steps. finalize_spawn hears each mob it makes, with SpawnReason for a trial spawner, and can refuse it. Its counts and times are data: change them with be.merge_data."
+since_api = "0.2"

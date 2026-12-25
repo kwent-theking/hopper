@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.vault.VaultBlockEntity"
+aliases = ["net.minecraft.world.level.block.entity.vault.VaultSharedData", "net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Client#emitActivationParticles", "net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Client#emitDeactivationParticles", "net.minecraft.world.level.block.entity.vault.VaultConfig"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"config\" (key_item, loot_table), \"shared_data\" (display_item, connected_players) and \"server_data\". vault_loot hears each thing a vault is about to throw out, and vault_change_state its state."
+since_api = "0.2"

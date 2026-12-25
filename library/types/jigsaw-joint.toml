@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.JigsawBlockEntity$JointType"
+
+[to]
+rust = "\"joint\" in the jigsaw block's data"
+
+[info]
+status = "partial"
+notes = "\"joint\" in the block's data is \"rollable\" or \"aligned\"."
+since_api = "0.2"

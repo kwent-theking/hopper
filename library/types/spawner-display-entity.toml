@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.BaseSpawner"
+member = "getOrCreateDisplayEntity"
+
+[to]
+rust = "the id in the spawner's data"
+
+[info]
+status = "partial"
+notes = "No little mob to take from a spawner. Read the kind from \"SpawnData\" in its data, and draw that mob yourself if you show it."
+since_api = "0.2"

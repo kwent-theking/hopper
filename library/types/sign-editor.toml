@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SignBlockEntity"
+member = "setAllowedPlayerEditor"
+
+[to]
+hook = "player_open_sign"
+
+[info]
+status = "partial"
+notes = "Who may edit a sign is kept by the game. player_open_sign hears a player start, and sign_changed the end, where you can change or refuse the lines."
+since_api = "0.2"

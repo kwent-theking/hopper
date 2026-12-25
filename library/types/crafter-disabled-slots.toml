@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.CrafterBlockEntity"
+member = "isSlotDisabled"
+aliases = ["net.minecraft.world.level.block.entity.CrafterBlockEntity#getItems", "net.minecraft.world.level.block.entity.CrafterBlockEntity#setSlotState"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"disabled_slots\", the numbers 0 to 8 that are off, \"Items\" and \"triggered\". Server side, be.merge_data(host, compound) changes them. crafter_craft hears it finish a recipe."
+since_api = "0.2"

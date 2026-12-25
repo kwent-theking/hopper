@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BrewingStandBlockEntity"
+member = "doBrew"
+
+[to]
+hook = "potion_brew_pre"
+
+[info]
+status = "partial"
+notes = "potion_brew_pre: a stand is about to brew. Change event.stacks or return Flow::Cancel. potion_brew_post has what came out."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CactusBlock"
+member = "canSurvive"
+aliases = ["net.minecraft.world.level.block.CropBlock#mayPlaceOn", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#canAttach"]
+
+[to]
+hook = "can_survive"
+
+[info]
+status = "partial"
+notes = "can_survive on a part attached to the vanilla block with r.block_part: answer Some(true) or Some(false) in its place, or None to leave it."
+since_api = "0.2"

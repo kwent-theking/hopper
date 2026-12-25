@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.FenceGateBlock"
+member = "neighborChanged"
+aliases = ["net.minecraft.world.level.block.BasePressurePlateBlock#checkPressed", "net.minecraft.world.level.block.ButtonBlock#checkPressed", "net.minecraft.world.level.block.TripWireBlock#checkPressed"]
+
+[to]
+hook = "neighbor_changed"
+
+[info]
+status = "partial"
+notes = "neighbor_changed on a part attached to the vanilla block with r.block_part, server side: a block beside it changed. The block's own answer still runs."
+since_api = "0.2"

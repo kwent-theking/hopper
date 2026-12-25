@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.Hopper"
+member = "getLevelX"
+aliases = ["net.minecraft.world.level.block.entity.Hopper#getLevelY", "net.minecraft.world.level.block.entity.Hopper#getLevelZ"]
+
+[to]
+rust = "the block's position"
+
+[info]
+status = "partial"
+notes = "A hopper block's middle is pos plus 0.5 on each side; for a hopper minecart it is entity.position(host)."
+since_api = "0.2"

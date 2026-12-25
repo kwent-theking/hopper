@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SpawnerBlockEntity"
+member = "getSpawner"
+aliases = ["net.minecraft.world.level.block.entity.SpawnerBlockEntity#setEntityId", "net.minecraft.world.level.BaseSpawner#setEntityId", "net.minecraft.world.level.BaseSpawner#save", "net.minecraft.world.level.BaseSpawner#load", "net.minecraft.world.level.BaseSpawner#setNextSpawnData", "net.minecraft.world.level.BaseSpawner#getOrCreateNextSpawnData", "net.minecraft.world.level.BaseSpawner#nextSpawnData", "net.minecraft.world.level.BaseSpawner#spawnRange", "net.minecraft.world.level.BaseSpawner#spawnDelay", "net.minecraft.world.level.BaseSpawner#maxNearbyEntities", "net.minecraft.world.level.BaseSpawner#delay", "net.minecraft.world.level.SpawnData"]
+
+[to]
+api = "BlockEntityRef::merge_data"
+
+[info]
+status = "partial"
+notes = "Server side: a spawner's data has \"SpawnData\", {\"entity\": {\"id\": \"minecraft:zombie\"}}, with Delay, MinSpawnDelay, MaxSpawnDelay, SpawnCount, SpawnRange, MaxNearbyEntities and RequiredPlayerRange. be.data(host) reads them and be.merge_data(host, compound) changes them."
+since_api = "0.2"

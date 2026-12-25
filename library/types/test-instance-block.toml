@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.TestInstanceBlockEntity$Data"
+
+[to]
+rust = "your own tests"
+
+[info]
+status = "partial"
+notes = "Test blocks belong to the game's own test tool. Write your tests in Rust."
+since_api = "0.2"

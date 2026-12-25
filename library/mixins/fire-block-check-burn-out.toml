@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.FireBlock"
+member = "checkBurnOut"
+
+[to]
+hook = "fire_odds"
+
+[info]
+status = "partial"
+notes = "fire_odds on a part attached with r.block_part sets how a block catches and burns. block_spread hears fire about to spread, and block_burn fire about to eat a block: both can be stopped."
+since_api = "0.2"

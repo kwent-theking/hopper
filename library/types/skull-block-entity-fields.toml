@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SkullBlockEntity"
+member = "owner"
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "\"profile\" in be.data(host) is whose head it is, and \"custom_name\" its name."
+since_api = "0.2"

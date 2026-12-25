@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.AbstractCandleBlock"
+member = "onProjectileHit"
+aliases = ["net.minecraft.world.level.block.TargetBlock#onProjectileHit"]
+
+[to]
+hook = "projectile_impact"
+
+[info]
+status = "partial"
+notes = "projectile_impact: a projectile found what it hits, before anything happens. Return Flow::Cancel to pass over the block."
+since_api = "0.2"

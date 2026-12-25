@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.NetherPortalBlock"
+member = "getPortalDestination"
+aliases = ["net.minecraft.world.level.block.NetherPortalBlock#getExitPortal"]
+
+[to]
+hook = "entity_travel_to_dimension"
+
+[info]
+status = "partial"
+notes = "entity_travel_to_dimension: an entity is about to change dimension; return Flow::Cancel to stop it, then teleport it where you want in a later tick."
+since_api = "0.2"

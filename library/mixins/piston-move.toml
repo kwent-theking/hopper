@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.piston.PistonBaseBlock"
+member = "getNeighborSignal"
+aliases = ["net.minecraft.world.level.block.piston.PistonMovingBlockEntity#moveCollidedEntities", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#matchesStickyCritera", "net.minecraft.world.level.block.piston.PistonStructureResolver#addBranchingBlocks", "net.minecraft.world.level.block.piston.PistonStructureResolver#addBlockLine", "net.minecraft.world.level.block.piston.PistonBaseBlock#triggerEvent"]
+
+[to]
+hook = "piston_pre"
+
+[info]
+status = "partial"
+notes = "piston_pre: a piston is about to move blocks, with the lists of what it pushes and breaks. Return Flow::Cancel to stop it. The rule that picks the blocks, its limit of twelve and what powers a piston can't be changed; piston_push_reaction sets how one block reacts."
+since_api = "0.2"

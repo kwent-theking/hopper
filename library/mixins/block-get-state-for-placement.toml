@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BambooStalkBlock"
+member = "getStateForPlacement"
+aliases = ["net.minecraft.world.level.block.BaseCoralWallFanBlock#getStateForPlacement", "net.minecraft.world.level.block.CocoaBlock#getStateForPlacement"]
+
+[to]
+hook = "state_for_placement"
+
+[info]
+status = "partial"
+notes = "state_for_placement on a part attached to the vanilla block with r.block_part: answer Some(Some(state)) for another state, or Some(None) to refuse the placement."
+since_api = "0.2"

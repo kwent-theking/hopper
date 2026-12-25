@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.CreakingHeartBlockEntity"
+member = "serverTick"
+
+[to]
+rust = "the \"creaking_heart_state\" property"
+
+[info]
+status = "partial"
+notes = "The state is the block's \"creaking_heart_state\" (uprooted, dormant, awake). \"creaking\" in be.data(host) is the UUID of the creaking it holds."
+since_api = "0.2"

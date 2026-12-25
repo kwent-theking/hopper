@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CropBlock"
+member = "entityInside"
+aliases = ["net.minecraft.world.level.block.EndPortalBlock#entityInside", "net.minecraft.world.level.block.FrogspawnBlock#entityInside", "net.minecraft.world.level.block.LilyPadBlock#entityInside"]
+
+[to]
+hook = "entity_inside"
+
+[info]
+status = "partial"
+notes = "entity_inside on a part attached to the vanilla block with r.block_part: an entity is touching it. The block's own effect can't be stopped there."
+since_api = "0.2"

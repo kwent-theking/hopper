@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.LecternBlockEntity"
+member = "getBook"
+aliases = ["net.minecraft.world.level.block.entity.LecternBlockEntity#hasBook", "net.minecraft.world.level.block.entity.LecternBlockEntity#setBook", "net.minecraft.world.level.block.entity.LecternBlockEntity#getPage", "net.minecraft.world.level.block.entity.LecternBlockEntity#setPage", "net.minecraft.world.level.block.entity.LecternBlockEntity#pageCount"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"Book\", the stack, and \"Page\", counted from 0; no \"Book\" means it is empty. Server side, be.merge_data(host, compound) puts one on or turns the page; set the block's \"has_book\" as well. The pages are in the book's minecraft:written_book_content component."
+since_api = "0.2"

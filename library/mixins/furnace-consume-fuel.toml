@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity"
+member = "consumeFuel"
+aliases = ["net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#getBurnDuration", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#awardUsedRecipesAndPopExperience"]
+
+[to]
+hook = "furnace_burn"
+
+[info]
+status = "partial"
+notes = "furnace_burn hears fuel used, furnace_smelt an item finished, and item_smelted a player taking it. How long an item burns is a data map: data/neoforge/data_maps/item/furnace_fuels.json."
+since_api = "0.2"

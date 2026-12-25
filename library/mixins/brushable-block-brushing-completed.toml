@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BrushableBlockEntity"
+member = "brushingCompleted"
+aliases = ["net.minecraft.world.level.block.entity.BrushableBlockEntity#unpackLootTable", "net.minecraft.world.level.block.entity.BrushableBlockEntity#tryLoadLootTable"]
+
+[to]
+hook = "loot_drops"
+
+[info]
+status = "partial"
+notes = "loot_drops: what the brushed block gives is about to drop; change the list there. Its loot table is a file you can ship."
+since_api = "0.2"

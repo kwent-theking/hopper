@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "parseCustomNameSafe"
+aliases = ["net.minecraft.world.level.block.entity.BaseContainerBlockEntity#getName", "net.minecraft.world.level.block.entity.BaseContainerBlockEntity#getDisplayName", "net.minecraft.world.level.block.entity.ChestBlockEntity#getDisplayName", "net.minecraft.world.level.block.entity.ChestBlockEntity#hasCustomName", "net.minecraft.world.level.block.entity.SkullBlockEntity#customName"]
 
 [to]
 api = "BlockEntityRef::name"
