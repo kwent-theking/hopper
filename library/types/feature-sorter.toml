@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.FeatureSorter$StepFeatureData"
+aliases = ["net.minecraft.world.level.biome.FeatureSorter"]
+
+[to]
+rust = "nothing to write"
+
+[info]
+status = "partial"
+notes = "The game sorts the features of all biomes by itself. When two biomes list the same features in another order, it says so in the log: put them in the same order in your files."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.gamerules.GameRules"
+member = "copy"
+aliases = ["net.minecraft.world.level.gamerules.GameRules#codec", "net.minecraft.world.level.gamerules.GameRules#setAll", "net.minecraft.world.level.gamerules.GameRuleMap#TYPE", "net.minecraft.world.level.gamerules.GameRules$VisitorCaller"]
+
+[to]
+api = "LevelRef::game_rule"
+
+[info]
+status = "partial"
+notes = "No GameRules object. Server side: level.game_rule(host, id) reads a rule and level.set_game_rule(host, id, value) sets it, by ids such as minecraft:keep_inventory. A rule of your own is registered once in register and read the same way."
+since_api = "0.2"

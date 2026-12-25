@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.chunk.ChunkAccess"
 member = "<init>"
-aliases = ["net.minecraft.world.level.chunk.LevelChunk#<init>", "net.minecraft.world.level.chunk.ImposterProtoChunk", "net.minecraft.world.level.chunk.ImposterProtoChunk#<init>", "net.minecraft.world.level.chunk.ImposterProtoChunk#getWrapped"]
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#<init>", "net.minecraft.world.level.chunk.ImposterProtoChunk", "net.minecraft.world.level.chunk.ImposterProtoChunk#<init>", "net.minecraft.world.level.chunk.ImposterProtoChunk#getWrapped", "net.minecraft.world.level.chunk.EmptyLevelChunk#<init>"]
 
 [to]
 api = "mod_api::ChunkRef"

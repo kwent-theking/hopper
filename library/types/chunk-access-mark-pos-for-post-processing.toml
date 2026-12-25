@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.chunk.ChunkAccess"
 member = "markPosForPostProcessing"
-aliases = ["net.minecraft.world.level.chunk.ChunkAccess#getPostProcessing", "net.minecraft.world.level.chunk.ProtoChunk#markPosForPostProcessing", "net.minecraft.world.level.chunk.ProtoChunk#getPostProcessing"]
+aliases = ["net.minecraft.world.level.chunk.ChunkAccess#getPostProcessing", "net.minecraft.world.level.chunk.ProtoChunk#markPosForPostProcessing", "net.minecraft.world.level.chunk.ProtoChunk#getPostProcessing", "net.minecraft.world.level.chunk.LevelChunk#getPostProcessing"]
 
 [to]
 api = "FeatureContext::set_block"

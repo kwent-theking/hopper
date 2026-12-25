@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "guardEntityTick"
+
+[to]
+hook = "entity_tick_pre"
+
+[info]
+status = "partial"
+notes = "entity_tick_pre and entity_tick_post run around each entity's tick. Return Flow::Cancel from the first to skip it. A crash in a tick can't be caught."
+since_api = "0.2"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "isClientSide"
+aliases = ["net.minecraft.world.level.ServerLevelAccessor#isClientSide", "net.minecraft.world.level.WorldGenLevel#isClientSide"]
 
 [to]
 rust = "the hook's side"

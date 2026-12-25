@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BellBlockEntity"
+member = "shaking"
+
+[to]
+hook = "bell_ring"
+
+[info]
+status = "partial"
+notes = "The swing of a bell can't be read. bell_ring hears it start, server side; it lasts 50 ticks."
+since_api = "0.2"

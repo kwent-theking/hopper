@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.LevelSettings"
+member = "copy"
+aliases = ["net.minecraft.world.level.LevelSettings#parse", "net.minecraft.world.level.storage.PrimaryLevelData#parse", "net.minecraft.world.level.storage.PrimaryLevelData#setTagData", "net.minecraft.world.level.storage.PrimaryLevelData#worldGenSettingsLifecycle"]
+
+[to]
+hook = "level_save"
+
+[info]
+status = "partial"
+notes = "Data of your own belongs in an attachment on the level, not in level.dat. level_load hears a level open and level_save its saving."
+since_api = "0.2"

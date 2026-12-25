@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "getDirectSignal"
-aliases = ["net.minecraft.server.level.ServerLevel#getBestOwnOrNeighbourSignal"]
+aliases = ["net.minecraft.server.level.ServerLevel#getBestOwnOrNeighbourSignal", "net.minecraft.world.level.LevelAccessor#getDirectSignal", "net.minecraft.world.level.LevelReader#getDirectSignal"]
 
 [to]
 api = "LevelRef::direct_signal"

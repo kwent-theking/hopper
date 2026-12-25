@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.pathfinder.NodeEvaluator"
+member = "setCanPassDoors"
+aliases = ["net.minecraft.world.level.pathfinder.NodeEvaluator#getTarget", "net.minecraft.world.level.pathfinder.NodeEvaluator#done", "net.minecraft.world.level.pathfinder.NodeEvaluator#getNeighbors", "net.minecraft.world.level.pathfinder.NodeEvaluator#getPathType", "net.minecraft.world.level.pathfinder.NodeEvaluator#getStart", "net.minecraft.world.level.pathfinder.NodeEvaluator#canFloat", "net.minecraft.world.level.pathfinder.NodeEvaluator#canOpenDoors", "net.minecraft.world.level.pathfinder.NodeEvaluator#canPassDoors", "net.minecraft.world.level.pathfinder.NodeEvaluator#canWalkOverFences", "net.minecraft.world.level.pathfinder.NodeEvaluator#setCanFloat", "net.minecraft.world.level.pathfinder.NodeEvaluator#setCanOpenDoors", "net.minecraft.world.level.pathfinder.NodeEvaluator#setCanWalkOverFences", "net.minecraft.world.level.pathfinder.PathTypeCache", "net.minecraft.world.level.pathfinder.PathFinder#<init>", "net.minecraft.world.level.pathfinder.SwimNodeEvaluator", "net.minecraft.world.level.pathfinder.WalkNodeEvaluator#isNeighborValid", "net.minecraft.world.level.pathfinder.FlyNodeEvaluator#<init>"]
+
+[to]
+api = "mod_api::GoalContext"
+
+[info]
+status = "partial"
+notes = "No path finder of your own over the game's. In a goal, context.move_to(pos, speed) starts vanilla's search, and context.move_to_path(nodes, speed) follows a path you worked out yourself. Malus values and doors are set on the mob."
+since_api = "0.2"

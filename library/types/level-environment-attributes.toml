@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "environmentAttributes"
-aliases = ["net.minecraft.server.level.ServerLevel#environmentAttributes"]
+aliases = ["net.minecraft.server.level.ServerLevel#environmentAttributes", "net.minecraft.world.level.LevelAccessor#environmentAttributes", "net.minecraft.world.level.LevelReader#environmentAttributes"]
 
 [to]
 api = "LevelRef::environment_value"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "noCollision"
-aliases = ["net.minecraft.server.level.ServerLevel#noCollision"]
+aliases = ["net.minecraft.server.level.ServerLevel#noCollision", "net.minecraft.world.level.LevelAccessor#noCollision"]
 
 [to]
 api = "LevelRef::has_collisions"

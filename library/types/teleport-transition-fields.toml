@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.portal.TeleportTransition"
+
+[to]
+hook = "entity_travel_to_dimension"
+
+[info]
+status = "partial"
+notes = "No transition object. entity_travel_to_dimension says which level an entity is going to, and where it stands after is entity.position(host). EntityRef::teleport_to_level sends one yourself."
+since_api = "0.2"

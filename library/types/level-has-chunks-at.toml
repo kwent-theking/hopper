@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "hasChunksAt"
-aliases = ["net.minecraft.server.level.ServerLevel#hasChunksAt", "net.minecraft.world.level.LevelReader#hasChunksAt"]
+aliases = ["net.minecraft.server.level.ServerLevel#hasChunksAt", "net.minecraft.world.level.LevelReader#hasChunksAt", "net.minecraft.world.level.LevelAccessor#hasChunksAt"]
 
 [to]
 api = "LevelRef::is_loaded"

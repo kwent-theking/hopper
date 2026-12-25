@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction"
+member = "condition"
+aliases = ["net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction#condition", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#condition", "net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition#predicate", "net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition#entityTarget", "net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition#entityPresent", "net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition", "net.minecraft.world.level.storage.loot.functions.LootItemFunctions#DIRECT_CODEC", "net.minecraft.world.level.storage.loot.functions.LootItemFunctions#CODEC", "net.minecraft.world.level.storage.loot.functions.ApplyBonusCount$BinomialWithBonusCount", "net.minecraft.world.level.storage.loot.entries.UniformContainerBase$EntryConstructor", "net.minecraft.world.level.storage.loot.functions.ApplyBonusCount$Formula", "net.minecraft.world.level.storage.loot.functions.ApplyBonusCount$FormulaType", "net.minecraft.world.level.storage.loot.functions.ApplyBonusCount$UniformBonusCount", "net.minecraft.world.level.storage.loot.predicates.MatchBlock", "net.minecraft.world.level.storage.loot.providers.nbt.NbtProvider", "net.minecraft.world.level.storage.loot.providers.score.ContextScoreboardNameProvider", "net.minecraft.world.level.storage.loot.providers.score.FixedScoreboardNameProvider", "net.minecraft.world.level.storage.loot.functions.ApplyBonusCount$OreDrops", "net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction$ContextUser", "net.minecraft.world.level.storage.loot.entries.ComposableEntryContainer", "net.minecraft.world.level.storage.loot.predicates.LootItemCondition$ContextUser"]
+
+[to]
+rust = "a loot table file"
+
+[info]
+status = "partial"
+notes = "The parts of a loot table are keys of its file, data/<ns>/loot_table/<name>.json: \"function\": \"minecraft:enchant_randomly\" with its options and \"conditions\". Code can't read them back; loot_table_load has a table's JSON as it loads, to change."
+since_api = "0.2"

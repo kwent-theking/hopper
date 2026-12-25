@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.CardinalLighting$Type"
+
+[to]
+api = "LevelRef::dimension_type"
+
+[info]
+status = "partial"
+notes = "level.dimension_type(host) has cardinal_light, \"default\" or \"nether\". For a dimension of your own it is DimensionSettings.cardinal_light."
+since_api = "0.2"

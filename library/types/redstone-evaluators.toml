@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.redstone.NeighborUpdater"
+aliases = ["net.minecraft.world.level.redstone.RedstoneWireEvaluator#<init>", "net.minecraft.world.level.redstone.RedstoneWireEvaluator#getWireSignal", "net.minecraft.world.level.redstone.InstantNeighborUpdater", "net.minecraft.world.level.redstone.Redstone"]
+
+[to]
+api = "LevelRef::signal"
+
+[info]
+status = "partial"
+notes = "How power runs through wire can't be changed. level.signal, level.direct_signal and level.has_neighbor_signal read it, level.update_neighbors tells blocks to look again, and neighbor_notify can stop such a message."
+since_api = "0.2"

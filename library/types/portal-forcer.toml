@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.portal.PortalForcer"
+member = "findClosestPortalPosition"
+aliases = ["net.minecraft.world.level.portal.PortalForcer#canHostFrame", "net.minecraft.world.level.portal.PortalShape#createPortalBlocks"]
+
+[to]
+api = "LevelRef::portal_destination"
+
+[info]
+status = "partial"
+notes = "Server side: level.portal_destination(host, pos, size) finds the nether portal on the other side, and level.find_or_create_portal_exit makes one when there is none. portal_spawn hears a frame about to be lit."
+since_api = "0.2"

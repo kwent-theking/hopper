@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.blockscan.OrderedBlockMatcher"
+
+[to]
+rust = "a loop of your own"
+
+[info]
+status = "partial"
+notes = "Go through the box yourself, nearest first: sort the places by |dx| + |dy| + |dz| once, keep the list, and test level.block_state(host, pos) for each until one fits."
+since_api = "0.2"

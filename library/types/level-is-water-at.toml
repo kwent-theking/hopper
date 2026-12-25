@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "isWaterAt"
-aliases = ["net.minecraft.server.level.ServerLevel#isWaterAt", "net.minecraft.world.level.LevelReader#isWaterAt"]
+aliases = ["net.minecraft.server.level.ServerLevel#isWaterAt", "net.minecraft.world.level.LevelReader#isWaterAt", "net.minecraft.world.level.LevelAccessor#isWaterAt"]
 
 [to]
 api = "LevelRef::fluid_state"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.dimension.end.EnderDragonFight"
+member = "getPodiumLocation"
+aliases = ["net.minecraft.world.level.dimension.end.EnderDragonFight#dragonUUID", "net.minecraft.world.level.dimension.end.EnderDragonFight#createDefault", "net.minecraft.world.level.dimension.end.EnderDragonFight#init", "net.minecraft.world.level.dimension.end.EnderDragonFight#TYPE"]
+
+[to]
+api = "LevelRef::dragon_fight"
+
+[info]
+status = "partial"
+notes = "Server side: level.dragon_fight(host) gives the End's fight: whether the dragon was beaten, its crystals and how far a respawn is. For the dragon itself, host.dragon(entity) on one of level.entities_in(host, min, max). The podium stands at x 0, z 0, on the highest ground there."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::dragon_fight"
+notes = "Server side: level.dragon_fight(host) gives the End's fight: whether it is won, its crystals and how far a respawn is. The podium stands at x 0, z 0, on the highest ground there."

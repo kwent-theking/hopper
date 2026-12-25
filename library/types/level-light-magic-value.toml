@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.LevelReader"
+member = "getLightLevelDependentMagicValue"
+aliases = ["net.minecraft.world.level.LevelReader#getPathfindingCostFromLightLevels"]
+
+[to]
+rust = "arithmetic"
+
+[info]
+status = "partial"
+notes = "Take the light at the place, 0 to 15, as f = light / 15.0: the value is f / (4.0 - 3.0 * f), then a + (1 - a) * value for a, the dimension's ambient_light. The path cost is that minus 0.5."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.material.Fluid$Properties"
+aliases = ["net.minecraft.world.level.material.Fluid#isEmpty", "net.minecraft.world.level.material.Fluid#FLUID_STATE_REGISTRY", "net.minecraft.world.level.material.Fluid#getDrag", "net.minecraft.world.level.material.Fluid#getStateDefinition"]
+
+[to]
+api = "mod_api::WorldFluid"
+
+[info]
+status = "partial"
+notes = "A fluid of your own is a WorldFluid for r.declare_world_fluid: tick_delay, slope_find_distance, drop_off, source_conversion and bucket_item. How it feels to swim in, its sounds and its fog are answered on its part, attached with r.fluid_part."
+since_api = "0.2"

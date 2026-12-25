@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.Rotation"
+member = "CODEC"
+aliases = ["net.minecraft.world.level.block.Rotation#STREAM_CODEC", "net.minecraft.world.level.block.Rotation#valueOf", "net.minecraft.world.level.block.Rotation#name", "net.minecraft.world.level.block.Mirror#CODEC", "net.minecraft.world.level.block.Mirror#valueOf", "net.minecraft.world.level.block.Mirror#name"]
+
+[to]
+rust = "a match of your own"
+
+[info]
+status = "partial"
+notes = "Write the names in a match: none, clockwise_90, 180 and counterclockwise_90 for a rotation, none, left_right and front_back for a mirror. That is how template files and commands spell them."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "isUnobstructed"
-aliases = ["net.minecraft.server.level.ServerLevel#isUnobstructed", "net.minecraft.world.level.LevelReader#isUnobstructed", "net.minecraft.world.level.CollisionGetter#isUnobstructed"]
+aliases = ["net.minecraft.server.level.ServerLevel#isUnobstructed", "net.minecraft.world.level.LevelReader#isUnobstructed", "net.minecraft.world.level.CollisionGetter#isUnobstructed", "net.minecraft.world.level.LevelAccessor#isUnobstructed"]
 
 [to]
 api = "LevelRef::is_unobstructed"

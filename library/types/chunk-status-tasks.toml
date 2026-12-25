@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.status.ChunkStatus"
+aliases = ["net.minecraft.world.level.chunk.status.ChunkStatusTask", "net.minecraft.world.level.chunk.status.ChunkStatusTasks#full", "net.minecraft.world.level.chunk.status.ChunkStatusTasks#generateCarvers", "net.minecraft.world.level.chunk.status.ChunkStatusTasks#generateFeatures", "net.minecraft.world.level.chunk.status.ChunkStatusTasks#generateSpawn", "net.minecraft.world.level.chunk.status.ChunkStatusTasks#initializeLight", "net.minecraft.world.level.chunk.status.ChunkStatusTasks#light"]
+
+[to]
+hook = "chunk_load"
+
+[info]
+status = "partial"
+notes = "The steps that make a chunk have no hook. chunk_load hears it ready, and event.new says it was just made. To change what is made, use a ChunkGenerator, a FeatureType or a biome modifier."
+since_api = "0.2"

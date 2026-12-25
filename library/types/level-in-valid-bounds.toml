@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "isInValidBounds"
+
+[to]
+api = "LevelRef::in_world_bounds"
+
+[info]
+status = "partial"
+notes = "level.in_world_bounds(host, pos) for the world's edge at 30,000,000 blocks and its height; level.in_spawnable_bounds(host, pos) for where things may spawn."
+since_api = "0.2"

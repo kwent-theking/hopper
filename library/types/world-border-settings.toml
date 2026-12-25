@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.border.WorldBorder"
+member = "setAbsoluteMaxSize"
+aliases = ["net.minecraft.world.level.border.WorldBorder$BorderExtent", "net.minecraft.world.level.border.WorldBorder$Settings"]
+
+[to]
+api = "LevelRef::world_border"
+
+[info]
+status = "partial"
+notes = "Server side: level.world_border(host) reads the border, and level.set_world_border_center, set_world_border_size and the like change it. The largest size, 59,999,968 blocks, is fixed."
+since_api = "0.2"

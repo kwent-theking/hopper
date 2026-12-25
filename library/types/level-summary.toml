@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.LevelSummary"
+member = "getLevelId"
+aliases = ["net.minecraft.world.level.storage.LevelSummary#canEdit", "net.minecraft.world.level.storage.LevelSummary#canRecreate", "net.minecraft.world.level.storage.LevelSummary#getGameMode", "net.minecraft.world.level.storage.LevelSummary#getIcon", "net.minecraft.world.level.storage.LevelSummary#getLastPlayed", "net.minecraft.world.level.storage.LevelSummary#getLevelName", "net.minecraft.world.level.storage.LevelSummary#getSettings", "net.minecraft.world.level.storage.LevelSummary#isExperimental", "net.minecraft.world.level.storage.LevelSummary#isLocked", "net.minecraft.world.level.storage.LevelSummary#levelVersion", "net.minecraft.world.level.storage.LevelSummary#requiresManualConversion", "net.minecraft.world.level.storage.LevelSummary#compareTo", "net.minecraft.world.level.storage.LevelSummary#getInfo", "net.minecraft.world.level.storage.LevelSummary#hasCommands", "net.minecraft.world.level.storage.LevelSummary#isCompatible", "net.minecraft.world.level.storage.LevelSummary#isDisabled", "net.minecraft.world.level.storage.LevelSummary#isDowngrade", "net.minecraft.world.level.storage.LevelSummary#isHardcore", "net.minecraft.world.level.storage.LevelSummary#primaryActionActive", "net.minecraft.world.level.storage.LevelSummary#shouldBackup", "net.minecraft.world.level.storage.LevelSummary$BackupStatus", "net.minecraft.world.level.storage.LevelSummary$CorruptedLevelSummary", "net.minecraft.world.level.storage.LevelSummary$SymlinkLevelSummary", "net.minecraft.world.level.storage.LevelStorageSource$LevelDirectory", "net.minecraft.world.level.storage.LevelStorageSource$LevelCandidates", "net.minecraft.world.level.storage.LevelVersion"]
+
+[to]
+rust = "read level.dat in the saves folder"
+
+[info]
+status = "partial"
+notes = "No list of worlds: each folder in host.instance_dir().join(\"saves\") is one. Read its level.dat with your own file code (gzipped NBT): \"Data\" has LevelName, LastPlayed, GameType, Version and hardcore, and icon.png lies beside it. Native mods only."
+since_api = "0.2"

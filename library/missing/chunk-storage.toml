@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.MissingPaletteEntryException"
+aliases = ["net.minecraft.world.level.chunk.Strategy$1", "net.minecraft.world.level.chunk.Strategy$2", "net.minecraft.world.level.chunk.UpgradeData", "net.minecraft.world.level.chunk.storage.ChunkIOErrorReporter", "net.minecraft.world.level.chunk.storage.EntityStorage", "net.minecraft.world.level.chunk.storage.IOWorker$PendingStore", "net.minecraft.world.level.chunk.storage.RecreatingSimpleRegionStorage", "net.minecraft.world.level.chunk.storage.SectionStorage$PackedChunk", "net.minecraft.world.level.chunk.storage.SerializableChunkData", "net.minecraft.world.level.chunk.storage.SerializableChunkData$ChunkReadException", "net.minecraft.world.level.chunk.storage.SimpleRegionStorage", "net.minecraft.world.level.entity.EntityPersistentStorage", "net.minecraft.world.level.entity.PersistentEntitySectionManager", "net.minecraft.world.level.entity.PersistentEntitySectionManager$Callback"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "How chunks and their entities are written to disk can't be changed or called. level.request_save(host) asks for a save, and data of your own on a chunk is an attachment with Holder::Chunk."
+since_api = "0.2"

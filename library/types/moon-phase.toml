@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.MoonPhase"
+
+[to]
+api = "mod_api::MoonPhase"
+
+[info]
+status = "partial"
+notes = "MoonPhase has the same eight, full moon first: MoonPhase::ALL lists them, index() gives 0 to 7 and name() the text. level.clock_time(host) / 24000 % 8 is the index for a level, server side."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::clock_time"
+notes = "Server side: level.clock_time(host) divided by 24000, modulo 8, is the phase: 0 is the full moon, 4 the new moon. Name the eight in an enum of your own."

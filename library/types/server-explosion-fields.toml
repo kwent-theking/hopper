@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.ServerExplosion"
+member = "getDirectSourceEntity"
+aliases = ["net.minecraft.world.level.ServerExplosion#getIndirectSourceEntity", "net.minecraft.world.level.ServerExplosion#getBlockInteraction", "net.minecraft.world.level.ServerExplosion#radius", "net.minecraft.world.level.ServerExplosion#getSeenPercent"]
+
+[to]
+hook = "explosion_start"
+
+[info]
+status = "partial"
+notes = "explosion_start has all of it in event.explosion: radius, interaction, source (the entity that blew up) and owner (who caused it). How much of an entity an explosion sees isn't given: explosion_knockback and the damage hooks hear what came of it."
+since_api = "0.2"

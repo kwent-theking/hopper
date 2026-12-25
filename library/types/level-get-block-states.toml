@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "getBlockStates"
-aliases = ["net.minecraft.world.level.Level#getBlockStatesIfLoaded", "net.minecraft.server.level.ServerLevel#getBlockStates", "net.minecraft.server.level.ServerLevel#getBlockStatesIfLoaded", "net.minecraft.world.level.LevelReader#getBlockStates", "net.minecraft.world.level.LevelReader#getBlockStatesIfLoaded"]
+aliases = ["net.minecraft.world.level.Level#getBlockStatesIfLoaded", "net.minecraft.server.level.ServerLevel#getBlockStates", "net.minecraft.server.level.ServerLevel#getBlockStatesIfLoaded", "net.minecraft.world.level.LevelReader#getBlockStates", "net.minecraft.world.level.LevelReader#getBlockStatesIfLoaded", "net.minecraft.world.level.LevelAccessor#getBlockStates", "net.minecraft.world.level.LevelAccessor#getBlockStatesIfLoaded"]
 
 [to]
 api = "LevelRef::block_state"

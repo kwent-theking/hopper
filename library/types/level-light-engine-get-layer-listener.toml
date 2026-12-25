@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.lighting.LevelLightEngine"
 member = "getLayerListener"
-aliases = ["net.minecraft.world.level.lighting.LevelLightEngine#getRawBrightness", "net.minecraft.server.level.ThreadedLevelLightEngine#getLayerListener", "net.minecraft.server.level.ThreadedLevelLightEngine#getRawBrightness", "net.minecraft.world.level.Level#getLightEngine", "net.minecraft.server.level.ServerLevel#getLightEngine", "net.minecraft.world.level.LevelReader#getLightEngine", "net.minecraft.world.level.chunk.ChunkSource#getLightEngine", "net.minecraft.server.level.ServerChunkCache#getLightEngine"]
+aliases = ["net.minecraft.world.level.lighting.LevelLightEngine#getRawBrightness", "net.minecraft.server.level.ThreadedLevelLightEngine#getLayerListener", "net.minecraft.server.level.ThreadedLevelLightEngine#getRawBrightness", "net.minecraft.world.level.Level#getLightEngine", "net.minecraft.server.level.ServerLevel#getLightEngine", "net.minecraft.world.level.LevelReader#getLightEngine", "net.minecraft.world.level.chunk.ChunkSource#getLightEngine", "net.minecraft.server.level.ServerChunkCache#getLightEngine", "net.minecraft.world.level.LevelAccessor#getLightEngine", "net.minecraft.world.level.BlockAndLightGetter#getLightEngine"]
 
 [to]
 api = "LevelRef::brightness"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "getUncachedNoiseBiome"
-aliases = ["net.minecraft.world.level.LevelReader#getUncachedNoiseBiome"]
+aliases = ["net.minecraft.world.level.LevelReader#getUncachedNoiseBiome", "net.minecraft.world.level.Level#getUncachedNoiseBiome"]
 
 [to]
 api = "LevelRef::biome_at"

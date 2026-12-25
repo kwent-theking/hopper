@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.Climate$RTree"
+member = "search"
+aliases = ["net.minecraft.world.level.biome.MultiNoiseBiomeSource#addDebugInfo", "net.minecraft.world.level.biome.MultiNoiseBiomeSource#createResolver", "net.minecraft.world.level.biome.MultiNoiseBiomeSource#createResolverForChunk", "net.minecraft.world.level.biome.MultiNoiseBiomeSource#getNoiseBiome", "net.minecraft.world.level.biome.OverworldBiomeBuilder#addBiomes"]
+
+[to]
+api = "mod_api::BiomeRegion"
+
+[info]
+status = "partial"
+notes = "To put your biomes in the Overworld or the Nether, declare a BiomeRegion with r.declare_biome_region; mods share the world between them. For another choice altogether, register a BiomeSource and give it to a dimension."
+since_api = "0.2"

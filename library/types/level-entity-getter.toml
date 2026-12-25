@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.entity.EntityAccess"
+aliases = ["net.minecraft.world.level.entity.TransientEntitySectionManager", "net.minecraft.world.level.entity.EntityInLevelCallback", "net.minecraft.world.level.entity.Visibility", "net.minecraft.world.level.entity.LevelEntityGetter", "net.minecraft.world.level.entity.EntityTickList#forEach", "net.minecraft.world.level.entity.LevelCallback", "net.minecraft.world.level.entity.EntityTypeTest", "net.minecraft.world.level.entity.UniquelyIdentifyable"]
+
+[to]
+api = "LevelRef::entities_in"
+
+[info]
+status = "partial"
+notes = "level.entities_in(host, min, max) lists the entities in a box and level.entity_by_uuid(host, uuid) finds one, server side. entity_join_level and entity_leave_level hear them come and go; entity_entering_section hears them cross into another chunk section."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_entities_in"
+notes = "level.visit_entities_in goes through the entities in a box and level.entity_by_uuid(host, uuid) finds one, server side. entity_join_level and entity_leave_level hear them come and go; entity_entering_section hears them cross into another chunk section."

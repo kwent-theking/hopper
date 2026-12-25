@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.ServerExplosion"
+member = "interactWithBlocks"
+
+[to]
+hook = "explosion_detonate"
+
+[info]
+status = "partial"
+notes = "explosion_detonate: take blocks out of event.blocks to spare them, before any is broken. can_drop_from_explosion on a block's part says whether it drops."
+since_api = "0.2"

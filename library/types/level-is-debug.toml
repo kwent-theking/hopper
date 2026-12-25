@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "isDebug"
+aliases = ["net.minecraft.world.level.Level#updateSkyBrightness"]
+
+[to]
+api = "LevelRef::get_sky_darken"
+
+[info]
+status = "partial"
+notes = "level.get_sky_darken(host) reads how dark the sky is; the game works it out each tick by itself. A debug world has the generator type minecraft:debug."
+since_api = "0.2"

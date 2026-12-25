@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "getEntitiesOfClass"
-aliases = ["net.minecraft.world.level.Level#getEntities", "net.minecraft.server.level.ServerLevel#getEntitiesOfClass", "net.minecraft.world.level.LevelAccessor#getEntitiesOfClass", "net.minecraft.world.level.LevelAccessor#getEntities"]
+aliases = ["net.minecraft.world.level.Level#getEntities", "net.minecraft.server.level.ServerLevel#getEntitiesOfClass", "net.minecraft.world.level.LevelAccessor#getEntitiesOfClass", "net.minecraft.world.level.LevelAccessor#getEntities", "net.minecraft.world.level.ServerLevelAccessor#getEntitiesOfClass", "net.minecraft.world.level.EntityGetter#getEntities"]
 
 [to]
 api = "LevelRef::entities_in"

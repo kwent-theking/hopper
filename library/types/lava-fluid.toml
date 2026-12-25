@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.material.LavaFluid"
+member = "isFastLava"
+aliases = ["net.minecraft.world.level.material.LavaFluid#animateTick", "net.minecraft.world.level.material.LavaFluid#spreadTo", "net.minecraft.world.level.material.FluidIds", "net.minecraft.world.level.material.WaterFluid"]
+
+[to]
+api = "LevelRef::fluid_tick_delay"
+
+[info]
+status = "partial"
+notes = "level.fluid_tick_delay(host, fluid, pos) is 10 where lava runs fast and 30 elsewhere, server side. block_spread hears a fluid about to flow, and fluid_place_block a block about to be made by lava."
+since_api = "0.2"

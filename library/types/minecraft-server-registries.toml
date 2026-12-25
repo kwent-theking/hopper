@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "registries"
-aliases = ["net.minecraft.server.MinecraftServer#levelKeys", "net.minecraft.server.level.ServerLevel#holderLookup", "net.minecraft.server.level.ServerLevel#palettedContainerFactory", "net.minecraft.server.RegistryLayer"]
+aliases = ["net.minecraft.server.MinecraftServer#levelKeys", "net.minecraft.server.level.ServerLevel#holderLookup", "net.minecraft.server.level.ServerLevel#palettedContainerFactory", "net.minecraft.server.RegistryLayer", "net.minecraft.world.level.Level#holderLookup", "net.minecraft.world.level.Level#palettedContainerFactory", "net.minecraft.world.level.LevelAccessor#holderLookup"]
 
 [to]
 rust = "ids (mymod:ruby)"

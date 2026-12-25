@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "getTickCount"
-aliases = ["net.minecraft.server.level.ServerLevel#getGameTime"]
+aliases = ["net.minecraft.server.level.ServerLevel#getGameTime", "net.minecraft.world.level.LevelAccessor#getGameTime"]
 
 [to]
 api = "LevelRef::game_time"

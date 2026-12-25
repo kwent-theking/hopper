@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "getWorldBorder"
-aliases = ["net.minecraft.world.level.Level#getWorldBorder", "net.minecraft.world.level.LevelReader#getWorldBorder", "net.minecraft.world.level.CollisionGetter#getWorldBorder"]
+aliases = ["net.minecraft.world.level.Level#getWorldBorder", "net.minecraft.world.level.LevelReader#getWorldBorder", "net.minecraft.world.level.CollisionGetter#getWorldBorder", "net.minecraft.world.level.LevelAccessor#getWorldBorder"]
 
 [to]
 api = "LevelRef::world_border"

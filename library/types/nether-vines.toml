@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.NetherVines"
+
+[to]
+rust = "a few random numbers"
+
+[info]
+status = "partial"
+notes = "How far bone meal grows a nether vine: start at 1.0 and multiply by 0.826 for each block, and stop when a random number is above it. A vine grows into air only."
+since_api = "0.2"

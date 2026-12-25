@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.LevelAccessor"
 member = "setBlock"
+aliases = ["net.minecraft.world.level.LevelWriter#setBlock"]
 
 [to]
 api = "LevelRef::set_block"

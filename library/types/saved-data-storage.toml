@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.SavedDataStorage"
+member = "scheduleSave"
+aliases = ["net.minecraft.world.level.storage.SavedDataStorage#dataFolder", "net.minecraft.world.level.storage.SavedDataStorage#set", "net.minecraft.world.level.storage.CommandStorage"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "Data of your own for a world is an attachment on its level: a static AttachmentType with a codec, set with Holder::Level, saved by the game. What /data storage keeps is reached with host.commands().run_command(\"data get storage ...\")."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "Data of your own for a world is an attachment on its level: an AttachmentDescriptor with .serialize(codec), registered with r.register_attachment_type and set with Holder::Level. What /data storage keeps is reached with a command."

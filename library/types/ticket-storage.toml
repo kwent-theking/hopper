@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.TicketStorage"
+member = "addTicket"
+aliases = ["net.minecraft.world.level.TicketStorage#removeTicket", "net.minecraft.world.level.TicketStorage#addTicketWithRadius", "net.minecraft.world.level.TicketStorage#removeTicketWithRadius", "net.minecraft.world.level.TicketStorage#setLoadingChunkUpdatedListener", "net.minecraft.world.level.TicketStorage$ChunkUpdated"]
+
+[to]
+api = "ChunkRef::set_forced"
+
+[info]
+status = "partial"
+notes = "Server side: chunk.set_forced(host, ..) keeps a chunk loaded as /forceload does, and a TicketController made with r.register_ticket_controller keeps some for a block or entity of yours."
+since_api = "0.2"

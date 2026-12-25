@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "updateNeighborsAtExceptFromFacing"
+aliases = ["net.minecraft.world.level.Level#updateNeighborsAtExceptFromFacing"]
 
 [to]
 hook = "neighbor_notify"
