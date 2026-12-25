@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.Variant"
+aliases = ["net.minecraft.world.entity.animal.equine.Markings"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "No enums: server side, a horse's coat is the number Variant in entity.nbt(host): the colour (white 0, creamy, chestnut, brown, black, gray, dark brown 6) plus 256 times the markings (none 0, white, white field, white dots, black dots 4)."
+since_api = "0.2"
+
+[sunrise]
+notes = "No enums: server side, a horse's coat is the number Variant in entity.nbt(host): the colour (white 0, creamy, chestnut, brown, black, gray, dark brown 6) plus 256 times the markings (none 0, white, white field, white dots, black dots 4). On a client, entity.client_nbt(host) has the same."

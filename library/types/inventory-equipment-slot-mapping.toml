@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "EQUIPMENT_SLOT_MAPPING"
+
+[to]
+rust = "36 feet, 37 legs, 38 chest, 39 head, 40 off hand"
+
+[info]
+status = "partial"
+notes = "The numbers are fixed: 36 feet, 37 legs, 38 chest, 39 head, 40 off hand, 41 body, 42 saddle. living.equipment(host, slot) reads one by its EquipmentSlot."
+since_api = "0.2"
+
+[sunrise]
+notes = "The numbers are fixed: 36 feet, 37 legs, 38 chest, 39 head, 40 off hand, 41 body, 42 saddle. living.with_equipment(host, slot, |stack| ...) reads one by its EquipmentSlot. On a client only the local player's can be read."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityDimensions"
+member = "eyeHeight"
+
+[to]
+api = "EntityRef::eye_height"
+
+[info]
+status = "partial"
+notes = "entity.eye_height(host) is how high a living one's eyes are above its feet. For a type, host.entity_type_dimensions(id) has its default eye_height."
+since_api = "0.2"

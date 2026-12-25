@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.attributes.Attribute$Sentiment"
+
+[to]
+api = "mod_api::Sentiment"
+
+[info]
+status = "partial"
+notes = "The sentiment you give r.declare_attribute for an attribute of your own: whether a raise shows as good, neutral or bad."
+since_api = "0.2"

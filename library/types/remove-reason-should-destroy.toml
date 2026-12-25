@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity$RemovalReason"
+member = "shouldDestroy"
+
+[to]
+hook = "entity_leave_level"
+
+[info]
+status = "partial"
+notes = "entity_leave_level hears an entity leave a server level, with event.reason, a LeaveReason: its should_destroy() is the same question."
+since_api = "0.2"
+
+[sunrise]
+notes = "entity_leave_level hears an entity leave a level, on the server and on a client, for any reason: removed, killed or unloaded. It doesn't say which."

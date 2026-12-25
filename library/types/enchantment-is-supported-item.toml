@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Enchantment"
+member = "isSupportedItem"
+aliases = ["net.minecraft.world.item.enchantment.Enchantment#getSupportedItems"]
+
+[to]
+host = "host.enchantment_supports"
+
+[info]
+status = "partial"
+notes = "host.enchantment_supports(id, item) says whether the enchantment can go on the item. There is no list of them: ask for each item."
+since_api = "0.2"

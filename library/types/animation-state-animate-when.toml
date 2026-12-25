@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AnimationState"
+member = "animateWhen"
+
+[to]
+api = "mod_api::AnimationState"
+
+[info]
+status = "direct"
+notes = "state.animate_when(running, tick): starts it when running and stops it when not, as in Java."
+since_api = "0.2"

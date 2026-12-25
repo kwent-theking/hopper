@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.stats.StatsCounter"
+member = "getValue"
+
+[to]
+api = "PlayerRef::stat"
+
+[info]
+status = "partial"
+notes = "Server side: player.stat(host, StatType::Mined, \"minecraft:stone\") reads one of the player's statistics, 0 if never counted."
+since_api = "0.2"

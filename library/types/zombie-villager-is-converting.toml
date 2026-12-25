@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.zombie.ZombieVillager"
+member = "isConverting"
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has ConversionTime, the ticks left until it is cured, -1 when it isn't being cured."
+since_api = "0.2"

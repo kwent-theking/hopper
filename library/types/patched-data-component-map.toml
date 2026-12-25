@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.component.PatchedDataComponentMap"
+
+[to]
+api = "ItemStack::components"
+
+[info]
+status = "partial"
+notes = "No map object: a stack's changed components are stack.components(). Read one with stack.get(&component) and change one with stack.set(&component, value). stack.apply_components adds several; stack.set_components replaces them all."
+since_api = "0.2"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.Ingredient"
+member = "getValues"
+aliases = ["net.minecraft.world.item.crafting.Ingredient#values"]
+
+[to]
+api = "Ingredient::item_keys"
+
+[info]
+status = "partial"
+notes = "ingredient.item_keys(host) lists the items an ingredient accepts; it fails for one with a custom test."
+since_api = "0.2"
+
+[sunrise]
+notes = "Ingredient::item_keys lists the items an ingredient accepts; it fails for one with a custom test."

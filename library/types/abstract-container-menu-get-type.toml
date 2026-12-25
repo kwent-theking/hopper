@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractContainerMenu"
+member = "getType"
+aliases = ["net.minecraft.world.inventory.ChestMenu#getType"]
+
+[to]
+api = "MenuRef::kind"
+
+[info]
+status = "partial"
+notes = "menu.kind(host) is the menu's type."
+since_api = "0.2"

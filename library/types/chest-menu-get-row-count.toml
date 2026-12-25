@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.ChestMenu"
+member = "getRowCount"
+
+[to]
+api = "MenuRef::slot_count"
+
+[info]
+status = "partial"
+notes = "A chest menu's slots are its own, then the player's 36: rows = (menu.slot_count(host)? - 36) / 9."
+since_api = "0.2"

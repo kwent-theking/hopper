@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Creeper"
+member = "getSwelling"
+aliases = ["net.minecraft.world.entity.monster.Creeper#getSwellDir"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't read how far a creeper has swollen. On the server, entity.nbt(host) has Fuse, how long it swells in all, and ignited."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.piglin.PiglinAi"
+member = "angerNearbyPiglins"
+
+[to]
+api = "MobRef::set_target"
+
+[info]
+status = "partial"
+notes = "No call for all of them: server side, go through the piglins near the player and give each the player with mob.set_target or mob.set_brain_target."
+since_api = "0.2"

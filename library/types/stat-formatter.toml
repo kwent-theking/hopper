@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.stats.StatFormatter"
+
+[to]
+rust = "your own formatting"
+
+[info]
+status = "partial"
+notes = "Format the number yourself: DISTANCE is in centimetres, TIME in ticks (20 a second), DIVIDE_BY_TEN is for damage, and DEFAULT is the plain number."
+since_api = "0.2"

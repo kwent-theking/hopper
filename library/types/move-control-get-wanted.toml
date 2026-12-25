@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.control.MoveControl"
+member = "getWantedX"
+aliases = ["net.minecraft.world.entity.ai.control.MoveControl#getWantedY", "net.minecraft.world.entity.ai.control.MoveControl#getWantedZ"]
+
+[to]
+api = "MobRef::wanted_position"
+
+[info]
+status = "partial"
+notes = "Server side: mob.wanted_position(host) is the last spot its move control was sent to, also once it got there."
+since_api = "0.2"

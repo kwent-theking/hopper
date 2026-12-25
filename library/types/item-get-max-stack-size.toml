@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "getMaxStackSize"
+
+[to]
+host = "host.max_stack_size"
+
+[info]
+status = "partial"
+notes = "host.max_stack_size(item) is the item's stack size, None for an unknown item. For your own item, set max_stack_size on the declared Item."
+since_api = "0.2"

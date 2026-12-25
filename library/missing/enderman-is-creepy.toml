@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Enderman"
+member = "isCreepy"
+aliases = ["net.minecraft.world.entity.monster.Enderman#hasBeenStaredAt"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't read whether an enderman is screaming or has been stared at. On the server, the enderman_anger hook hears a player stare at one."
+since_api = "0.2"

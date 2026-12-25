@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.sheep.Sheep"
+member = "setColor"
+aliases = ["net.minecraft.world.entity.animal.sheep.Sheep#setSheared"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with Color, the dye's number (white 0 to black 15), or Sheared. To shear it with drops and sound, mob.shear(host)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: entity.merge_nbt(host, compound) with Color, the dye's number (white 0 to black 15), or Sheared."

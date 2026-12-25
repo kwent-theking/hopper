@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "getSuitableHotbarSlot"
+aliases = ["net.minecraft.world.entity.player.Inventory#getSlotWithRemainingSpace"]
+
+[to]
+api = "PlayerRef::inventory_slots"
+
+[info]
+status = "partial"
+notes = "No call: server side, go through player.inventory_slots(host), which lists the filled slots with their stacks, and pick the first free or matching one yourself. On a client, host.local_inventory() gives the 36 main slots."
+since_api = "0.2"
+
+[sunrise]
+api = "PlayerRef::with_inventory"
+notes = "No call: player.with_inventory(host, |inventory| ...) lends the inventory; go through its iter() and pick the first free or matching slot yourself. On a client only the local player's is available."

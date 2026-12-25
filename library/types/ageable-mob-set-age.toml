@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AgeableMob"
+member = "setAge"
+aliases = ["net.minecraft.world.entity.animal.Animal#setAge", "net.minecraft.world.entity.animal.equine.SkeletonHorse#setAge", "net.minecraft.world.entity.animal.equine.ZombieHorse#setAge"]
+
+[to]
+api = "MobRef::set_baby"
+
+[info]
+status = "partial"
+notes = "Server side: mob.set_baby(host, true) gives it its baby age, -24000 ticks for most, and false makes it grown up. For any other age, entity.merge_nbt(host, compound) with Age."
+since_api = "0.2"

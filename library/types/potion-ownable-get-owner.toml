@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.OwnableEntity"
+member = "getOwner"
+aliases = ["net.minecraft.world.entity.animal.wolf.Wolf#getOwner", "net.minecraft.world.entity.animal.equine.AbstractHorse#getOwner"]
+
+[to]
+api = "LivingRef::owner"
+
+[info]
+status = "partial"
+notes = "Server side: living.owner(host) is the owner's UUID, None for a wild one."
+since_api = "0.2"

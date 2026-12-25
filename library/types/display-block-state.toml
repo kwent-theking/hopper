@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Display$BlockDisplay"
+member = "getBlockState"
+
+[to]
+api = "DisplayRef::block_state"
+
+[info]
+status = "partial"
+notes = "Server side: display.block_state(host) is the block a block display shows."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.Clearable"
+
+[to]
+rust = "nothing to implement"
+
+[info]
+status = "partial"
+notes = "No interface to implement. To empty a container yourself, take each stack out through level.capability(host, &ITEMS, pos, side), or for your own block entity set each slot to None with be.set_item_slot, inside a transaction."
+since_api = "0.2"

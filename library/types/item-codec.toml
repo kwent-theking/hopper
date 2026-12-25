@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "CODEC"
+aliases = ["net.minecraft.world.item.Item#STREAM_CODEC"]
+
+[to]
+rust = "the item's id as a string"
+
+[info]
+status = "partial"
+notes = "Save or send the item as its id, a string: key.id(host) on an ItemKey gives it, host.item_key(&id) reads it back."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityDimensions"
+member = "withEyeHeight"
+
+[to]
+hook = "entity_size"
+
+[info]
+status = "partial"
+notes = "No object to change: set the eye height on event.size in the entity_size hook. It is asked on both sides, so answer the same on each."
+since_api = "0.2"

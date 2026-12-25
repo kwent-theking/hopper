@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.painting.PaintingVariants"
+
+[to]
+rust = "painting variant ids (PaintingVariants.KEBAB is \"minecraft:kebab\")"
+
+[info]
+status = "partial"
+notes = "A painting is its id: PaintingVariants.POOL is \"minecraft:pool\". A new painting is a file, data/<id>/painting_variant/<name>.json, with its asset_id, width and height."
+since_api = "0.2"

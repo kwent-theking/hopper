@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.gamerules.GameRules"
+member = "getAsString"
+
+[to]
+api = "LevelRef::game_rule"
+
+[info]
+status = "partial"
+notes = "Server side, level.game_rule(host, \"minecraft:keep_inventory\") gives the value, a GameRuleValue: write it as text yourself."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.context.BlockPlaceContext"
+member = "isSecondaryUseActive"
+aliases = ["net.minecraft.world.item.context.UseOnContext#isSecondaryUseActive"]
+
+[to]
+api = "PlayerRef::is_secondary_use_active"
+
+[info]
+status = "partial"
+notes = "player.is_secondary_use_active(host) says whether the player sneaks to skip the block's own action. In state_for_placement, the player's sneaking is in event.context.source, a PlacementSource::Player."
+since_api = "0.2"

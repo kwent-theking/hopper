@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.Slot$Section"
+
+[to]
+api = "MenuRef::slot_backing"
+
+[info]
+status = "partial"
+notes = "A Minecraft 26.4 name: which part of the menu a slot is in. No such label here. Server side, menu.slot_backing(host, index) says what storage the slot shows: the player's inventory, by its number (0 to 8 the hotbar, 9 to 35 the rest, 36 to 40 armour and off hand), a block entity, or something else."
+since_api = "0.2"

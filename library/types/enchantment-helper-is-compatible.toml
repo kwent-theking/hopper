@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "isEnchantmentCompatible"
+
+[to]
+host = "host.enchantments_compatible"
+
+[info]
+status = "partial"
+notes = "host.enchantments_compatible(a, b) says whether two enchantments may share an item: ask it for each one the item already has."
+since_api = "0.2"

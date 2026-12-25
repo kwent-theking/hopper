@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.Ingredient"
+member = "isCustom"
+aliases = ["net.minecraft.world.item.crafting.Ingredient#getCustomIngredient", "net.minecraft.world.item.crafting.Ingredient#isSimple"]
+
+[to]
+api = "Ingredient::item_keys"
+
+[info]
+status = "partial"
+notes = "ingredient.custom.is_some() says whether a mod's own test decides, but there is no custom ingredient object to call. ingredient.item_keys(host) fails with NotEnumerable when the items can't be listed; ingredient.test(host, &stack) always works."
+since_api = "0.2"

@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.fish.TropicalFish$Pattern"
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "No enum: server side, a tropical fish's look is one number, Variant in entity.nbt(host), which packs the size, the pattern and the two colours. On an item it is the minecraft:tropical_fish/pattern component, the pattern's name in lower case."
+since_api = "0.2"
+
+[sunrise]
+notes = "No enum: server side, a tropical fish's look is one number, Variant in entity.nbt(host), which packs the size, the pattern and the two colours. On an item it is the minecraft:tropical_fish/pattern component, the pattern's name in lower case. On a client, entity.client_nbt(host) has the same."

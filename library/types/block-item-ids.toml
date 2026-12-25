@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.references.BlockItemIds"
+
+[to]
+rust = "the id string (BlockItemIds.STONE is \"minecraft:stone\")"
+
+[info]
+status = "partial"
+notes = "A block's id and its item's id: BlockItemIds.STONE is \"minecraft:stone\" for both. A few differ, such as REDSTONE_DUST (block redstone_wire, item redstone), TRIPWIRE (item string) and crops. Get the block with host.block_key(\"minecraft:stone\") and the item with host.item_key."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.villager.VillagerType"
+member = "byBiome"
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't ask which villager type a biome gives. The game picks it when it spawns a villager; host.merchant(entity) then reads it with villager_type."
+since_api = "0.2"

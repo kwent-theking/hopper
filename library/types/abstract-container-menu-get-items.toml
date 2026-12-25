@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractContainerMenu"
+member = "getItems"
+aliases = ["net.minecraft.world.inventory.InventoryMenu#getItems"]
+
+[to]
+api = "MenuRef::slot"
+
+[info]
+status = "partial"
+notes = "No list: loop i in 0..menu.slot_count(host)? and read each stack with menu.slot(host, i)."
+since_api = "0.2"

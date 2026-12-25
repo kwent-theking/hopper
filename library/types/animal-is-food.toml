@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.Animal"
+member = "isFood"
+aliases = ["net.minecraft.world.entity.animal.equine.AbstractHorse#isFood", "net.minecraft.world.entity.animal.panda.Panda#isFood"]
+
+[to]
+host = "host.tags"
+
+[info]
+status = "partial"
+notes = "No call. What an animal eats is an item tag named after it, such as minecraft:cow_food or minecraft:wolf_food: test the item with host.tags().key(&id) and then is_in_tag(item, key). To change it, add to the tag."
+since_api = "0.2"

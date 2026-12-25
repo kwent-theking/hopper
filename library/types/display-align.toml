@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Display$TextDisplay$Align"
+
+[to]
+api = "mod_api::TextAlignment"
+
+[info]
+status = "partial"
+notes = "TextAlignment, read with display.alignment(host) and set with display.set_alignment(host, value), server side."
+since_api = "0.2"

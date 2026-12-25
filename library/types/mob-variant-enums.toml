@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.fox.Fox$Variant"
+aliases = ["net.minecraft.world.entity.animal.cow.MushroomCow$Variant", "net.minecraft.world.entity.animal.fish.Salmon$Variant", "net.minecraft.world.entity.animal.panda.Panda$Gene"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "No enum: server side, entity.nbt(host) has the variant as a string, the constant in lower case. A fox and a mooshroom have it in Type (\"red\", \"snow\", \"brown\"), a salmon in type (\"small\", \"medium\", \"large\"), a panda its two genes in MainGene and HiddenGene."
+since_api = "0.2"
+
+[sunrise]
+notes = "No enum: server side, entity.nbt(host) has the variant as a string, the constant in lower case. A fox and a mooshroom have it in Type (\"red\", \"snow\", \"brown\"), a salmon in type (\"small\", \"medium\", \"large\"), a panda its two genes in MainGene and HiddenGene. On a client, entity.client_nbt(host) has the same."

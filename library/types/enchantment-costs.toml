@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Enchantment"
+member = "dynamicCost"
+aliases = ["net.minecraft.world.item.enchantment.Enchantment#constantCost", "net.minecraft.world.item.enchantment.Enchantment#effects", "net.minecraft.world.item.enchantment.Enchantment#getEffects", "net.minecraft.world.item.enchantment.Enchantment#exclusiveSet"]
+
+[to]
+rust = "data/<id>/enchantment/<name>.json"
+
+[info]
+status = "partial"
+notes = "An enchantment is a data file: the costs are min_cost and max_cost, each with base and per_level_above_first (0 for a constant cost), and it has effects and exclusive_set."
+since_api = "0.2"

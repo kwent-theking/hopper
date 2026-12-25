@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.equipment.trim.TrimMaterials"
+aliases = ["net.minecraft.world.item.equipment.trim.TrimPatterns"]
+
+[to]
+rust = "trim ids (TrimMaterials.GOLD is \"minecraft:gold\")"
+
+[info]
+status = "partial"
+notes = "A trim material or pattern is its id: TrimMaterials.EMERALD is \"minecraft:emerald\", TrimPatterns.COAST is \"minecraft:coast\". They stand in a stack's minecraft:trim component. New ones are files, in data/<id>/trim_material/ and data/<id>/trim_pattern/."
+since_api = "0.2"

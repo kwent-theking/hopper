@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Display$BillboardConstraints"
+
+[to]
+api = "mod_api::Billboard"
+
+[info]
+status = "partial"
+notes = "Billboard, read with display.billboard(host) and set with display.set_billboard(host, value), server side."
+since_api = "0.2"

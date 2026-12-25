@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.SmithingTransformRecipe"
+member = "templateIngredient"
+aliases = ["net.minecraft.world.item.crafting.SmithingTransformRecipe#baseIngredient", "net.minecraft.world.item.crafting.SmithingTransformRecipe#additionIngredient", "net.minecraft.world.item.crafting.SmithingTrimRecipe#templateIngredient", "net.minecraft.world.item.crafting.SmithingTrimRecipe#baseIngredient", "net.minecraft.world.item.crafting.SmithingTrimRecipe#additionIngredient", "net.minecraft.world.item.crafting.SmithingRecipe#templateIngredient", "net.minecraft.world.item.crafting.SmithingRecipe#baseIngredient", "net.minecraft.world.item.crafting.SmithingRecipe#additionIngredient"]
+
+[to]
+host = "host.recipes_of_type"
+
+[info]
+status = "partial"
+notes = "host.recipes_of_type(\"minecraft:smithing\") lists the smithing recipes. Each one's rule is RecipeRule::SmithingTransform or RecipeRule::SmithingTrim, with the ingredients in template, base and addition. In a transform, template and addition are Options."
+since_api = "0.2"

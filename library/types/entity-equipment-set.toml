@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityEquipment"
+member = "set"
+
+[to]
+api = "LivingRef::set_equipment"
+
+[info]
+status = "partial"
+notes = "Server side: living.set_equipment(host, slot, Some(stack)); None empties the slot."
+since_api = "0.2"

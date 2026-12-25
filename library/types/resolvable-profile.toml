@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.ResolvableProfile"
+member = "CODEC"
+aliases = ["net.minecraft.world.item.component.ResolvableProfile#name"]
+
+[to]
+rust = "the minecraft:profile component"
+
+[info]
+status = "partial"
+notes = "A player head's owner is its minecraft:profile component: name, id and properties."
+since_api = "0.2"

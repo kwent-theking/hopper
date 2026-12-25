@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.BlockTransformers"
+member = "AXE"
+aliases = ["net.minecraft.world.item.component.BlockTransformers#SHOVEL", "net.minecraft.world.item.component.BlockTransformers#HOE"]
+
+[to]
+rust = "transformer ids (BlockTransformers.AXE is \"minecraft:axe\")"
+
+[info]
+status = "partial"
+notes = "What a tool turns blocks into is data, named by id: BlockTransformers.AXE is \"minecraft:axe\", SHOVEL \"minecraft:shovel\" and HOE \"minecraft:hoe\"."
+since_api = "0.2"

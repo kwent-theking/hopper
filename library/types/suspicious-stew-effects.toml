@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.SuspiciousStewEffects"
+aliases = ["net.minecraft.world.item.component.SuspiciousStewEffects$Entry"]
+
+[to]
+rust = "the minecraft:suspicious_stew_effects component"
+
+[info]
+status = "partial"
+notes = "A stew's effects are its minecraft:suspicious_stew_effects component, a list of id and duration in ticks."
+since_api = "0.2"

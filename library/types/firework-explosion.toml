@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.FireworkExplosion"
+aliases = ["net.minecraft.world.item.component.FireworkExplosion$Shape"]
+
+[to]
+rust = "the minecraft:firework_explosion component"
+
+[info]
+status = "partial"
+notes = "A firework star's explosion is its minecraft:firework_explosion component: shape (\"small_ball\", \"large_ball\", \"star\", \"creeper\" or \"burst\"), colors, fade_colors, has_trail and has_twinkle. A rocket has a list of them in minecraft:fireworks."
+since_api = "0.2"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ExperienceOrb"
+member = "getValue"
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Value, the points in one pickup, and Count, how many pickups the orb holds. In the pickup_xp hook they are fields of the event. host.set_experience_orb changes them."
+since_api = "0.2"
+
+[sunrise]
+api = "ExperienceOrbRef::value"
+notes = "Server side: host.experience_orb(entity) gives an ExperienceOrbRef: orb.value(host) is the points in one pickup and orb.count(host) how many pickups the orb holds. The pickup_xp hook gives the same as event.orb."

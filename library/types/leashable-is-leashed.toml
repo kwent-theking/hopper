@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Leashable"
+member = "isLeashed"
+aliases = ["net.minecraft.world.entity.Leashable#getLeashData", "net.minecraft.world.entity.Mob#isLeashed", "net.minecraft.world.entity.Leashable$LeashData#leashHolder", "net.minecraft.world.entity.animal.bee.Bee#getLeashData", "net.minecraft.world.entity.animal.bee.Bee#isLeashed", "net.minecraft.world.entity.monster.hoglin.Hoglin#isLeashed", "net.minecraft.world.entity.animal.Animal#isLeashed"]
+
+[to]
+api = "EntityRef::leash_holder"
+
+[info]
+status = "partial"
+notes = "Server side: entity.leash_holder(host) gives a LeashHolder: Unleashed, or what holds the lead. None for an entity that takes no lead. leash_to, leash_to_knot and detach_leash change it."
+since_api = "0.2"

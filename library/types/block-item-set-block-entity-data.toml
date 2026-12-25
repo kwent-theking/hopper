@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.BlockItem"
+member = "setBlockEntityData"
+
+[to]
+rust = "the minecraft:block_entity_data component"
+
+[info]
+status = "partial"
+notes = "The data a placed block starts with is the stack's minecraft:block_entity_data component: a compound with the block entity type as id. Add it with stack.apply_components, which leaves the stack's other components alone."
+since_api = "0.2"

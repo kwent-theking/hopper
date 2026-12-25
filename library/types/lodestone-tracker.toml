@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.LodestoneTracker"
+
+[to]
+rust = "the minecraft:lodestone_tracker component"
+
+[info]
+status = "partial"
+notes = "A lodestone compass keeps its target in minecraft:lodestone_tracker: target, with dimension and pos, and tracked."
+since_api = "0.2"

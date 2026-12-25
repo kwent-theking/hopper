@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AgeableMob"
+member = "getAge"
+aliases = ["net.minecraft.world.entity.animal.Animal#getAge", "net.minecraft.world.entity.npc.villager.Villager#getAge", "net.minecraft.world.entity.animal.frog.Frog#getAge", "net.minecraft.world.entity.animal.nautilus.Nautilus#getAge"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Age, in ticks: below 0 for a baby, above 0 while an adult waits to breed again. For only baby or grown up, living.baby(host) is enough."
+since_api = "0.2"

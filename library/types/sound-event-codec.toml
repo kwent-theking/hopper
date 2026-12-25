@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.sounds.SoundEvent"
+member = "CODEC"
+aliases = ["net.minecraft.sounds.SoundEvent#STREAM_CODEC"]
+
+[to]
+rust = "the sound's id as a string"
+
+[info]
+status = "partial"
+notes = "Save or send a sound as its id, a string."
+since_api = "0.2"

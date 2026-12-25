@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.DismountHelper"
+
+[to]
+api = "EntityRef::dismount_location"
+
+[info]
+status = "partial"
+notes = "No helper calls: the game picks a safe place when a rider gets off. entity.dismount_location gives the one it would pick."
+since_api = "0.2"

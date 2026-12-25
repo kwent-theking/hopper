@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.Animal"
+member = "isInLove"
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has InLove, the ticks of love mode left; above 0 is in love. The entity_enter_love_mode hook hears it start, and entity_breed the baby."
+since_api = "0.2"

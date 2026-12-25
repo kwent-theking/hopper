@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.villager.VillagerType"
+aliases = ["net.minecraft.world.entity.npc.villager.VillagerType#DESERT", "net.minecraft.world.entity.npc.villager.VillagerType#JUNGLE", "net.minecraft.world.entity.npc.villager.VillagerType#PLAINS", "net.minecraft.world.entity.npc.villager.VillagerType#SAVANNA", "net.minecraft.world.entity.npc.villager.VillagerType#SNOW", "net.minecraft.world.entity.npc.villager.VillagerType#SWAMP", "net.minecraft.world.entity.npc.villager.VillagerType#TAIGA"]
+
+[to]
+api = "MerchantRef::villager_type"
+
+[info]
+status = "partial"
+notes = "A villager type is its id: VillagerType.PLAINS is \"minecraft:plains\". MerchantRef::villager_type reads a villager's, and MerchantRef::set_villager_type changes it on the server. To add a type with its biomes and clothes, declare it in the register_villager_types hook."
+since_api = "0.2"
+
+[sunrise]
+notes = "A villager type is its id: VillagerType.PLAINS is \"minecraft:plains\". Server side, MerchantRef::villager_type reads a villager's and MerchantRef::set_villager_type changes it. There is no hook to add a type."

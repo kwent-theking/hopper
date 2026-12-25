@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.Animal"
+member = "setInLove"
+aliases = ["net.minecraft.world.entity.animal.Animal#setInLoveTime", "net.minecraft.world.entity.animal.Animal#resetLove", "net.minecraft.world.entity.animal.bee.Bee#resetLove"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with InLove set to the ticks of love mode (600 as feeding gives, 0 to end it). Put a player's UUID in LoveCause as well to credit them for the breeding. It loads the animal again from its data."
+since_api = "0.2"

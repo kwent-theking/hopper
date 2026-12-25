@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "isCorrectToolForDrops"
+
+[to]
+api = "BlockStates::is_correct_tool_for_drops"
+
+[info]
+status = "partial"
+notes = "host.block_states().is_correct_tool_for_drops(state, &stack) says whether the stack is the right tool for a block. For your own item, it follows from its minecraft:tool component."
+since_api = "0.2"
+
+[sunrise]
+notes = "host.block_states().is_correct_tool_for_drops(&stack, state) says whether the stack is the right tool for a block. For your own item, it follows from its minecraft:tool component."

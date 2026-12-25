@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.navigation.PathNavigation"
+member = "isInProgress"
+aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#isDone", "net.minecraft.world.entity.ai.navigation.GroundPathNavigation#isInProgress"]
+
+[to]
+api = "MobRef::is_done"
+
+[info]
+status = "partial"
+notes = "Server side: mob.is_done(host) is true once the mob has no path left to walk, so isInProgress() is its opposite."
+since_api = "0.2"

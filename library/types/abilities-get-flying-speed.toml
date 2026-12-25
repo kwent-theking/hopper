@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Abilities"
+member = "getFlyingSpeed"
+aliases = ["net.minecraft.world.entity.player.Abilities#getWalkingSpeed"]
+
+[to]
+api = "PlayerRef::abilities"
+
+[info]
+status = "partial"
+notes = "player.abilities(host) has the fly speed and the walk speed."
+since_api = "0.2"

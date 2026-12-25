@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Vex"
+member = "getOwner"
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has owner, the UUID of the mob that summoned the vex. It is missing for a vex nobody summoned."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.properties.WallSide"
+aliases = ["net.minecraft.world.level.block.state.properties.SpeleothemThickness", "net.minecraft.world.level.block.state.properties.PistonType", "net.minecraft.world.level.block.state.properties.BellAttachType", "net.minecraft.world.level.block.state.properties.Tilt", "net.minecraft.world.level.block.state.properties.StructureMode", "net.minecraft.world.level.block.state.properties.RedstoneSide", "net.minecraft.world.level.block.state.properties.ComparatorMode", "net.minecraft.world.level.block.state.properties.CreakingHeartState", "net.minecraft.world.level.block.state.properties.BambooLeaves", "net.minecraft.world.level.block.state.properties.SideChainPart", "net.minecraft.world.level.block.state.properties.PotentSulfurState", "net.minecraft.world.level.block.CopperGolemStatueBlock$Pose", "net.minecraft.world.level.block.entity.vault.VaultState", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#INACTIVE", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#WAITING_FOR_PLAYERS", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#ACTIVE", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#WAITING_FOR_REWARD_EJECTION", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#EJECTING_REWARD", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#COOLDOWN", "net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerState#values"]
+
+[to]
+rust = "state property values as strings"
+
+[info]
+status = "partial"
+notes = "A state property's value is a string, the constant in lower case: WallSide.TALL is \"tall\", BellAttachType.DOUBLE_WALL \"double_wall\". The exception is PistonType.DEFAULT, \"normal\". Read it with level.block_property(host, pos, \"north\") or from a BlockState through host.block_states()."
+since_api = "0.2"

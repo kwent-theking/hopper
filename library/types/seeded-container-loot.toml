@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.SeededContainerLoot"
+
+[to]
+rust = "the minecraft:container_loot component"
+
+[info]
+status = "partial"
+notes = "A container item's unopened loot is its minecraft:container_loot component: loot_table and seed."
+since_api = "0.2"

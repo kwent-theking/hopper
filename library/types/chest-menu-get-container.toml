@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.ChestMenu"
+member = "getContainer"
+
+[to]
+api = "MenuRef::slot_backing"
+
+[info]
+status = "partial"
+notes = "No container object. Server side, menu.slot_backing(host, index) says which block entity and slot a chest slot shows; read the stacks with menu.slot(host, index)."
+since_api = "0.2"

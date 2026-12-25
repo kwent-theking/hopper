@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.gamerules.GameRules"
+member = "FIRE_DAMAGE"
+aliases = ["net.minecraft.world.level.gamerules.GameRules#SHOW_ADVANCEMENT_MESSAGES", "net.minecraft.world.level.gamerules.GameRules#SPAWN_WARDENS", "net.minecraft.world.level.gamerules.GameRules#SPREAD_VINES", "net.minecraft.world.level.gamerules.GameRules#RAIDS", "net.minecraft.world.level.gamerules.GameRules#MAX_MINECART_SPEED", "net.minecraft.world.level.gamerules.GameRules#FALL_DAMAGE", "net.minecraft.world.level.gamerules.GameRules#ELYTRA_MOVEMENT_CHECK", "net.minecraft.world.level.gamerules.GameRules#DROWNING_DAMAGE", "net.minecraft.world.level.gamerules.GameRules#COMMAND_BLOCK_OUTPUT", "net.minecraft.world.level.gamerules.GameRules#WATER_SOURCE_CONVERSION", "net.minecraft.world.level.gamerules.GameRules#TNT_EXPLOSION_DROP_DECAY", "net.minecraft.world.level.gamerules.GameRules#SPECTATORS_GENERATE_CHUNKS", "net.minecraft.world.level.gamerules.GameRules#SEND_COMMAND_FEEDBACK", "net.minecraft.world.level.gamerules.GameRules#REDUCED_DEBUG_INFO", "net.minecraft.world.level.gamerules.GameRules#PROJECTILES_CAN_BREAK_BLOCKS", "net.minecraft.world.level.gamerules.GameRules#PLAYER_MOVEMENT_CHECK", "net.minecraft.world.level.gamerules.GameRules#MOB_EXPLOSION_DROP_DECAY", "net.minecraft.world.level.gamerules.GameRules#MAX_COMMAND_SEQUENCE_LENGTH", "net.minecraft.world.level.gamerules.GameRules#MAX_COMMAND_FORKS", "net.minecraft.world.level.gamerules.GameRules#LOG_ADMIN_COMMANDS", "net.minecraft.world.level.gamerules.GameRules#LAVA_SOURCE_CONVERSION", "net.minecraft.world.level.gamerules.GameRules#GLOBAL_SOUND_EVENTS", "net.minecraft.world.level.gamerules.GameRules#FREEZE_DAMAGE", "net.minecraft.world.level.gamerules.GameRules#FORGIVE_DEAD_PLAYERS", "net.minecraft.world.level.gamerules.GameRules#ENDER_PEARLS_VANISH_ON_DEATH", "net.minecraft.world.level.gamerules.GameRules#BLOCK_EXPLOSION_DROP_DECAY", "net.minecraft.world.level.gamerules.GameRules#SPAWN_MONSTERS", "net.minecraft.world.level.gamerules.GameRules#SPAWNER_BLOCKS_WORK", "net.minecraft.world.level.gamerules.GameRules#LOCATOR_BAR", "net.minecraft.world.level.gamerules.GameRules#COMMAND_BLOCKS_WORK", "net.minecraft.world.level.gamerules.GameRules#ALLOW_ENTERING_NETHER_USING_PORTALS"]
+
+[to]
+api = "LevelRef::game_rule"
+
+[info]
+status = "partial"
+notes = "A rule is its id, the constant in lower case: GameRules.FIRE_DAMAGE is \"minecraft:fire_damage\". Server side, level.game_rule(host, id) reads it and level.set_game_rule sets it."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BannerPatterns"
+
+[to]
+rust = "banner pattern ids (BannerPatterns.CROSS is \"minecraft:cross\")"
+
+[info]
+status = "partial"
+notes = "A pattern is its id: BannerPatterns.CREEPER is \"minecraft:creeper\". A few ids aren't the constant's name, such as STRIPE_SMALL (small_stripes), CIRCLE_MIDDLE (circle), RHOMBUS_MIDDLE (rhombus) and the DIAGONAL_ and HALF_ mirrors: look those up in data/minecraft/banner_pattern/. A banner item's patterns are its minecraft:banner_patterns component, a list of pattern and color. A new pattern is a file, data/<id>/banner_pattern/<name>.json."
+since_api = "0.2"

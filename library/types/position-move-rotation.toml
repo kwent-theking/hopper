@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.PositionMoveRotation"
+
+[to]
+rust = "a position, a velocity and two angles"
+
+[info]
+status = "partial"
+notes = "No such type: keep the position and motion as [f64; 3] and yaw and pitch as f32. entity.position, EntityRef::velocity and entity.rotation read them."
+since_api = "0.2"
+
+[sunrise]
+notes = "No such type: keep the position and motion as [f64; 3] and yaw and pitch as f32. entity.position, EntityRef::delta_movement and entity.rotation read them."

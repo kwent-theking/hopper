@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityAttachments"
+aliases = ["net.minecraft.world.entity.EntityAttachment"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't read the points on an entity where riders sit or the name tag hangs. Work them out from the entity's position and size."
+since_api = "0.2"

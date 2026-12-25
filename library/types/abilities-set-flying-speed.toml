@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Abilities"
+member = "setFlyingSpeed"
+aliases = ["net.minecraft.world.entity.player.Abilities#setWalkingSpeed"]
+
+[to]
+api = "PlayerRef::set_abilities"
+
+[info]
+status = "partial"
+notes = "Server side: read player.abilities(host), change the speed in it and give it to player.set_abilities, which tells the client too."
+since_api = "0.2"

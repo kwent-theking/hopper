@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.painting.Painting"
+member = "getVariant"
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has variant, the painting's id (minecraft:kebab). Its size in blocks is in that variant's data file."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: entity.nbt(host) has variant, the painting's id (minecraft:kebab). Its size in blocks is in that variant's data file. On a client, entity.client_nbt(host) has the same."

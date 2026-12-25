@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Enchantment"
+member = "getMinCost"
+
+[to]
+host = "host.enchantment_min_cost"
+
+[info]
+status = "partial"
+notes = "host.enchantment_min_cost(\"minecraft:sharpness\", level) is the enchanting power needed, on the client and the server."
+since_api = "0.2"

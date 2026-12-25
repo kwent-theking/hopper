@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.ContainerListener"
+
+[to]
+hook = "menu_slot_changed"
+
+[info]
+status = "partial"
+notes = "No listener to add to a menu. menu_slot_changed, in a MenuPart on your own menu, is told when its slots change. It is asked for a menu that has no block and whose slots you backed with player.back_mod_menu_slots."
+since_api = "0.2"
+
+[sunrise]
+notes = "No listener to add to a menu. menu_slot_changed, in a MenuPart on your own menu, is told on the server when the slots that take items change."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.navigation.PathNavigation"
+member = "getPath"
+aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#getTargetPos"]
+
+[to]
+api = "MobRef::wanted_position"
+
+[info]
+status = "partial"
+notes = "No Path object to read. Server side, mob.is_done(host) says whether it still walks one, and mob.wanted_position(host) is the last spot its move control was sent to, not the end of the path."
+since_api = "0.2"

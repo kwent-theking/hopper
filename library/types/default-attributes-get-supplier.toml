@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.attributes.DefaultAttributes"
+member = "getSupplier"
+aliases = ["net.minecraft.world.entity.ai.attributes.DefaultAttributes#hasSupplier"]
+
+[to]
+host = "host.entity_type_default_attribute"
+
+[info]
+status = "partial"
+notes = "host.entity_type_default_attribute(\"minecraft:zombie\", \"minecraft:max_health\") is a type's default value for one attribute; None when it has none."
+since_api = "0.2"

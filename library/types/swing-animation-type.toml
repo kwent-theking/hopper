@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.SwingAnimationType"
+
+[to]
+rust = "the minecraft:swing_animation component"
+
+[info]
+status = "partial"
+notes = "An item's swing is its minecraft:swing_animation component: type is \"none\", \"whack\" or \"stab\", with a duration in ticks. Set it on the declared Item's components."
+since_api = "0.2"

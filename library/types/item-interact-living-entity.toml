@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "interactLivingEntity"
+aliases = ["net.minecraft.world.item.InstrumentItem#interactLivingEntity"]
+
+[to]
+hook = "item_interact_mob"
+
+[info]
+status = "partial"
+notes = "item_interact_mob, in an ItemPart on your item: a player uses it on a mob that didn't answer the click itself. event.stack is the stack and event.entity the mob; return Some(result) to answer. It is asked on both sides, and only for mobs: for armor stands and players, use entity_interact, which runs before the entity's own answer."
+since_api = "0.2"

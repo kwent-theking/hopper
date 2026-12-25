@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.Container"
+member = "hasAnyMatching"
+aliases = ["net.minecraft.world.Container#hasAnyOf"]
+
+[to]
+api = "LevelRef::capability"
+
+[info]
+status = "partial"
+notes = "Server side: level.capability(host, &ITEMS, pos, side) gives a container's item handler; go through its slots and test each resource yourself."
+since_api = "0.2"

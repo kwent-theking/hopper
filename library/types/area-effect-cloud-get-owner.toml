@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AreaEffectCloud"
+member = "getOwner"
+aliases = ["net.minecraft.world.entity.AreaEffectCloud#getRadius"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Owner, the UUID, and Radius."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.Container"
+member = "removeItemNoUpdate"
+
+[to]
+api = "BlockEntityRef::set_item_slot"
+
+[info]
+status = "partial"
+notes = "On the server, for any block with a container (chests and furnaces too): level.capability(host, &ITEMS, pos, side) gives its item handler; read the slot's stack, then take it out with extract, inside host.transaction. For your own block entity, be.set_item_slot(host, tx, slot, None) empties a slot, without telling the blocks around it: call be.set_changed(host) for that."
+since_api = "0.2"
+
+[sunrise]
+notes = "On the server, for any block with a container (chests and furnaces too): level.capability(host, &ITEMS, pos, side) gives its item handler; read the slot's stack, then take it out with extract_at, inside a transaction. For your own block entity, be.set_item_slot(host, tx, slot, None) empties a slot, without telling the blocks around it: call be.set_changed(host) for that."

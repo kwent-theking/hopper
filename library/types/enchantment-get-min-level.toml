@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Enchantment"
+member = "getMinLevel"
+
+[to]
+rust = "always 1"
+
+[info]
+status = "partial"
+notes = "Enchantment levels start at 1; there is nothing to read."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity$SwingDescription"
+member = "hand"
+
+[to]
+hook = "on_entity_swing"
+
+[info]
+status = "partial"
+notes = "on_entity_swing, in an ItemPart on your item: event.hand is the hand about to swing the stack. There is no read of a swing under way."
+since_api = "0.2"

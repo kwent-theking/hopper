@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Enchantment"
+member = "getAnvilCost"
+aliases = ["net.minecraft.world.item.enchantment.Enchantment#getWeight"]
+
+[to]
+host = "host.enchantments"
+
+[info]
+status = "partial"
+notes = "host.enchantments() lists EnchantmentInfo entries, with weight and anvil_cost."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.painting.Painting"
+member = "getDirection"
+aliases = ["net.minecraft.world.entity.decoration.ItemFrame#getDirection"]
+
+[to]
+api = "EntityRef::hanging_direction"
+
+[info]
+status = "partial"
+notes = "Server side: entity.hanging_direction(host) gives the way a painting or an item frame faces."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::nbt"
+notes = "Read it from the entity's data, server side entity.nbt(host), client side entity.client_nbt(host). A painting has facing: 0 south, 1 west, 2 north, 3 east. An item frame has Facing: 0 down, 1 up, 2 north, 3 south, 4 west, 5 east. entity.set_hanging_direction(host, direction) turns it."
