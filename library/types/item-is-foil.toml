@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "isFoil"
+
+[to]
+api = "ItemStack::set_glint_override"
+
+[info]
+status = "partial"
+notes = "No hook decides the glint for your item. Put the minecraft:enchantment_glint_override component on the stack: stack.set_glint_override(host, Some(true)) shows it, Some(false) hides it, None goes back to the item's own rule. To read it, ItemResource::of(&stack).foil(host)."
+since_api = "0.2"
+
+[sunrise]
+api = "ItemResource::foil"
+notes = "No hook decides the glint for your item. Put the minecraft:enchantment_glint_override component on the stack with stack.apply_components, which keeps the others. To read it, ItemResource::of(&stack).foil(host)."

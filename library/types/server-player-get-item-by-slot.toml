@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "getItemBySlot"
-aliases = ["net.minecraft.world.entity.Avatar#getItemBySlot", "net.minecraft.client.player.AbstractClientPlayer#getItemBySlot", "net.minecraft.world.entity.player.Inventory#armor", "net.minecraft.world.entity.player.Inventory#offhand"]
+aliases = ["net.minecraft.world.entity.Avatar#getItemBySlot", "net.minecraft.client.player.AbstractClientPlayer#getItemBySlot", "net.minecraft.world.entity.player.Inventory#armor", "net.minecraft.world.entity.player.Inventory#offhand", "net.minecraft.world.entity.decoration.ArmorStand#getItemBySlot"]
 
 [to]
 api = "LivingRef::equipment"

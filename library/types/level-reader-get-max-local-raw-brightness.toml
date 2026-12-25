@@ -2,12 +2,15 @@
 loader = "fabric"
 class = "net.minecraft.world.level.LevelReader"
 member = "getMaxLocalRawBrightness"
-aliases = ["net.minecraft.world.level.Level#getMaxLocalRawBrightness", "net.minecraft.server.level.ServerLevel#getMaxLocalRawBrightness"]
+aliases = ["net.minecraft.world.level.Level#getMaxLocalRawBrightness", "net.minecraft.server.level.ServerLevel#getMaxLocalRawBrightness", "net.minecraft.world.level.LevelAccessor#getMaxLocalRawBrightness", "net.minecraft.world.level.Level#getRawBrightness", "net.minecraft.server.level.ServerLevel#getRawBrightness", "net.minecraft.world.level.LevelReader#getRawBrightness", "net.minecraft.world.level.ServerLevelAccessor#getRawBrightness"]
 
 [to]
 api = "LevelRef::brightness"
 
 [info]
 status = "partial"
-notes = "Read sky and block light separately with level.brightness(host, LightLayer::Sky, pos) and LightLayer::Block, then take the max (after subtracting sky darkening if needed)."
+notes = "In a hook that gives you a level to read, like random_tick, level.raw_brightness(pos, sky_darken) is getRawBrightness. With a LevelRef, read sky and block light separately with level.brightness(host, LightLayer::Sky, pos) and LightLayer::Block, then take the max (after subtracting sky darkening if needed)."
 since_api = "0.2"
+
+[sunrise]
+notes = "In a hook that gives you a level to read, like random_tick, level.raw_brightness(pos, sky_darken) is getRawBrightness; with the value of level.sky_darken() as sky_darken it is getMaxLocalRawBrightness. With a LevelRef, read sky and block light separately with level.brightness(host, LightLayer::Sky, pos) and LightLayer::Block, take level.get_sky_darken(host) off the sky light if needed, then keep the higher one."

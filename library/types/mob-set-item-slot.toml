@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "setItemSlot"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#setItemSlot"]
 
 [to]
 api = "LivingRef::set_equipment"

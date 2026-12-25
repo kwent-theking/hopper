@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.villager.Villager"
+member = "setVillagerData"
+
+[to]
+api = "MerchantRef::set_profession"
+
+[info]
+status = "partial"
+notes = "Server side, on a MerchantRef, one call for each part: set_profession(host, id), set_level(host, level) and set_villager_type(host, id). A new profession makes the villager forget its offers, and it can't be set while someone is trading with it."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "getServerDirectory"
+
+[to]
+host = "host.world_dir"
+
+[info]
+status = "partial"
+notes = "Server side: host.world_dir() is the open world's folder, not the server's. Keep your mod's data in a folder of its own there, so it goes with the world. None when no world is open, and not for wasm mods."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: host.world_dir() is the open world's folder, not the server's. Keep your mod's data in a folder of its own there, so it goes with the world. None when no world is open. For settings, host.config_dir() is the game's config folder."

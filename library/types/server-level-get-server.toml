@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "getServer"
-aliases = ["net.minecraft.world.level.Level#getServer", "net.minecraft.commands.CommandSourceStack#getServer", "net.minecraft.world.level.LevelAccessor#getServer", "net.minecraft.server.level.ServerPlayer#getServer", "net.minecraft.server.level.ServerPlayer#server"]
+aliases = ["net.minecraft.world.level.Level#getServer", "net.minecraft.commands.CommandSourceStack#getServer", "net.minecraft.world.level.LevelAccessor#getServer", "net.minecraft.server.level.ServerPlayer#getServer", "net.minecraft.server.level.ServerPlayer#server", "net.minecraft.server.players.PlayerList#getServer"]
 
 [to]
 api = "ServerHost"

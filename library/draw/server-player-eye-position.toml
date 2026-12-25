@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "getEyePosition"
-aliases = ["net.minecraft.world.entity.Entity#getEyePosition", "net.minecraft.world.entity.Mob#getEyePosition", "net.minecraft.client.player.AbstractClientPlayer#getEyePosition", "net.minecraft.world.entity.PathfinderMob#getEyePosition"]
+aliases = ["net.minecraft.world.entity.Entity#getEyePosition", "net.minecraft.world.entity.Mob#getEyePosition", "net.minecraft.client.player.AbstractClientPlayer#getEyePosition", "net.minecraft.world.entity.PathfinderMob#getEyePosition", "net.minecraft.server.level.ServerPlayer#getEyeY", "net.minecraft.world.entity.Entity#getEyeY"]
 
 [to]
 api = "EntityRef::eye_position"

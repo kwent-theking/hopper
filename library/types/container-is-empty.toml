@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.Container"
+member = "isEmpty"
+aliases = ["net.minecraft.world.Container#countItem", "net.minecraft.world.SimpleContainer#isEmpty"]
+
+[to]
+api = "LevelRef::capability"
+
+[info]
+status = "partial"
+notes = "Server side: level.capability(host, &ITEMS, pos, side) gives a container's item handler; it is empty when amount(host, slot) is 0 for every slot. Add the amounts up for countItem. For your own block, look at each entity.item_slot(host, slot)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: level.capability(host, &ITEMS, pos, side) gives a container's item handler; it is empty when amount(host, slot) is 0 for every slot. Add the amounts up for countItem. For your own block entity, look at each item_slot(slot) of its view."

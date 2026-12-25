@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "createBook"
+
+[to]
+api = "ItemStack::set_components"
+
+[info]
+status = "partial"
+notes = "Make a minecraft:enchanted_book stack and give it the minecraft:stored_enchantments component with stack.set_components: a map of enchantment id to level. stack.stored_enchantments() reads it back."
+since_api = "0.2"
+
+[sunrise]
+notes = "Make a minecraft:enchanted_book stack and give it the minecraft:stored_enchantments component with stack.set_components: a map of enchantment id to level."

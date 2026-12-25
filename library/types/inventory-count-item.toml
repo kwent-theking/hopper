@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "countItem"
+aliases = ["net.minecraft.world.entity.player.Inventory#clearOrCountMatchingItems", "net.minecraft.world.entity.player.Inventory#findSlotMatchingItem"]
+
+[to]
+api = "PlayerRef::inventory_slots"
+
+[info]
+status = "partial"
+notes = "Server side: go through player.inventory_slots(host), a list of (slot, stack), and add up stack counts, or keep the slot of the first match. 0 to 35 is the main inventory, 36 to 39 armour, 40 the off hand. To take items away (clearOrCountMatchingItems), write each slot back with player.set_inventory_slot(host, slot, ...). On a client, player.inventory(host) lists your own main stacks, without slot numbers."
+since_api = "0.2"
+
+[sunrise]
+api = "PlayerRef::with_inventory"
+notes = "player.with_inventory(host, |view| ...): go through view.iter(), which gives each filled slot and its stack, and add up the counts, or keep the slot of the first match. 0 to 35 is the main inventory, 36 to 39 armour, 40 the off hand. To take items away (clearOrCountMatchingItems), on the server, write each slot back with player.set_inventory_slot(host, slot, ...)."

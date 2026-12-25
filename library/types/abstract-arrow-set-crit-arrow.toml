@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.arrow.AbstractArrow"
+member = "setCritArrow"
+aliases = ["net.minecraft.world.entity.projectile.arrow.AbstractArrow#isCritArrow"]
+
+[to]
+api = "ProjectileRef::set_critical"
+
+[info]
+status = "direct"
+notes = "Server side, on a ProjectileRef: projectile.set_critical(host, true); projectile.critical(host) reads it. False for a projectile that isn't an arrow."
+since_api = "0.2"

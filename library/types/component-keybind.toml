@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "keybind"
+
+[to]
+api = "mod_api::Text::new"
+
+[info]
+status = "direct"
+notes = "Text::new(TextContent::Keybind(\"key.jump\".into())) shows the key a player has set for that binding."
+since_api = "0.2"

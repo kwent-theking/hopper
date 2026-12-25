@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.ItemEntity"
+member = "setUnlimitedLifetime"
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: no call sets a dropped item's age. Merge Age: -32768s into its data with item.entity().merge_nbt(host, nbt), as /data merge entity does. For a drop that isn't in the world yet (living_drops, block_drops), set its age to ItemDrop::UNLIMITED_LIFETIME."
+since_api = "0.2"

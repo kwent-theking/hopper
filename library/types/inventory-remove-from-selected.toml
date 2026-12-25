@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "removeFromSelected"
+
+[to]
+api = "PlayerRef::drop_selected"
+
+[info]
+status = "partial"
+notes = "Server side: player.drop_selected(host, whole_stack) throws the held stack, or one item of it, as the drop key does. To take it without throwing it: player.selected_slot(host) is the slot, and player.set_inventory_slot(host, slot, ...) writes back what is left (None for nothing)."
+since_api = "0.2"
+
+[sunrise]
+api = "PlayerRef::set_inventory_slot"
+notes = "Server side: player.selected_slot(host) is the held slot. Read its stack with player.with_inventory, then player.set_inventory_slot(host, slot, ...) writes back what is left (None for nothing)."

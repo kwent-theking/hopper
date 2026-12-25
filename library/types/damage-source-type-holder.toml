@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.damagesource.DamageSource"
 member = "typeHolder"
+aliases = ["net.minecraft.world.damagesource.DamageSource#type"]
 
 [to]
 rust = "event.source.damage_type"
