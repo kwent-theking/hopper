@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction"
+aliases = ["net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Axis", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode", "net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction#input", "net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction#offsetX", "net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction#offsetY", "net.minecraft.world.level.levelgen.densityfunction.op.DomainWarpFunction#offsetZ", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction#input", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction#x", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction#y", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction#z", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Axis#cellSize", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Axis#mode", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode#NEAREST_NEIGHBOR", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode#INTERPOLATE_LINEAR", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode#INTERPOLATE_COSINE", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode#INTERPOLATE_CUBIC", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode#B_SPLINE_CUBIC", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode#ordinal", "net.minecraft.world.level.levelgen.densityfunction.op.upscale.UpscaleFunction$Mode#values"]
+
+[to]
+rust = "a density function file: data/<ns>/worldgen/density_function/<name>.json"
+
+[info]
+status = "partial"
+notes = "Minecraft 26.4 names. They are JSON in a density function file, data/<ns>/worldgen/density_function/<name>.json: a domain warp has input, offset_x, offset_y and offset_z; an upscale has input and an x, y and z, each with a cell_size and a mode such as \"interpolate_linear\"."
+since_api = "0.2"

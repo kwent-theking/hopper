@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement"
+aliases = ["net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#<init>", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#getProjection", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#setProjection", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#getShuffledJigsawBlocks", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#getBoundingBox", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#getGroundLevelDelta", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#getSize", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#place", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#single", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#legacy", "net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement#CODEC", "net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement", "net.minecraft.world.level.levelgen.structure.pools.LegacySinglePoolElement"]
+
+[to]
+rust = "an element of a template pool file"
+
+[info]
+status = "partial"
+notes = "An element of a template pool file, data/<ns>/worldgen/template_pool/<name>.json: \"element_type\": \"minecraft:single_pool_element\" with a location, processors and a projection. single and legacy are those types. No element type of your own."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::PoolElementType"
+notes = "An element of a template pool file, data/<ns>/worldgen/template_pool/<name>.json: \"element_type\": \"minecraft:single_pool_element\" with a location, processors and a projection. For a type of your own, r.register_pool_element_type(name, ty)."

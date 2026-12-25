@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.WorldGenSettings"
+aliases = ["net.minecraft.world.level.levelgen.WorldGenSettings#options", "net.minecraft.world.level.levelgen.WorldOptions#generateStructures", "net.minecraft.server.MinecraftServer#getWorldGenSettings"]
+
+[to]
+api = "LevelRef::seed"
+
+[info]
+status = "partial"
+notes = "No settings object. Server side, level.seed(host) is the seed. Whether structures and the bonus chest are on can't be read."
+since_api = "0.2"

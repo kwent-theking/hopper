@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "isEmptyBlock"
+aliases = ["net.minecraft.world.level.WorldGenLevel#isStateAtPosition", "net.minecraft.world.level.LevelAccessor#isStateAtPosition", "net.minecraft.world.level.LevelSimulatedReader#isStateAtPosition"]
+
+[to]
+api = "FeatureContext::block"
+
+[info]
+status = "partial"
+notes = "In a feature, take context.block(pos) and test it: context.is_air(state), context.block_in_tag(pos, tag), or state.block() against a block. Outside world generation, level.block_state(host, pos)."
+since_api = "0.2"

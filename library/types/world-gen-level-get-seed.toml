@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "getSeed"
+
+[to]
+api = "FeatureContext::seed"
+
+[info]
+status = "partial"
+notes = "context.seed(), in a feature. Outside world generation, level.seed(host), server side."
+since_api = "0.2"

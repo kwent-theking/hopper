@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.Aquifer"
+aliases = ["net.minecraft.world.level.levelgen.Aquifer$FluidStatus", "net.minecraft.world.level.levelgen.Aquifer$FluidPicker", "net.minecraft.world.level.levelgen.Aquifer$Config", "net.minecraft.world.level.levelgen.Aquifer#computeSubstance", "net.minecraft.world.level.levelgen.Aquifer#shouldScheduleFluidUpdate", "net.minecraft.world.level.levelgen.Aquifer#createDisabled", "net.minecraft.world.level.levelgen.Aquifer$FluidStatus#at", "net.minecraft.world.level.levelgen.Aquifer$FluidStatus#fluidLevel", "net.minecraft.world.level.levelgen.Aquifer$FluidStatus#fluidType", "net.minecraft.world.level.levelgen.Aquifer$FluidStatus#<init>", "net.minecraft.world.level.levelgen.Aquifer$Config#barrierNoise", "net.minecraft.world.level.levelgen.Aquifer$Config#exclusion", "net.minecraft.world.level.levelgen.Aquifer$Config#fluidLevelFloodednessNoise", "net.minecraft.world.level.levelgen.Aquifer$Config#fluidLevelSpreadNoise", "net.minecraft.world.level.levelgen.Aquifer$Config#lavaNoise", "net.minecraft.world.level.levelgen.Aquifer$Config#surfaceLevel", "net.minecraft.world.level.levelgen.Aquifer$Config#<init>"]
+
+[to]
+rust = "\"aquifers\" in data/<ns>/worldgen/noise_settings/<name>.json"
+
+[info]
+status = "partial"
+notes = "Where water and lava lie underground is set by \"aquifers\" in a noise settings file, data/<ns>/worldgen/noise_settings/<name>.json: barrier, exclusion, fluid_level_floodedness, fluid_level_spread, lava and surface_level, each a density function. The code that reads them can't be replaced; a chunk generator of your own places its fluids itself."
+since_api = "0.2"

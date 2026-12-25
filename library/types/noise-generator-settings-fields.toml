@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.NoiseGeneratorSettings"
+member = "defaultBlock"
+aliases = ["net.minecraft.world.level.levelgen.NoiseGeneratorSettings#defaultFluid", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#noiseRouter", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#aquifers", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#spawnTarget", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#seaLevel", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#useLegacyRandomSource", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#noiseSettings", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#debugFunctions", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#disableMobGeneration", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#<init>", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#CODEC"]
+
+[to]
+rust = "a noise settings file: data/<ns>/worldgen/noise_settings/<name>.json"
+
+[info]
+status = "partial"
+notes = "These are keys of a file, data/<ns>/worldgen/noise_settings/<name>.json: default_block (up to 26.3), default_fluid, noise, noise_router, aquifers, sea_level, spawn_target, legacy_random_source, disable_mob_generation. No call reads them, but level.sea_level(host) gives the sea level, server side."
+since_api = "0.2"

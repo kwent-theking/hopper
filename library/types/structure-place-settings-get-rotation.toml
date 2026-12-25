@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings"
+member = "getRotation"
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#getMirror", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#getRotationPivot", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#setRotationPivot", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#getBoundingBox", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#setBoundingBox", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#isIgnoreEntities", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#getRandom", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#setRandom", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#copy"]
+
+[to]
+api = "mod_api::StructureRotation"
+
+[info]
+status = "partial"
+notes = "No settings object to read: the rotation and mirror are the ones you pass to host.structure_template(id, at, rotation, mirror). Keep a pivot, a box or a random of your own beside it, and apply them as you place its blocks."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::StructurePlaceSettings"
+notes = "In a structure processor, context.settings() is a StructurePlaceSettings to read: rotation, mirror, pivot, bounding_box, liquid, known_shape, ignore_entities and finalize_entities; context.random() is getRandom. When placing with level.place_template you pass the pivot, rotation and mirror yourself."

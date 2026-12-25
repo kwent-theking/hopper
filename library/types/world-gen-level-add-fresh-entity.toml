@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "addFreshEntity"
+aliases = ["net.minecraft.world.level.ServerLevelAccessor#addFreshEntity"]
+
+[to]
+api = "PieceContext::entity"
+
+[info]
+status = "partial"
+notes = "In a structure piece, context.entity(nbt), with the entity's id, Pos and other data. A feature can't add an entity. Outside world generation, level.spawn_entity or level.spawn_mob, server side."
+since_api = "0.2"

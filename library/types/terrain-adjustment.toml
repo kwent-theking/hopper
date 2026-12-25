@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.TerrainAdjustment"
+aliases = ["net.minecraft.world.level.levelgen.structure.TerrainAdjustment#NONE", "net.minecraft.world.level.levelgen.structure.TerrainAdjustment#BURY", "net.minecraft.world.level.levelgen.structure.TerrainAdjustment#BEARD_THIN", "net.minecraft.world.level.levelgen.structure.TerrainAdjustment#BEARD_BOX", "net.minecraft.world.level.levelgen.structure.TerrainAdjustment#ENCAPSULATE", "net.minecraft.world.level.levelgen.structure.TerrainAdjustment#ordinal", "net.minecraft.world.level.levelgen.structure.TerrainAdjustment#values", "net.minecraft.world.level.levelgen.Beardifier", "net.minecraft.world.level.levelgen.Beardifier$Rigid", "net.minecraft.world.level.levelgen.Beardifier$Rigid#box", "net.minecraft.world.level.levelgen.Beardifier$Rigid#terrainAdjustment", "net.minecraft.world.level.levelgen.Beardifier$Rigid#groundLevelDelta", "net.minecraft.world.level.levelgen.Beardifier$Rigid#<init>"]
+
+[to]
+api = "mod_api::TerrainAdjustment"
+
+[info]
+status = "partial"
+notes = "TerrainAdjustment, with None, Bury, BeardThin, BeardBox and Encapsulate. In a structure's file it is \"terrain_adaptation\", in lower case (\"beard_thin\"). In a structure type of yours, a piece's beardifier() returns a PieceBeardifier with its bounds, adjustment and ground_level_delta."
+since_api = "0.2"

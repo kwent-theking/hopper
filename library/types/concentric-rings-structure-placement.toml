@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement"
+aliases = ["net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement#<init>", "net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement#count", "net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement#distance", "net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement#spread", "net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement", "net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement$FrequencyReductionMethod#DEFAULT"]
+
+[to]
+rust = "\"placement\" in data/<ns>/worldgen/structure_set/<name>.json"
+
+[info]
+status = "partial"
+notes = "The \"placement\" of a structure set file, data/<ns>/worldgen/structure_set/<name>.json: \"type\": \"minecraft:concentric_rings\" with distance, spread, count and preferred_biomes, as strongholds have. frequency and frequency_reduction_method (\"default\") are keys there too."
+since_api = "0.2"

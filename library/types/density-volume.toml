@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.densityfunction.DensityVolume"
+aliases = ["net.minecraft.world.level.levelgen.densityfunction.DensityBuffer", "net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#sizeX", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#sizeY", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#sizeZ", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#blockX", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#blockY", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#blockZ", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#minBlockX", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#minBlockY", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#minBlockZ", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#maxBlockY", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#stepBlockX", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#stepBlockY", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#stepBlockZ", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#indexUnchecked", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#indexOfBlock", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#size", "net.minecraft.world.level.levelgen.densityfunction.DensityVolume#<init>", "net.minecraft.world.level.levelgen.densityfunction.DensitySampler#sampleVolume", "net.minecraft.world.level.levelgen.densityfunction.DensitySampler$Bound#sampleVolume", "net.minecraft.world.level.levelgen.densityfunction.DensitySampler#sampleVolumeNaive", "net.minecraft.world.level.levelgen.densityfunction.DensityBuffer#set", "net.minecraft.world.level.levelgen.densityfunction.DensityBuffer#get", "net.minecraft.world.level.levelgen.densityfunction.DensityBuffer#fill", "net.minecraft.world.level.levelgen.densityfunction.DensityBuffer#size", "net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer#get", "net.minecraft.world.level.levelgen.densityfunction.ScopedDensityBuffer#close"]
+
+[to]
+api = "DensityFunction::fill"
+
+[info]
+status = "partial"
+notes = "The box of points a density function is asked for at once. In yours, fill(origin, step, count, seed, out) gets it: point i, j, k is at origin + [i, j, k] * step, and out is filled with y fastest, then x, then z. Leave fill out and sample is called for each point."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::ChunkGenerator"
+notes = "No density function of your own. Build one out of vanilla's in data/<ns>/worldgen/density_function/<name>.json, or make the terrain in a chunk generator of your own."

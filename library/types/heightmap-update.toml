@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.Heightmap"
+member = "<init>"
+aliases = ["net.minecraft.world.level.levelgen.Heightmap#update", "net.minecraft.world.level.levelgen.Heightmap#primeHeightmaps"]
+
+[to]
+api = "LevelRef::set_block"
+
+[info]
+status = "partial"
+notes = "The game keeps heightmaps up to date by itself, for every block set through the level or in world generation. There is no update to call."
+since_api = "0.2"

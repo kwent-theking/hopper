@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "ensureCanWrite"
+aliases = ["net.minecraft.server.level.WorldGenRegion#ensureCanWrite"]
+
+[to]
+api = "FeatureContext::ensure_can_write"
+
+[info]
+status = "direct"
+notes = "context.ensure_can_write(pos), in a feature: false too far from the chunk being made."
+since_api = "0.2"

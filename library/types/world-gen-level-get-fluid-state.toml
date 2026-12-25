@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "getFluidState"
+aliases = ["net.minecraft.world.level.ServerLevelAccessor#getFluidState", "net.minecraft.world.level.chunk.ChunkAccess#getFluidState", "net.minecraft.world.level.CollisionGetter#getFluidState"]
+
+[to]
+api = "LevelRef::fluid_state"
+
+[info]
+status = "partial"
+notes = "Server side: level.fluid_state(host, pos). In a feature, read the block with context.block(pos) and look at it: water is minecraft:water, or a block whose \"waterlogged\" is true."
+since_api = "0.2"
