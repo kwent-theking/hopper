@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.coordinates.ColumnPosArgument"
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "direct"
+notes = "Write the argument in the usage as <name:column_pos>. In run_mod_command, event.command.argument(\"name\") gives CommandArgumentValue::ColumnPos([x, z])."
+since_api = "0.2"
+
+[sunrise]
+notes = "Write the argument in the usage as <name:column_pos>. In the closure given to Command::executes, invocation.argument(\"name\") gives CommandArgumentValue::ColumnPos([x, z])."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.SerializableArgument"
+aliases = ["net.minecraft.commands.arguments.SerializableArgument$ContextFree", "net.minecraft.commands.arguments.SerializableArgument$Type", "net.minecraft.commands.arguments.SerializableArgument$BrigadierWrapper", "net.minecraft.commands.synchronization.ArgumentTypeInfo", "net.minecraft.commands.synchronization.ArgumentTypeInfo$Template", "net.minecraft.commands.synchronization.ArgumentTypeInfos", "net.minecraft.commands.synchronization.SingletonArgumentInfo"]
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "Implement CommandArgumentType (kind, parse, suggest) and register it with r.register_command_argument(\"name\", type). <arg:mymod:name> in a usage then takes it. The game syncs it by its kind, so there is no serializer to write."
+since_api = "0.2"

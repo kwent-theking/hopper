@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.ParticleArgument"
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "No particle argument kind. <name:resource:minecraft:particle_type> takes the particle's id. Take its options, such as a colour, as arguments of their own."
+since_api = "0.2"

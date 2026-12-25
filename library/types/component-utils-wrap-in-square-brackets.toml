@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ComponentUtils"
+member = "wrapInSquareBrackets"
+
+[to]
+api = "mod_api::Text::translate"
+
+[info]
+status = "direct"
+notes = "Text::translate(\"chat.square_brackets\", vec![text]): the same translation the game uses."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.suggestions.SuggestLiteralString"
+
+[to]
+api = "mod_api::ChoiceArgument"
+
+[info]
+status = "partial"
+notes = "For a fixed list of words, register ChoiceArgument::new([\"low\", \"high\"]) with r.register_command_argument. It takes only those words; to only suggest them, write a type of your own whose parse accepts anything."
+since_api = "0.2"

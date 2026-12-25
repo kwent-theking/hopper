@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "tryCollapseToString"
+aliases = ["net.minecraft.network.chat.MutableComponent#tryCollapseToString", "net.minecraft.network.chat.SubStringSource#getPlainText", "net.minecraft.network.chat.SubStringSource#substring"]
+
+[to]
+api = "mod_api::text::TextContent"
+
+[info]
+status = "partial"
+notes = "Match the text: if let TextContent::Literal(s) = &text.content, with text.children empty, gives the plain string. host.text_string(&text) gives the shown string of any text."
+since_api = "0.2"

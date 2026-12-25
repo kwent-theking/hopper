@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.suggestions.CustomSuggestion"
+aliases = ["net.minecraft.commands.suggestions.CustomSuggestion$BrigadierWrapper", "net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion", "net.minecraft.commands.suggestions.SerializableCustomSuggestion", "net.minecraft.commands.suggestions.SerializableCustomSuggestion$Type"]
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "Completions belong to an argument type: r.register_command_argument(\"name\", type), whose suggest returns them. Nothing else is registered."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Style$Serializer"
+
+[to]
+api = "mod_api::text::TextStyle"
+
+[info]
+status = "partial"
+notes = "No codec to call. Keep the fields you need of the TextStyle in a serde struct of your own."
+since_api = "0.2"

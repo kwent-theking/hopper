@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.CommandSourceStack"
+member = "getEntityOrException"
+aliases = ["net.minecraft.commands.CommandSourceStack#getDisplayName"]
+
+[to]
+api = "mod_api::command::CommandInvocation::entity"
+
+[info]
+status = "partial"
+notes = "event.command.entity in run_mod_command is who the command runs as, None for the console: answer that with host.commands().failure(text) and return. entity.name(host) is the name."
+since_api = "0.2"
+
+[sunrise]
+notes = "invocation.entity in the closure given to Command::executes is who the command runs as, None for the console: return Err with a text then. EntityRef::name gives the name."

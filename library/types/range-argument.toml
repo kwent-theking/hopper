@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.RangeArgument"
+aliases = ["net.minecraft.commands.arguments.RangeArgument$Ints", "net.minecraft.commands.arguments.RangeArgument$Floats"]
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "No range argument kind. Register a type of your own whose parse checks text such as 1..5, or take the two ends as <min:integer> <max:integer>."
+since_api = "0.2"

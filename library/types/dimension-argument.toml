@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.DimensionArgument"
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "direct"
+notes = "Write the argument in the usage as <name:dimension>. In run_mod_command, event.command.argument(\"name\") gives CommandArgumentValue::Dimension(level), a LevelRef. An unknown dimension is refused before your code runs."
+since_api = "0.2"
+
+[sunrise]
+notes = "Write the argument in the usage as <name:dimension>. In the closure given to Command::executes, invocation.argument(\"name\") gives CommandArgumentValue::Dimension(level), a LevelRef. An unknown dimension is refused before your code runs."

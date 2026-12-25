@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.coordinates.Vec2Argument"
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "partial"
+notes = "Write the argument in the usage as <name:vec2>, or <name:vec2_uncentered> for vec2(false). In run_mod_command, event.command.argument(\"name\") gives CommandArgumentValue::Vec2([x, z])."
+since_api = "0.2"
+
+[sunrise]
+notes = "Write the argument in the usage as <name:vec2>, or <name:vec2_uncentered> for vec2(false). In the closure given to Command::executes, invocation.argument(\"name\") gives CommandArgumentValue::Vec2([x, z])."

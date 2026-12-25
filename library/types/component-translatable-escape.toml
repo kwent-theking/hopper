@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "translatableEscape"
+aliases = ["net.minecraft.network.chat.Component#translationArg"]
+
+[to]
+api = "mod_api::Text::translate"
+
+[info]
+status = "partial"
+notes = "Text::translate(key, args) takes texts as arguments, so turn anything else into one first: Text::literal(id.to_string()). A text you already have goes in as it is."
+since_api = "0.2"

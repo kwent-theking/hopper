@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.functions.CommandFunction"
+aliases = ["net.minecraft.commands.execution.tasks.BuildContexts", "net.minecraft.commands.execution.tasks.BuildContexts$TopLevel"]
+
+[to]
+host = "host.commands().run_command"
+
+[info]
+status = "partial"
+notes = "Functions are the data pack's own files, data/<id>/function/<name>.mcfunction. To run one, on the server: host.commands().run_command(\"function mymod:name\")."
+since_api = "0.2"

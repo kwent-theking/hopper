@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "nbt"
+aliases = ["net.minecraft.network.chat.contents.NbtContents", "net.minecraft.network.chat.contents.data.DataSource", "net.minecraft.network.chat.contents.data.BlockDataSource", "net.minecraft.network.chat.contents.data.EntityDataSource", "net.minecraft.network.chat.contents.data.StorageDataSource"]
+
+[to]
+api = "mod_api::text::TextContent"
+
+[info]
+status = "partial"
+notes = "Text::new(TextContent::Nbt { .. }): path is the NBT path as a string, and source a TextNbtSource (Block, Entity or Storage). The game fills it in where it resolves texts, as in /tellraw."
+since_api = "0.2"

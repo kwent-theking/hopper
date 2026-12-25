@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "score"
+aliases = ["net.minecraft.network.chat.contents.ScoreContents"]
+
+[to]
+api = "mod_api::text::TextContent"
+
+[info]
+status = "direct"
+notes = "Text::new(TextContent::Score { name, objective }): both are strings, name a player's name or a selector. The game fills it in where it resolves texts, as in /tellraw."
+since_api = "0.2"

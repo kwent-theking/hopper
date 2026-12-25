@@ -390,6 +390,7 @@ const CANT = {
   "change what the server list shows": ["types/server-status"],
   "see the game's packets before a player joins": ["types/configuration-packets"],
   "talk to a player's game while they log in": ["types/login-query-packets"],
+  "fill in the names and scores of a text": ["types/component-utils-resolve"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

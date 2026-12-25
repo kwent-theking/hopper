@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.HoverEvent$ShowItem"
+
+[to]
+api = "mod_api::TextHover"
+
+[info]
+status = "direct"
+notes = "TextHover::Item { id, count, components }: the item's id as a string, its count and its components, not an ItemStack."
+since_api = "0.2"

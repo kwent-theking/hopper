@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.SignedMessageBody"
+aliases = ["net.minecraft.network.chat.SignedMessageBody$Packed", "net.minecraft.network.chat.MessageSignature", "net.minecraft.network.chat.LastSeenMessages", "net.minecraft.network.chat.LastSeenMessages$Update", "net.minecraft.network.chat.SignedMessageLink", "net.minecraft.network.chat.RemoteChatSession", "net.minecraft.network.chat.RemoteChatSession$Data", "net.minecraft.network.chat.LocalChatSession", "net.minecraft.network.chat.SignableCommand"]
+
+[to]
+hook = "server_chat"
+
+[info]
+status = "partial"
+notes = "Message signing is the game's own work: no signature, chain or session is given to a mod. server_chat has what the player typed as raw_text, on the server, and client_chat_received each line with its sender, in the client."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.UuidArgument"
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "No UUID argument kind. Register one with r.register_command_argument(\"uuid\", type), of kind CommandArgumentKind::Word: its parse returns Ok(the text) when it is a UUID and an error when not. For an entity or a player, <name:entity> or <name:player> also takes a UUID."
+since_api = "0.2"

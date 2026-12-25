@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "object"
+aliases = ["net.minecraft.network.chat.contents.ObjectContents", "net.minecraft.network.chat.contents.objects.ObjectInfo"]
+
+[to]
+api = "mod_api::text::TextContent"
+
+[info]
+status = "direct"
+notes = "A picture inside a text is Text::new(TextContent::Object(TextObject::Atlas { .. })) for a sprite or TextObject::Player { .. } for a head. The fallback, the text shown where pictures can't be, is a field of the TextObject."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.blocks.BlockStateParser"
+aliases = ["net.minecraft.commands.arguments.blocks.BlockStateParser#parseForTesting", "net.minecraft.commands.arguments.blocks.BlockStateParser#serialize", "net.minecraft.commands.arguments.blocks.BlockStateParser$BlockResult", "net.minecraft.commands.arguments.blocks.BlockStateParser$TagResult"]
+
+[to]
+host = "host.block_state_id"
+
+[info]
+status = "partial"
+notes = "host.block_state_id(\"minecraft:oak_log[axis=x]\") reads a state from a string, None when there is no such state, and host.block_state_string(state) writes one. Block entity data after it isn't read, and for a #tag use the tag's id with the tag functions."
+since_api = "0.2"

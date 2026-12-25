@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.Commands"
+member = "getDispatcher"
+aliases = ["net.minecraft.commands.Commands#createValidator"]
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "partial"
+notes = "There is no dispatcher. Push your usages in register_commands; on the server, host.commands().command_names() lists every command and command_info(name) describes one."
+since_api = "0.2"
+
+[sunrise]
+notes = "There is no dispatcher. Push your commands in register_commands, each with its Command::executes closure."

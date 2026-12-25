@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "selector"
+aliases = ["net.minecraft.network.chat.contents.SelectorContents"]
+
+[to]
+api = "mod_api::text::TextContent"
+
+[info]
+status = "direct"
+notes = "Text::new(TextContent::Selector { pattern, separator }): pattern is the selector as typed, such as \"@a\". The game fills it in where it resolves texts, as in /tellraw."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.MutableComponent"
+member = "withoutShadow"
+
+[to]
+api = "mod_api::text::TextStyle::shadow_color"
+
+[info]
+status = "direct"
+notes = "Set the style's shadow_color to 0: let mut style = text.style.clone(); style.shadow_color = Some(0); text.with_style(style)."
+since_api = "0.2"

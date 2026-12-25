@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.ParseContext"
+member = "enabledFeatures"
+aliases = ["net.minecraft.commands.ParseContext#getOrCreateValidationWrapper", "net.minecraft.commands.ParseContext#holderGetters", "net.minecraft.commands.ParseContext$Simple", "net.minecraft.commands.CommandBuildContext#simple", "net.minecraft.commands.arguments.ValidationWrapper", "net.minecraft.commands.arguments.ValidationWrapper$Provider"]
+
+[to]
+api = "mod_api::CommandArgumentType"
+
+[info]
+status = "partial"
+notes = "No context to parse with: an argument type's parse gets the typed text alone, and returns the value or an error to show. Look up registries when the command runs, where you have the host."
+since_api = "0.2"

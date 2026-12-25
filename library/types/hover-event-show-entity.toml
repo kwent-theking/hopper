@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.HoverEvent$ShowEntity"
+aliases = ["net.minecraft.network.chat.HoverEvent$EntityTooltipInfo"]
+
+[to]
+api = "mod_api::TextHover"
+
+[info]
+status = "partial"
+notes = "TextHover::Entity { kind, id, name }: the entity type's id, its UUID and its name, an Option. There is no info object in between, and no getTooltipLines: write the lines yourself."
+since_api = "0.2"

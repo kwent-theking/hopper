@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.GameProfileArgument"
+aliases = ["net.minecraft.commands.arguments.GameProfileArgument$Result", "net.minecraft.commands.arguments.GameProfileArgument$SelectorResult"]
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "partial"
+notes = "<name:player> or <name:players> takes players who are online, as PlayerRefs; player.profile(host) gives the name and UUID. For someone offline, take a <name:word> and ask host.players().profile_by_name(name)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Write the argument in the usage as <name:game_profile>. In the closure given to Command::executes, invocation.argument(\"name\") gives CommandArgumentValue::GameProfiles(list), a UUID and a name for each player, online or not."

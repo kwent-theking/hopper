@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ChatTypeDecoration"
+
+[to]
+rust = "a chat type JSON in the mod's data files"
+
+[info]
+status = "partial"
+notes = "A chat type's decoration (translation key, parameters and style) is written in data/<id>/chat_type/<name>.json. In the client, client_chat_received gives the line already decorated."
+since_api = "0.2"

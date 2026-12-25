@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "hashCode"
+aliases = ["net.minecraft.network.chat.MutableComponent#hashCode"]
+
+[to]
+rust = "PartialEq"
+
+[info]
+status = "partial"
+notes = "Texts compare with ==. To notice a change, keep the last Text and compare it, instead of its hash."
+since_api = "0.2"

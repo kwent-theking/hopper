@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ClickEvent$ChangePage"
+
+[to]
+api = "mod_api::text::TextClick"
+
+[info]
+status = "direct"
+notes = "TextClick::ChangePage(page), for a text inside a book."
+since_api = "0.2"

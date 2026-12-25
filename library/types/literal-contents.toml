@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.contents.PlainTextContents$LiteralContents"
+
+[to]
+api = "mod_api::text::TextContent"
+
+[info]
+status = "direct"
+notes = "TextContent::Literal(string): match text.content to get the string, or make one with Text::literal(string)."
+since_api = "0.2"

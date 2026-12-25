@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.item.ItemParser"
+aliases = ["net.minecraft.commands.arguments.item.ItemParser$Visitor"]
+
+[to]
+api = "mod_api::CommandArgumentValue::Item"
+
+[info]
+status = "partial"
+notes = "No parser to call on a string. In a command, <name:item> reads an item with its [components] and gives CommandArgumentValue::Item(stack). Elsewhere, build it with ItemStack::new(id, count)."
+since_api = "0.2"
