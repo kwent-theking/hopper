@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.TooltipProvider$Getter"
+
+[to]
+api = "Registrar::register_tooltip_appender"
+
+[info]
+status = "partial"
+notes = "Register a TooltipAppender for your component's id with r.register_tooltip_appender: it reads the component from the stack and adds its lines."
+since_api = "0.2"

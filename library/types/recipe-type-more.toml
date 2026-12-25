@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.NormalCraftingRecipe"
+member = "<init>"
+aliases = ["net.minecraft.world.item.crafting.NormalCraftingRecipe"]
+
+[to]
+api = "Registrar::register_recipe_type"
+
+[info]
+status = "partial"
+notes = "r.register_recipe_type declares a type of your own, named by its id; compare types by id too (minecraft:crafting, minecraft:smelting). For a recipe in the crafting grid, use r.register_crafting_recipe_serializer."
+since_api = "0.2"

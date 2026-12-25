@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.effects.ReplaceDisk"
+member = "CODEC"
+aliases = ["net.minecraft.world.item.enchantment.effects.ReplaceDisk#apply", "net.minecraft.world.item.enchantment.effects.ReplaceDisk#radius", "net.minecraft.world.item.enchantment.LevelBasedValue$Fraction#<init>", "net.minecraft.world.item.enchantment.LevelBasedValue$Fraction#denominator", "net.minecraft.world.item.enchantment.LevelBasedValue$Fraction#numerator", "net.minecraft.world.item.enchantment.effects.RemoveBinomial#<init>", "net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect#CODEC", "net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect#process", "net.minecraft.world.item.enchantment.effects.MultiplyValue#<init>", "net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect#attribute", "net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect#getModifier", "net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect#<init>", "net.minecraft.world.item.enchantment.LevelBasedValue$Clamped#max", "net.minecraft.world.item.enchantment.LevelBasedValue$Clamped#min", "net.minecraft.world.item.enchantment.LevelBasedValue$Clamped#value", "net.minecraft.world.item.enchantment.LevelBasedValue$Exponent#base", "net.minecraft.world.item.enchantment.LevelBasedValue$Exponent#power", "net.minecraft.world.item.enchantment.LevelBasedValue$Lookup#fallback", "net.minecraft.world.item.enchantment.LevelBasedValue$Lookup#values", "net.minecraft.world.item.enchantment.LevelBasedValue$LevelsSquared#added", "net.minecraft.world.item.enchantment.effects.AddValue#<init>"]
+
+[to]
+rust = "effects in data/<id>/enchantment/<name>.json"
+
+[info]
+status = "partial"
+notes = "Part of an enchantment's file, with a type each: minecraft:add, multiply, remove_binomial, attribute, replace_disk and so on, and for levels {\"type\": \"minecraft:linear\", \"base\": 1, \"per_level_above_first\": 0.5}, fraction, clamped, exponent, lookup or levels_squared."
+since_api = "0.2"

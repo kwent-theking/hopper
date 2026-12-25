@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.LockCode"
+member = "NO_LOCK"
+aliases = ["net.minecraft.world.LockCode#predicate"]
+
+[to]
+rust = "the minecraft:lock component"
+
+[info]
+status = "partial"
+notes = "A container's lock is lock in its data, an item predicate the key must match; none is an empty one. On an item it is the minecraft:lock component. block_lock_check asks before a locked block opens."
+since_api = "0.2"

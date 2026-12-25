@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.BlocksAttacks$DamageReduction"
+member = "base"
+aliases = ["net.minecraft.world.item.component.BlocksAttacks$DamageReduction#factor", "net.minecraft.world.item.component.BlocksAttacks$DamageReduction#horizontalBlockingAngle", "net.minecraft.world.item.component.BlocksAttacks$DamageReduction#type"]
+
+[to]
+rust = "the minecraft:blocks_attacks component"
+
+[info]
+status = "partial"
+notes = "What a shield takes off a hit is the minecraft:blocks_attacks component: damage_reductions, a list with base, factor, horizontal_blocking_angle and type. Set it in the declared Item's components, as (\"minecraft:blocks_attacks\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

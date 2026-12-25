@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.BundleContents$Mutable"
+member = "toImmutable"
+aliases = ["net.minecraft.world.item.component.BundleContents$Mutable#tryInsert"]
+
+[to]
+api = "mod_api::BundleConfig"
+
+[info]
+status = "partial"
+notes = "No mutable copy: BundleConfig::vanilla() changes a stack's bundle and gives back the changed one; put that where the old one was."
+since_api = "0.2"

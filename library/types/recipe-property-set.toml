@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.RecipePropertySet"
+member = "FURNACE_INPUT"
+aliases = ["net.minecraft.world.item.crafting.RecipePropertySet#EMPTY", "net.minecraft.world.item.crafting.RecipePropertySet#test", "net.minecraft.world.item.crafting.RecipePropertySet#BLAST_FURNACE_INPUT", "net.minecraft.world.item.crafting.RecipePropertySet#SMOKER_INPUT", "net.minecraft.world.item.crafting.RecipePropertySet#CAMPFIRE_INPUT", "net.minecraft.world.item.crafting.RecipePropertySet#TYPE_KEY"]
+
+[to]
+hook = "recipe_property_sets"
+
+[info]
+status = "partial"
+notes = "What a station's slot takes. recipe_property_sets adds items for a furnace, blast furnace, smoker, campfire, smithing table or brewing stand slot. To test one, look for a recipe that takes the stack in host.recipes_of_type."
+since_api = "0.2"

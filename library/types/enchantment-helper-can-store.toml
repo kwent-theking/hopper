@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "canStoreEnchantments"
+aliases = ["net.minecraft.world.item.enchantment.EnchantmentHelper#getComponentType", "net.minecraft.world.item.enchantment.EnchantmentHelper#hasAnyEnchantments"]
+
+[to]
+rust = "the minecraft:enchantments component"
+
+[info]
+status = "partial"
+notes = "A stack's enchantments are minecraft:enchantments, a book's minecraft:stored_enchantments: read the one you need from stack.components(); it has any when the map isn't empty. Every item can hold them."
+since_api = "0.2"

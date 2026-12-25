@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.stats.ServerRecipeBook"
+member = "getBookSettings"
+aliases = ["net.minecraft.stats.ServerRecipeBook#sendInitialRecipeBook", "net.minecraft.stats.ServerRecipeBook#setBookSettings", "net.minecraft.stats.ServerRecipeBook#<init>", "net.minecraft.stats.ServerRecipeBook#loadUntrusted", "net.minecraft.stats.ServerRecipeBook$Packed#<init>", "net.minecraft.stats.ServerRecipeBook$Packed#highlight", "net.minecraft.stats.ServerRecipeBook$Packed#known", "net.minecraft.stats.ServerRecipeBook$Packed#settings", "net.minecraft.stats.ServerRecipeBook$Packed#CODEC", "net.minecraft.stats.ServerRecipeBook$DisplayResolver", "net.minecraft.stats.RecipeBook#<init>"]
+
+[to]
+api = "PlayerRef::has_discovered_recipe"
+
+[info]
+status = "partial"
+notes = "Server side: player.has_discovered_recipe(host, id) asks for one, award_recipes and reset_recipes unlock and take them away as /recipe does. The game saves the book and sends it."
+since_api = "0.2"

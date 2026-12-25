@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.AdventureModePredicate"
+member = "<init>"
+aliases = ["net.minecraft.world.item.AdventureModePredicate#predicates"]
+
+[to]
+rust = "the minecraft:can_break component"
+
+[info]
+status = "partial"
+notes = "What an item may break in adventure mode is the minecraft:can_break component: block predicates, such as {\"blocks\": \"minecraft:stone\"} (minecraft:can_place_on is the same for placing). Set it in the declared Item's components, as (\"minecraft:can_break\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

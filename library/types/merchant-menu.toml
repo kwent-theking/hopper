@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.MerchantMenu"
+member = "<init>"
+aliases = ["net.minecraft.world.inventory.MerchantMenu#trader", "net.minecraft.world.inventory.MerchantMenu#canRestock", "net.minecraft.world.inventory.MerchantMenu#getFutureTraderXp", "net.minecraft.world.inventory.MerchantMenu#getTraderLevel", "net.minecraft.world.inventory.MerchantMenu#getTraderXp", "net.minecraft.world.inventory.MerchantMenu#showProgressBar", "net.minecraft.world.inventory.MerchantResultSlot"]
+
+[to]
+host = "host.merchant"
+
+[info]
+status = "partial"
+notes = "Server side: the trader is host.merchant(entity), with level, xp and offers. The trade screen shows the level and its bar for villagers only."
+since_api = "0.2"

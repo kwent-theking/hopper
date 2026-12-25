@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.ItemStackWithSlot"
+member = "<init>"
+aliases = ["net.minecraft.world.ItemStackWithSlot#slot", "net.minecraft.world.ItemStackWithSlot#isValidInContainer", "net.minecraft.world.ItemStackWithSlot#stack"]
+
+[to]
+rust = "a (slot, stack) pair"
+
+[info]
+status = "partial"
+notes = "Vanilla saves a container as a list named Items, each stack with a Slot byte. A mod block's slots are saved for you; to read vanilla's, take Items from the block entity's or entity's nbt, and Slot, id, count and components of each. Check that Slot is below the number of slots yourself."
+since_api = "0.2"

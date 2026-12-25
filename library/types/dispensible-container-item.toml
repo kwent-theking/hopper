@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.DispensibleContainerItem"
+member = "checkExtraContent"
+aliases = ["net.minecraft.world.item.DispensibleContainerItem#emptyContents", "net.minecraft.world.item.DispensibleContainerItem"]
+
+[to]
+hook = "dispense_item"
+
+[info]
+status = "partial"
+notes = "For an item of yours that empties into the world, answer dispense_item on its ItemPart for dispensers, and use_on for players; place the fluid with level.set_block. bucket_empty hears vanilla's buckets."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.ShapedRecipePattern$Data"
+member = "<init>"
+aliases = ["net.minecraft.world.item.crafting.ShapedRecipePattern$Data#key", "net.minecraft.world.item.crafting.ShapedRecipePattern$Data#pattern"]
+
+[to]
+rust = "pattern and key in the recipe file"
+
+[info]
+status = "partial"
+notes = "In a minecraft:crafting_shaped file: pattern, up to three strings such as \"RRR\", and key, what each letter stands for."
+since_api = "0.2"

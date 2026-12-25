@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.InteractionResult$SwingSource"
+member = "PREDICTED"
+aliases = ["net.minecraft.world.InteractionResult$SwingSource#CLIENT"]
+
+[to]
+api = "mod_api::InteractionResult"
+
+[info]
+status = "partial"
+notes = "Who swings the arm follows from the result you return: Success swings the arm on the client, SuccessServer and Consume don't."
+since_api = "0.2"

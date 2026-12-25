@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.SnowballItem"
+aliases = ["net.minecraft.world.item.EggItem", "net.minecraft.world.item.EggItem#<init>", "net.minecraft.world.item.LeadItem", "net.minecraft.world.item.WrittenBookItem#<init>", "net.minecraft.world.item.WrittenBookItem", "net.minecraft.world.item.SolidBucketItem", "net.minecraft.world.item.LingeringPotionItem", "net.minecraft.world.item.TippedArrowItem", "net.minecraft.world.item.BedItem", "net.minecraft.world.item.EnderEyeItem", "net.minecraft.world.item.ExperienceBottleItem", "net.minecraft.world.item.WindChargeItem", "net.minecraft.world.item.WritableBookItem", "net.minecraft.world.item.ScaffoldingBlockItem#<init>", "net.minecraft.world.item.MinecartItem", "net.minecraft.world.item.MinecartItem#<init>", "net.minecraft.world.item.BannerItem", "net.minecraft.world.item.SignItem#<init>", "net.minecraft.world.item.PlaceOnWaterBlockItem#<init>", "net.minecraft.world.item.ShieldItem#<init>", "net.minecraft.world.item.BowItem#<init>", "net.minecraft.world.item.FishingRodItem#<init>", "net.minecraft.world.item.MobBucketItem#<init>", "net.minecraft.world.item.MaceItem#<init>", "net.minecraft.world.item.InstrumentItem#<init>"]
+
+[to]
+api = "mod_api::Item"
+
+[info]
+status = "partial"
+notes = "No item classes. Tell an item by its id or tag: stack.key(host), or host.tags(). For one of your own that behaves the same, declare an Item whose template is the vanilla item, and add to it with an ItemPart (use_on for a click on a block, use_item for one in the air)."
+since_api = "0.2"

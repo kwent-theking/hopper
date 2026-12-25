@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.BoneMealItem"
+member = "growCrop"
+aliases = ["net.minecraft.world.item.BoneMealItem#addGrowthParticles"]
+
+[to]
+hook = "bonemeal"
+
+[info]
+status = "partial"
+notes = "To grow a plant from code, do what your block does in perform_bonemeal, or set its age with level.set_block. The green particles are level event 1505. The bonemeal hook hears a player or dispenser use it."
+since_api = "0.2"

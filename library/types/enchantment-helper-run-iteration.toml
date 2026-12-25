@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "runIterationOnItem"
+aliases = ["net.minecraft.world.item.enchantment.EnchantmentHelper#hasTag", "net.minecraft.world.item.enchantment.EnchantmentHelper#runIterationOnEquipment", "net.minecraft.world.item.enchantment.EnchantmentHelper#forEachModifier", "net.minecraft.world.item.enchantment.EnchantmentHelper#pickHighestLevel", "net.minecraft.world.item.enchantment.EnchantmentHelper$EnchantmentVisitor", "net.minecraft.world.item.enchantment.EnchantmentHelper$EnchantmentInSlotVisitor", "net.minecraft.world.item.enchantment.EnchantmentHelper$EnchantmentInSlotVisitor#accept", "net.minecraft.world.item.enchantment.EnchantedItemInUse#itemStack", "net.minecraft.world.item.enchantment.EnchantedItemInUse#<init>", "net.minecraft.world.item.enchantment.EnchantedItemInUse#owner", "net.minecraft.world.item.enchantment.ConditionalEffect#codec", "net.minecraft.world.item.enchantment.ConditionalEffect#effect", "net.minecraft.world.item.enchantment.ConditionalEffect#requirements"]
+
+[to]
+api = "ItemResource::has_enchantment_effect"
+
+[info]
+status = "partial"
+notes = "Go through the ids and levels in the stack's minecraft:enchantments yourself; for what is worn, do it slot by slot. Whether one of them has an effect is resource.has_enchantment_effect(host, effect), and host.registry_entry_in_tag tests one against an enchantment tag."
+since_api = "0.2"

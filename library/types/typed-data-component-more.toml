@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.component.TypedDataComponent"
+member = "encodeValue"
+aliases = ["net.minecraft.core.component.TypedDataComponent#toString", "net.minecraft.core.component.TypedDataComponent#createUnchecked", "net.minecraft.core.component.TypedDataComponent#<init>"]
+
+[to]
+api = "ItemStack::components"
+
+[info]
+status = "partial"
+notes = "One id and its value: stack.components() gives the stack's as NBT, a key for each component, so encodeValue is already done."
+since_api = "0.2"

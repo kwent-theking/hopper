@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.CombatTracker"
+member = "recordDamage"
+
+[to]
+hook = "living_damage_post"
+
+[info]
+status = "partial"
+notes = "The game keeps the fight's record itself. living_damage_post hears every hit with its source and amount: keep your own list."
+since_api = "0.2"

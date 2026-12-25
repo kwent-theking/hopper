@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "getTridentSpinAttackStrength"
+aliases = ["net.minecraft.world.item.enchantment.EnchantmentHelper#processBlockExperience", "net.minecraft.world.item.enchantment.EnchantmentHelper#modifyFallBasedDamage", "net.minecraft.world.item.enchantment.EnchantmentHelper#getTridentReturnToOwnerAcceleration"]
+
+[to]
+api = "LivingRef::enchantment_level"
+
+[info]
+status = "partial"
+notes = "Work it out from the level: living.enchantment_level(host, slot, \"minecraft:riptide\") (Riptide throws with 1.5 + 0.75 a level, Loyalty brings back with its level). For experience from blocks, change block_drops; the value of a mace's fall is Density's 0.5 a level for each block."
+since_api = "0.2"
+
+[sunrise]
+api = "ItemResource::has_enchantment_effect"
+notes = "Work it out from the level in the stack's minecraft:enchantments component (Riptide throws with 1.5 + 0.75 a level, Loyalty brings back with its level). For experience from blocks, change block_drops; the value of a mace's fall is Density's 0.5 a level for each block."

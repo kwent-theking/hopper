@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.ItemUtils"
+member = "startUsingInstantly"
+
+[to]
+api = "LivingRef::start_using_item"
+
+[info]
+status = "partial"
+notes = "Server side: living.start_using_item(host, Hand::Main), and return Consume from your use_item hook."
+since_api = "0.2"

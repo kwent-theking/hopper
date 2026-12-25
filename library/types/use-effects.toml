@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.UseEffects"
+member = "speedMultiplier"
+aliases = ["net.minecraft.world.item.component.UseEffects#<init>", "net.minecraft.world.item.component.UseEffects#canSprint", "net.minecraft.world.item.component.UseEffects#interactVibrations", "net.minecraft.world.item.component.UseEffects#DEFAULT"]
+
+[to]
+rust = "the minecraft:use_effects component"
+
+[info]
+status = "partial"
+notes = "What using an item does to the user's walk is the minecraft:use_effects component: can_sprint, interact_vibrations and speed_multiplier. Set it in the declared Item's components, as (\"minecraft:use_effects\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.food.FoodData"
+member = "addExhaustion"
+aliases = ["net.minecraft.world.food.FoodData#exhaustionLevel"]
+
+[to]
+api = "PlayerRef::add_exhaustion"
+
+[info]
+status = "partial"
+notes = "Server side: player.add_exhaustion(host, amount) adds, set_exhaustion sets it, and player.food(host) reads it."
+since_api = "0.2"

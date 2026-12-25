@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "isEnabled"
+aliases = ["net.minecraft.world.item.Item#onDestroyed", "net.minecraft.world.item.Item#postHurtEnemy", "net.minecraft.world.item.Item#onCraftedPostProcess", "net.minecraft.world.item.Item#overrideOtherStackedOnMe", "net.minecraft.world.item.Item#onUseTick", "net.minecraft.world.item.Item#getAttackDamageBonus"]
+
+[to]
+hook = "on_use_tick"
+
+[info]
+status = "partial"
+notes = "Each has a hook on an ItemPart: on_use_tick, on_item_use_first, hurt_enemy (after a hit), item_crafted, item_stacked_on_other for a click with another stack. More damage goes in living_incoming_damage; what a dropped item does when it is destroyed, in entity_leave_level."
+since_api = "0.2"
+
+[sunrise]
+notes = "Each has a hook on an ItemPart: on_use_tick, on_item_use_first, hurt_enemy (after a hit), item_crafted, item_stacked_on_other for a click with another stack, item_destroyed for a dropped item that burns or blows up. More damage goes in living_incoming_damage."

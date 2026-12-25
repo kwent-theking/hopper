@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.component.DataComponentInitializers$PendingComponents"
+member = "apply"
+aliases = ["net.minecraft.core.component.DataComponentInitializers$PendingComponents#key", "net.minecraft.core.component.DataComponentInitializers$PendingComponents#forEach", "net.minecraft.core.component.DataComponentInitializers$PendingComponents", "net.minecraft.core.component.DataComponentInitializers$Initializer#andThen", "net.minecraft.core.component.DataComponentInitializers$BakedEntry", "net.minecraft.core.component.DataComponentInitializers$PendingComponentBuilders"]
+
+[to]
+hook = "modify_default_components"
+
+[info]
+status = "partial"
+notes = "The game fills in the items' default components itself. modify_default_components is asked once for each item before they are fixed: set or remove entries there."
+since_api = "0.2"

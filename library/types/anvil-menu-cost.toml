@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AnvilMenu"
+member = "<init>"
+aliases = ["net.minecraft.world.inventory.AnvilMenu#getCost", "net.minecraft.world.inventory.AnvilMenu#calculateIncreasedRepairCost", "net.minecraft.world.inventory.AnvilMenu#setItemName"]
+
+[to]
+hook = "anvil_update"
+
+[info]
+status = "partial"
+notes = "anvil_update has the levels an anvil asks for as xp_cost, and the name typed in; change them there. The cost doubles plus one with each repair: it is the minecraft:repair_cost component."
+since_api = "0.2"

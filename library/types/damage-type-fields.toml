@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.DamageScaling"
+member = "WHEN_CAUSED_BY_LIVING_NON_PLAYER"
+aliases = ["net.minecraft.world.damagesource.DamageScaling#NEVER", "net.minecraft.world.damagesource.DamageEffects#BURNING"]
+
+[to]
+rust = "data/<id>/damage_type/<name>.json"
+
+[info]
+status = "partial"
+notes = "Fields of a damage type's file: scaling (\"never\", \"always\", \"when_caused_by_living_non_player\") and effects (\"hurt\", \"thorns\", \"drowning\", \"burning\", \"poking\", \"freezing\")."
+since_api = "0.2"

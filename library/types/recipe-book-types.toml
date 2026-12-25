@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.RecipeBookType"
+member = "CRAFTING"
+aliases = ["net.minecraft.world.inventory.RecipeBookType#BLAST_FURNACE", "net.minecraft.world.inventory.RecipeBookType#FURNACE", "net.minecraft.world.inventory.RecipeBookType#SMOKER", "net.minecraft.world.inventory.RecipeBookType", "net.minecraft.world.item.crafting.RecipeBookCategories#FURNACE_MISC", "net.minecraft.world.item.crafting.RecipeBookCategories#BLAST_FURNACE_BLOCKS", "net.minecraft.world.item.crafting.RecipeBookCategories#BLAST_FURNACE_MISC", "net.minecraft.world.item.crafting.RecipeBookCategories#FURNACE_BLOCKS", "net.minecraft.world.item.crafting.RecipeBookCategories#FURNACE_FOOD", "net.minecraft.world.item.crafting.RecipeBookCategories#SMOKER_FOOD", "net.minecraft.world.item.crafting.ExtendedRecipeBookCategory"]
+
+[to]
+hook = "recipe_book_categories"
+
+[info]
+status = "partial"
+notes = "Vanilla's books and tabs are the game's own: which tab a cooking recipe goes in is \"category\" in its file. For a book of your own, declare it in register with recipe_book_type, and its tabs in recipe_book_categories."
+since_api = "0.2"

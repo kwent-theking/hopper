@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.GrindstoneMenu"
+member = "<init>"
+aliases = ["net.minecraft.world.inventory.GrindstoneMenu#computeResult"]
+
+[to]
+hook = "grindstone_place"
+
+[info]
+status = "partial"
+notes = "grindstone_place: a grindstone works out its result from the two inputs; give your own there. grindstone_take hears the player take it, with the experience."
+since_api = "0.2"

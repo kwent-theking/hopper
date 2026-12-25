@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.Nameable"
+member = "hasCustomName"
+aliases = ["net.minecraft.world.Nameable#getDisplayName", "net.minecraft.world.Nameable#getName"]
+
+[to]
+api = "EntityRef::custom_name"
+
+[info]
+status = "partial"
+notes = "An entity: entity.custom_name(host) is its given name or None, entity.name(host) the one shown. A block entity: CustomName in its nbt. A player's hand item: the minecraft:custom_name component."
+since_api = "0.2"

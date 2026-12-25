@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.CrossbowItem$ChargingSounds"
+member = "end"
+aliases = ["net.minecraft.world.item.CrossbowItem$ChargingSounds#mid", "net.minecraft.world.item.CrossbowItem$ChargingSounds#start", "net.minecraft.world.item.CrossbowItem$ChargeType#ARROW", "net.minecraft.world.item.CrossbowItem$ChargeType#ROCKET"]
+
+[to]
+rust = "the crossbow's fields in assets and enchantment files"
+
+[info]
+status = "partial"
+notes = "The sounds while a crossbow is drawn come from the enchantment effect minecraft:crossbow_charging_sounds, a list with start, mid and end. ChargeType is \"arrow\" or \"rocket\" in an item model's minecraft:charge_type select."
+since_api = "0.2"

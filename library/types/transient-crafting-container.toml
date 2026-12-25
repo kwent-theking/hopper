@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.TransientCraftingContainer"
+member = "<init>"
+aliases = ["net.minecraft.world.inventory.TransientCraftingContainer#clearContent", "net.minecraft.world.inventory.TransientCraftingContainer#getHeight", "net.minecraft.world.inventory.TransientCraftingContainer#getItems", "net.minecraft.world.inventory.TransientCraftingContainer#getWidth", "net.minecraft.world.inventory.TransientCraftingContainer#setItem", "net.minecraft.world.inventory.TransientCraftingContainer#setChanged", "net.minecraft.world.inventory.TransientCraftingContainer#items"]
+
+[to]
+api = "mod_api::RecipeInput"
+
+[info]
+status = "partial"
+notes = "For asking what a grid makes, no container: level.recipe_for(host, &type_id, &RecipeInput::Crafting { width, height, slots }) on the server, slots a Vec of stacks. A grid in a menu of your own is just slots of the menu."
+since_api = "0.2"

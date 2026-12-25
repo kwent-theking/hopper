@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.RecipeSerializer"
+member = "codec"
+aliases = ["net.minecraft.world.item.crafting.RecipeSerializer#streamCodec"]
+
+[to]
+api = "Registrar::register_raw_recipe_serializer"
+
+[info]
+status = "partial"
+notes = "Your kind reads the file itself: decode for a CraftingRecipeKind, or r.register_raw_recipe_serializer(name, type) and the json of each entry in host.recipes_of_type(type). The game sends the recipes to clients that ask for them."
+since_api = "0.2"

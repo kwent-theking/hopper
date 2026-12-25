@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.OminousBottleAmplifier"
+member = "value"
+
+[to]
+rust = "the minecraft:ominous_bottle_amplifier component"
+
+[info]
+status = "partial"
+notes = "How strong an ominous bottle is is the minecraft:ominous_bottle_amplifier component: a number from 0 to 4. Set it in the declared Item's components, as (\"minecraft:ominous_bottle_amplifier\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

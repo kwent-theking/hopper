@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractContainerMenu"
+member = "canDragTo"
+aliases = ["net.minecraft.world.inventory.AbstractContainerMenu#canItemQuickReplace", "net.minecraft.world.inventory.AbstractContainerMenu#canTakeItemForPickAll", "net.minecraft.world.inventory.AbstractContainerMenu#addSlot", "net.minecraft.world.inventory.AbstractContainerMenu#getQuickCraftPlaceCount", "net.minecraft.world.inventory.AbstractContainerMenu#isValidSlotIndex", "net.minecraft.world.inventory.AbstractContainerMenu#getQuickcraftHeader"]
+
+[to]
+hook = "menu_slot_rules"
+
+[info]
+status = "partial"
+notes = "The game does the clicking and dragging itself. For a menu of yours, menu_slot_rules on its MenuPart says what each slot takes and gives. menu.slot_holds(host, index, &stack) asks how many of a stack a slot can hold, and the slots are 0 to menu.slot_count(host)."
+since_api = "0.2"

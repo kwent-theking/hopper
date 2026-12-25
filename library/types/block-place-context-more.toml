@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.context.BlockPlaceContext"
+member = "replacingClickedOnBlock"
+aliases = ["net.minecraft.world.item.context.BlockPlaceContext#at", "net.minecraft.world.item.context.BlockPlaceContext#getNearestLookingVerticalDirection", "net.minecraft.world.item.context.BlockPlaceContext#isInside", "net.minecraft.world.item.context.BlockPlaceContext#getHitResult", "net.minecraft.world.item.context.UseOnContext#isInside", "net.minecraft.world.item.context.UseOnContext#getHorizontalDirection", "net.minecraft.world.item.context.UseOnContext#getHitResult", "net.minecraft.world.item.context.DirectionalPlaceContext#<init>"]
+
+[to]
+api = "mod_api::PlacementContext"
+
+[info]
+status = "partial"
+notes = "What the hook gives you has the block, the face, the exact point and the player's look: the side they face is their yaw in steps of 90 degrees, up or down their pitch. isInside is a click from within the block."
+since_api = "0.2"

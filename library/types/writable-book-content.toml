@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.WritableBookContent"
+member = "<init>"
+aliases = ["net.minecraft.world.item.component.WritableBookContent#getPages", "net.minecraft.world.item.component.WritableBookContent#pages", "net.minecraft.world.item.component.WritableBookContent#EMPTY"]
+
+[to]
+rust = "the minecraft:writable_book_content component"
+
+[info]
+status = "partial"
+notes = "What is written in a book and quill is the minecraft:writable_book_content component: pages, a list of texts. Set it in the declared Item's components, as (\"minecraft:writable_book_content\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

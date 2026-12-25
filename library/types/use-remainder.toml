@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.UseRemainder"
+member = "convertInto"
+aliases = ["net.minecraft.world.item.component.UseRemainder#<init>"]
+
+[to]
+rust = "the minecraft:use_remainder component"
+
+[info]
+status = "partial"
+notes = "What is left when an item is used up is the minecraft:use_remainder component: a stack, such as {id: \"minecraft:bowl\"}. Set it in the declared Item's components, as (\"minecraft:use_remainder\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

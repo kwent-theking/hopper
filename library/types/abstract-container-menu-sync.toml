@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractContainerMenu"
+member = "setSynchronizer"
+aliases = ["net.minecraft.world.inventory.AbstractContainerMenu#addSlotListener", "net.minecraft.world.inventory.AbstractContainerMenu#removeSlotListener", "net.minecraft.world.inventory.AbstractContainerMenu#incrementStateId", "net.minecraft.world.inventory.AbstractContainerMenu#resumeRemoteUpdates", "net.minecraft.world.inventory.AbstractContainerMenu#suppressRemoteUpdates", "net.minecraft.world.inventory.InventoryMenu#addSlotListener", "net.minecraft.world.inventory.InventoryMenu#removeSlotListener", "net.minecraft.world.inventory.ChestMenu#addSlotListener", "net.minecraft.world.inventory.ChestMenu#removeSlotListener", "net.minecraft.world.inventory.ChestMenu#incrementStateId", "net.minecraft.world.inventory.ChestMenu#getStateId", "net.minecraft.world.inventory.AnvilMenu#incrementStateId", "net.minecraft.world.inventory.LecternMenu#addSlotListener", "net.minecraft.world.inventory.CartographyTableMenu#addSlotListener", "net.minecraft.world.inventory.ContainerSynchronizer#createSlot", "net.minecraft.world.inventory.ContainerSynchronizer#sendInitialData", "net.minecraft.world.inventory.ContainerSynchronizer#sendSlotChange", "net.minecraft.world.inventory.ContainerSynchronizer", "net.minecraft.world.inventory.RemoteSlot", "net.minecraft.world.inventory.RemoteSlot#PLACEHOLDER", "net.minecraft.world.inventory.RemoteSlot#force", "net.minecraft.world.inventory.RemoteSlot#matches", "net.minecraft.world.inventory.RemoteSlot#receive", "net.minecraft.world.inventory.RemoteSlot$Synchronized#<init>"]
+
+[to]
+hook = "menu_slot_changed"
+
+[info]
+status = "partial"
+notes = "The game keeps each client's copy of a menu right by itself: nothing to send. menu_slot_changed on a MenuPart hears slots change in a menu of yours with no block; player_inventory_changed hears the player's own."
+since_api = "0.2"

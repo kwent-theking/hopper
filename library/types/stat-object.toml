@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.stats.Stat"
+member = "getType"
+aliases = ["net.minecraft.stats.Stat#getValue", "net.minecraft.stats.Stat#format", "net.minecraft.stats.StatType#getRegistry", "net.minecraft.stats.StatType#getDisplayName"]
+
+[to]
+api = "PlayerRef::stat"
+
+[info]
+status = "partial"
+notes = "A stat is a type and a key: player.stat(host, StatType::Mined, key) for blocks mined, StatType::Custom for the rest. It has no name object: the text keys are stat_type.minecraft.mined and stat.minecraft.jump. Distances are in centimetres, times in ticks."
+since_api = "0.2"

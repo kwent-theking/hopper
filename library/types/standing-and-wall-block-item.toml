@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.StandingAndWallBlockItem"
+member = "getBlock"
+aliases = ["net.minecraft.world.item.StandingAndWallBlockItem#wallBlock"]
+
+[to]
+api = "mod_api::Item"
+
+[info]
+status = "partial"
+notes = "A declared Item names one block. For a wall form too, change the block in state_for_placement when a side was clicked."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.BlockItem"
+member = "canPlace"
+aliases = ["net.minecraft.world.item.BlockItem#updateCustomBlockEntityTag", "net.minecraft.world.item.BlockItem#updatePlacementContext", "net.minecraft.world.item.BlockItem#getPlaceSound", "net.minecraft.world.item.BlockItem#block"]
+
+[to]
+hook = "placement_context"
+
+[info]
+status = "partial"
+notes = "placement_context may move or refuse where a block item is placed, on its ItemPart. The game puts the stack's minecraft:block_entity_data in the block entity itself; entity_place hears the block placed. The sound is the block's sound type."
+since_api = "0.2"

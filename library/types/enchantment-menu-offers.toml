@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.EnchantmentMenu"
+member = "costs"
+aliases = ["net.minecraft.world.inventory.EnchantmentMenu#enchantClue", "net.minecraft.world.inventory.EnchantmentMenu#getEnchantmentSeed", "net.minecraft.world.inventory.EnchantmentMenu#getGoldCount", "net.minecraft.world.inventory.EnchantmentMenu#levelClue"]
+
+[to]
+hook = "prepare_item_enchant"
+
+[info]
+status = "partial"
+notes = "prepare_item_enchant has the three offers of a server player's table: cost, the enchantment hinted at and its level. enchantment_level_set changes one offer's cost."
+since_api = "0.2"

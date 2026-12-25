@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.food.Foods"
+member = "APPLE"
+aliases = ["net.minecraft.world.food.Foods#GLOW_BERRIES", "net.minecraft.world.food.Foods#SWEET_BERRIES", "net.minecraft.world.food.Foods#SUSPICIOUS_STEW", "net.minecraft.world.food.Foods#POISONOUS_POTATO", "net.minecraft.world.food.Foods#BEETROOT", "net.minecraft.world.food.Foods#BREAD", "net.minecraft.world.food.Foods#CARROT", "net.minecraft.world.food.Foods#DRIED_KELP", "net.minecraft.world.food.Foods#HONEY_BOTTLE", "net.minecraft.world.food.Foods#MELON_SLICE", "net.minecraft.world.food.Foods#POTATO"]
+
+[to]
+rust = "the minecraft:food component"
+
+[info]
+status = "partial"
+notes = "A food's numbers are its item's minecraft:food component: nutrition, saturation and can_always_eat. Read vanilla's with host.item_default_component(item, \"minecraft:food\"), for example of minecraft:apple, and give your own item the same."
+since_api = "0.2"

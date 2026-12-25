@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.alchemy.PotionBrewing"
+aliases = ["net.minecraft.world.item.alchemy.PotionBrewing#containerMixes", "net.minecraft.world.item.alchemy.PotionBrewing#potionMixes", "net.minecraft.world.item.alchemy.PotionBrewing$Mix#<init>", "net.minecraft.world.item.alchemy.PotionBrewing$Mix#from", "net.minecraft.world.item.alchemy.PotionBrewing$Mix#ingredient", "net.minecraft.world.item.alchemy.PotionBrewing$Mix#to", "net.minecraft.world.item.alchemy.PotionBrewing$Builder#addMix"]
+
+[to]
+rust = "recipe files of type minecraft:brewing"
+
+[info]
+status = "partial"
+notes = "No mixes in code: write each as a recipe file, data/<id>/recipe/<name>.json, type minecraft:brewing, with input, reagent and output. potion_brew_pre and potion_brew_post hear a stand at work."
+since_api = "0.2"

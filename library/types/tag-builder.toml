@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.tags.TagBuilder"
+aliases = ["net.minecraft.tags.TagEntry#element", "net.minecraft.tags.TagEntry#optionalElement", "net.minecraft.tags.TagEntry#tag", "net.minecraft.tags.TagEntry#optionalTag", "net.minecraft.tags.TagEntry#id", "net.minecraft.tags.TagEntry#CODEC", "net.minecraft.tags.TagEntry#build", "net.minecraft.tags.TagEntry#<init>", "net.minecraft.tags.TagEntry#getId", "net.minecraft.tags.TagEntry#isRequired", "net.minecraft.tags.TagEntry#isTag", "net.minecraft.tags.TagEntry#visitOptionalDependencies", "net.minecraft.tags.TagEntry#visitRequiredDependencies", "net.minecraft.tags.TagEntry#required", "net.minecraft.tags.TagFile#CODEC", "net.minecraft.tags.TagFile#<init>", "net.minecraft.tags.TagFile#entries", "net.minecraft.tags.TagFile#remove", "net.minecraft.tags.TagFile#replace"]
 
 [to]
 rust = "a tag file"

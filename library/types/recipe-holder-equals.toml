@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.RecipeHolder"
+member = "hashCode"
+aliases = ["net.minecraft.world.item.crafting.RecipeHolder#equals", "net.minecraft.world.item.crafting.RecipeHolder#STREAM_CODEC"]
+
+[to]
+rust = "the recipe's id"
+
+[info]
+status = "partial"
+notes = "Two recipes are the same when their id is: compare recipe.id. The game sends recipes itself."
+since_api = "0.2"

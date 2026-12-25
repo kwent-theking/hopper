@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.FellFromLocation"
+member = "OTHER_CLIMBABLE"
+aliases = ["net.minecraft.world.damagesource.FellFromLocation#TWISTING_VINES", "net.minecraft.world.damagesource.FellFromLocation#VINES", "net.minecraft.world.damagesource.FellFromLocation#WEEPING_VINES", "net.minecraft.world.damagesource.FellFromLocation#getCurrentFellFromLocation", "net.minecraft.world.damagesource.FellFromLocation#id"]
+
+[to]
+hook = "player_death_message"
+
+[info]
+status = "partial"
+notes = "What a player fell from isn't given. player_death_message has the finished message, and its key tells: death.fell.accident.ladder, vines, weeping_vines, twisting_vines, scaffolding or other_climbable."
+since_api = "0.2"
+
+[sunrise]
+hook = "living_death"
+notes = "What a player fell from isn't given, and no hook has the finished message. living_death hears the death, with minecraft:fall as event.source.damage_type; to know what they climbed, keep the last ladder or vine they were on yourself."

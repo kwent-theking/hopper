@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.trading.VillagerTrades"
+member = "ARMORER_3_EMERALD_CHAINMAIL_CHESTPLATE"
+aliases = ["net.minecraft.world.item.trading.VillagerTrades#ARMORER_3_EMERALD_CHAINMAIL_HELMET", "net.minecraft.world.item.trading.VillagerTrades#CARTOGRAPHER_3_EMERALD_AND_COMPASS_BURIED_TRIAL_CHAMBERS_MAP", "net.minecraft.world.item.trading.VillagerTrades#LIBRARIAN_1_EMERALD_AND_BOOK_ENCHANTED_BOOK", "net.minecraft.world.item.trading.VillagerTrades#LIBRARIAN_2_EMERALD_AND_BOOK_ENCHANTED_BOOK", "net.minecraft.world.item.trading.VillagerTrades#LIBRARIAN_3_EMERALD_AND_BOOK_ENCHANTED_BOOK", "net.minecraft.world.item.trading.VillagerTrades#LIBRARIAN_4_EMERALD_AND_BOOK_ENCHANTED_BOOK"]
+
+[to]
+rust = "villager_trade ids"
+
+[info]
+status = "partial"
+notes = "Each is a file in data/minecraft/villager_trade/, by profession and level. To change one, ship a file with the same path; to take it away, leave it out of the tag of its trade set."
+since_api = "0.2"

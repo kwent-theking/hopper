@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.Weapon"
+member = "disableBlockingForSeconds"
+aliases = ["net.minecraft.world.item.component.Weapon#itemDamagePerAttack"]
+
+[to]
+rust = "the minecraft:weapon component"
+
+[info]
+status = "partial"
+notes = "An item's wear and shield breaking as a weapon is the minecraft:weapon component: item_damage_per_attack and disable_blocking_for_seconds. Set it in the declared Item's components, as (\"minecraft:weapon\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

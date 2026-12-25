@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.RecipeBookMenu"
+member = "getRecipeBookType"
+aliases = ["net.minecraft.world.inventory.RecipeBookMenu#<init>", "net.minecraft.world.inventory.RecipeBookMenu$PostPlaceAction#NOTHING", "net.minecraft.world.inventory.RecipeBookMenu$PostPlaceAction", "net.minecraft.world.inventory.RecipeBookMenu$PostPlaceAction#PLACE_GHOST_RECIPE", "net.minecraft.recipebook.PlaceRecipeHelper#placeRecipe", "net.minecraft.recipebook.PlaceRecipeHelper$Output", "net.minecraft.recipebook.ServerPlaceRecipe#placeRecipe", "net.minecraft.recipebook.ServerPlaceRecipe$CraftingMenuAccess", "net.minecraft.world.inventory.StackedContentsCompatible"]
+
+[to]
+hook = "recipe_book_place"
+
+[info]
+status = "partial"
+notes = "For a menu of your own with a recipe book: declare it with menu_recipe_book in register, and recipe_book_place on its MenuPart puts the ingredients in when a player clicks a recipe; recipe_book_ghost draws what is missing. Vanilla's stations do it themselves."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.Ingredient"
+member = "equals"
+aliases = ["net.minecraft.world.item.crafting.Ingredient#acceptsItem", "net.minecraft.world.item.crafting.Ingredient#optionalIngredientToDisplay", "net.minecraft.world.item.crafting.Ingredient#displayForSingleItem", "net.minecraft.world.item.crafting.Ingredient#<init>"]
+
+[to]
+api = "mod_api::Ingredient"
+
+[info]
+status = "partial"
+notes = "Ingredient has items, the ids it takes, and test for a stack. Make one from recipe JSON text with host.recipe_ingredient(text): an id, a \"#tag\" or a list of them."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "getDestroySpeed"
+aliases = ["net.minecraft.world.item.Item#canDestroyBlock"]
+
+[to]
+rust = "the minecraft:tool component"
+
+[info]
+status = "partial"
+notes = "The minecraft:tool component: rules with blocks, speed and correct_for_drops, default_mining_speed, and can_destroy_blocks_in_creative. For a speed from code, use player_break_speed."
+since_api = "0.2"

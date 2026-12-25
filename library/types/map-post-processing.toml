@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.MapPostProcessing"
+member = "LOCK"
+aliases = ["net.minecraft.world.item.component.MapPostProcessing#SCALE"]
+
+[to]
+rust = "the minecraft:map_post_processing component"
+
+[info]
+status = "partial"
+notes = "Crafting puts it on a map to be locked or zoomed out, and the game does that and takes it off again when the result is taken. It is never saved, so there is nothing to write."
+since_api = "0.2"

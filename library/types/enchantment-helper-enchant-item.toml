@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "enchantItem"
+aliases = ["net.minecraft.world.item.enchantment.EnchantmentHelper#enchantItemFromProvider", "net.minecraft.world.item.enchantment.EnchantmentHelper#selectEnchantment", "net.minecraft.world.item.enchantment.providers.VanillaEnchantmentProviders#MOB_SPAWN_EQUIPMENT", "net.minecraft.world.item.enchantment.providers.EnchantmentsByCostWithDifficulty#<init>"]
+
+[to]
+api = "ItemResource::enchant_randomly"
+
+[info]
+status = "partial"
+notes = "Server side: resource.enchant_randomly(host, level, cost, &tag) rolls enchantments from an enchantment tag, as an enchanting table of that cost. A provider is a file, data/<id>/enchantment_provider/<name>.json; the game uses it, mods can't run it."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.InventoryMenu"
+member = "EMPTY_ARMOR_SLOT_SHIELD"
+aliases = ["net.minecraft.world.inventory.InventoryMenu#TEXTURE_EMPTY_SLOTS", "net.minecraft.world.inventory.InventoryMenu#EMPTY_ARMOR_SLOT_BOOTS", "net.minecraft.world.inventory.InventoryMenu#EMPTY_ARMOR_SLOT_CHESTPLATE", "net.minecraft.world.inventory.InventoryMenu#EMPTY_ARMOR_SLOT_HELMET", "net.minecraft.world.inventory.InventoryMenu#EMPTY_ARMOR_SLOT_LEGGINGS", "net.minecraft.world.inventory.ArmorSlot#<init>"]
+
+[to]
+rust = "sprite ids (minecraft:container/slot/shield)"
+
+[info]
+status = "partial"
+notes = "The pictures in empty armour slots are GUI sprites: minecraft:container/slot/helmet, chestplate, leggings, boots and shield. Draw one where your slot is empty."
+since_api = "0.2"

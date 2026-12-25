@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.BossEvent"
+member = "getProgress"
+aliases = ["net.minecraft.world.BossEvent#setName", "net.minecraft.world.BossEvent#<init>", "net.minecraft.world.BossEvent#setColor", "net.minecraft.world.BossEvent#setCreateWorldFog", "net.minecraft.world.BossEvent#setDarkenScreen", "net.minecraft.world.BossEvent#setOverlay", "net.minecraft.world.BossEvent#setPlayBossMusic", "net.minecraft.world.BossEvent#setProgress"]
+
+[to]
+api = "BossBarRef::set_value"
+
+[info]
+status = "partial"
+notes = "Server side, on a bar from host.boss_bar(id): set_value and set_max for the progress, set_name, set_color and set_overlay. The game's darkened sky, boss music and fog belong to its own bosses."
+since_api = "0.2"

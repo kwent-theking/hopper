@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.CreativeModeTab$ItemDisplayBuilder"
+member = "<init>"
+aliases = ["net.minecraft.world.item.CreativeModeTab$ItemDisplayBuilder#tabContents"]
+
+[to]
+hook = "build_creative_mode_tab_contents"
+
+[info]
+status = "partial"
+notes = "build_creative_mode_tab_contents gives you a tab's list to add to; the game leaves out what is there twice."
+since_api = "0.2"

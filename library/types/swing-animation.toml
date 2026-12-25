@@ -3,9 +3,9 @@ loader = "fabric"
 class = "net.minecraft.world.item.component.SwingAnimation"
 
 [to]
-rust = "\"minecraft:swing_animation\" item component"
+rust = "the minecraft:attack_animation component"
 
 [info]
 status = "partial"
-notes = "Represented by the minecraft:swing_animation data component on an item or ItemStack (with type and duration fields)."
+notes = "Since 26.3 it is two components: minecraft:attack_animation for the swing of an attack and minecraft:interact_animation for the one of a use, each with type and duration. Before, both were minecraft:swing_animation."
 since_api = "0.2"

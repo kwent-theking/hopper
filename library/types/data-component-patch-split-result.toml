@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.component.DataComponentPatch$SplitResult"
+member = "added"
+aliases = ["net.minecraft.core.component.DataComponentPatch$SplitResult#removed", "net.minecraft.core.component.Removed#isNotRemoved", "net.minecraft.core.component.Removed#INSTANCE"]
+
+[to]
+api = "ItemStack::components"
+
+[info]
+status = "partial"
+notes = "In stack.components(), a component the stack takes away from its item has \"!\" before its id (\"!minecraft:food\"); the others are the added ones."
+since_api = "0.2"

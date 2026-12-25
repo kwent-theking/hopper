@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.SelectableRecipe"
+aliases = ["net.minecraft.world.item.crafting.SelectableRecipe#optionDisplay", "net.minecraft.world.item.crafting.SelectableRecipe#recipe", "net.minecraft.world.item.crafting.SelectableRecipe$SingleInputSet#empty", "net.minecraft.world.item.crafting.SelectableRecipe$SingleInputSet#entries", "net.minecraft.world.item.crafting.SelectableRecipe$SingleInputSet#<init>", "net.minecraft.world.item.crafting.SelectableRecipe$SingleInputSet#size", "net.minecraft.world.item.crafting.SelectableRecipe$SingleInputEntry#recipe", "net.minecraft.world.item.crafting.SelectableRecipe$SingleInputEntry#input", "net.minecraft.world.inventory.StonecutterMenu#getSelectedRecipeIndex", "net.minecraft.world.inventory.StonecutterMenu#getVisibleRecipes", "net.minecraft.world.inventory.StonecutterMenu#getNumberOfVisibleRecipes"]
+
+[to]
+host = "host.recipes_of_type"
+
+[info]
+status = "partial"
+notes = "The stonecutter's own list isn't open. Make it: host.recipes_of_type(\"minecraft:stonecutting\"), and keep those whose ingredient takes the stack in the menu's first slot. player_stonecutter_recipe_select hears which one a player picks, on the server."
+since_api = "0.2"

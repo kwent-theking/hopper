@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.BrewingRecipe"
+member = "getInput"
+aliases = ["net.minecraft.world.item.crafting.BrewingRecipe#getOutput", "net.minecraft.world.item.crafting.BrewingRecipe#getReagent", "net.minecraft.world.item.crafting.BrewingRecipe#SERIALIZER", "net.minecraft.world.item.crafting.PotionIngredient#ingredient", "net.minecraft.world.item.crafting.PotionIngredient#potions", "net.minecraft.world.item.crafting.PotionIngredient#test", "net.minecraft.world.item.crafting.BrewingInput#<init>", "net.minecraft.world.item.crafting.RecipeType#BREWING"]
+
+[to]
+rust = "a recipe file of type minecraft:brewing"
+
+[info]
+status = "partial"
+notes = "Brewing is a recipe file since 26.3, type minecraft:brewing: input and reagent, each with item and maybe potion_contents: {\"potions\": \"minecraft:water\"}, and output, a stack. host.recipes_of_type(\"minecraft:brewing\") lists them."
+since_api = "0.2"

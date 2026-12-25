@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Repairable"
+member = "items"
+
+[to]
+rust = "the minecraft:repairable component"
+
+[info]
+status = "partial"
+notes = "What an item is mended with in an anvil is the minecraft:repairable component: items, ids or a #tag. Set it in the declared Item's components, as (\"minecraft:repairable\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

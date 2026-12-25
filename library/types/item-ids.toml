@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "getId"
+aliases = ["net.minecraft.world.item.Item#CODEC_WITH_BOUND_COMPONENTS", "net.minecraft.world.item.Item#byId", "net.minecraft.world.item.Item#descriptionId"]
+
+[to]
+api = "mod_api::ItemKey"
+
+[info]
+status = "partial"
+notes = "An ItemKey stands for an item: it can be copied, compared and used in a HashMap. key.id(host) is its id, which is what to save and send; the game's numbers change from one start to the next. The name's key is item.<namespace>.<path>."
+since_api = "0.2"

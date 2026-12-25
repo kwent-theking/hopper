@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Enchantment"
+member = "STREAM_CODEC"
+aliases = ["net.minecraft.world.item.enchantment.Enchantment#modifyDamageFilteredValue", "net.minecraft.world.item.enchantment.Enchantment#modifyItemFilteredCount", "net.minecraft.world.item.enchantment.Enchantment#modifyUnfilteredValue", "net.minecraft.world.item.enchantment.Enchantment#isPrimaryItem", "net.minecraft.world.item.enchantment.Enchantment#modifyEntityFilteredValue", "net.minecraft.world.item.enchantment.Enchantment#runLocationChangedEffects", "net.minecraft.world.item.enchantment.Enchantment#stopLocationBasedEffects", "net.minecraft.world.item.enchantment.Enchantment#<init>"]
+
+[to]
+rust = "data/<id>/enchantment/<name>.json"
+
+[info]
+status = "partial"
+notes = "An enchantment is its file and what it does its effects there; the game runs them. isPrimaryItem is primary_items, isSupportedItem host.enchantment_supports(id, item). The level gameplay sees is changed in get_enchantment_level."
+since_api = "0.2"

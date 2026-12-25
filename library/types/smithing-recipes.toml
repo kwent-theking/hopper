@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.SmithingTransformRecipe"
+member = "<init>"
+aliases = ["net.minecraft.world.item.crafting.SmithingTransformRecipe#result", "net.minecraft.world.item.crafting.SmithingTransformRecipe#SERIALIZER", "net.minecraft.world.item.crafting.SmithingTransformRecipe#addition", "net.minecraft.world.item.crafting.SmithingTransformRecipe#base", "net.minecraft.world.item.crafting.SmithingTransformRecipe#template", "net.minecraft.world.item.crafting.SmithingTransformRecipe#display", "net.minecraft.world.item.crafting.SmithingTrimRecipe#pattern", "net.minecraft.world.item.crafting.SmithingTrimRecipe#SERIALIZER", "net.minecraft.world.item.crafting.SmithingTrimRecipe#applyTrim", "net.minecraft.world.item.crafting.SmithingTrimRecipe#addition", "net.minecraft.world.item.crafting.SmithingTrimRecipe#assemble", "net.minecraft.world.item.crafting.SmithingTrimRecipe#base", "net.minecraft.world.item.crafting.SmithingTrimRecipe#template", "net.minecraft.world.item.crafting.SmithingRecipe#assemble", "net.minecraft.world.item.crafting.SmithingRecipe#matches", "net.minecraft.world.item.crafting.SimpleSmithingRecipe#<init>"]
+
+[to]
+host = "host.recipes_of_type"
+
+[info]
+status = "partial"
+notes = "A recipe file of type minecraft:smithing_transform (template, base, addition, result) or minecraft:smithing_trim (template, base, addition, pattern). host.recipes_of_type(\"minecraft:smithing\") lists them. On a server, level.recipe_for with RecipeInput::Smithing { template, base, addition } gives the result."
+since_api = "0.2"

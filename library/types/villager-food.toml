@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.food.VillagerFood"
+member = "<init>"
+aliases = ["net.minecraft.world.food.VillagerFood#nutrition"]
+
+[to]
+rust = "the minecraft:villager_food component"
+
+[info]
+status = "partial"
+notes = "How well an item feeds a villager is the minecraft:villager_food component: nutrition. Set it in the declared Item's components, as (\"minecraft:villager_food\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

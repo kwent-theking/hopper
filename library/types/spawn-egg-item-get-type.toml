@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.SpawnEggItem"
+member = "getType"
+
+[to]
+rust = "the minecraft:entity_data component"
+
+[info]
+status = "partial"
+notes = "Which mob an egg spawns is id in its item's minecraft:entity_data component: host.item_default_component(item, \"minecraft:entity_data\"), or the stack's own if it has one."
+since_api = "0.2"

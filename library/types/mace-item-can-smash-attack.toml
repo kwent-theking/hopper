@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.MaceItem"
+member = "canSmashAttack"
+
+[to]
+api = "EntityRef::fall_distance"
+
+[info]
+status = "partial"
+notes = "entity.fall_distance(host) above 1.5 while the attacker isn't gliding."
+since_api = "0.2"

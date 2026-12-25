@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.ContainerInput"
+member = "values"
+aliases = ["net.minecraft.world.inventory.ContainerInput#valueOf"]
+
+[to]
+api = "mod_api::MenuClick"
+
+[info]
+status = "partial"
+notes = "Match on the MenuClick kinds yourself: Pickup, QuickMove, Swap, Clone, Throw, Drag and PickupAll. In the server's click hooks it is the mode, 0 to 6 in the order PICKUP, QUICK_MOVE, SWAP, CLONE, THROW, QUICK_CRAFT, PICKUP_ALL."
+since_api = "0.2"
