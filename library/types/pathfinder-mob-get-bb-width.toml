@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.PathfinderMob"
 member = "getBbWidth"
+aliases = ["net.minecraft.world.entity.animal.equine.AbstractHorse#getBbWidth", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#getBbWidth"]
 
 [to]
 api = "EntityRef::dimensions"

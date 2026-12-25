@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "canUsePortal"
-aliases = ["net.minecraft.world.entity.projectile.Projectile#canUsePortal", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#canUsePortal", "net.minecraft.world.entity.projectile.arrow.Arrow#canUsePortal"]
+aliases = ["net.minecraft.world.entity.projectile.Projectile#canUsePortal", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#canUsePortal", "net.minecraft.world.entity.projectile.arrow.Arrow#canUsePortal", "net.minecraft.world.entity.item.ItemEntity#canUsePortal", "net.minecraft.world.entity.item.FallingBlockEntity#canUsePortal", "net.minecraft.world.entity.ExperienceOrb#canUsePortal", "net.minecraft.world.entity.Display#canUsePortal", "net.minecraft.world.entity.decoration.ItemFrame#canUsePortal", "net.minecraft.world.entity.decoration.painting.Painting#canUsePortal", "net.minecraft.world.entity.projectile.FishingHook#canUsePortal", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#canUsePortal"]
 
 [to]
 api = "LivingRef::can_use_portal"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "isSprinting"
-aliases = ["net.minecraft.world.entity.LivingEntity#isSprinting", "net.minecraft.world.entity.player.Player#isSprinting", "net.minecraft.server.level.ServerPlayer#isSprinting", "net.minecraft.client.player.AbstractClientPlayer#isSprinting", "net.minecraft.client.player.LocalPlayer#isSprinting"]
+aliases = ["net.minecraft.world.entity.LivingEntity#isSprinting", "net.minecraft.world.entity.player.Player#isSprinting", "net.minecraft.server.level.ServerPlayer#isSprinting", "net.minecraft.client.player.AbstractClientPlayer#isSprinting", "net.minecraft.client.player.LocalPlayer#isSprinting", "net.minecraft.world.entity.Avatar#isSprinting"]
 
 [to]
 api = "EntityRef::is_sprinting"

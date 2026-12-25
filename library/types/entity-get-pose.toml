@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "getPose"
-aliases = ["net.minecraft.server.level.ServerPlayer#getPose", "net.minecraft.world.entity.Mob#getPose", "net.minecraft.client.player.AbstractClientPlayer#getPose"]
+aliases = ["net.minecraft.server.level.ServerPlayer#getPose", "net.minecraft.world.entity.Mob#getPose", "net.minecraft.client.player.AbstractClientPlayer#getPose", "net.minecraft.world.entity.monster.Enderman#getPose", "net.minecraft.world.entity.Avatar#getPose"]
 
 [to]
 api = "EntityRef::pose"

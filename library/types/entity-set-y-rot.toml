@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "setYRot"
-aliases = ["net.minecraft.world.entity.Entity#setXRot", "net.minecraft.world.entity.Mob#setYRot", "net.minecraft.world.entity.Mob#setXRot", "net.minecraft.world.entity.LivingEntity#setYRot", "net.minecraft.world.entity.LivingEntity#setXRot"]
+aliases = ["net.minecraft.world.entity.Entity#setXRot", "net.minecraft.world.entity.Mob#setYRot", "net.minecraft.world.entity.Mob#setXRot", "net.minecraft.world.entity.LivingEntity#setYRot", "net.minecraft.world.entity.LivingEntity#setXRot", "net.minecraft.world.entity.decoration.ArmorStand#setYRot", "net.minecraft.world.entity.vehicle.VehicleEntity#setXRot", "net.minecraft.world.entity.ambient.Bat#setYRot", "net.minecraft.world.entity.monster.zombie.ZombieVillager#setXRot", "net.minecraft.world.entity.monster.zombie.ZombieVillager#setYRot", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion#setXRot", "net.minecraft.world.entity.animal.equine.ZombieHorse#setXRot", "net.minecraft.world.entity.animal.equine.ZombieHorse#setYRot", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#setXRot", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#setYRot", "net.minecraft.world.entity.decoration.ItemFrame#setYRot", "net.minecraft.world.entity.Display$BlockDisplay#setYRot", "net.minecraft.world.entity.monster.spider.Spider#setYRot", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#setYRot", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#setYRot"]
 
 [to]
 api = "EntityRef::set_rotation"

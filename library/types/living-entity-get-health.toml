@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "getHealth"
-aliases = ["net.minecraft.world.entity.Mob#getHealth", "net.minecraft.world.entity.npc.villager.Villager#getHealth", "net.minecraft.world.entity.animal.golem.IronGolem#getHealth", "net.minecraft.client.player.AbstractClientPlayer#getHealth", "net.minecraft.world.entity.animal.wolf.Wolf#getHealth", "net.minecraft.world.entity.monster.zombie.Zombie#getHealth"]
+aliases = ["net.minecraft.world.entity.Mob#getHealth", "net.minecraft.world.entity.npc.villager.Villager#getHealth", "net.minecraft.world.entity.animal.golem.IronGolem#getHealth", "net.minecraft.client.player.AbstractClientPlayer#getHealth", "net.minecraft.world.entity.animal.wolf.Wolf#getHealth", "net.minecraft.world.entity.monster.zombie.Zombie#getHealth", "net.minecraft.world.entity.monster.cubemob.MagmaCube#getHealth", "net.minecraft.world.entity.raid.Raider#getHealth", "net.minecraft.world.entity.Avatar#getHealth"]
 
 [to]
 api = "LivingRef::health"

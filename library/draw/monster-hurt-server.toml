@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.monster.Monster"
 member = "hurtServer"
-aliases = ["net.minecraft.world.entity.PathfinderMob#hurtServer"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#hurtServer", "net.minecraft.world.entity.npc.villager.Villager#hurtServer", "net.minecraft.world.entity.monster.zombie.Zombie#hurtServer", "net.minecraft.world.entity.animal.Animal#hurtServer", "net.minecraft.world.entity.monster.skeleton.Skeleton#hurtServer", "net.minecraft.world.entity.monster.skeleton.Stray#hurtServer", "net.minecraft.world.entity.monster.zombie.Husk#hurtServer", "net.minecraft.world.entity.monster.creaking.Creaking#hurtServer", "net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity#hurtServer", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#hurtServer", "net.minecraft.world.entity.animal.fish.AbstractFish#hurtServer", "net.minecraft.world.entity.animal.golem.AbstractGolem#hurtServer"]
 
 [to]
 api = "EntityRef::hurt"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.Minecraft"
 member = "isSameThread"
-aliases = ["net.minecraft.util.thread.BlockableEventLoop#isSameThread", "net.minecraft.server.MinecraftServer#isSameThread"]
+aliases = ["net.minecraft.util.thread.BlockableEventLoop#isSameThread", "net.minecraft.server.MinecraftServer#isSameThread", "net.minecraft.util.thread.ReentrantBlockableEventLoop#isSameThread"]
 
 [to]
 rust = "hooks run on the game thread"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "isPassenger"
-aliases = ["net.minecraft.world.entity.LivingEntity#isPassenger", "net.minecraft.world.entity.player.Player#isPassenger", "net.minecraft.server.level.ServerPlayer#isPassenger", "net.minecraft.client.player.AbstractClientPlayer#isPassenger", "net.minecraft.client.player.LocalPlayer#isPassenger"]
+aliases = ["net.minecraft.world.entity.LivingEntity#isPassenger", "net.minecraft.world.entity.player.Player#isPassenger", "net.minecraft.server.level.ServerPlayer#isPassenger", "net.minecraft.client.player.AbstractClientPlayer#isPassenger", "net.minecraft.client.player.LocalPlayer#isPassenger", "net.minecraft.world.entity.npc.villager.Villager#isPassenger", "net.minecraft.world.entity.Display#isPassenger", "net.minecraft.world.entity.Interaction#isPassenger", "net.minecraft.world.entity.Avatar#isPassenger", "net.minecraft.world.entity.monster.zombie.Zombie#isPassenger", "net.minecraft.world.entity.monster.Monster#isPassenger", "net.minecraft.world.entity.PathfinderMob#isPassenger"]
 
 [to]
 api = "EntityRef::is_passenger"

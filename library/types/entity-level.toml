@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "level"
-aliases = ["net.minecraft.world.entity.item.ItemEntity#level", "net.minecraft.server.level.ServerPlayer#serverLevel"]
+aliases = ["net.minecraft.world.entity.item.ItemEntity#level", "net.minecraft.server.level.ServerPlayer#serverLevel", "net.minecraft.world.entity.decoration.ItemFrame#level", "net.minecraft.world.entity.decoration.Cushion#level", "net.minecraft.world.entity.decoration.painting.Painting#level", "net.minecraft.world.entity.projectile.ShulkerBullet#level", "net.minecraft.world.entity.projectile.FishingHook#level", "net.minecraft.world.entity.decoration.ArmorStand#level", "net.minecraft.world.entity.decoration.HangingEntity#level", "net.minecraft.world.entity.Display#level", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#level", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#level", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#level", "net.minecraft.world.entity.Avatar#level"]
 
 [to]
 api = "EntityRef::level"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.util.StringRepresentable"
 member = "getSerializedName"
-aliases = ["net.minecraft.util.StringRepresentable$EnumCodec"]
+aliases = ["net.minecraft.util.StringRepresentable$EnumCodec", "net.minecraft.world.level.levelgen.Heightmap$Types#getSerializedName", "net.minecraft.network.chat.ClickEvent$Action#getSerializedName", "net.minecraft.world.level.block.entity.JigsawBlockEntity$JointType#getSerializedName", "net.minecraft.world.level.block.Mirror#getSerializedName"]
 
 [to]
 rust = "&'static str / Display"

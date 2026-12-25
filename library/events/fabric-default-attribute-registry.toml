@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry"
 member = "register"
-aliases = ["net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder", "net.minecraft.world.entity.Mob#createMobAttributes", "net.minecraft.world.entity.PathfinderMob#createMobAttributes", "net.minecraft.world.entity.TamableAnimal#createMobAttributes", "net.minecraft.world.entity.monster.Monster#createMonsterAttributes"]
+aliases = ["net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder", "net.minecraft.world.entity.Mob#createMobAttributes", "net.minecraft.world.entity.PathfinderMob#createMobAttributes", "net.minecraft.world.entity.TamableAnimal#createMobAttributes", "net.minecraft.world.entity.monster.Monster#createMonsterAttributes", "net.minecraft.world.entity.monster.zombie.Zombie#createMonsterAttributes", "net.minecraft.world.entity.monster.Monster#createMobAttributes", "net.minecraft.world.entity.AgeableMob#createMobAttributes", "net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity#createMobAttributes", "net.minecraft.world.entity.animal.Animal#createMobAttributes"]
 
 [to]
 api = "Registrar::declare_entity_attributes"

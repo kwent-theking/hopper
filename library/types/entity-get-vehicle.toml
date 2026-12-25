@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "getVehicle"
-aliases = ["net.minecraft.world.entity.LivingEntity#getVehicle", "net.minecraft.world.entity.player.Player#getVehicle", "net.minecraft.server.level.ServerPlayer#getVehicle", "net.minecraft.client.player.AbstractClientPlayer#getVehicle", "net.minecraft.client.player.LocalPlayer#getVehicle"]
+aliases = ["net.minecraft.world.entity.LivingEntity#getVehicle", "net.minecraft.world.entity.player.Player#getVehicle", "net.minecraft.server.level.ServerPlayer#getVehicle", "net.minecraft.client.player.AbstractClientPlayer#getVehicle", "net.minecraft.client.player.LocalPlayer#getVehicle", "net.minecraft.world.entity.npc.villager.Villager#getVehicle", "net.minecraft.world.entity.monster.Enderman#getVehicle", "net.minecraft.world.entity.Avatar#getVehicle"]
 
 [to]
 api = "EntityRef::vehicle"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.LevelReader"
 member = "getMaxLocalRawBrightness"
-aliases = ["net.minecraft.world.level.Level#getMaxLocalRawBrightness", "net.minecraft.server.level.ServerLevel#getMaxLocalRawBrightness", "net.minecraft.world.level.LevelAccessor#getMaxLocalRawBrightness", "net.minecraft.world.level.Level#getRawBrightness", "net.minecraft.server.level.ServerLevel#getRawBrightness", "net.minecraft.world.level.LevelReader#getRawBrightness", "net.minecraft.world.level.ServerLevelAccessor#getRawBrightness"]
+aliases = ["net.minecraft.world.level.Level#getMaxLocalRawBrightness", "net.minecraft.server.level.ServerLevel#getMaxLocalRawBrightness", "net.minecraft.world.level.LevelAccessor#getMaxLocalRawBrightness", "net.minecraft.world.level.Level#getRawBrightness", "net.minecraft.server.level.ServerLevel#getRawBrightness", "net.minecraft.world.level.LevelReader#getRawBrightness", "net.minecraft.world.level.ServerLevelAccessor#getRawBrightness", "net.minecraft.world.level.LevelAccessor#getRawBrightness"]
 
 [to]
 api = "LevelRef::brightness"

@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "isNoAi"
-aliases = ["net.minecraft.world.entity.PathfinderMob#isNoAi", "net.minecraft.world.entity.monster.Monster#isNoAi", "net.minecraft.world.entity.animal.Animal#isNoAi", "net.minecraft.world.entity.TamableAnimal#isNoAi", "net.minecraft.world.entity.AgeableMob#isNoAi", "net.minecraft.world.entity.npc.villager.Villager#isNoAi", "net.minecraft.world.entity.npc.villager.AbstractVillager#isNoAi", "net.minecraft.world.entity.monster.zombie.Zombie#isNoAi", "net.minecraft.world.entity.animal.golem.IronGolem#isNoAi"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#isNoAi", "net.minecraft.world.entity.monster.Monster#isNoAi", "net.minecraft.world.entity.animal.Animal#isNoAi", "net.minecraft.world.entity.TamableAnimal#isNoAi", "net.minecraft.world.entity.AgeableMob#isNoAi", "net.minecraft.world.entity.npc.villager.Villager#isNoAi", "net.minecraft.world.entity.npc.villager.AbstractVillager#isNoAi", "net.minecraft.world.entity.monster.zombie.Zombie#isNoAi", "net.minecraft.world.entity.animal.golem.IronGolem#isNoAi", "net.minecraft.world.entity.animal.equine.AbstractHorse#isNoAi", "net.minecraft.world.entity.monster.Enderman#isNoAi", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#isNoAi", "net.minecraft.world.entity.monster.spider.Spider#isNoAi"]
 
 [to]
 api = "MobRef::no_ai"

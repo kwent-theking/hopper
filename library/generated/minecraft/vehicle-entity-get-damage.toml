@@ -3,6 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.vehicle.VehicleEntity"
 member = "getDamage"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractBoat#getDamage"]
 
 [to]
 api = "MinecartRef::damage"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BaseEntityBlock"
 member = "playerWillDestroy"
+aliases = ["net.minecraft.world.level.block.CeilingHangingSignBlock#playerWillDestroy", "net.minecraft.world.level.block.StandingSignBlock#playerWillDestroy", "net.minecraft.world.level.block.WallHangingSignBlock#playerWillDestroy"]
 
 [to]
 hook = "on_destroyed_by_player"

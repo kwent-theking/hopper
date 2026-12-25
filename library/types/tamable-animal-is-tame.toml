@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.TamableAnimal"
 member = "isTame"
+aliases = ["net.minecraft.world.entity.animal.wolf.Wolf#isTame", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#isTame", "net.minecraft.world.entity.animal.feline.Cat#isTame"]
 
 [to]
 api = "LivingRef::is_tamed"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.scores.Scoreboard"
 member = "getPlayersTeam"
+aliases = ["net.minecraft.server.ServerScoreboard#getPlayersTeam"]
 
 [to]
 host = "host.team_of"

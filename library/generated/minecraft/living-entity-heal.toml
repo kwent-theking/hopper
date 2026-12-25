@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "heal"
-aliases = ["net.minecraft.world.entity.player.Player#heal", "net.minecraft.world.entity.Mob#heal", "net.minecraft.world.entity.PathfinderMob#heal", "net.minecraft.world.entity.monster.Monster#heal", "net.minecraft.world.entity.animal.Animal#heal", "net.minecraft.world.entity.TamableAnimal#heal", "net.minecraft.world.entity.AgeableMob#heal", "net.minecraft.world.entity.npc.villager.Villager#heal", "net.minecraft.world.entity.npc.villager.AbstractVillager#heal", "net.minecraft.world.entity.monster.zombie.Zombie#heal", "net.minecraft.world.entity.animal.golem.IronGolem#heal", "net.minecraft.server.level.ServerPlayer#heal"]
+aliases = ["net.minecraft.world.entity.player.Player#heal", "net.minecraft.world.entity.Mob#heal", "net.minecraft.world.entity.PathfinderMob#heal", "net.minecraft.world.entity.monster.Monster#heal", "net.minecraft.world.entity.animal.Animal#heal", "net.minecraft.world.entity.TamableAnimal#heal", "net.minecraft.world.entity.AgeableMob#heal", "net.minecraft.world.entity.npc.villager.Villager#heal", "net.minecraft.world.entity.npc.villager.AbstractVillager#heal", "net.minecraft.world.entity.monster.zombie.Zombie#heal", "net.minecraft.world.entity.animal.golem.IronGolem#heal", "net.minecraft.world.entity.Avatar#heal", "net.minecraft.world.entity.decoration.ArmorStand#heal", "net.minecraft.world.entity.animal.equine.AbstractHorse#heal", "net.minecraft.world.entity.monster.Enderman#heal", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#heal", "net.minecraft.world.entity.monster.spider.Spider#heal", "net.minecraft.server.level.ServerPlayer#heal"]
 
 [to]
 api = "LivingRef::heal"

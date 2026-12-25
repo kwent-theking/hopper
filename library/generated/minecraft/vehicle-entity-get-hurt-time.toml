@@ -3,6 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.vehicle.VehicleEntity"
 member = "getHurtTime"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractBoat#getHurtTime"]
 
 [to]
 api = "MinecartRef::hurt_time"

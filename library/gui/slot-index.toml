@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.Slot"
 member = "index"
+aliases = ["net.minecraft.world.inventory.NonInteractiveResultSlot#index"]
 
 [to]
 api = "MenuRef::slot"

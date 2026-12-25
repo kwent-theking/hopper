@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.Item"
 member = "BY_BLOCK"
+aliases = ["net.minecraft.world.item.Item#byBlock"]
 
 [to]
 host = "host.block_item"

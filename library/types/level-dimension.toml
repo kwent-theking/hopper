@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "dimension"
-aliases = ["net.minecraft.world.level.Level#OVERWORLD", "net.minecraft.world.level.Level#NETHER", "net.minecraft.world.level.Level#END", "net.minecraft.world.level.Level#dimensionType", "net.minecraft.server.level.ServerLevel#dimensionType", "net.minecraft.server.level.ServerLevel#OVERWORLD", "net.minecraft.world.level.LevelAccessor#dimensionType", "net.minecraft.world.level.LevelReader#dimensionType", "net.minecraft.server.level.ServerLevel#NETHER"]
+aliases = ["net.minecraft.world.level.Level#OVERWORLD", "net.minecraft.world.level.Level#NETHER", "net.minecraft.world.level.Level#END", "net.minecraft.world.level.Level#dimensionType", "net.minecraft.server.level.ServerLevel#dimensionType", "net.minecraft.server.level.ServerLevel#OVERWORLD", "net.minecraft.world.level.LevelAccessor#dimensionType", "net.minecraft.world.level.LevelReader#dimensionType", "net.minecraft.server.level.ServerLevel#NETHER", "net.minecraft.server.level.ServerLevel#END"]
 
 [to]
 host = "host.dimension"

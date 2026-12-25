@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.Container"
 member = "startOpen"
-aliases = ["net.minecraft.world.Container#stopOpen"]
+aliases = ["net.minecraft.world.Container#stopOpen", "net.minecraft.world.level.block.entity.ChestBlockEntity#startOpen", "net.minecraft.world.level.block.entity.ChestBlockEntity#stopOpen"]
 
 [to]
 hook = "mod_container_viewers"

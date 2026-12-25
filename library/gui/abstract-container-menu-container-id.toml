@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "containerId"
-aliases = ["net.minecraft.world.inventory.InventoryMenu#containerId", "net.minecraft.world.inventory.MerchantMenu#containerId", "net.minecraft.world.inventory.ChestMenu#containerId", "net.minecraft.world.inventory.StonecutterMenu#containerId", "net.minecraft.world.inventory.AnvilMenu#containerId", "net.minecraft.world.inventory.EnchantmentMenu#containerId", "net.minecraft.world.inventory.RecipeBookMenu#containerId"]
+aliases = ["net.minecraft.world.inventory.InventoryMenu#containerId", "net.minecraft.world.inventory.MerchantMenu#containerId", "net.minecraft.world.inventory.ChestMenu#containerId", "net.minecraft.world.inventory.StonecutterMenu#containerId", "net.minecraft.world.inventory.AnvilMenu#containerId", "net.minecraft.world.inventory.EnchantmentMenu#containerId", "net.minecraft.world.inventory.RecipeBookMenu#containerId", "net.minecraft.world.inventory.LecternMenu#containerId", "net.minecraft.world.inventory.AbstractMountInventoryMenu#containerId", "net.minecraft.world.inventory.LoomMenu#containerId"]
 
 [to]
 api = "MenuRef::container_id"

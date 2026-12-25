@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.lighting.LevelLightEngine"
 member = "checkBlock"
+aliases = ["net.minecraft.server.level.ThreadedLevelLightEngine#checkBlock"]
 
 [to]
 api = "LevelRef::check_light"

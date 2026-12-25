@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "getLookAngle"
-aliases = ["net.minecraft.server.level.ServerPlayer#getLookAngle", "net.minecraft.world.entity.Mob#getLookAngle", "net.minecraft.server.level.ServerPlayer#getViewVector"]
+aliases = ["net.minecraft.server.level.ServerPlayer#getLookAngle", "net.minecraft.world.entity.Mob#getLookAngle", "net.minecraft.server.level.ServerPlayer#getViewVector", "net.minecraft.world.entity.monster.cubemob.MagmaCube#getLookAngle", "net.minecraft.world.entity.Display#getLookAngle"]
 
 [to]
 api = "EntityRef::view_vector"

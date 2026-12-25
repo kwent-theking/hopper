@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.core.TypedInstance"
 member = "is"
-aliases = ["net.minecraft.core.TypedInstance"]
+aliases = ["net.minecraft.core.TypedInstance", "net.minecraft.world.entity.monster.skeleton.Skeleton#is", "net.minecraft.world.level.block.entity.BlockEntity#is", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#is", "net.minecraft.world.entity.PathfinderMob#is", "net.minecraft.world.entity.monster.zombie.Zombie#is", "net.minecraft.server.level.ServerPlayer#is", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#is"]
 
 [to]
 host = "host.tags"

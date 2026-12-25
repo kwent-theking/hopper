@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Leashable"
 member = "getLeashHolder"
-aliases = ["net.minecraft.world.entity.Mob#getLeashHolder", "net.minecraft.world.entity.PathfinderMob#getLeashHolder", "net.minecraft.world.entity.monster.Monster#getLeashHolder", "net.minecraft.world.entity.animal.Animal#getLeashHolder", "net.minecraft.world.entity.TamableAnimal#getLeashHolder", "net.minecraft.world.entity.AgeableMob#getLeashHolder", "net.minecraft.world.entity.npc.villager.Villager#getLeashHolder", "net.minecraft.world.entity.npc.villager.AbstractVillager#getLeashHolder", "net.minecraft.world.entity.monster.zombie.Zombie#getLeashHolder", "net.minecraft.world.entity.animal.golem.IronGolem#getLeashHolder"]
+aliases = ["net.minecraft.world.entity.Mob#getLeashHolder", "net.minecraft.world.entity.PathfinderMob#getLeashHolder", "net.minecraft.world.entity.monster.Monster#getLeashHolder", "net.minecraft.world.entity.animal.Animal#getLeashHolder", "net.minecraft.world.entity.TamableAnimal#getLeashHolder", "net.minecraft.world.entity.AgeableMob#getLeashHolder", "net.minecraft.world.entity.npc.villager.Villager#getLeashHolder", "net.minecraft.world.entity.npc.villager.AbstractVillager#getLeashHolder", "net.minecraft.world.entity.monster.zombie.Zombie#getLeashHolder", "net.minecraft.world.entity.animal.golem.IronGolem#getLeashHolder", "net.minecraft.world.entity.animal.equine.AbstractHorse#getLeashHolder", "net.minecraft.world.entity.monster.Enderman#getLeashHolder", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#getLeashHolder", "net.minecraft.world.entity.monster.spider.Spider#getLeashHolder", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#getLeashHolder"]
 
 [to]
 api = "EntityRef::leash_holder"

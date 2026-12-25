@@ -2,16 +2,12 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "isAlive"
-aliases = ["net.minecraft.world.entity.Entity#isAlive", "net.minecraft.world.entity.Mob#isAlive", "net.minecraft.world.entity.npc.villager.Villager#isAlive", "net.minecraft.world.entity.animal.Animal#isAlive", "net.minecraft.world.entity.monster.Monster#isAlive", "net.minecraft.world.entity.decoration.ArmorStand#isAlive", "net.minecraft.world.entity.monster.Creeper#isAlive", "net.minecraft.world.entity.monster.zombie.Zombie#isAlive", "net.minecraft.world.entity.PathfinderMob#isAlive", "net.minecraft.world.entity.animal.golem.IronGolem#isAlive", "net.minecraft.world.entity.animal.wolf.Wolf#isAlive", "net.minecraft.client.player.AbstractClientPlayer#isAlive", "net.minecraft.world.entity.animal.sheep.Sheep#isAlive", "net.minecraft.world.entity.npc.villager.AbstractVillager#isAlive", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#isAlive", "net.minecraft.world.entity.item.ItemEntity#isAlive"]
+aliases = ["net.minecraft.world.entity.Entity#isAlive", "net.minecraft.world.entity.Mob#isAlive", "net.minecraft.world.entity.npc.villager.Villager#isAlive", "net.minecraft.world.entity.animal.Animal#isAlive", "net.minecraft.world.entity.monster.Monster#isAlive", "net.minecraft.world.entity.decoration.ArmorStand#isAlive", "net.minecraft.world.entity.monster.Creeper#isAlive", "net.minecraft.world.entity.monster.zombie.Zombie#isAlive", "net.minecraft.world.entity.PathfinderMob#isAlive", "net.minecraft.world.entity.animal.golem.IronGolem#isAlive", "net.minecraft.world.entity.animal.wolf.Wolf#isAlive", "net.minecraft.client.player.AbstractClientPlayer#isAlive", "net.minecraft.world.entity.animal.sheep.Sheep#isAlive", "net.minecraft.world.entity.npc.villager.AbstractVillager#isAlive", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#isAlive", "net.minecraft.world.entity.item.ItemEntity#isAlive", "net.minecraft.world.entity.animal.fish.Pufferfish#isAlive", "net.minecraft.world.entity.monster.creaking.Creaking#isAlive", "net.minecraft.world.entity.ExperienceOrb#isAlive", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#isAlive", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#isAlive", "net.minecraft.world.entity.AreaEffectCloud#isAlive", "net.minecraft.world.entity.item.FallingBlockEntity#isAlive", "net.minecraft.world.entity.monster.spider.Spider#isAlive", "net.minecraft.world.entity.monster.Enderman#isAlive"]
 
 [to]
-api = "LivingRef::health"
+api = "EntityRef::is_alive"
 
 [info]
 status = "partial"
-notes = "Alive while living.health(host) is above 0 and the entity is still in the level."
-since_api = "0.2"
-
-[sunrise]
-api = "EntityRef::is_alive"
 notes = "entity.is_alive(host): not removed, and for a living entity, health above 0 (Entity.isAlive)."
+since_api = "0.2"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "slotsChanged"
+aliases = ["net.minecraft.world.inventory.InventoryMenu#slotsChanged", "net.minecraft.world.inventory.CraftingMenu#slotsChanged"]
 
 [to]
 hook = "menu_slot_changed"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.crafting.Ingredient"
 member = "CODEC"
-aliases = ["net.minecraft.world.item.crafting.Ingredient#CONTENTS_STREAM_CODEC", "net.minecraft.world.item.ItemStackTemplate#CODEC", "net.minecraft.world.item.ItemStackTemplate#STREAM_CODEC"]
+aliases = ["net.minecraft.world.item.crafting.Ingredient#CONTENTS_STREAM_CODEC", "net.minecraft.world.item.ItemStackTemplate#CODEC", "net.minecraft.world.item.ItemStackTemplate#STREAM_CODEC", "net.minecraft.world.item.crafting.Ingredient#OPTIONAL_CONTENTS_STREAM_CODEC"]
 
 [to]
 rust = "JSON in a recipe file"

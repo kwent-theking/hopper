@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "getPlayerCount"
-aliases = ["net.minecraft.client.server.IntegratedServer#getPlayerCount", "net.minecraft.server.players.PlayerList#getPlayerCount"]
+aliases = ["net.minecraft.client.server.IntegratedServer#getPlayerCount", "net.minecraft.server.players.PlayerList#getPlayerCount", "net.minecraft.server.dedicated.DedicatedServer#getPlayerCount"]
 
 [to]
 host = "host.players().server_players"

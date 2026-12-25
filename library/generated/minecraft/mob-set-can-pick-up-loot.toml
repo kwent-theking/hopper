@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "setCanPickUpLoot"
-aliases = ["net.minecraft.world.entity.PathfinderMob#setCanPickUpLoot", "net.minecraft.world.entity.monster.Monster#setCanPickUpLoot", "net.minecraft.world.entity.animal.Animal#setCanPickUpLoot", "net.minecraft.world.entity.TamableAnimal#setCanPickUpLoot", "net.minecraft.world.entity.AgeableMob#setCanPickUpLoot", "net.minecraft.world.entity.npc.villager.Villager#setCanPickUpLoot", "net.minecraft.world.entity.npc.villager.AbstractVillager#setCanPickUpLoot", "net.minecraft.world.entity.monster.zombie.Zombie#setCanPickUpLoot", "net.minecraft.world.entity.animal.golem.IronGolem#setCanPickUpLoot"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#setCanPickUpLoot", "net.minecraft.world.entity.monster.Monster#setCanPickUpLoot", "net.minecraft.world.entity.animal.Animal#setCanPickUpLoot", "net.minecraft.world.entity.TamableAnimal#setCanPickUpLoot", "net.minecraft.world.entity.AgeableMob#setCanPickUpLoot", "net.minecraft.world.entity.npc.villager.Villager#setCanPickUpLoot", "net.minecraft.world.entity.npc.villager.AbstractVillager#setCanPickUpLoot", "net.minecraft.world.entity.monster.zombie.Zombie#setCanPickUpLoot", "net.minecraft.world.entity.animal.golem.IronGolem#setCanPickUpLoot", "net.minecraft.world.entity.animal.equine.AbstractHorse#setCanPickUpLoot", "net.minecraft.world.entity.monster.Enderman#setCanPickUpLoot", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#setCanPickUpLoot", "net.minecraft.world.entity.monster.spider.Spider#setCanPickUpLoot"]
 
 [to]
 api = "MobRef::set_can_pick_up_loot"

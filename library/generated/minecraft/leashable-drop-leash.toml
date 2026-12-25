@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Leashable"
 member = "dropLeash"
-aliases = ["net.minecraft.world.entity.Mob#dropLeash", "net.minecraft.world.entity.PathfinderMob#dropLeash", "net.minecraft.world.entity.monster.Monster#dropLeash", "net.minecraft.world.entity.animal.Animal#dropLeash", "net.minecraft.world.entity.TamableAnimal#dropLeash", "net.minecraft.world.entity.AgeableMob#dropLeash", "net.minecraft.world.entity.npc.villager.Villager#dropLeash", "net.minecraft.world.entity.npc.villager.AbstractVillager#dropLeash", "net.minecraft.world.entity.monster.zombie.Zombie#dropLeash", "net.minecraft.world.entity.animal.golem.IronGolem#dropLeash"]
+aliases = ["net.minecraft.world.entity.Mob#dropLeash", "net.minecraft.world.entity.PathfinderMob#dropLeash", "net.minecraft.world.entity.monster.Monster#dropLeash", "net.minecraft.world.entity.animal.Animal#dropLeash", "net.minecraft.world.entity.TamableAnimal#dropLeash", "net.minecraft.world.entity.AgeableMob#dropLeash", "net.minecraft.world.entity.npc.villager.Villager#dropLeash", "net.minecraft.world.entity.npc.villager.AbstractVillager#dropLeash", "net.minecraft.world.entity.monster.zombie.Zombie#dropLeash", "net.minecraft.world.entity.animal.golem.IronGolem#dropLeash", "net.minecraft.world.entity.animal.equine.AbstractHorse#dropLeash", "net.minecraft.world.entity.monster.Enderman#dropLeash", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#dropLeash", "net.minecraft.world.entity.monster.spider.Spider#dropLeash", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#dropLeash"]
 
 [to]
 api = "EntityRef::detach_leash"

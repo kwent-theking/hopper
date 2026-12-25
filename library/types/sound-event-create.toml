@@ -2,11 +2,12 @@
 loader = "fabric"
 class = "net.minecraft.sounds.SoundEvent"
 member = "createVariableRangeEvent"
+aliases = ["net.minecraft.sounds.SoundEvent#createFixedRangeEvent"]
 
 [to]
 rust = "an entry in assets/<id>/sounds.json"
 
 [info]
 status = "partial"
-notes = "A mod's own sound event is an entry in its assets/<id>/sounds.json, as in a resource pack; play it by its id (mymod:beep)."
+notes = "A mod's own sound event is an entry in its assets/<id>/sounds.json, as in a resource pack; play it by its id (mymod:beep). To limit how far it is heard, set attenuation_distance there."
 since_api = "0.2"

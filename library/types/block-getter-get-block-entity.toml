@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.BlockGetter"
 member = "getBlockEntity"
-aliases = ["net.minecraft.world.level.LevelReader#getBlockEntity", "net.minecraft.world.level.LevelAccessor#getBlockEntity", "net.minecraft.world.level.chunk.LevelChunk#getBlockEntity"]
+aliases = ["net.minecraft.world.level.LevelReader#getBlockEntity", "net.minecraft.world.level.LevelAccessor#getBlockEntity", "net.minecraft.world.level.chunk.LevelChunk#getBlockEntity", "net.minecraft.world.level.chunk.ChunkAccess#getBlockEntity", "net.minecraft.world.level.BlockAndLightGetter#getBlockEntity", "net.minecraft.world.level.CollisionGetter#getBlockEntity"]
 
 [to]
 host = "host.block_entity"

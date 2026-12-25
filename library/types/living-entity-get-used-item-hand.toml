@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "getUsedItemHand"
-aliases = ["net.minecraft.world.entity.player.Player#getUsedItemHand", "net.minecraft.client.player.AbstractClientPlayer#getUsedItemHand", "net.minecraft.client.player.LocalPlayer#getUsedItemHand", "net.minecraft.server.level.ServerPlayer#getUsedItemHand"]
+aliases = ["net.minecraft.world.entity.player.Player#getUsedItemHand", "net.minecraft.client.player.AbstractClientPlayer#getUsedItemHand", "net.minecraft.client.player.LocalPlayer#getUsedItemHand", "net.minecraft.server.level.ServerPlayer#getUsedItemHand", "net.minecraft.world.entity.Avatar#getUsedItemHand"]
 
 [to]
 api = "LivingRef::used_item_hand"

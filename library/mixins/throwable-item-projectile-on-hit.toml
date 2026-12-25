@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile"
 member = "onHit"
-aliases = ["net.minecraft.world.entity.projectile.Projectile#onHit", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#onHitEntity", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#onHitBlock"]
+aliases = ["net.minecraft.world.entity.projectile.Projectile#onHit", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#onHitEntity", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#onHitBlock", "net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile#onHit", "net.minecraft.world.entity.projectile.ThrowableProjectile#onHit"]
 
 [to]
 hook = "projectile_impact"

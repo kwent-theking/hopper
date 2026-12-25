@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "getRandom"
-aliases = ["net.minecraft.world.entity.PathfinderMob#getRandom"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#getRandom", "net.minecraft.world.entity.npc.villager.Villager#getRandom", "net.minecraft.world.entity.animal.equine.AbstractHorse#getRandom", "net.minecraft.world.entity.monster.zombie.Zombie#getRandom", "net.minecraft.world.entity.animal.bee.Bee#getRandom", "net.minecraft.world.entity.AgeableMob#getRandom", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#getRandom", "net.minecraft.world.entity.monster.Monster#getRandom", "net.minecraft.world.entity.animal.equine.ZombieHorse#getRandom", "net.minecraft.world.entity.animal.equine.SkeletonHorse#getRandom", "net.minecraft.world.entity.animal.Animal#getRandom", "net.minecraft.world.entity.animal.wolf.Wolf#getRandom", "net.minecraft.world.entity.monster.spider.Spider#getRandom", "net.minecraft.world.entity.monster.spider.CaveSpider#getRandom"]
 
 [to]
 host = "host.with_random"

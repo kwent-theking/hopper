@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "isRemoved"
+aliases = ["net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity#isRemoved", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#isRemoved", "net.minecraft.world.level.block.entity.PotentSulfurBlockEntity#isRemoved"]
 
 [to]
 host = "host.block_entity_identity"

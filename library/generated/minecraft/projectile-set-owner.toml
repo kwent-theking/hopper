@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.projectile.Projectile"
 member = "setOwner"
-aliases = ["net.minecraft.world.entity.projectile.arrow.AbstractArrow#setOwner", "net.minecraft.world.entity.projectile.arrow.Arrow#setOwner"]
+aliases = ["net.minecraft.world.entity.projectile.arrow.AbstractArrow#setOwner", "net.minecraft.world.entity.projectile.arrow.Arrow#setOwner", "net.minecraft.world.entity.projectile.FishingHook#setOwner"]
 
 [to]
 api = "ProjectileRef::set_owner"

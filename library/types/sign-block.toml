@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.block.SignBlock"
-aliases = ["net.minecraft.world.level.block.SignBlock#useItemOn", "net.minecraft.world.level.block.SignBlock#useWithoutItem"]
+aliases = ["net.minecraft.world.level.block.SignBlock#useItemOn", "net.minecraft.world.level.block.SignBlock#useWithoutItem", "net.minecraft.world.level.block.CeilingHangingSignBlock#useWithoutItem", "net.minecraft.world.level.block.StandingSignBlock#useWithoutItem", "net.minecraft.world.level.block.WallHangingSignBlock#useWithoutItem"]
 
 [to]
 hook = "right_click_block"

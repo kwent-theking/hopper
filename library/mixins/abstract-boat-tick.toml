@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.vehicle.boat.AbstractBoat"
 member = "tick"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#tick"]
 
 [to]
 hook = "entity_tick_pre"

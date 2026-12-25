@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "isAlive"
-aliases = ["net.minecraft.client.player.LocalPlayer#isAlive", "net.minecraft.world.entity.player.Player#isAlive", "net.minecraft.world.entity.TamableAnimal#isAlive", "net.minecraft.world.entity.AgeableMob#isAlive"]
+aliases = ["net.minecraft.client.player.LocalPlayer#isAlive", "net.minecraft.world.entity.player.Player#isAlive", "net.minecraft.world.entity.TamableAnimal#isAlive", "net.minecraft.world.entity.AgeableMob#isAlive", "net.minecraft.world.entity.Avatar#isAlive", "net.minecraft.world.entity.animal.equine.AbstractHorse#isAlive", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#isAlive"]
 
 [to]
 api = "EntityRef::is_alive"

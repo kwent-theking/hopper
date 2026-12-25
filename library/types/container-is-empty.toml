@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.Container"
 member = "isEmpty"
-aliases = ["net.minecraft.world.Container#countItem", "net.minecraft.world.SimpleContainer#isEmpty"]
+aliases = ["net.minecraft.world.Container#countItem", "net.minecraft.world.SimpleContainer#isEmpty", "net.minecraft.world.level.block.entity.ChestBlockEntity#isEmpty", "net.minecraft.world.level.block.entity.FurnaceBlockEntity#isEmpty"]
 
 [to]
 api = "LevelRef::capability"

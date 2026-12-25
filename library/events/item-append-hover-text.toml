@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.Item"
 member = "appendHoverText"
-aliases = ["net.minecraft.world.item.ShieldItem#appendHoverText"]
+aliases = ["net.minecraft.world.item.ShieldItem#appendHoverText", "net.minecraft.world.item.MaceItem#appendHoverText", "net.minecraft.world.item.InstrumentItem#appendHoverText"]
 
 [to]
 hook = "item_tooltip"

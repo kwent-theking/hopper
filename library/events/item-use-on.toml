@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.Item"
 member = "useOn"
+aliases = ["net.minecraft.world.item.MobBucketItem#useOn", "net.minecraft.world.item.InstrumentItem#useOn"]
 
 [to]
 hook = "use_on"

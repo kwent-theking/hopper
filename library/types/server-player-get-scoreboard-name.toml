@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "getScoreboardName"
-aliases = ["net.minecraft.server.level.ServerPlayer#getDisplayName", "net.minecraft.world.scores.ScoreHolder#getScoreboardName"]
+aliases = ["net.minecraft.server.level.ServerPlayer#getDisplayName", "net.minecraft.world.scores.ScoreHolder#getScoreboardName", "net.minecraft.world.entity.Avatar#getScoreboardName"]
 
 [to]
 api = "PlayerRef::name"

@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "drop"
-aliases = ["net.minecraft.world.entity.player.Player#drop", "net.minecraft.world.entity.Mob#drop", "net.minecraft.world.entity.PathfinderMob#drop", "net.minecraft.world.entity.monster.Monster#drop", "net.minecraft.world.entity.animal.Animal#drop", "net.minecraft.world.entity.TamableAnimal#drop", "net.minecraft.world.entity.AgeableMob#drop", "net.minecraft.world.entity.npc.villager.Villager#drop", "net.minecraft.world.entity.npc.villager.AbstractVillager#drop", "net.minecraft.world.entity.monster.zombie.Zombie#drop", "net.minecraft.world.entity.animal.golem.IronGolem#drop"]
+aliases = ["net.minecraft.world.entity.player.Player#drop", "net.minecraft.world.entity.Mob#drop", "net.minecraft.world.entity.PathfinderMob#drop", "net.minecraft.world.entity.monster.Monster#drop", "net.minecraft.world.entity.animal.Animal#drop", "net.minecraft.world.entity.TamableAnimal#drop", "net.minecraft.world.entity.AgeableMob#drop", "net.minecraft.world.entity.npc.villager.Villager#drop", "net.minecraft.world.entity.npc.villager.AbstractVillager#drop", "net.minecraft.world.entity.monster.zombie.Zombie#drop", "net.minecraft.world.entity.animal.golem.IronGolem#drop", "net.minecraft.world.entity.Avatar#drop", "net.minecraft.world.entity.decoration.ArmorStand#drop", "net.minecraft.world.entity.animal.equine.AbstractHorse#drop", "net.minecraft.world.entity.monster.Enderman#drop", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#drop", "net.minecraft.world.entity.monster.spider.Spider#drop"]
 
 [to]
 api = "LivingRef::drop"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "tickCount"
-aliases = ["net.minecraft.world.entity.Mob#tickCount", "net.minecraft.world.entity.item.ItemEntity#tickCount", "net.minecraft.world.entity.PathfinderMob#tickCount", "net.minecraft.world.entity.monster.zombie.Zombie#tickCount", "net.minecraft.world.entity.npc.villager.Villager#tickCount", "net.minecraft.world.entity.projectile.Projectile#tickCount", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#tickCount", "net.minecraft.world.entity.decoration.ArmorStand#tickCount"]
+aliases = ["net.minecraft.world.entity.Mob#tickCount", "net.minecraft.world.entity.item.ItemEntity#tickCount", "net.minecraft.world.entity.PathfinderMob#tickCount", "net.minecraft.world.entity.monster.zombie.Zombie#tickCount", "net.minecraft.world.entity.npc.villager.Villager#tickCount", "net.minecraft.world.entity.projectile.Projectile#tickCount", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#tickCount", "net.minecraft.world.entity.decoration.ArmorStand#tickCount", "net.minecraft.world.entity.projectile.FishingHook#tickCount", "net.minecraft.world.entity.ambient.Bat#tickCount", "net.minecraft.world.entity.monster.Silverfish#tickCount", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#tickCount", "net.minecraft.world.entity.monster.spider.Spider#tickCount", "net.minecraft.world.entity.monster.spider.CaveSpider#tickCount", "net.minecraft.world.entity.Avatar#tickCount", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#tickCount"]
 
 [to]
 api = "EntityRef::tick_count"

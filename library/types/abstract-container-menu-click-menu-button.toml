@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "clickMenuButton"
+aliases = ["net.minecraft.world.inventory.LecternMenu#clickMenuButton", "net.minecraft.world.inventory.LoomMenu#clickMenuButton", "net.minecraft.world.inventory.StonecutterMenu#clickMenuButton"]
 
 [to]
 hook = "menu_button_click"

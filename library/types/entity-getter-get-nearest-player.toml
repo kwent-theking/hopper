@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.EntityGetter"
 member = "getNearestPlayer"
-aliases = ["net.minecraft.world.level.Level#getNearestPlayer", "net.minecraft.server.level.ServerLevel#getNearestPlayer"]
+aliases = ["net.minecraft.world.level.Level#getNearestPlayer", "net.minecraft.server.level.ServerLevel#getNearestPlayer", "net.minecraft.world.level.LevelAccessor#getNearestPlayer"]
 
 [to]
 api = "LevelRef::online_players"
