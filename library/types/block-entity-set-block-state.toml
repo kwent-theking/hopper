@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "setBlockState"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#isValidBlockState"]
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "A block entity keeps no copy of its state: read the block with level.block_state(host, pos), and change it with level.set_block, server side. It stays as long as its type fits the block."
+since_api = "0.2"

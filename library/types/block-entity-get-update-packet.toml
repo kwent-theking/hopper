@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "getUpdatePacket"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#onDataPacket", "net.minecraft.world.level.block.entity.BlockEntity#handleUpdateTag", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getUpdatePacket", "net.minecraft.world.level.block.entity.LecternBlockEntity#getUpdatePacket"]
+
+[to]
+hook = "block_entity_update_tag"
+
+[info]
+status = "partial"
+notes = "No packet to build. block_entity_update_tag on your part says what clients get, whenever the block entity is sent; block_entity_data_received hears it arrive on the client."
+since_api = "0.2"

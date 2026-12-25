@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.StateDefinition$Factory"
+aliases = ["net.minecraft.world.level.block.state.StateHolder#<init>"]
+
+[to]
+api = "mod_api::Block"
+
+[info]
+status = "partial"
+notes = "The game makes the states: a Block you declare lists its own properties and values, or takes them from its template. There is no factory to give."
+since_api = "0.2"

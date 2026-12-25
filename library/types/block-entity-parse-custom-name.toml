@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "parseCustomNameSafe"
+
+[to]
+api = "BlockEntityRef::name"
+
+[info]
+status = "partial"
+notes = "Server side: be.name(host) gives a block entity's name as plain text, and be.set_name(host, Some(text)) sets it."
+since_api = "0.2"

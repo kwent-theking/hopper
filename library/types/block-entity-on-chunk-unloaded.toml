@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "onChunkUnloaded"
+
+[to]
+hook = "on_chunk_unloaded"
+
+[info]
+status = "direct"
+notes = "On your own block entity's part, on_chunk_unloaded runs on both sides before the chunk goes."
+since_api = "0.2"

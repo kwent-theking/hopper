@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "getAttached"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#getAttachedOrCreate", "net.minecraft.world.level.block.entity.BlockEntity#getAttachedOrElse", "net.minecraft.world.level.block.entity.BlockEntity#setAttached", "net.minecraft.world.level.block.entity.BlockEntity#hasAttached", "net.minecraft.world.level.block.entity.BlockEntity#removeAttached"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "Fabric's data attachments. Declare a static AttachmentType<T> (namespace, name, default and codec), then use it with Holder::BlockEntity: TYPE.get_existing(host, holder) is getAttached, TYPE.get adds the default if there is none, and TYPE.set, TYPE.has and TYPE.remove are the rest. set doesn't hand back the old value."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentKey"
+notes = "Fabric's data attachments. Register an AttachmentDescriptor with r.register_attachment_type to get an AttachmentKey, then use it with Holder::BlockEntity: key.get_existing(host, holder, |value| ...) is getAttached, key.get adds the default if there is none, and key.set, key.has and key.remove are the rest. set doesn't hand back the old value."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.StateHolder"
+aliases = ["net.minecraft.world.level.block.state.StateHolder#getValue", "net.minecraft.world.level.block.state.StateHolder#setValue", "net.minecraft.world.level.block.state.StateHolder#getValues", "net.minecraft.world.level.block.state.StateHolder#hasProperty", "net.minecraft.world.level.block.state.StateHolder#getProperties", "net.minecraft.world.level.block.state.StateHolder#trySetValue", "net.minecraft.world.level.block.state.StateHolder#isSingletonState", "net.minecraft.world.level.block.state.StateHolder#getOptionalValue"]
+
+[to]
+api = "BlockState::property"
+
+[info]
+status = "partial"
+notes = "On a BlockState, with the value and the property as text: state.property(host.block_states(), \"facing\") reads one (None in the Ok when the block has no such property), state.with(host.block_states(), \"facing\", \"north\") gives a state with another value, and state.visit_properties goes through all."
+since_api = "0.2"

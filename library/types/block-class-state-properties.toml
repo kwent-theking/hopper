@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.WallBlock"
+member = "NORTH"
+aliases = ["net.minecraft.world.level.block.WallBlock#SOUTH", "net.minecraft.world.level.block.WallBlock#EAST", "net.minecraft.world.level.block.WallBlock#WEST", "net.minecraft.world.level.block.WallBlock#UP", "net.minecraft.world.level.block.WallBlock#WATERLOGGED", "net.minecraft.world.level.block.FenceBlock#NORTH", "net.minecraft.world.level.block.FenceBlock#SOUTH", "net.minecraft.world.level.block.FenceBlock#EAST", "net.minecraft.world.level.block.FenceBlock#WEST", "net.minecraft.world.level.block.FenceBlock#WATERLOGGED", "net.minecraft.world.level.block.PipeBlock#NORTH", "net.minecraft.world.level.block.PipeBlock#SOUTH", "net.minecraft.world.level.block.PipeBlock#EAST", "net.minecraft.world.level.block.PipeBlock#WEST", "net.minecraft.world.level.block.PipeBlock#UP", "net.minecraft.world.level.block.PipeBlock#DOWN", "net.minecraft.world.level.block.SlabBlock#WATERLOGGED", "net.minecraft.world.level.block.ChestBlock#WATERLOGGED", "net.minecraft.world.level.block.PoweredRailBlock#POWERED", "net.minecraft.world.level.block.PoweredRailBlock#SHAPE", "net.minecraft.world.level.block.DoorBlock#FACING", "net.minecraft.world.level.block.DoorBlock#OPEN", "net.minecraft.world.level.block.DoorBlock#HINGE", "net.minecraft.world.level.block.DoorBlock#POWERED", "net.minecraft.world.level.block.TorchflowerCropBlock#AGE", "net.minecraft.world.level.block.piston.PistonHeadBlock#SHORT", "net.minecraft.world.level.block.piston.PistonHeadBlock#TYPE", "net.minecraft.world.level.block.piston.PistonBaseBlock#EXTENDED", "net.minecraft.world.level.block.AbstractCandleBlock#LIT", "net.minecraft.world.level.block.WallBannerBlock#FACING", "net.minecraft.world.level.block.BannerBlock#ROTATION", "net.minecraft.world.level.block.StandingSignBlock#ROTATION", "net.minecraft.world.level.block.BellBlock#FACING", "net.minecraft.world.level.block.ChiseledBookShelfBlock#FACING", "net.minecraft.world.level.block.DecoratedPotBlock#HORIZONTAL_FACING", "net.minecraft.world.level.block.CopperGolemStatueBlock#FACING", "net.minecraft.world.level.block.CopperGolemStatueBlock#POSE"]
+
+[to]
+rust = "state property names"
+
+[info]
+status = "partial"
+notes = "A property is its name as text, the constant in lower case: \"facing\", \"waterlogged\", \"north\", \"open\". WallBlock's sides are \"none\", \"low\" or \"tall\", a fence's \"true\" or \"false\". Exceptions: DecoratedPotBlock.HORIZONTAL_FACING is \"facing\" and CopperGolemStatueBlock.POSE \"copper_golem_pose\". Read one with level.block_property(host, pos, \"facing\"), server side, and set it with state.with."
+since_api = "0.2"

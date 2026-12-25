@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "problemPath"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#fillCrashReportCategory", "net.minecraft.world.level.block.entity.ChestBlockEntity#problemPath"]
+
+[to]
+api = "BlockEntityRef::kind"
+
+[info]
+status = "partial"
+notes = "Only used in the game's error messages. For your own, write be.kind(host) and be.position(host)."
+since_api = "0.2"

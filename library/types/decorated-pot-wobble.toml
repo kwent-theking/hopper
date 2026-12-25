@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle"
+aliases = ["net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#wobble", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#lastWobbleStyle", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#wobbleStartedAtTick", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#POSITIVE", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#NEGATIVE", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#duration"]
+
+[to]
+api = "LevelRef::block_event"
+
+[info]
+status = "partial"
+notes = "Server side: level.block_event(host, pos, block, 1, style) makes the pot wobble, with style 0 for the one when an item goes in (POSITIVE, 7 ticks) and 1 for the one when it can't (NEGATIVE, 10 ticks). When it last did can't be read."
+since_api = "0.2"

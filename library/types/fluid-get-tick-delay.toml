@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.material.Fluid"
+member = "getTickDelay"
+
+[to]
+api = "LevelRef::fluid_tick_delay"
+
+[info]
+status = "partial"
+notes = "Server side: level.fluid_tick_delay(host, fluid, pos): 5 for water, 30 for lava (10 in the Nether)."
+since_api = "0.2"

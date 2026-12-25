@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity"
+member = "setExitPosition"
+
+[to]
+api = "BlockEntityRef::merge_data"
+
+[info]
+status = "partial"
+notes = "Server side: be.merge_data(host, compound) with \"exit_portal\", the target as three ints, and \"ExactTeleport\" for whether to land exactly there."
+since_api = "0.2"

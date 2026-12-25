@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BannerBlockEntity"
+member = "getCustomName"
+aliases = ["net.minecraft.world.level.block.entity.BannerBlockEntity#hasCustomName"]
+
+[to]
+api = "BlockEntityRef::name"
+
+[info]
+status = "partial"
+notes = "Server side: be.name(host) gives the name as plain text, None without one."
+since_api = "0.2"

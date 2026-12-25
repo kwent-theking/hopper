@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.BlockGetter"
+member = "traverseBlocks"
+
+[to]
+api = "LevelRef::clip"
+
+[info]
+status = "partial"
+notes = "For the first block a line hits, level.clip(host, from, to, ...). To look at every block along it, step along the line yourself and read each with level.block_state(host, pos)."
+since_api = "0.2"

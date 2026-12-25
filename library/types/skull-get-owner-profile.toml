@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SkullBlockEntity"
+member = "getOwnerProfile"
+aliases = ["net.minecraft.world.level.block.entity.SkullBlockEntity#getNoteBlockSound"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "A placed head's be.data(host) has \"profile\" (the player's name, id and skin) and \"note_block_sound\". On an item they are the minecraft:profile and minecraft:note_block_sound components."
+since_api = "0.2"

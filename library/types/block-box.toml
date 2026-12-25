@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.BlockBox"
+aliases = ["net.minecraft.core.BlockBox#min", "net.minecraft.core.BlockBox#max", "net.minecraft.core.BlockBox#of", "net.minecraft.core.BlockBox#<init>", "net.minecraft.core.BlockBox#contains"]
+
+[to]
+rust = "two corners, [[i32; 3]; 2]"
+
+[info]
+status = "partial"
+notes = "Keep the lowest and the highest corner, both inside the box, as two [i32; 3]. of(a, b) takes the smaller and larger number on each axis, and a block is inside when each of its numbers is between them."
+since_api = "0.2"

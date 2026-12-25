@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
+member = "setLootTable"
+aliases = ["net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#setLootTable", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getLootTable", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getLootTableSeed", "net.minecraft.world.level.block.entity.BrushableBlockEntity#setLootTable"]
+
+[to]
+api = "BlockEntityRef::merge_data"
+
+[info]
+status = "partial"
+notes = "Server side, for a vanilla container: be.merge_data(host, compound) with \"LootTable\" (the table's id) and \"LootTableSeed\". Reading is be.data(host), same keys. For a container of your own, BlockEntityRef::set_loot_table."
+since_api = "0.2"

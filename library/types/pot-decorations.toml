@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.PotDecorations"
+aliases = ["net.minecraft.world.level.block.entity.PotDecorations#back", "net.minecraft.world.level.block.entity.PotDecorations#left", "net.minecraft.world.level.block.entity.PotDecorations#right", "net.minecraft.world.level.block.entity.PotDecorations#front", "net.minecraft.world.level.block.entity.PotDecorations#<init>", "net.minecraft.world.level.block.entity.PotDecorations#EMPTY", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getDecorations"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "A placed pot's be.data(host) has \"sherds\", with what is on its back, left, right and front; a plain brick side is left out. On an item it is the minecraft:pot_decorations component."
+since_api = "0.2"

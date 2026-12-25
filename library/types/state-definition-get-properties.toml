@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.StateDefinition"
+member = "getProperties"
+aliases = ["net.minecraft.world.level.block.state.StateDefinition#getOwner"]
+
+[to]
+api = "BlockStates::definition"
+
+[info]
+status = "partial"
+notes = "host.block_states().definition(block) gives a block's property names, each with the values it can take."
+since_api = "0.2"

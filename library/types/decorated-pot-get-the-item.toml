@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity"
+member = "getTheItem"
+aliases = ["net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#setTheItem"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "The pot's stack is \"item\" in be.data(host), missing when it is empty. To fill it, server side, be.merge_data(host, compound) with an \"item\" of your own."
+since_api = "0.2"

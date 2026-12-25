@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "saveWithId"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#saveCustomOnly", "net.minecraft.world.level.block.entity.BlockEntity#loadCustomOnly", "net.minecraft.world.level.block.entity.BlockEntity#loadStatic"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) gives the saved data without id and position; the id is be.kind(host). Server side, BlockEntityRef::replace_data loads such data into a block entity, and merge_data only the keys you give."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.material.Fluid"
+member = "isSource"
+
+[to]
+api = "FluidState::is_source"
+
+[info]
+status = "partial"
+notes = "state.is_source() on the FluidState, which level.fluid_state(host, pos) gives. A fluid's id says it too: minecraft:flowing_water isn't a source."
+since_api = "0.2"

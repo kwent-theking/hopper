@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BannerBlockEntity"
+member = "getBaseColor"
+
+[to]
+api = "LevelRef::block"
+
+[info]
+status = "partial"
+notes = "The base colour is in the block's id: minecraft:red_banner and minecraft:red_wall_banner are red."
+since_api = "0.2"

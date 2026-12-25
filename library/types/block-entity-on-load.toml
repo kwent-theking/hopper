@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "onLoad"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#clearRemoved"]
+
+[to]
+hook = "block_entity_on_load"
+
+[info]
+status = "partial"
+notes = "On your own block entity's part, block_entity_on_load runs on both sides once it is in its level with its data."
+since_api = "0.2"

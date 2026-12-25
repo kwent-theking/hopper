@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.PathBlock"
+aliases = ["net.minecraft.world.level.block.MangroveRootsBlock", "net.minecraft.world.level.block.CopperChestBlock"]
+
+[to]
+api = "mod_api::Block"
+
+[info]
+status = "partial"
+notes = "Copy the vanilla block as the Block's template, Block::new(id, \"minecraft:dirt_path\"), \"minecraft:mangrove_roots\" or \"minecraft:copper_chest\". To ask for one in the world, compare its block key."
+since_api = "0.2"

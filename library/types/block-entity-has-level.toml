@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "hasLevel"
+
+[to]
+api = "BlockEntityRef::level"
+
+[info]
+status = "partial"
+notes = "be.level(host).is_some(). It is None once the block entity is gone."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.pattern.BlockPattern"
+aliases = ["net.minecraft.world.level.block.state.pattern.BlockPattern$BlockPatternMatch", "net.minecraft.world.level.block.state.pattern.BlockPatternBuilder", "net.minecraft.world.level.block.state.pattern.BlockPattern#find", "net.minecraft.world.level.block.state.pattern.BlockPattern#matches", "net.minecraft.world.level.block.state.pattern.BlockPattern$BlockPatternMatch#getBlock", "net.minecraft.world.level.block.state.pattern.BlockPattern$BlockPatternMatch#getForwards"]
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "No pattern matcher. Keep your shape as a list of offsets with the block each needs, turn it for the four directions, and compare with level.block_state(host, pos) at each."
+since_api = "0.2"

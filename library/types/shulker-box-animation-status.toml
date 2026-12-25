@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity$AnimationStatus"
+aliases = ["net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity$AnimationStatus#CLOSED", "net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity$AnimationStatus#OPENING", "net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity$AnimationStatus#OPENED", "net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity$AnimationStatus#CLOSING"]
+
+[to]
+api = "BlockEntityRef::viewers"
+
+[info]
+status = "partial"
+notes = "The lid's state can't be read. Server side, be.viewers(host) says whether anyone has the box open."
+since_api = "0.2"

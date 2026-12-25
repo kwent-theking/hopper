@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
+member = "getOpenNess"
+aliases = ["net.minecraft.world.level.block.entity.EnderChestBlockEntity#getOpenNess", "net.minecraft.world.level.block.entity.LidBlockEntity", "net.minecraft.world.level.block.entity.LidBlockEntity#getOpenNess"]
+
+[to]
+api = "BlockEntityRef::viewers"
+
+[info]
+status = "partial"
+notes = "How far a lid is open can't be read. Server side, be.viewers(host) lists who has the container open. For a chest of your own, keep the angle yourself and move it each client tick."
+since_api = "0.2"

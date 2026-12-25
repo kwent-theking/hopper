@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BannerPatternLayers$Layer"
+aliases = ["net.minecraft.world.level.block.entity.BannerPatternLayers$Layer#pattern", "net.minecraft.world.level.block.entity.BannerPatternLayers$Layer#color", "net.minecraft.world.level.block.entity.BannerPatternLayers$Layer#<init>", "net.minecraft.world.level.block.entity.BannerBlockEntity#getPatterns"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "A placed banner's be.data(host) has \"patterns\", a list of pattern (its id) and color (a dye name), bottom layer first. On an item it is the minecraft:banner_patterns component."
+since_api = "0.2"

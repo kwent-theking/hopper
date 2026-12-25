@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.CampfireBlockEntity"
+member = "getItems"
+aliases = ["net.minecraft.world.level.block.entity.CampfireBlockEntity#cookingProgress", "net.minecraft.world.level.block.entity.CampfireBlockEntity#cookingTime"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"Items\", each with its Slot, and \"CookingTimes\" and \"CookingTotalTimes\", four numbers each."
+since_api = "0.2"
