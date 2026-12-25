@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.packs.resources.ReloadInstance"
+aliases = ["net.minecraft.server.packs.resources.SimpleReloadInstance#create", "net.minecraft.server.packs.resources.ProfiledReloadInstance$State", "net.minecraft.server.packs.resources.PreparableReloadListener$StateKey"]
+
+[to]
+hook = "client_resources_reloaded"
+
+[info]
+status = "partial"
+notes = "No reload object to wait on. client_resources_reloaded runs when a resource reload is done, tags_updated when the data is, and host.reload_overlay_visible() tells whether the loading screen shows."
+since_api = "0.2"

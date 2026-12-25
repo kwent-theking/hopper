@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "wakeUpAllPlayers"
+aliases = ["net.minecraft.server.level.ServerLevel#canSleepThroughNights", "net.minecraft.server.level.ServerLevel#advanceWeatherCycle", "net.minecraft.server.level.ServerLevel#canHaveWeather"]
+
+[to]
+api = "LivingRef::stop_sleeping"
+
+[info]
+status = "partial"
+notes = "Server side: living.stop_sleeping(host) wakes one player; sleepers_needed changes how many must sleep. level.set_weather(host, ..) sets the weather."
+since_api = "0.2"

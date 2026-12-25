@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "sendMerchantOffers"
+
+[to]
+api = "MerchantRef::offers"
+
+[info]
+status = "partial"
+notes = "The game sends a villager's offers when its trades open. On the server, host.merchant(entity) is a villager or a trader: read its offers with merchant.offers(host), and change them with set_offer, add_offer and remove_offer."
+since_api = "0.2"

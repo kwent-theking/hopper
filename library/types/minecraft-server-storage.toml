@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "storageSource"
+aliases = ["net.minecraft.server.MinecraftServer#getFile", "net.minecraft.server.MinecraftServer#getCommandStorage", "net.minecraft.server.MinecraftServer#getFixerUpper"]
+
+[to]
+host = "host.world_dir"
+
+[info]
+status = "partial"
+notes = "host.world_dir() is the open world's folder on the server, for files of your own. The values /data storage keeps are read with a command: host.commands().run_command_with_output(\"data get storage mymod:name\")."
+since_api = "0.2"

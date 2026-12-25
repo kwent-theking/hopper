@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.players.PlayerList"
+member = "loadPlayerData"
+
+[to]
+hook = "player_load_from_file"
+
+[info]
+status = "partial"
+notes = "player_load_from_file: a player's saved data was read, before they are placed in a level."
+since_api = "0.2"

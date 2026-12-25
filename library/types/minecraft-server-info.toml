@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "getServerModName"
+aliases = ["net.minecraft.server.MinecraftServer#getServerVersion", "net.minecraft.server.MinecraftServer#name", "net.minecraft.server.MinecraftServer#isHardcore", "net.minecraft.server.MinecraftServer#isPaused", "net.minecraft.server.MinecraftServer#isReady", "net.minecraft.server.MinecraftServer#isStopped", "net.minecraft.server.MinecraftServer#getPort", "net.minecraft.server.MinecraftServer#getLocalIp", "net.minecraft.server.MinecraftServer#getPreventProxyConnections", "net.minecraft.server.MinecraftServer#getStatus"]
+
+[to]
+host = "host.game_version"
+
+[info]
+status = "partial"
+notes = "No server object to ask. host.game_version() is the version, host.server_is_published() tells whether others can join, and server_started and server_stopping tell its state. The port and the address aren't given."
+since_api = "0.2"

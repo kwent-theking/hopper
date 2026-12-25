@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "handlePlayerAbilities"
+
+[to]
+hook = "player_toggle_flight"
+
+[info]
+status = "partial"
+notes = "player_toggle_flight: a player starts or stops flying."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.packs.resources.ResourceMetadata"
+
+[to]
+host = "host.resource"
+
+[info]
+status = "partial"
+notes = "A texture's metadata is the file next to it: read host.resource(PackType::ClientResources, &id) with .mcmeta after the name, and parse the JSON."
+since_api = "0.2"
+
+[sunrise]
+host = "host.open_resource"
+notes = "A texture's metadata is the file next to it: open host.open_resource(PackType::ClientResources, &id) with .mcmeta after the name, and parse the JSON."

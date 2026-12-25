@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.config.PrepareSpawnTask$Ready"
+member = "spawn"
+
+[to]
+hook = "player_logged_in"
+
+[info]
+status = "partial"
+notes = "player_logged_in: the player joined and is in the world."
+since_api = "0.2"

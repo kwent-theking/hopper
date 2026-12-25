@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "executeBlocking"
+aliases = ["net.minecraft.server.MinecraftServer#submitAsync", "net.minecraft.server.MinecraftServer#scheduleExecutables", "net.minecraft.server.MinecraftServer#getRunningThread", "net.minecraft.server.MinecraftServer#packetProcessor"]
+
+[to]
+host = "host.schedule_task"
+
+[info]
+status = "partial"
+notes = "Hooks already run on the server's thread. host.schedule_task(delay_ticks, token) calls scheduled_task later; a value from a thread of your own comes in through a channel you read in server_tick."
+since_api = "0.2"
+
+[sunrise]
+notes = "Hooks already run on the server's thread. host.schedule_task runs a task once after some server ticks; a value from a thread of your own comes in through a channel you read in server_tick."

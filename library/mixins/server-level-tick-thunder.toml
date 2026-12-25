@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "tickThunder"
+
+[to]
+hook = "lightning_strike"
+
+[info]
+status = "partial"
+notes = "lightning_strike: a bolt is about to be made; cause is weather for a storm's own. Return Flow::Cancel to stop it. How often storms strike can't be changed."
+since_api = "0.2"

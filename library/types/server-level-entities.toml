@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "getNearbyPlayers"
+aliases = ["net.minecraft.server.level.ServerLevel#getNearestEntity", "net.minecraft.server.level.ServerLevel#getNearbyEntities", "net.minecraft.server.level.ServerLevel#getEntityInAnyDimension", "net.minecraft.server.level.ServerLevel#entityManager", "net.minecraft.server.level.ServerLevel#entityTickList", "net.minecraft.server.level.ServerLevel#getDragons", "net.minecraft.server.level.ServerLevel#anyPlayerCloseEnoughForSpawning", "net.minecraft.server.level.ServerEntityGetter"]
+
+[to]
+api = "LevelRef::entities_in"
+
+[info]
+status = "partial"
+notes = "level.entities_in(host, min, max) lists the entities in a box: compare their distance for the nearest."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_entities_in"
+notes = "level.visit_entities_in(host, min, max, visitor) goes through the entities in a box: compare their distance for the nearest."

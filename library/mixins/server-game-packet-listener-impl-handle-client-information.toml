@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "handleClientInformation"
+
+[to]
+hook = "client_information_updated"
+
+[info]
+status = "partial"
+notes = "client_information_updated: a player's client sent its options (language, view distance, skin parts, main hand), old and new."
+since_api = "0.2"

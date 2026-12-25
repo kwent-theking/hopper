@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "tickPassenger"
+
+[to]
+hook = "entity_tick_pre"
+
+[info]
+status = "partial"
+notes = "entity_tick_pre and entity_tick_post run around an entity's tick, riders included. Return Flow::Cancel from the first to skip the tick."
+since_api = "0.2"

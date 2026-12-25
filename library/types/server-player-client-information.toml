@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "clientInformation"
+aliases = ["net.minecraft.server.level.ServerPlayer#updateOptions", "net.minecraft.server.level.ServerPlayer#requestedViewDistance", "net.minecraft.server.level.ServerPlayer#getTextFilter", "net.minecraft.server.level.ClientInformation#<init>", "net.minecraft.server.level.ClientInformation#createDefault"]
+
+[to]
+hook = "client_information_updated"
+
+[info]
+status = "partial"
+notes = "client_information_updated hears a player's options on the server, old and new: language, view distance, skin parts, main hand. Keep what you need by the player's UUID."
+since_api = "0.2"

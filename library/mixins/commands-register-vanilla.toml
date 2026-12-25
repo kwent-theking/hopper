@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.Commands"
+member = "registerVanillaCommands"
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "partial"
+notes = "register_commands: push your usages whenever the server builds its command tree. A usage under a vanilla command's word is added beside vanilla's own."
+since_api = "0.2"

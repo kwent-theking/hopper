@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "sendChatMessage"
+aliases = ["net.minecraft.server.level.ServerPlayer#shouldFilterMessageTo", "net.minecraft.server.network.TextFilter", "net.minecraft.server.network.FilteredText"]
+
+[to]
+api = "PlayerRef::tell"
+
+[info]
+status = "partial"
+notes = "Server side: player.tell(host, text) sends a line, as the game's own words and not as a signed chat message. The game's chat filter isn't open to mods."
+since_api = "0.2"

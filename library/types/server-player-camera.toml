@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "getCamera"
+aliases = ["net.minecraft.server.level.ServerPlayer#setCamera", "net.minecraft.server.level.ServerPlayer#camera"]
+
+[to]
+api = "PlayerRef::set_camera_entity"
+
+[info]
+status = "partial"
+notes = "Server side: player.set_camera_entity(host, Some(entity)) makes a player see through an entity, and None gives their own eyes back. player.spectator_target(host) tells who a spectator watches."
+since_api = "0.2"
+
+[sunrise]
+hook = "player_start_spectating_entity"
+notes = "A server mod can't move a player's camera. player_start_spectating_entity and player_stop_spectating_entity hear a spectator do it. In the client, host.set_camera_entity(entity) does it for this player."

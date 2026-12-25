@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "logTickMethodTime"
+
+[to]
+hook = "server_tick"
+
+[info]
+status = "partial"
+notes = "server_tick: ServerTickStart and ServerTickEnd around a tick's work: take the time between them with std::time::Instant."
+since_api = "0.2"

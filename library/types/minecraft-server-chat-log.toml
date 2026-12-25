@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "logChatMessage"
+
+[to]
+host = "host.messages"
+
+[info]
+status = "partial"
+notes = "host.messages().broadcast(text) sends a line to all and writes it to the log. Server side."
+since_api = "0.2"

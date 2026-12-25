@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.jsonrpc.methods.GameRulesService"
+aliases = ["net.minecraft.server.jsonrpc.methods.GameRulesService$GameRuleUpdate#value", "net.minecraft.server.jsonrpc.methods.GameRulesService$GameRuleUpdate#gameRule", "net.minecraft.server.jsonrpc.methods.GameRulesService$GameRuleUpdate#<init>", "net.minecraft.server.jsonrpc.methods.InvalidParameterJsonRpcException", "net.minecraft.server.notifications.NotificationManager", "net.minecraft.server.notifications.ServerActivityMonitor"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The server's management protocol isn't open to mods. game_rule_changed hears a rule change, and a command of yours can be run from the console or by RCON."
+since_api = "0.2"

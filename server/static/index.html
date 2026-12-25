@@ -387,10 +387,13 @@ const CANT = {
   "change the spectator menu": ["gui/spectator-menu"],
   "change how the game draws letters": ["types/baked-glyph"],
   "choose which F3 lines are on": ["types/debug-screen-entry-status"],
-  "change what the server list shows": ["types/server-status"],
+  "change what the server list shows": ["types/server-status", "mixins/minecraft-server-build-server-status"],
   "see the game's packets before a player joins": ["types/configuration-packets"],
   "talk to a player's game while they log in": ["types/login-query-packets"],
   "fill in the names and scores of a text": ["types/component-utils-resolve"],
+  "make a fake player": ["missing/server-player-new"],
+  "add to the server's management protocol": ["types/json-rpc-rules"],
+  "load a world's data outside a world": ["types/world-loader"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

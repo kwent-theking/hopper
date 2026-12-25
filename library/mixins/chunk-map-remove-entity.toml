@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "removeEntity"
+aliases = ["net.minecraft.server.level.ServerEntity#removePairing"]
+
+[to]
+hook = "player_stop_tracking"
+
+[info]
+status = "partial"
+notes = "player_stop_tracking: a player's client no longer sees an entity."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.packs.FilePackResources"
+member = "packId"
+aliases = ["net.minecraft.server.packs.FilePackResources$SharedZipFileAccess", "net.minecraft.server.packs.FilePackResources$FileResourcesSupplier#<init>", "net.minecraft.server.packs.PackMetadataResources#close", "net.minecraft.server.packs.PackMetadataResources#getRootResource", "net.minecraft.server.packs.PackMetadataResources#getMetadataSection", "net.minecraft.server.packs.AbstractPackMetadataResources", "net.minecraft.server.packs.FixedPathPackResources#getRootResource", "net.minecraft.server.packs.OverlayedPackResources#<init>", "net.minecraft.server.packs.VanillaPackResources#fullResources", "net.minecraft.server.packs.VanillaPackResources#asResourceManager", "net.minecraft.server.packs.VanillaPackResourcesBuilder", "net.minecraft.server.packs.linkfs.LinkFileSystem", "net.minecraft.server.packs.DownloadQueue", "net.minecraft.server.packs.DownloadQueue$BatchResult"]
+
+[to]
+host = "host.resource"
+
+[info]
+status = "partial"
+notes = "No pack objects to open. host.resource(pack_type, &id) reads the file the game would use, vanilla's own included, and host.resource_stack gives every pack's copy of it."
+since_api = "0.2"
+
+[sunrise]
+host = "host.open_resource"
+notes = "No pack objects to open. host.open_resource(pack_type, &id) opens the file the game would use as a reader, vanilla's own included, and host.resource_stack gives every pack's copy of it."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkHolder"
+member = "UNLOADED_CHUNK"
+aliases = ["net.minecraft.server.level.ChunkHolder#UNLOADED_CHUNK_FUTURE", "net.minecraft.server.level.ChunkHolder#UNLOADED_LEVEL_CHUNK", "net.minecraft.server.level.ChunkHolder#UNLOADED_LEVEL_CHUNK_FUTURE", "net.minecraft.server.level.ChunkHolder#wasAccessibleSinceLastSave", "net.minecraft.server.level.ChunkHolder#setQueueLevel", "net.minecraft.server.level.ChunkHolder#refreshAccessibility", "net.minecraft.server.level.ChunkHolder#increaseGenerationRefCount", "net.minecraft.server.level.ChunkHolder#decreaseGenerationRefCount", "net.minecraft.server.level.ChunkHolder#hasChangesToBroadcast", "net.minecraft.server.level.ChunkHolder#getChunkToSend", "net.minecraft.server.level.ChunkHolder#addSendDependency", "net.minecraft.server.level.ChunkHolder#<init>", "net.minecraft.server.level.GenerationChunkHolder#getFullStatus", "net.minecraft.server.level.GenerationChunkHolder#<init>", "net.minecraft.server.level.ChunkHolder$PlayerProvider", "net.minecraft.server.level.ChunkHolder$LevelChangeListener"]
+
+[to]
+hook = "chunk_load"
+
+[info]
+status = "partial"
+notes = "A mod only sees loaded chunks: chunk_load and chunk_unload hear them come and go on the server, and chunk_ticket_level_updated how strongly each is kept."
+since_api = "0.2"

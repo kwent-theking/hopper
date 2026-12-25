@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerCommonPacketListenerImpl"
+member = "handlePong"
+
+[to]
+hook = "player_pong"
+
+[info]
+status = "partial"
+notes = "player_pong: a player's client answered a ping, with its id."
+since_api = "0.2"

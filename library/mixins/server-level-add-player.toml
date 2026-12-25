@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "addPlayer"
+
+[to]
+hook = "entity_join_level"
+
+[info]
+status = "partial"
+notes = "entity_join_level: an entity, a player included, is about to enter a level."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.packs.metadata.pack.PackMetadataSection"
+aliases = ["net.minecraft.server.packs.metadata.pack.PackFormat$IntermediaryFormat#format", "net.minecraft.server.packs.FeatureFlagsMetadataSection", "net.minecraft.server.packs.OverlayMetadataSection", "net.minecraft.server.packs.OverlayMetadataSection$OverlayEntry#isApplicable", "net.minecraft.server.packs.resources.ResourceFilterSection"]
+
+[to]
+rust = "pack.mcmeta"
+
+[info]
+status = "partial"
+notes = "These are the parts of pack.mcmeta: write them as JSON in that file, with min_format and max_format, features, overlays and filter."
+since_api = "0.2"

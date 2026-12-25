@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "prepareLevels"
+
+[to]
+hook = "server_started"
+
+[info]
+status = "partial"
+notes = "server_started: every level is loaded and the ticks are about to start."
+since_api = "0.2"

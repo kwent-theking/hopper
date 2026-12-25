@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "<init>"
+aliases = ["net.minecraft.server.network.ServerGamePacketListenerImpl#resetPosition", "net.minecraft.server.network.ServerGamePacketListenerImpl#chunkSender", "net.minecraft.server.network.ServerGamePacketListenerImpl#connection", "net.minecraft.server.network.ServerGamePacketListenerImpl#isAcceptingMessages", "net.minecraft.server.network.ServerGamePacketListenerImpl#aboveGroundTickCount", "net.minecraft.server.network.ServerGamePacketListenerImpl#switchToConfig", "net.minecraft.server.network.ServerGamePacketListenerImpl#suspendFlushing", "net.minecraft.server.network.ServerGamePacketListenerImpl#resumeFlushing", "net.minecraft.server.network.ServerGamePacketListenerImpl#hasClientLoaded", "net.minecraft.server.network.ServerGamePacketListenerImpl#handleClientCommand", "net.minecraft.server.network.ServerGamePacketListenerImpl#handleAcceptPlayerLoad", "net.minecraft.server.network.ServerGamePacketListenerImpl#server", "net.minecraft.server.network.ServerCommonPacketListenerImpl#<init>", "net.minecraft.server.network.ServerCommonPacketListenerImpl#connection", "net.minecraft.server.network.PlayerChunkSender#sendNextChunks", "net.minecraft.server.network.PlayerChunkSender#isPending", "net.minecraft.server.network.PlayerChunkSender#markChunkPendingToSend"]
+
+[to]
+api = "PlayerRef::send_payload"
+
+[info]
+status = "partial"
+notes = "No connection handler to reach: a player is the connection. player.send_payload(host, &id, bytes) sends your data, player.disconnect(host, reason) ends it, and player_client_loaded_world tells when the client is ready. The game sends chunks at its own pace; chunk_sent hears each."
+since_api = "0.2"

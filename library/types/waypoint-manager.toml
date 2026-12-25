@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.waypoints.ServerWaypointManager"
+member = "trackWaypoint"
+aliases = ["net.minecraft.server.waypoints.ServerWaypointManager#untrackWaypoint", "net.minecraft.server.waypoints.ServerWaypointManager#remakeConnections", "net.minecraft.server.level.ServerLevel#getWaypointManager"]
+
+[to]
+api = "LivingRef::set_waypoint_color"
+
+[info]
+status = "partial"
+notes = "Server side: players and mobs that send waypoints are followed by the game itself. living.set_waypoint_color(host, colour) changes how one looks; the attribute minecraft:waypoint_transmit_range how far it is seen."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "getChunkTrackingView"
+aliases = ["net.minecraft.server.level.ServerPlayer#setChunkTrackingView", "net.minecraft.server.level.ServerPlayer#getLastSectionPos", "net.minecraft.server.level.ChunkTrackingView", "net.minecraft.server.level.ChunkTrackingView$Positioned#viewDistance"]
+
+[to]
+api = "ChunkRef::watchers"
+
+[info]
+status = "partial"
+notes = "No view object: chunk.watchers(host) lists the players a chunk is sent to, on the server, and chunk_watch and chunk_unwatch hear it change. A player's chunk is their position divided by 16, rounded down."
+since_api = "0.2"
+
+[sunrise]
+api = "ChunkRef::visit_watchers"
+notes = "No view object: chunk.visit_watchers(host, callback) goes through the players a chunk is sent to, on the server, and chunk_watch and chunk_unwatch hear it change. A player's chunk is their position divided by 16, rounded down."

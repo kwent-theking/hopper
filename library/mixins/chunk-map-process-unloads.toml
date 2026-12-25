@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "processUnloads"
+
+[to]
+hook = "chunk_unload"
+
+[info]
+status = "partial"
+notes = "chunk_unload: a chunk is leaving the server's level."
+since_api = "0.2"

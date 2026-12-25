@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "broadcastChatMessage"
+aliases = ["net.minecraft.server.network.ServerGamePacketListenerImpl#getSignedMessage"]
+
+[to]
+hook = "server_chat"
+
+[info]
+status = "partial"
+notes = "server_chat: before a player's line is sent out. Change event.message, or return Flow::Cancel to drop it."
+since_api = "0.2"

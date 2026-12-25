@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "getDistanceManager"
+aliases = ["net.minecraft.server.level.ChunkMap#mainThreadExecutor", "net.minecraft.server.level.ChunkMap#worker", "net.minecraft.server.level.ChunkMap#waitForLightBeforeSending", "net.minecraft.server.level.ChunkMap#tick", "net.minecraft.server.level.ChunkMap#read", "net.minecraft.server.level.ChunkMap#write", "net.minecraft.server.level.ChunkMap#getChunkToSend", "net.minecraft.server.level.ChunkMap#forEachReadyToSendChunk", "net.minecraft.server.level.ChunkMap#getChunkDataFixContextTag", "net.minecraft.server.level.DistanceManager#inEntityTickingRange", "net.minecraft.server.level.DistanceManager#simulationDistance", "net.minecraft.server.level.DistanceManager#runAllUpdates", "net.minecraft.server.level.DistanceManager#simulationChunkTracker", "net.minecraft.server.level.SimulationChunkTracker#chunks", "net.minecraft.server.level.ChunkMap$DistanceManager#hasPlayersNearby", "net.minecraft.server.level.ServerChunkCache#getChunk", "net.minecraft.server.level.ServerChunkCache#move", "net.minecraft.server.level.ServerChunkCache#updateChunkForced", "net.minecraft.server.level.ServerChunkCache#tick", "net.minecraft.server.level.ServerChunkCache#pollTask", "net.minecraft.server.level.ServerChunkCache#isPositionTicking", "net.minecraft.server.level.ServerChunkCache#getChunkForLighting", "net.minecraft.server.level.ServerChunkCache#distanceManager", "net.minecraft.server.level.ServerChunkCache#onSectionEmptinessChanged", "net.minecraft.server.level.ServerChunkCache#chunkScanner", "net.minecraft.server.level.ChunkTaskDispatcher", "net.minecraft.server.level.ThrottlingChunkTaskDispatcher"]
+
+[to]
+api = "LevelRef::request_chunk"
+
+[info]
+status = "partial"
+notes = "Chunk loading is the game's own. Server side, level.request_chunk(host, [x, z], controller, generate) asks for a chunk and level.entity_ticking(host, pos) tells whether a place ticks."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::entity_ticking"
+notes = "Chunk loading is the game's own. Server side, level.entity_ticking(host, pos) tells whether a place ticks."

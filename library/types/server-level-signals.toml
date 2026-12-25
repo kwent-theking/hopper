@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "getDirectSignal"
+aliases = ["net.minecraft.server.level.ServerLevel#getBestOwnOrNeighbourSignal"]
+
+[to]
+api = "LevelRef::direct_signal"
+
+[info]
+status = "partial"
+notes = "level.direct_signal(host, pos, direction) and level.best_neighbor_signal(host, pos) read redstone."
+since_api = "0.2"

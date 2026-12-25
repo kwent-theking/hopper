@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerChunkCache"
+member = "tickChunks"
+
+[to]
+hook = "level_tick_pre"
+
+[info]
+status = "partial"
+notes = "level_tick_pre and level_tick_post run around a level's whole tick, its chunks included. Nothing runs between the chunks and the rest."
+since_api = "0.2"

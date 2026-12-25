@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.ServerScoreboard"
+member = "getPlayerScoreInfo"
+aliases = ["net.minecraft.server.ServerScoreboard#getObjective"]
+
+[to]
+host = "host.scoreboard_score"
+
+[info]
+status = "partial"
+notes = "Server side: host.scoreboard_score(objective, name) reads a score. To set one or make an objective, run vanilla's command: host.commands().run_command(\"scoreboard players set Name objective 5\")."
+since_api = "0.2"
+
+[sunrise]
+host = "host.objective"
+notes = "Server side: host.objective(name) finds an objective, or None, and the ObjectiveRef it gives reads and changes it."

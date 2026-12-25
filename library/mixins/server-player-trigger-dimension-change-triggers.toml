@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "triggerDimensionChangeTriggers"
+aliases = ["net.minecraft.server.level.ServerPlayer#setServerLevel"]
+
+[to]
+hook = "player_changed_dimension"
+
+[info]
+status = "partial"
+notes = "player_changed_dimension: a player changed dimension; from and to are the two dimensions' ids."
+since_api = "0.2"

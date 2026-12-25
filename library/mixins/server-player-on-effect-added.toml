@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "onEffectAdded"
+aliases = ["net.minecraft.server.level.ServerPlayer#onEffectUpdated"]
+
+[to]
+hook = "mob_effect_added_detail"
+
+[info]
+status = "partial"
+notes = "mob_effect_added_detail: a mob or a player was given an effect, vanilla's or a mod's, after the change."
+since_api = "0.2"
+
+[sunrise]
+hook = "mob_effect_applicable"
+notes = "mob_effect_applicable: an effect is about to be given to a mob or a player, and you can refuse it. For an effect of your own, on_effect_added runs after."

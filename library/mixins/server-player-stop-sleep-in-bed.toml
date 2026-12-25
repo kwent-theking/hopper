@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "stopSleepInBed"
+
+[to]
+hook = "player_bed_leave"
+
+[info]
+status = "partial"
+notes = "player_bed_leave: a player gets out of a bed, heard first, while they still read as sleeping."
+since_api = "0.2"

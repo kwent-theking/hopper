@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "updateChunkScheduling"
+
+[to]
+hook = "chunk_ticket_level_updated"
+
+[info]
+status = "partial"
+notes = "chunk_ticket_level_updated: how strongly a chunk is kept loaded changed, old and new."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "awardRecipesByKey"
+aliases = ["net.minecraft.server.level.ServerPlayer#triggerRecipeCrafted", "net.minecraft.server.level.ServerPlayer#getRecipeBook"]
+
+[to]
+api = "PlayerRef::award_recipes"
+
+[info]
+status = "partial"
+notes = "Server side: player.award_recipes(host, &ids) gives recipes to the player's book."
+since_api = "0.2"

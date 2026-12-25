@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "blockActionRestricted"
+aliases = ["net.minecraft.server.level.ServerPlayerGameMode#isSurvival", "net.minecraft.server.level.ServerPlayerGameMode#isDestroyingBlock", "net.minecraft.server.level.ServerPlayerGameMode#changeGameModeForPlayer"]
+
+[to]
+api = "PlayerRef::game_mode"
+
+[info]
+status = "partial"
+notes = "player.game_mode(host) is the player's mode, and set_game_mode(host, mode) changes it on the server. left_click_block hears a player start to break a block, and break_block can stop it."
+since_api = "0.2"

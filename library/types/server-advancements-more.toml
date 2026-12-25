@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.PlayerAdvancements"
+member = "getTriggerMapForType"
+aliases = ["net.minecraft.server.PlayerAdvancements#clearTriggers", "net.minecraft.server.PlayerAdvancements#player", "net.minecraft.server.PlayerAdvancements$TriggerInstanceKey", "net.minecraft.server.ServerAdvancementManager#getAllAdvancements", "net.minecraft.server.commands.AdvancementCommands$Action", "net.minecraft.server.commands.AdvancementCommands"]
+
+[to]
+api = "PlayerRef::advancement_progress"
+
+[info]
+status = "partial"
+notes = "Server side: player.advancement_progress(host, &id) reads one, award_advancement and revoke_advancement change it. For the list, host.list_resources(PackType::ServerData, \"advancement\", \".json\")."
+since_api = "0.2"

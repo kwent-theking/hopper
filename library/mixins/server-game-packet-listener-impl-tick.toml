@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "tick"
+aliases = ["net.minecraft.server.network.ServerGamePacketListenerImpl#tickPlayer"]
+
+[to]
+hook = "player_tick_pre"
+
+[info]
+status = "partial"
+notes = "player_tick_pre and player_tick_post run around each player's tick. The connection's own work isn't open to mods."
+since_api = "0.2"
