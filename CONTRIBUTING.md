@@ -83,10 +83,6 @@ statement at a time. A statement is only converted when **every** part of it has
 else stays as a `// TODO (Java):` line. Keep it that way: a wrong conversion that compiles is
 worse than a TODO.
 
-The mod's own classes that need nothing of the game (numbers, text, lists, enums, records) are written by
-`core/src/convert/classes.rs` into the port's `src/classes/`, one method at a time: a method is converted as
-a whole, with the type of every value known, or it stays Java.
-
 - `mod.rs`: which events it knows (`HookShape`: the hook, its parameters, what `return`
   becomes), key mappings, HUD elements. Fabric events are in `shape`; NeoForge ones in
   `neoforge_shape`, with the getters of the event (`getGuiGraphics` is the draw context) and
@@ -95,6 +91,9 @@ a whole, with the type of every value known, or it stays Java.
   rest).
 - `copies.rs`: which copy of a class counts when a repository has one per Minecraft version or loader.
 - `commands.rs`: Brigadier client commands.
+- `classes.rs` and `classes/writer.rs`: the mod's own classes that need nothing of the game (numbers,
+  text, lists, enums, records), for the port's `src/classes/`. A method is converted as a whole, with
+  the type of every value known, or stays Java.
 - `tests.rs`: one test per rule. Add a test with a small, made-up Java snippet (not copied from a
   mod) and the exact Rust you expect.
 

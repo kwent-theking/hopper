@@ -42,6 +42,21 @@ fn numbers_have_the_types_java_gives_them() {
 }
 
 #[test]
+fn names_as_rust_writes_them() {
+    let rust = one(
+        "class HUD_Demo { private int CHAT_WIDTH; private int maxHUDLines; int getHUDLine(int aB) { return CHAT_WIDTH + maxHUDLines * aB; } }",
+    );
+    for part in [
+        "pub struct HUDDemo {",
+        "pub chat_width: i32",
+        "pub fn get_hud_line(&self, a_b: i32)",
+        "self.chat_width + self.max_hud_lines * a_b",
+    ] {
+        assert!(rust.contains(part), "{part}\n{rust}");
+    }
+}
+
+#[test]
 fn statements() {
     let java = "int s = 0; for (int i = 0; i < n; i++) { if (i == 3) continue; s += i; } while (s > 9) s /= 2; return s;";
     let rust = "let mut s = 0;\nfor i in 0..n {\n    if i == 3 {\n        continue;\n    }\n    s += i;\n}\nwhile s > 9 {\n    s /= 2;\n}\ns";

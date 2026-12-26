@@ -167,6 +167,25 @@ public class Main implements ClientModInitializer {
         if (again) return;
         player.sendSystemMessage(Component.literal("Bye"));
     }
+
+    // Classes that need nothing of the game.
+    enum Side {
+        LEFT(-1), RIGHT(1);
+        final int step;
+        Side(int step) { this.step = step; }
+        Side other() { return this == LEFT ? RIGHT : LEFT; }
+    }
+
+    static class Path {
+        private int at;
+
+        int go(Side side, int steps) {
+            for (int i = 0; i < steps; i++) at += side.step;
+            return at;
+        }
+
+        String shown(String name) { return name.isEmpty() ? "none" : name + ": " + at * 2; }
+    }
 }
 "#;
 
@@ -269,6 +288,7 @@ fn project(library: &Library, m: &Mod, build: &Build, out: &Path) {
     }
     if m.java.is_some() {
         assert!(lib.contains("consume_click"), "{}: nothing converted in\n{lib}", m.id);
+        assert!(made.files.iter().any(|(n, _)| n == "src/classes/main.rs"), "{}: no classes", m.id);
     }
     println!("{}: {} hooks", out.join(m.id).display(), lib.matches("\n    fn ").count() - 1);
 }

@@ -7,7 +7,7 @@
 
 mod writer;
 
-use super::java::{height, snake, variable};
+use super::java::{self, height};
 use super::own::{Class, Own, Place, is, simple};
 use super::text;
 use crate::generate::Classes;
@@ -226,8 +226,30 @@ fn pascal(name: &str) -> String {
     name.split('_').map(word).collect()
 }
 
+/// A name as Rust writes it: `drawHUDLine` and `HUD_LINE` as `draw_hud_line` and `hud_line`.
+fn snake(name: &str) -> String {
+    let letters: Vec<char> = name.replace('$', "_").chars().collect();
+    let mut out = String::new();
+    for (i, c) in letters.iter().enumerate() {
+        let before = i.checked_sub(1).map(|i| letters[i]);
+        let next = letters.get(i + 1).is_some_and(char::is_ascii_lowercase);
+        let starts = c.is_ascii_uppercase() && before.is_some_and(|b| !b.is_ascii_uppercase() || next);
+        if (starts || *c == '_') && !out.ends_with('_') {
+            out.push('_');
+        }
+        if *c != '_' {
+            out.push(c.to_ascii_lowercase());
+        }
+    }
+    out
+}
+
+fn variable(name: &str) -> String {
+    java::variable(&snake(name))
+}
+
 fn shout(name: &str) -> String {
-    if name.contains(|c: char| c.is_ascii_lowercase()) { snake(name).to_ascii_uppercase() } else { name.into() }
+    if name.contains(|c: char| c.is_ascii_lowercase()) { snake(name).to_ascii_uppercase() } else { name.replace("__", "_") }
 }
 
 impl<'t> All<'_, 't> {
@@ -828,7 +850,10 @@ fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Don
         for class in classes {
             let written = own.classes()[*class].written;
             let upper = written.starts_with(|c: char| c.is_ascii_uppercase());
-            names.insert(*class, (*file, free(if upper { written.into() } else { pascal(written) }, &mut here, "")));
+            names.insert(
+                *class,
+                (*file, free(if upper && !written.contains('_') { written.into() } else { pascal(written) }, &mut here, "")),
+            );
         }
         modules.insert(*file, free(variable(stem), &mut taken, "_"));
     }

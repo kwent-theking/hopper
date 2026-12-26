@@ -790,7 +790,7 @@ fn lib_rs(
     s.push('\n');
     if converted.is_some_and(|c| !c.classes.files.is_empty()) {
         s.push_str("/// The original's own classes that need nothing of the game, for the port's code to use.\n");
-        s.push_str("#[allow(dead_code)]\nmod classes;\n\n");
+        s.push_str("#[allow(unused)]\nmod classes;\n\n");
     }
     let _ = writeln!(s, "pub const ID: &str = {};", toml_str(id));
     let after_id = s.len();
@@ -1541,7 +1541,7 @@ mod tests {
         let written = vec![("side".to_string(), "pub struct Side {}\n".to_string())];
         let c = Converted { classes: Classes { files: written, statements: 4, methods: 2, left: 1 }, ..Converted::default() };
         let (lib, readme) = files(&c, Target::Horizon);
-        assert!(lib.contains("#[allow(dead_code)]\nmod classes;\n"), "{lib}");
+        assert!(lib.contains("#[allow(unused)]\nmod classes;\n"), "{lib}");
         assert!(readme.contains("2 methods with 4 Java statements. 1 more"), "{readme}");
         assert!(!files(&Converted::default(), Target::Horizon).0.contains("mod classes"));
     }

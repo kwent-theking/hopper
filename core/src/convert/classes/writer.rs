@@ -3,9 +3,9 @@
 
 use super::{
     All, Array, Bool, Builder, Byte, Double, Enum, Field, Float, Info, Int, Item, List, Long, Map, Res, Set, Shape, Short, Str,
-    Ty, Value, all_nodes, children, enum_field, inner, link, no, part,
+    Ty, Value, all_nodes, children, enum_field, inner, link, no, part, variable,
 };
-use crate::convert::java::{has_word, variable};
+use crate::convert::java::has_word;
 use crate::convert::own::simple;
 use crate::convert::text;
 use std::collections::{BTreeMap, BTreeSet};
