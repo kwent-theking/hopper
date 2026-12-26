@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.util.BitStorage"
-aliases = ["net.minecraft.util.SimpleBitStorage#<init>", "net.minecraft.util.SimpleBitStorage#getRaw", "net.minecraft.util.SimpleBitStorage$InitializationException", "net.minecraft.util.ZeroBitStorage#<init>", "net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap", "net.minecraft.util.SimpleBitStorage#set"]
+aliases = ["net.minecraft.util.SimpleBitStorage#<init>", "net.minecraft.util.SimpleBitStorage#getRaw", "net.minecraft.util.SimpleBitStorage$InitializationException", "net.minecraft.util.ZeroBitStorage#<init>", "net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap", "net.minecraft.util.SimpleBitStorage#set", "net.minecraft.util.ZeroBitStorage", "net.minecraft.util.SimpleBitStorage#get", "net.minecraft.util.SimpleBitStorage#getAndSet"]
 
 [to]
 rust = "a Vec"

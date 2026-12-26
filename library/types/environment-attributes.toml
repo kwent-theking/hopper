@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.attribute.EnvironmentAttributes"
+aliases = ["net.minecraft.world.attribute.EnvironmentAttribute"]
 
 [to]
 api = "LevelRef::environment_value"

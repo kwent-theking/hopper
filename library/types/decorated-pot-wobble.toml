@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle"
-aliases = ["net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#wobble", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#lastWobbleStyle", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#wobbleStartedAtTick", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#POSITIVE", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#NEGATIVE", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#duration"]
+aliases = ["net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#wobble", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#lastWobbleStyle", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#wobbleStartedAtTick", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#POSITIVE", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#NEGATIVE", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity$WobbleStyle#duration", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#triggerEvent"]
 
 [to]
 api = "LevelRef::block_event"

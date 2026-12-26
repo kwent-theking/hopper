@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.resources.FileToIdConverter"
 member = "listMatchingResources"
+aliases = ["net.minecraft.resources.FileToIdConverter#listMatchingResourceStacks"]
 
 [to]
 host = "host.list_resources"

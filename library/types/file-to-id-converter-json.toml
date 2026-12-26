@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.resources.FileToIdConverter"
 member = "json"
+aliases = ["net.minecraft.resources.FileToIdConverter#<init>", "net.minecraft.resources.FileToIdConverter#idToFile", "net.minecraft.resources.FileToIdConverter#prefix", "net.minecraft.resources.FileToIdConverter#registry"]
 
 [to]
 api = "mod_api::FileToIdConverter::json"

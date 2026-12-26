@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.InsideBlockEffectApplier$StepBasedCollector"
+
+[to]
+hook = "entity_inside"
+
+[info]
+status = "partial"
+notes = "entity_inside, on a BlockPart, comes when an entity's move goes through your block: say what it does in event.effects. How the game gathers the effects of a whole move can't be changed."
+since_api = "0.2"
+
+[sunrise]
+notes = "entity_inside, on a BlockPart, comes when an entity's move goes through your block. How the game gathers the effects of a whole move can't be changed."

@@ -422,6 +422,7 @@ const CANT = {
   "move, size or control the game's window": ["missing/window-system"],
   "change which skin an entity is drawn with": ["types/client-mannequin"],
   "read some of the player's video options": ["types/cloud-status", "types/texture-filtering-method"],
+  "change the game's start-up constants": ["missing/shared-constants-switches"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

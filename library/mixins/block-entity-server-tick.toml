@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BrewingStandBlockEntity"
 member = "serverTick"
-aliases = ["net.minecraft.world.level.block.entity.CrafterBlockEntity#serverTick", "net.minecraft.world.level.block.entity.SculkCatalystBlockEntity#serverTick", "net.minecraft.world.level.block.entity.BellBlockEntity#tick", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#tick", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#tick", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#finalTick"]
+aliases = ["net.minecraft.world.level.block.entity.CrafterBlockEntity#serverTick", "net.minecraft.world.level.block.entity.SculkCatalystBlockEntity#serverTick", "net.minecraft.world.level.block.entity.BellBlockEntity#tick", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#tick", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#tick", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#finalTick", "net.minecraft.world.level.chunk.LevelChunk$RebindableTickingBlockEntityWrapper", "net.minecraft.world.level.chunk.LevelChunk$BoundTickingBlockEntity", "net.minecraft.world.level.block.entity.CampfireBlockEntity#cooldownTick"]
 
 [to]
 hook = "block_entity_tick_post"

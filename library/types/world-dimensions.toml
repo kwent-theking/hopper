@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.WorldDimensions"
 member = "dimensions"
-aliases = ["net.minecraft.world.level.levelgen.WorldDimensions#replaceOverworldGenerator", "net.minecraft.world.level.levelgen.WorldDimensions#<init>", "net.minecraft.world.level.levelgen.WorldDimensions#overworld", "net.minecraft.world.level.levelgen.WorldDimensions#get", "net.minecraft.world.level.levelgen.WorldDimensions$Complete"]
+aliases = ["net.minecraft.world.level.levelgen.WorldDimensions#replaceOverworldGenerator", "net.minecraft.world.level.levelgen.WorldDimensions#<init>", "net.minecraft.world.level.levelgen.WorldDimensions#overworld", "net.minecraft.world.level.levelgen.WorldDimensions#get", "net.minecraft.world.level.levelgen.WorldDimensions$Complete", "net.minecraft.world.level.levelgen.WorldDimensions#bake", "net.minecraft.world.level.levelgen.WorldDimensions#checkStability"]
 
 [to]
 api = "Registrar::register_dimension"

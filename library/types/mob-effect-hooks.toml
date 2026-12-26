@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.effect.MobEffect"
 member = "onEffectAdded"
-aliases = ["net.minecraft.world.effect.MobEffect#onEffectStarted", "net.minecraft.world.effect.MobEffect#applyInstantenousEffect", "net.minecraft.world.effect.MobEffect#applyInstantaneousEffect"]
+aliases = ["net.minecraft.world.effect.MobEffect#onEffectStarted", "net.minecraft.world.effect.MobEffect#applyInstantenousEffect", "net.minecraft.world.effect.MobEffect#applyInstantaneousEffect", "net.minecraft.world.effect.MobEffect#isInstantaneous"]
 
 [to]
 hook = "on_effect_added"

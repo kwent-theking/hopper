@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.phys.shapes.EntityCollisionContext"
 member = "getEntity"
+aliases = ["net.minecraft.world.phys.shapes.EntityCollisionContext#isDescending", "net.minecraft.world.phys.shapes.EntityCollisionContext#isHoldingItem"]
 
 [to]
 api = "mod_api::ShapeEntityKind"

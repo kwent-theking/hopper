@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.nbt.TagParser"
 member = "parseCompoundFully"
+aliases = ["net.minecraft.nbt.TagParser#LENIENT_CODEC", "net.minecraft.nbt.TagParser#create", "net.minecraft.nbt.TagParser#parseAsArgument", "net.minecraft.nbt.TagParser#parseFully"]
 
 [to]
 host = "host.item_from_snbt"

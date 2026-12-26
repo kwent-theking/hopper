@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
 member = "lidAnimateTick"
-aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#signalOpenCount", "net.minecraft.world.level.block.entity.ChestBlockEntity#openersCounter", "net.minecraft.world.level.block.entity.ChestBlockEntity#getEntitiesWithContainerOpen", "net.minecraft.world.level.block.entity.BarrelBlockEntity#openersCounter", "net.minecraft.world.level.block.entity.ChestLidController#<init>", "net.minecraft.world.level.block.entity.ChestLidController#shouldBeOpen", "net.minecraft.world.level.block.entity.ChestLidController#tickLid"]
+aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#signalOpenCount", "net.minecraft.world.level.block.entity.ChestBlockEntity#openersCounter", "net.minecraft.world.level.block.entity.ChestBlockEntity#getEntitiesWithContainerOpen", "net.minecraft.world.level.block.entity.BarrelBlockEntity#openersCounter", "net.minecraft.world.level.block.entity.ChestLidController#<init>", "net.minecraft.world.level.block.entity.ChestLidController#shouldBeOpen", "net.minecraft.world.level.block.entity.ChestLidController#tickLid", "net.minecraft.world.level.block.entity.ChestLidController", "net.minecraft.world.level.block.entity.EnderChestBlockEntity#lidAnimateTick"]
 
 [to]
 api = "BlockEntityRef::viewers"

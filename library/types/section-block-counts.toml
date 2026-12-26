@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.LevelChunkSection$1BlockCounter"
+
+[to]
+api = "ChunkRef::sections_with_block"
+
+[info]
+status = "partial"
+notes = "A section's block counts are the game's own. chunk.sections_with_block(host, block) lists the sections of a loaded chunk that may hold a block."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.structure.StructureCheck"
 member = "onStructureLoad"
-aliases = ["net.minecraft.world.level.levelgen.structure.StructureCheckResult"]
+aliases = ["net.minecraft.world.level.levelgen.structure.StructureCheckResult", "net.minecraft.world.level.levelgen.structure.StructureCheck#<init>", "net.minecraft.world.level.levelgen.structure.StructureCheck#storeFullResults"]
 
 [to]
 api = "LevelRef::structures_at"

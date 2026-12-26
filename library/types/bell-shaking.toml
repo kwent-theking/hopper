@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BellBlockEntity"
 member = "shaking"
+aliases = ["net.minecraft.world.level.block.entity.BellBlockEntity#clientTick"]
 
 [to]
 hook = "bell_ring"

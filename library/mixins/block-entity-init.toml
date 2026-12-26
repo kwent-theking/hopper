@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.EnderChestBlockEntity"
+member = "<init>"
+aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#<init>", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#<init>", "net.minecraft.world.level.block.entity.BellBlockEntity#<init>", "net.minecraft.world.level.block.entity.CampfireBlockEntity#<init>", "net.minecraft.world.level.block.entity.SkullBlockEntity#<init>", "net.minecraft.world.level.block.entity.BannerBlockEntity#<init>", "net.minecraft.world.level.block.entity.CopperGolemStatueBlockEntity#<init>", "net.minecraft.world.level.block.entity.LecternBlockEntity#<init>", "net.minecraft.world.level.block.entity.SignBlockEntity#<init>", "net.minecraft.world.level.block.entity.ShelfBlockEntity#<init>", "net.minecraft.world.level.block.entity.SculkCatalystBlockEntity#<init>", "net.minecraft.world.level.block.entity.SculkSensorBlockEntity#<init>", "net.minecraft.world.level.block.entity.SculkShriekerBlockEntity#<init>"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "A vanilla block entity can't be given fields, but it can carry data of yours: a static AttachmentType with Holder::BlockEntity. It is saved with the block entity."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentKey"
+notes = "A vanilla block entity can't be given fields, but it can carry data of yours: register an AttachmentDescriptor with r.register_attachment_type and use its key with Holder::BlockEntity. It is saved with the block entity."

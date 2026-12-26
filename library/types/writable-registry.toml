@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.core.WritableRegistry"
 member = "register"
-aliases = ["net.minecraft.core.WritableRegistry"]
+aliases = ["net.minecraft.core.WritableRegistry", "net.minecraft.core.RegistrationInfo", "net.minecraft.core.registries.BuiltinRegistryBuilder"]
 
 [to]
 hook = "register"

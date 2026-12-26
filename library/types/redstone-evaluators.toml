@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.redstone.NeighborUpdater"
-aliases = ["net.minecraft.world.level.redstone.RedstoneWireEvaluator#<init>", "net.minecraft.world.level.redstone.RedstoneWireEvaluator#getWireSignal", "net.minecraft.world.level.redstone.InstantNeighborUpdater", "net.minecraft.world.level.redstone.Redstone"]
+aliases = ["net.minecraft.world.level.redstone.RedstoneWireEvaluator#<init>", "net.minecraft.world.level.redstone.RedstoneWireEvaluator#getWireSignal", "net.minecraft.world.level.redstone.InstantNeighborUpdater", "net.minecraft.world.level.redstone.Redstone", "net.minecraft.world.level.redstone.RedstoneWireEvaluator#getIncomingWireSignal", "net.minecraft.world.level.redstone.DefaultRedstoneWireEvaluator#calculateTargetStrength"]
 
 [to]
 api = "LevelRef::signal"

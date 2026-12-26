@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.SpyglassItem"
+
+[to]
+hook = "living_entity_use_item_start"
+
+[info]
+status = "partial"
+notes = "living_entity_use_item_start and living_entity_use_item_stop come as an entity raises and lowers a spyglass: check event.stack is minecraft:spyglass. Keep a flag of your own to know whether one is up."
+since_api = "0.2"

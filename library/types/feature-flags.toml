@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.flag.FeatureFlags"
 member = "VANILLA_SET"
-aliases = ["net.minecraft.world.flag.FeatureFlags#DEFAULT_FLAGS", "net.minecraft.world.flag.FeatureFlags#VANILLA", "net.minecraft.world.flag.FeatureFlagSet#of", "net.minecraft.world.flag.FeatureFlags#REGISTRY", "net.minecraft.world.flag.FeatureFlagRegistry#allFlags"]
+aliases = ["net.minecraft.world.flag.FeatureFlags#DEFAULT_FLAGS", "net.minecraft.world.flag.FeatureFlags#VANILLA", "net.minecraft.world.flag.FeatureFlagSet#of", "net.minecraft.world.flag.FeatureFlags#REGISTRY", "net.minecraft.world.flag.FeatureFlagRegistry#allFlags", "net.minecraft.world.flag.FeatureFlagRegistry", "net.minecraft.world.flag.FeatureFlagSet#contains", "net.minecraft.world.flag.FeatureFlagSet#equals", "net.minecraft.world.flag.FeatureFlagSet#isEmpty", "net.minecraft.world.flag.FeatureFlagSet#isSubsetOf", "net.minecraft.world.flag.FeatureFlagSet#join", "net.minecraft.world.flag.FeatureFlags#<clinit>", "net.minecraft.world.flag.FeatureFlags#CODEC", "net.minecraft.world.flag.FeatureFlags#TRADE_REBALANCE"]
 
 [to]
 host = "LevelRef::enabled_features"

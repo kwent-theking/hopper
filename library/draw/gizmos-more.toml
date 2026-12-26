@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.gizmos.TextGizmo"
+aliases = ["net.minecraft.gizmos.TextGizmo$Style", "net.minecraft.gizmos.Gizmos#billboardText", "net.minecraft.gizmos.Gizmos#line", "net.minecraft.gizmos.Gizmos#rect"]
+
+[to]
+hook = "submit_custom_geometry"
+
+[info]
+status = "partial"
+notes = "In submit_custom_geometry, give event.draw a WorldLine::new(from, to, argb, width, WorldDepth::Tested) for a line and a WorldText::new(pos, text, argb, depth) for text that faces the camera. They last one frame: draw them each frame."
+since_api = "0.2"
+
+[sunrise]
+notes = "In submit_custom_geometry, give event.draw a WorldLine::new(from, to, argb, width, WorldDepth::Tested) for a line, and draw words with event.draw.text. They last one frame: draw them each frame."

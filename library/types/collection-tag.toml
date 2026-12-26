@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.nbt.CollectionTag"
+
+[to]
+api = "mod_api::Tag"
+
+[info]
+status = "partial"
+notes = "No shared list type: match Tag::List, Tag::ByteArray, Tag::IntArray and Tag::LongArray. Each holds a plain Vec, so len(), get(i) and iter() are Rust's."
+since_api = "0.2"
