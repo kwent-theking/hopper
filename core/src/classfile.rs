@@ -31,6 +31,8 @@ pub struct ClassInfo {
     /// Set when the class carries NeoForge's `@Mod`: the sides its `dist` names (`CLIENT`,
     /// `DEDICATED_SERVER`), empty for both.
     pub neoforge_mod: Option<Vec<String>>,
+    /// Whether NeoForge or Forge itself starts the class, because of an annotation (see [`STARTED`]).
+    pub started: bool,
 }
 
 /// The [`ParseError`] of a class that is past a limit rather than broken.
@@ -129,6 +131,14 @@ const MAX_NESTING: u8 = 32;
 
 const MIXIN: &str = "Lorg/spongepowered/asm/mixin/Mixin;";
 const NEOFORGE_MOD: &str = "Lnet/neoforged/fml/common/Mod;";
+/// The annotations of the classes NeoForge and Forge look for and start in a mod's jar.
+const STARTED: &[&str] = &[
+    NEOFORGE_MOD,
+    "Lnet/neoforged/fml/common/EventBusSubscriber;",
+    "Lnet/neoforged/fml/common/Mod$EventBusSubscriber;",
+    "Lnet/minecraftforge/fml/common/Mod;",
+    "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;",
+];
 
 /// The NeoForge classes among a method descriptor's parameters (`(Lnet/neoforged/...;)V`). A
 /// NeoForge listener names its event only there: `void onTick(ClientTickEvent.Post event)`.
@@ -291,6 +301,7 @@ pub(crate) fn parse(data: &[u8], limits: &Limits) -> Result<ClassInfo, ParseErro
     }
     for a in attributes(&mut r, &utf8)? {
         a.values.iter().for_each(|(_, v)| classes(v, &mut info.annotated));
+        info.started |= STARTED.contains(&a.ty.as_str());
         if a.ty == MIXIN {
             let mut targets: Vec<String> = a.strings("value");
             targets.extend(a.strings("targets"));

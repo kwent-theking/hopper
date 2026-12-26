@@ -364,6 +364,9 @@ struct Reading {
     /// The classes used that are neither in [`MAPPED_PACKAGES`] nor in `own` so far (see [`other_code`]).
     others: BTreeSet<String>,
     links: reach::Links,
+    /// Whether the jar says it is for NeoForge or Forge, and whether a class was found that they start.
+    forge: bool,
+    forge_starts: bool,
     /// Whether a jar in the mod's wasn't read, other than Fabric API: it can start classes of the mod.
     library: bool,
     mixin_uses: BTreeSet<(String, String)>,
@@ -398,6 +401,7 @@ impl Reading {
         };
         self.classes += 1;
         self.short_names += usize::from(short(&class.name));
+        self.forge_starts |= class.started;
         if let Some(dist) = &class.neoforge_mod {
             self.neoforge_dist.get_or_insert_with(|| dist.clone());
         }
@@ -456,11 +460,14 @@ impl Reading {
             }
             uses.insert(name);
         }
+        if reach::reads_annotations(class) {
+            self.links.give_up();
+        }
         // A class's name in a text can have slashes, and a key can too.
         let dotted: Vec<String> = class.texts.iter().filter(|t| t.contains('/')).map(|t| t.replace('/', ".")).collect();
         maybe.extend(class.texts.iter().chain(&dotted).chain(&class.annotated).map(String::as_str));
         if self.own.contains(&class.name) {
-            self.links.class(&class.name, &uses, &maybe, reach::started_by_mixin(class));
+            self.links.class(&class.name, &uses, &maybe, class.started || reach::started_by_mixin(class));
         } else {
             self.links.give_up();
         }
@@ -475,11 +482,11 @@ impl Reading {
         }
     }
 
-    /// Notes what the metadata of a jar that is read as the mod starts. A jar for more loaders than
-    /// Fabric has code only the others start, so what is optional in it isn't known.
+    /// Notes what the metadata of a jar that is read as the mod starts. NeoForge and Forge start classes by
+    /// their annotations instead (see [`classfile::ClassInfo::started`]).
     fn starts(&mut self, files: &meta::Files, zip: &mut zip::ZipArchive<impl Read + Seek>, limits: &Limits) {
-        let json = files.fabric.as_ref().filter(|_| files.neoforge.is_none() && files.forge.is_none());
-        let Some(json) = json else { return self.links.give_up() };
+        self.forge |= files.neoforge.is_some() || files.forge.is_some();
+        let Some(json) = &files.fabric else { return };
         let starts = meta::starts(json);
         for (key, class) in &starts.entry_points {
             if reach::ENTRY_POINTS.contains(&key.as_str()) {
@@ -619,6 +626,9 @@ fn scan_within(library: &Library, jar: &[u8], limits: &Limits) -> Result<Scan, C
         }
     }
     read.starts(&files, &mut zip, limits);
+    if read.forge && !read.forge_starts {
+        read.links.give_up();
+    }
     limits.check().map_err(CheckError)?;
     let Reading {
         classes,
@@ -628,6 +638,8 @@ fn scan_within(library: &Library, jar: &[u8], limits: &Limits) -> Result<Scan, C
         others,
         links,
         library: unread,
+        forge: _,
+        forge_starts: _,
         mixin_uses,
         short_names,
         neoforge_dist,
@@ -1417,9 +1429,14 @@ mod tests {
         let mut mixed = with(vec![]);
         mixed.push(("demo/Mixin.class".into(), mixin_naming("demo/Page")));
         assert!(!read(json(main), mixed));
-        // In a jar for more loaders, what only the others start isn't known.
+        // In a jar for more loaders, each starts classes of its own. With none found, Hopper can't tell.
         let toml = ("META-INF/neoforge.mods.toml".to_string(), neoforge_toml("demo", ""));
-        assert!(!read(json(main), with(vec![toml])));
+        assert!(!read(json(main), with(vec![toml.clone()])));
+        let forge = |leads_to: &str| {
+            ("demo/NeoForge.class".to_string(), class_marked("demo/NeoForge", leads_to, "Lnet/neoforged/fml/common/Mod;"))
+        };
+        assert!(read(json(main), with(vec![toml.clone(), forge("demo/A")])));
+        assert!(!read(json(main), with(vec![toml, forge("demo/Page")])));
         // A bundled part has entry points and services of its own.
         let part = |entries: &str| {
             let text = format!(r#"{{"id":"demo-core","version":"1.0","entrypoints":{{{entries}}}}}"#).into_bytes();
@@ -1559,11 +1576,61 @@ mod tests {
     }
 
     #[test]
-    fn a_neoforge_mod_has_no_optional_code() {
-        let page = class_calling("demo/Page", "mezz/jei/api/IModPlugin", "x");
-        let jar = jar(&[("META-INF/neoforge.mods.toml", neoforge_toml("demo", "")), ("demo/Page.class", page)]);
-        let scan = scan(&Library::default(), &jar).unwrap();
-        assert_eq!((scan.other_code.len(), scan.optional_code.len()), (1, 0));
+    fn what_a_neoforge_mod_never_starts_is_optional() {
+        const MOD: &str = "Lnet/neoforged/fml/common/Mod;";
+        let optional = |more: Vec<(&str, Vec<u8>)>| {
+            let mut files = vec![
+                ("META-INF/neoforge.mods.toml", neoforge_toml("demo", "")),
+                ("demo/A.class", class_calling("demo/A", "demo/B", "x")),
+                ("demo/B.class", class_calling("demo/B", "demo/C", "x")),
+                ("demo/C.class", class_calling("demo/C", "java/util/List", "x")),
+                ("demo/Page.class", class_marked("demo/Page", "mezz/jei/api/IModPlugin", "Lmezz/jei/api/JeiPlugin;")),
+            ];
+            files.retain(|(name, _)| more.iter().all(|(n, _)| n != name));
+            files.extend(more);
+            let whole = jar(&files);
+            let slim = mod_page::slim(Cursor::new(&whole)).unwrap();
+            let [a, b] = [&whole, &slim].map(|jar| {
+                let s = scan(&Library::default(), jar).unwrap();
+                (s.other_code, s.optional_code)
+            });
+            assert_eq!(a, b);
+            assert!(a.0.is_empty() != a.1.is_empty(), "{a:?}");
+            a.0.is_empty()
+        };
+        let main = |leads_to: &str| ("demo/Main.class", class_marked("demo/Main", leads_to, MOD));
+        assert!(optional(vec![main("demo/A")]));
+        assert!(!optional(vec![main("demo/Page")]));
+        // Nothing NeoForge starts was found.
+        assert!(!optional(vec![]));
+        // An event listener is started too, whoever names it.
+        for listener in
+            ["Lnet/neoforged/fml/common/EventBusSubscriber;", "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;"]
+        {
+            let class = ("demo/Listener.class", class_marked("demo/Listener", "demo/Page", listener));
+            assert!(!optional(vec![main("demo/A"), class]), "{listener}");
+        }
+        // One of the mod's own annotations can start the page, and so can a service the loader loads.
+        let scanner = class_calling("demo/C", "net/neoforged/neoforgespi/language/ModFileScanData", "x");
+        assert!(!optional(vec![main("demo/A"), ("demo/C.class", scanner)]));
+        let service = |name: &'static str| (name, b"demo.Page".to_vec());
+        assert!(!optional(vec![main("demo/A"), service("META-INF/services/net.neoforged.neoforgespi.locating.IModFileReader")]));
+        assert!(optional(vec![main("demo/A"), service("META-INF/services/mezz.jei.api.Other")]));
+    }
+
+    /// A class `name` that names the class `owner` and has the annotation `@<ty>`, as `Lx/A;`, without values.
+    fn class_marked(name: &str, owner: &str, ty: &str) -> Vec<u8> {
+        let utf8 = |s: &str| [&[1u8][..], &(s.len() as u16).to_be_bytes(), s.as_bytes()].concat();
+        let mut c = vec![0xCA, 0xFE, 0xBA, 0xBE, 0, 0, 0, 65, 0, 7];
+        c.extend(utf8(name));
+        c.extend([7, 0, 1]);
+        c.extend(utf8(owner));
+        c.extend([7, 0, 3]);
+        c.extend(utf8("RuntimeVisibleAnnotations"));
+        c.extend(utf8(ty));
+        // One attribute, 6 bytes long: a list with one annotation, of type 6, without values.
+        c.extend([0, 33, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 5, 0, 0, 0, 6, 0, 1, 0, 6, 0, 0]);
+        c
     }
 
     /// A class `name` with the text `text` in its code.

@@ -10,6 +10,11 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The entry points Fabric Loader and Mod Menu call. Others are another mod's, which calls them when it's
 /// there, unless the mod calls them itself: then it has their key as a text.
 pub(crate) const ENTRY_POINTS: &[&str] = &["main", "client", "server", "preLaunch", "modmenu"];
+/// The packages of the services NeoForge and Forge load while they start, such as a mod's own `IModFileReader`.
+const LOADERS: &[&str] = &["net.neoforged.", "net.minecraftforge.", "cpw.mods.", "org.spongepowered.asm."];
+/// The list of a mod's annotations. A mod that reads it can start its classes by annotations of its own.
+const ANNOTATIONS: &[&str] =
+    &["net.neoforged.neoforgespi.language.ModFileScanData", "net.minecraftforge.forgespi.language.ModFileScanData"];
 /// Of the classes read, at least this share (in percent) has to be led to. With less, the mod starts in a
 /// way Hopper doesn't see, or is itself a part for another mod, so nothing is called optional. In 712 real
 /// mods, those that start in another way had up to 40, and support on the side had 58 to 98. It doesn't
@@ -103,6 +108,9 @@ impl Links {
     pub fn service(&mut self, name: &str, list: &str) {
         let classes = list.lines().map(|l| l.split('#').next().unwrap_or_default().trim()).filter(|l| !l.is_empty());
         for class in classes {
+            if LOADERS.iter().any(|p| name.starts_with(p)) {
+                self.start(class);
+            }
             let Some(link) = self.pair(name, class) else { return };
             self.services.push(link);
         }
@@ -138,6 +146,11 @@ impl Links {
         let mut used = outside.filter_map(|c| self.ids.get(c)).peekable();
         used.peek().is_some() && share >= self.read.len() * ENOUGH && used.all(|c| !led_to.contains(c))
     }
+}
+
+/// Whether this class can start others by annotations Hopper doesn't know.
+pub(crate) fn reads_annotations(class: &ClassInfo) -> bool {
+    class.refs.iter().any(|r| ANNOTATIONS.contains(&r.class.as_str()))
 }
 
 /// Whether Mixin itself starts this class: a mixin, or a plugin for a mixin config that `fabric.mod.json`
