@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LootEvent"
+member = "MODIFY_LOOT_TABLE"
+aliases = ["dev.architectury.event.events.common.LootEvent$ModifyLootTable", "dev.architectury.event.events.common.LootEvent$LootTableModificationContext"]
+
+[to]
+hook = "loot_table_load"
+
+[info]
+status = "partial"
+notes = "loot_table_load: a loot table as it loads, to add pools or change it."
+since_api = "0.2"

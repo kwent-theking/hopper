@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "SMELT_ITEM"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$SmeltItem"]
+
+[to]
+hook = "item_smelted"
+
+[info]
+status = "partial"
+notes = "item_smelted: a player took the result of a furnace, blast furnace or smoker."
+since_api = "0.2"

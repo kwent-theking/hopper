@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "ADD"
+aliases = ["dev.architectury.event.events.common.EntityEvent$Add"]
+
+[to]
+hook = "entity_join_level"
+
+[info]
+status = "partial"
+notes = "entity_join_level: an entity joins a level, spawned or loaded (event.loaded_from_disk says which). Set event.cancelled to keep it out. Displays, markers and interactions aren't told."
+since_api = "0.2"

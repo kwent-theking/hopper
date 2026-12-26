@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientPlayerEvent"
+member = "CLIENT_PLAYER_JOIN"
+aliases = ["dev.architectury.event.events.client.ClientPlayerEvent$ClientPlayerJoin"]
+
+[to]
+hook = "client_player_logging_in"
+
+[info]
+status = "partial"
+notes = "client_player_logging_in: once per connection, single player included."
+since_api = "0.2"

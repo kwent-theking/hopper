@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientCommandRegistrationEvent"
+member = "EVENT"
+aliases = ["dev.architectury.event.events.client.ClientCommandRegistrationEvent#literal", "dev.architectury.event.events.client.ClientCommandRegistrationEvent#argument", "dev.architectury.event.events.client.ClientCommandRegistrationEvent$ClientCommandSourceStack", "dev.architectury.event.events.client.ClientCommandRegistrationEvent"]
+
+[to]
+hook = "register_client_commands"
+
+[info]
+status = "partial"
+notes = "No Brigadier tree: push one Command::new(\"mycmd <mode:word>\") per usage in register_client_commands, and run it when the command hook hears it. The chat box colours and completes it like the game's own."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_client_commands"
+notes = "No Brigadier tree: push one Command::new(\"mycmd <mode:word>\").executes_client(|host, invocation| ...) per usage in register_client_commands; the closure is the command's code. The chat box colours and completes it like the game's own."

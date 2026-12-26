@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.keymappings.KeyMappingRegistry"
+
+[to]
+host = "Registrar.register_key_mapping"
+
+[info]
+status = "partial"
+notes = "Register in the register hook: KeyRegistration::new(id, \"key.keyboard.k\") with .label(lang key), .category(category lang key) and .context(KeyConflictContext::InGame)."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "SERVER_STARTED"
+aliases = ["dev.architectury.event.events.common.LifecycleEvent$ServerState"]
+
+[to]
+hook = "server_started"
+
+[info]
+status = "partial"
+notes = "server_started: every level is loaded, no player has joined and the first tick hasn't run. Server hooks get the server's host, so there is no server object to keep."
+since_api = "0.2"

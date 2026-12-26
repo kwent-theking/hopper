@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.electronwill.nightconfig.core.file.CommentedFileConfig"
+aliases = ["com.electronwill.nightconfig.core.file.CommentedFileConfigBuilder", "com.electronwill.nightconfig.core.file.FileConfig", "com.electronwill.nightconfig.core.file.FileConfigBuilder", "com.electronwill.nightconfig.core.file.GenericBuilder", "com.electronwill.nightconfig.core.file.FileNotFoundAction", "com.electronwill.nightconfig.core.io.WritingMode"]
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "Settings go in register with r.register_setting: the host saves them and shows them on the mod's page, so there is no file to read or write. For a file of the mod's own, use the toml crate with serde and host.config_files()."
+since_api = "0.2"
+
+[sunrise]
+notes = "Settings go in register with r.register_setting: the host saves them and shows them on the mod's page, so there is no file to read or write. For a file of the mod's own, use the toml crate with serde, in host.config_dir() with std::fs."

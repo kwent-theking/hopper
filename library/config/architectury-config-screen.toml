@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.platform.client.ConfigurationScreenRegistry"
+aliases = ["dev.architectury.platform.client.ConfigurationScreenRegistry$ConfigurationScreenProvider"]
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "Not needed: a mod that registers settings gets its settings page in Horizon's mod list on its own."
+since_api = "0.2"

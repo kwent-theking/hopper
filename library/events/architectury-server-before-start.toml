@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "SERVER_BEFORE_START"
+
+[to]
+hook = "server_about_to_start"
+
+[info]
+status = "partial"
+notes = "server_about_to_start: the server is about to load its worlds."
+since_api = "0.2"

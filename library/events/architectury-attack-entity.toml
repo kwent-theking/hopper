@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "ATTACK_ENTITY"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$AttackEntity"]
+
+[to]
+hook = "attack_entity"
+
+[info]
+status = "partial"
+notes = "attack_entity: a player attacks an entity in reach, before the blow. Set event.cancelled and the blow does nothing (no damage, no knockback). Server-side only, where Architectury's also runs on the client; host.players().acting_player() is the attacker, event.entity, event.kind and event.pos the target."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.InteractionEvent"
+member = "FARMLAND_TRAMPLE"
+aliases = ["dev.architectury.event.events.common.InteractionEvent$FarmlandTrample"]
+
+[to]
+hook = "farmland_trample"
+
+[info]
+status = "partial"
+notes = "farmland_trample: something is about to trample farmland. Architectury's EventResult becomes Flow::Cancel or a field of the event: see the hook's docs."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.BlockEvent"
+member = "PISTON_PRE"
+aliases = ["dev.architectury.event.events.common.BlockEvent#PISTON_POST", "dev.architectury.event.events.common.BlockEvent$PistonPre", "dev.architectury.event.events.common.BlockEvent$PistonPost"]
+
+[to]
+hook = "piston_pre"
+
+[info]
+status = "partial"
+notes = "piston_pre: a piston is about to move blocks. piston_post comes after."
+since_api = "0.2"

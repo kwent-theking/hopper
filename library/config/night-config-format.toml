@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.electronwill.nightconfig.toml.TomlFormat"
+aliases = ["com.electronwill.nightconfig.toml.TomlParser", "com.electronwill.nightconfig.toml.TomlWriter", "com.electronwill.nightconfig.json.JsonFormat", "com.electronwill.nightconfig.json.JsonParser", "com.electronwill.nightconfig.json.FancyJsonWriter", "com.electronwill.nightconfig.json.MinimalJsonWriter", "com.electronwill.nightconfig.core.io.ConfigParser", "com.electronwill.nightconfig.core.io.ConfigWriter", "com.electronwill.nightconfig.core.io.ParsingException", "com.electronwill.nightconfig.core.io.WritingException", "com.electronwill.nightconfig.core.io.IndentStyle"]
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "toml::from_str reads and toml::to_string_pretty writes (serde_json's calls of the same names for JSON), and a wrong file gives an Err instead of an exception. Use them for a file of the mod's own and host.config_files()."
+since_api = "0.2"
+
+[sunrise]
+notes = "toml::from_str reads and toml::to_string_pretty writes (serde_json's calls of the same names for JSON), and a wrong file gives an Err instead of an exception. Use them for a file of the mod's own, in host.config_dir() with std::fs."

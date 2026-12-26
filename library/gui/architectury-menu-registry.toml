@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.menu.MenuRegistry"
+aliases = ["dev.architectury.registry.menu.MenuRegistry$ExtendedMenuDataFactory", "dev.architectury.registry.menu.ExtendedMenuDataProvider"]
+
+[to]
+api = "PlayerRef::open_mod_menu"
+
+[info]
+status = "partial"
+notes = "No menu type object: declare the menu type in data/<id>/horizon/menu/. The extra data goes in player.open_mod_menu(host, menu, title, extra, pos, replace): extra (at most 32 KiB) is what the client's screen reads with screen_extra_data, pos its screen_pos."
+since_api = "0.2"
+
+[sunrise]
+notes = "No menu type object: declare the menu type in data/<id>/sunrise/menu/. Open it with player.open_mod_menu(host, ModMenuOpen::new(menu, title)), where menu is the type's MenuKey (in host.menu_keys(), named by key.id(host)). Before the call, set the request's extra (the client's screen reads it in MenuScreenOpen::extra), pos (its screen_pos) and data (one value for each data slot the type declares)."

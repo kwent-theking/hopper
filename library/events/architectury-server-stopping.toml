@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "SERVER_STOPPING"
+
+[to]
+hook = "server_stopping"
+
+[info]
+status = "direct"
+notes = "server_stopping: the server begins to shut down, its worlds still loaded and its players still connected."
+since_api = "0.2"

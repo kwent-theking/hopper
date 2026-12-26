@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.TickEvent"
+member = "SERVER_LEVEL_PRE"
+aliases = ["dev.architectury.event.events.common.TickEvent#SERVER_LEVEL_POST", "dev.architectury.event.events.common.TickEvent$ServerLevelTick", "dev.architectury.event.events.common.TickEvent$LevelTick"]
+
+[to]
+hook = "level_tick_post"
+
+[info]
+status = "partial"
+notes = "level_tick_pre and level_tick_post run around a level's tick, on both sides. Keep only the server's: let HostSide::Server(host) = host else { return };"
+since_api = "0.2"

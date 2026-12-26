@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.EventResult"
+aliases = ["dev.architectury.event.CompoundEventResult", "dev.architectury.event.EventResultHolder"]
+
+[to]
+api = "mod_api::Flow"
+
+[info]
+status = "partial"
+notes = "pass() is leaving the event alone. For interruptFalse(), a hook returns Flow::Cancel, or you set a field of the event such as cancelled: each hook's docs say which. A value that interrupt(...) carries is a field of the event too."
+since_api = "0.2"

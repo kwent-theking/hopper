@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientScreenInputEvent"
+member = "MOUSE_DRAGGED_PRE"
+aliases = ["dev.architectury.event.events.client.ClientScreenInputEvent#MOUSE_DRAGGED_POST", "dev.architectury.event.events.client.ClientScreenInputEvent$MouseDragged"]
+
+[to]
+hook = "screen_mouse_dragged_pre"
+
+[info]
+status = "partial"
+notes = "Dragging the mouse on the open screen, before the screen gets it: return Flow::Cancel to keep it from the screen. screen_mouse_dragged_post comes after."
+since_api = "0.2"

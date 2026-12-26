@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientRawInputEvent"
+member = "MOUSE_SCROLLED"
+aliases = ["dev.architectury.event.events.client.ClientRawInputEvent$MouseScrolled"]
+
+[to]
+hook = "mouse_scrolling"
+
+[info]
+status = "partial"
+notes = "mouse_scrolling is scrolling in the game, before the hotbar uses it; screens have screen_mouse_scrolled_pre."
+since_api = "0.2"

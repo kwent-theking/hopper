@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "FILL_BUCKET"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$FillBucket"]
+
+[to]
+hook = "fill_bucket"
+
+[info]
+status = "partial"
+notes = "fill_bucket: a player uses an empty bucket on something. Architectury's EventResult becomes Flow::Cancel or a field of the event: see the hook's docs."
+since_api = "0.2"

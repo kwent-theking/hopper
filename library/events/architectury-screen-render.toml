@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientGuiEvent"
+member = "RENDER_PRE"
+aliases = ["dev.architectury.event.events.client.ClientGuiEvent#RENDER_POST", "dev.architectury.event.events.client.ClientGuiEvent$ScreenRenderPre", "dev.architectury.event.events.client.ClientGuiEvent$ScreenRenderPost"]
+
+[to]
+hook = "screen_render_post"
+
+[info]
+status = "partial"
+notes = "screen_render_pre and screen_render_post: draw under or over the open screen with event.draw. event.screen.rect is its panel, event.screen.mouse the pointer."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.InteractionEvent"
+member = "RIGHT_CLICK_BLOCK"
+aliases = ["dev.architectury.event.events.common.InteractionEvent$RightClickBlock"]
+
+[to]
+hook = "right_click_block"
+
+[info]
+status = "partial"
+notes = "right_click_block: a player right clicks a block, once per hand, on the client and the server, with the block, the hit, the hand and its stack."
+since_api = "0.2"

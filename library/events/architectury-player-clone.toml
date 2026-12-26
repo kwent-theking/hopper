@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "PLAYER_CLONE"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$PlayerClone"]
+
+[to]
+hook = "player_clone"
+
+[info]
+status = "partial"
+notes = "player_clone: event.player is the new player's UUID and event.was_death is the opposite of alive. The old player is event.original, a view and not a ServerPlayer: read it with event.original.attachment(host, &TYPE), inventory_slot(host, slot), health(host), experience(host), effects(host) or position(host). Server side, before the new player is placed."
+since_api = "0.2"
+
+[sunrise]
+notes = "player_clone: event.player is the new player's UUID and event.was_death is the opposite of alive. The old player is event.original, a view and not a ServerPlayer: it has health(), experience(), effects(), position(), persistent_data(), attachments, and with_inventory(|inventory| ...). Server side, before the new player is placed."

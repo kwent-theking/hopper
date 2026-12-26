@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "START_TRACKING"
+aliases = ["dev.architectury.event.events.common.EntityEvent#STOP_TRACKING", "dev.architectury.event.events.common.EntityEvent$StartTracking", "dev.architectury.event.events.common.EntityEvent$StopTracking"]
+
+[to]
+hook = "player_start_tracking"
+
+[info]
+status = "partial"
+notes = "player_start_tracking: a player's client begins to see an entity. player_stop_tracking comes when it no longer does."
+since_api = "0.2"

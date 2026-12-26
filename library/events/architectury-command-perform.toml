@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.CommandPerformEvent"
+member = "EVENT"
+aliases = ["dev.architectury.event.events.common.CommandPerformEvent"]
+
+[to]
+hook = "player_command"
+
+[info]
+status = "partial"
+notes = "player_command: a command a player typed, before it runs, without its slash."
+since_api = "0.2"

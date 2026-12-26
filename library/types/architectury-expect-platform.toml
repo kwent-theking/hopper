@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.injectables.annotations.ExpectPlatform"
+aliases = ["dev.architectury.injectables.annotations.ExpectPlatform$Transformed", "dev.architectury.injectables.targets.ArchitecturyTarget", "dev.architectury.injectables.annotations.PlatformOnly"]
+
+[to]
+rust = "a plain function"
+
+[info]
+status = "partial"
+notes = "These methods have one body for Fabric and one for NeoForge. A port has one: write a plain function that does the same job with the mod API."
+since_api = "0.2"

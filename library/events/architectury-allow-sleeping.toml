@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "ALLOW_SLEEPING"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$AllowSleeping"]
+
+[to]
+hook = "can_player_sleep"
+
+[info]
+status = "partial"
+notes = "can_player_sleep: a player tries to sleep; event.problem is what the game found, such as not_safe for monsters nearby. Set it to None to let them sleep, or to a problem to stop them. Players only."
+since_api = "0.2"

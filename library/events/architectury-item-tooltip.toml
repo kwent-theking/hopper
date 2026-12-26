@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientTooltipEvent"
+member = "ITEM"
+aliases = ["dev.architectury.event.events.client.ClientTooltipEvent$Item"]
+
+[to]
+hook = "item_tooltip"
+
+[info]
+status = "partial"
+notes = "item_tooltip gets the whole tooltip of the stack: add, change or remove lines, each with a colour (u32::MAX keeps the text's own)."
+since_api = "0.2"

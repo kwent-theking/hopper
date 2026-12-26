@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "MOUNT"
+aliases = ["dev.architectury.event.events.common.EntityEvent$Mount"]
+
+[to]
+hook = "entity_mount"
+
+[info]
+status = "partial"
+notes = "entity_mount: an entity gets on or off a vehicle. Set event.canceled and it doesn't."
+since_api = "0.2"

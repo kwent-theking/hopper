@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientScreenInputEvent"
+member = "KEY_PRESSED_PRE"
+aliases = ["dev.architectury.event.events.client.ClientScreenInputEvent#KEY_PRESSED_POST", "dev.architectury.event.events.client.ClientScreenInputEvent$KeyPressed"]
+
+[to]
+hook = "screen_key_pressed_pre"
+
+[info]
+status = "partial"
+notes = "A key press on the open screen, before the screen gets it: return Flow::Cancel to keep it from the screen. screen_key_pressed_post comes after."
+since_api = "0.2"

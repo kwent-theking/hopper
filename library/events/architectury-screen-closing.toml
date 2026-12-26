@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientGuiEvent"
+member = "SCREEN_CLOSING"
+aliases = ["dev.architectury.event.events.client.ClientGuiEvent$ScreenClosing"]
+
+[to]
+hook = "screen_closing"
+
+[info]
+status = "partial"
+notes = "screen_closing: the open screen is being closed or replaced."
+since_api = "0.2"

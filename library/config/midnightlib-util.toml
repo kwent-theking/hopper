@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "eu.midnightdust.lib.util.MidnightColorUtil"
+aliases = ["eu.midnightdust.lib.util.PlatformFunctions"]
+
+[to]
+rust = "a few lines of your own"
+
+[info]
+status = "partial"
+notes = "hex2Rgb is u32::from_str_radix on the text without its #. For PlatformFunctions, host.is_loaded(\"modid\") says whether a mod is there, and host.dist() which side this is."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "EQUIPMENT_CHANGE"
+aliases = ["dev.architectury.event.events.common.EntityEvent$EquipmentChange"]
+
+[to]
+hook = "living_equipment_change"
+
+[info]
+status = "partial"
+notes = "living_equipment_change: an equipment slot of a living entity changed."
+since_api = "0.2"

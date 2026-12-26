@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.platform.Mod"
+aliases = ["dev.architectury.platform.Platform#getMod", "dev.architectury.platform.Platform#getMods", "dev.architectury.platform.Platform#getOptionalMod", "dev.architectury.platform.Platform#getModIds"]
+
+[to]
+api = "RegistrationContext::mods"
+
+[info]
+status = "partial"
+notes = "Only while registering: context.mods().get(\"modid\") gives the mod's PackageInfo (version(), name(), description(), authors()), and context.mods().iter() every loaded mod. Anywhere else, host.is_loaded(\"modid\") says whether a mod is installed."
+since_api = "0.2"

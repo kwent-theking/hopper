@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.registries.DeferredRegister"
+aliases = ["dev.architectury.registry.registries.Registrar", "dev.architectury.registry.registries.RegistrarManager", "dev.architectury.registry.registries.RegistrarManager$RegistryProvider", "dev.architectury.registry.registries.RegistrarBuilder", "dev.architectury.registry.registries.DeferredRegister$Entry", "dev.architectury.registry.registries.options.RegistrarOption", "dev.architectury.registry.registries.options.StandardRegistrarOption", "dev.architectury.registry.registries.options.DefaultIdRegistrarOption"]
+
+[to]
+hook = "items"
+
+[info]
+status = "partial"
+notes = "No registers: items and blocks are declarations in the items and blocks hooks, entity types r.declare_general_entity and block entity types r.block_entity_type in register."
+since_api = "0.2"
+
+[sunrise]
+notes = "No registers: items and blocks are passed to event.register in the items and blocks hooks, entity types r.declare_general_entity and block entity types r.block_entity_type in register."

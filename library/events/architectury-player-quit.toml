@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "PLAYER_QUIT"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$PlayerQuit"]
+
+[to]
+hook = "player_logged_out"
+
+[info]
+status = "partial"
+notes = "player_logged_out: a player left the server."
+since_api = "0.2"

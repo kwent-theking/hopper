@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.Event"
+aliases = ["dev.architectury.event.EventFactory", "dev.architectury.event.EventFactory$EventImpl", "dev.architectury.event.EventActor", "dev.architectury.event.EventPriority"]
+
+[to]
+api = "Hooks (#[mod_api::horizon_mod])"
+
+[info]
+status = "partial"
+notes = "No listeners to register: implement the hook's method on the mod's Hooks impl. Each event's own entry names its hook. An event of the mod's own, for other code to listen to, is plain Rust: keep a Vec of callbacks and call each one."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.particle.ParticleProviderRegistry"
+aliases = ["dev.architectury.registry.client.particle.ParticleProviderRegistry$ExtendedSpriteSet", "dev.architectury.registry.client.particle.ParticleProviderRegistry$DeferredParticleProvider"]
+
+[to]
+hook = "register_particle_providers"
+
+[info]
+status = "partial"
+notes = "register_particle_providers: the code behind your own particle types."
+since_api = "0.2"

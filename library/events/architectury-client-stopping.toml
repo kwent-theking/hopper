@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientLifecycleEvent"
+member = "CLIENT_STOPPING"
+
+[to]
+hook = "client_stopping"
+
+[info]
+status = "direct"
+notes = "client_stopping: once, as the game closes, after the world is left and saved."
+since_api = "0.2"

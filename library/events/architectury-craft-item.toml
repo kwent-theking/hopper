@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "CRAFT_ITEM"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$CraftItem"]
+
+[to]
+hook = "item_crafted"
+
+[info]
+status = "partial"
+notes = "item_crafted: a player took the result of a crafting grid."
+since_api = "0.2"

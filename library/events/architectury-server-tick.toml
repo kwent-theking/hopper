@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.TickEvent"
+member = "SERVER_PRE"
+aliases = ["dev.architectury.event.events.common.TickEvent#SERVER_POST", "dev.architectury.event.events.common.TickEvent$Server"]
+
+[to]
+hook = "server_tick"
+
+[info]
+status = "direct"
+notes = "One hook for both: the event's phase is ServerTickStart (SERVER_PRE) or ServerTickEnd (SERVER_POST)."
+since_api = "0.2"

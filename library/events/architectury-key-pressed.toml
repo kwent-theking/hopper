@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientRawInputEvent"
+member = "KEY_PRESSED"
+aliases = ["dev.architectury.event.events.client.ClientRawInputEvent$KeyPressed"]
+
+[to]
+hook = "input_key"
+
+[info]
+status = "partial"
+notes = "input_key hears key events after the game handled them. For the mod's own keys use a key mapping (consume_click); for screens, screen_key_pressed_pre."
+since_api = "0.2"

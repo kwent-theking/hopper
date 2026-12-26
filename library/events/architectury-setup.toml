@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "SETUP"
+aliases = ["dev.architectury.event.events.common.LifecycleEvent$InstanceState"]
+
+[to]
+api = "mod_api::Registrar"
+
+[info]
+status = "partial"
+notes = "There's no common setup event. Registrations go in your mod's register function; what needs the client ready goes in the client_setup hook, and what needs the server in server_about_to_start. enqueueWork's job is then plain code there."
+since_api = "0.2"

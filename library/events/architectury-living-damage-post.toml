@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "LIVING_DAMAGE_POST"
+aliases = ["dev.architectury.event.events.common.EntityEvent$LivingDamagePost"]
+
+[to]
+hook = "living_damage_post"
+
+[info]
+status = "partial"
+notes = "living_damage_post: an entity has lost health to a hit."
+since_api = "0.2"

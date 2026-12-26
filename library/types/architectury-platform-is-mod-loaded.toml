@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.platform.Platform"
+member = "isModLoaded"
+
+[to]
+host = "host.is_loaded"
+
+[info]
+status = "partial"
+notes = "host.is_loaded(\"modid\"): whether a mod with that manifest id is installed (FabricLoader.isModLoaded, ModList.isLoaded)."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "LIVING_HURT"
+aliases = ["dev.architectury.event.events.common.EntityEvent$LivingHurt"]
+
+[to]
+hook = "living_incoming_damage"
+
+[info]
+status = "partial"
+notes = "living_incoming_damage: before armor and enchantments make the hit smaller. Return Flow::Cancel to prevent it. Server side."
+since_api = "0.2"

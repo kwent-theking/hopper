@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.fluid.FluidStack"
+aliases = ["dev.architectury.hooks.fluid.FluidStackHooks"]
+
+[to]
+api = "mod_api::FluidStack"
+
+[info]
+status = "partial"
+notes = "FluidStack::new(key, amount) with a FluidKey (host.fluid_key); it has fluid, amount and components. Amounts are in millibuckets (a bucket is 1000), where Architectury on Fabric counts 81000."
+since_api = "0.2"

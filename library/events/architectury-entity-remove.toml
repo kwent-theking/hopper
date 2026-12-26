@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "REMOVE"
+aliases = ["dev.architectury.event.events.common.EntityEvent$Remove"]
+
+[to]
+hook = "entity_leave_level"
+
+[info]
+status = "partial"
+notes = "entity_leave_level: an entity was removed, or its chunk unloaded."
+since_api = "0.2"

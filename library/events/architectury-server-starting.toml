@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "SERVER_STARTING"
+
+[to]
+hook = "server_starting"
+
+[info]
+status = "partial"
+notes = "server_starting: right after server_about_to_start, before the server accepts play."
+since_api = "0.2"

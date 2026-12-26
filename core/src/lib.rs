@@ -47,6 +47,9 @@ const MAPPED_PACKAGES: &[&str] = &[
     "dev.isxander.yacl3.",
     "com.terraformersmc.modmenu.",
     "fuzs.forgeconfigapiport.",
+    "dev.architectury.",
+    "eu.midnightdust.lib.",
+    "com.electronwill.nightconfig.",
 ];
 
 #[derive(Debug, Serialize)]
@@ -271,6 +274,8 @@ const MAPPED_MODS: &[&str] = &[
     "yet-another-config-lib",
     "modmenu",
     "forgeconfigapiport",
+    "architectury",
+    "midnightlib",
 ];
 
 /// The game, its loaders, Java and its libraries: a mixin into these patches the game itself, so it counts.
@@ -332,8 +337,9 @@ const SHIPPED_PACKAGES: &[&str] = &[
     "me.shedaniel.math.",
 ];
 
-/// What only NeoForge brings: Night Config and maven-artifact. A Fabric mod has to bring them itself.
-const NEOFORGE_SHIPPED: &[&str] = &["com.electronwill.nightconfig.", "org.apache.maven.artifact."];
+/// What only NeoForge brings: maven-artifact (and Night Config, which the library maps). A Fabric mod has to bring
+/// it itself.
+const NEOFORGE_SHIPPED: &[&str] = &["org.apache.maven.artifact."];
 
 /// Whether a class that isn't in [`MAPPED_PACKAGES`] is another mod's or a library's, unless the mod has it.
 fn other_code(class: &str) -> bool {
@@ -1729,21 +1735,20 @@ mod tests {
     fn what_only_neoforge_brings_counts_in_a_jar_that_is_only_for_fabric() {
         let fabric = ("fabric.mod.json", mod_json("demo", None));
         let neoforge = ("META-INF/neoforge.mods.toml", neoforge_toml("demo", ""));
-        for owner in ["com/electronwill/nightconfig/core/Config", "org/apache/maven/artifact/versioning/ArtifactVersion"] {
-            let others = |metadata: &[(&'static str, Vec<u8>)]| {
-                let page = ("demo/Page.class", class_calling("demo/Page", owner, "get"));
-                let whole = jar(&[metadata, &[page]].concat());
-                let slim = mod_page::slim(Cursor::new(&whole)).unwrap();
-                let [a, b] = [&whole, &slim].map(|jar| scan(&Library::default(), jar).unwrap().other_code.len());
-                assert_eq!(a, b, "{owner}");
-                a
-            };
-            assert_eq!(others(std::slice::from_ref(&fabric)), 1, "{owner}");
-            assert_eq!(others(std::slice::from_ref(&neoforge)), 0, "{owner}");
-            // For both loaders, whichever file comes first.
-            assert_eq!(others(&[fabric.clone(), neoforge.clone()]), 0, "{owner}");
-            assert_eq!(others(&[neoforge.clone(), fabric.clone()]), 0, "{owner}");
-        }
+        let owner = "org/apache/maven/artifact/versioning/ArtifactVersion";
+        let others = |metadata: &[(&'static str, Vec<u8>)]| {
+            let page = ("demo/Page.class", class_calling("demo/Page", owner, "get"));
+            let whole = jar(&[metadata, &[page]].concat());
+            let slim = mod_page::slim(Cursor::new(&whole)).unwrap();
+            let [a, b] = [&whole, &slim].map(|jar| scan(&Library::default(), jar).unwrap().other_code.len());
+            assert_eq!(a, b);
+            a
+        };
+        assert_eq!(others(std::slice::from_ref(&fabric)), 1);
+        assert_eq!(others(std::slice::from_ref(&neoforge)), 0);
+        // For both loaders, whichever file comes first.
+        assert_eq!(others(&[fabric.clone(), neoforge.clone()]), 0);
+        assert_eq!(others(&[neoforge.clone(), fabric.clone()]), 0);
     }
 
     #[test]

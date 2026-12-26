@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "TAGS_UPDATED"
+aliases = ["dev.architectury.event.events.common.LifecycleEvent$TagsUpdated"]
+
+[to]
+hook = "tags_updated"
+
+[info]
+status = "partial"
+notes = "tags_updated: the tags changed; event.cause says how."
+since_api = "0.2"

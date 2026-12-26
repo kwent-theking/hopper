@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "ENTER_SECTION"
+aliases = ["dev.architectury.event.events.common.EntityEvent$EnterSection"]
+
+[to]
+hook = "entity_entering_section"
+
+[info]
+status = "partial"
+notes = "entity_entering_section: an entity moved into another 16x16x16 section."
+since_api = "0.2"

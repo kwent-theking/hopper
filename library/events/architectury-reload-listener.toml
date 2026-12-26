@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.ReloadListenerRegistry"
+
+[to]
+hook = "add_server_reload_listeners"
+
+[info]
+status = "partial"
+notes = "add_server_reload_listeners for data (data/<id>/...), add_client_reload_listeners for resources (assets/<id>/...): register a listener run on each reload."
+since_api = "0.2"

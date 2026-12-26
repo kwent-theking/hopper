@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientChatEvent"
+member = "SEND"
+aliases = ["dev.architectury.event.events.client.ClientChatEvent$Send"]
+
+[to]
+hook = "client_chat"
+
+[info]
+status = "partial"
+notes = "client_chat: the player is about to send a chat message. Return Flow::Cancel to stop it; the hook's docs say how to change the text."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.level.entity.EntityRendererRegistry"
+
+[to]
+hook = "register_entity_renderers"
+
+[info]
+status = "partial"
+notes = "register_entity_renderers: register(type, renderer), and every entity of the type is drawn by your EntityRenderer::submit."
+since_api = "0.2"

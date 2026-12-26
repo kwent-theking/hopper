@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.ChunkEvent"
+member = "LOAD"
+aliases = ["dev.architectury.event.events.common.ChunkEvent#UNLOAD", "dev.architectury.event.events.common.ChunkEvent$Load", "dev.architectury.event.events.common.ChunkEvent$Unload"]
+
+[to]
+hook = "chunk_load"
+
+[info]
+status = "partial"
+notes = "chunk_load: a chunk came into a level; chunk_unload: it left. You get its place, not a chunk object. Change the world from a later tick."
+since_api = "0.2"

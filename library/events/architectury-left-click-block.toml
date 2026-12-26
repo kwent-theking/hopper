@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.InteractionEvent"
+member = "LEFT_CLICK_BLOCK"
+aliases = ["dev.architectury.event.events.common.InteractionEvent$LeftClickBlock"]
+
+[to]
+hook = "left_click_block"
+
+[info]
+status = "partial"
+notes = "left_click_block: a player starts digging a block, after the reach check, with event.pos, event.state and event.face. Set event.cancelled to ignore the click. Server-side only, where Architectury's also runs on the client; host.players().acting_player() is the player."
+since_api = "0.2"

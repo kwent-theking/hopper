@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.InteractionEvent"
+member = "RIGHT_CLICK_ITEM"
+aliases = ["dev.architectury.event.events.common.InteractionEvent$RightClickItem"]
+
+[to]
+hook = "right_click_item"
+
+[info]
+status = "partial"
+notes = "right_click_item: a player right clicks with an item in the air."
+since_api = "0.2"

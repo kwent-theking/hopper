@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientTickEvent"
+member = "CLIENT_PRE"
+
+[to]
+hook = "client_tick_pre"
+
+[info]
+status = "direct"
+notes = "Runs once per client tick, before the game's own tick."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "eu.midnightdust.lib.config.MidnightConfig$Condition"
+aliases = ["eu.midnightdust.lib.config.MidnightConfig$Conditions", "eu.midnightdust.lib.config.MidnightConfig$Hidden", "eu.midnightdust.lib.config.MidnightConfig$Client", "eu.midnightdust.lib.config.MidnightConfig$Server"]
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "A setting can't show or hide by the value of another: register those that matter, and say in the tooltip when one does nothing. For a hidden field, keep the value in a file of the mod's own instead. For a condition on another mod, register the setting only when that mod is there."
+since_api = "0.2"

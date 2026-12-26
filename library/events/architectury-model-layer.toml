@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.level.entity.EntityModelLayerRegistry"
+
+[to]
+hook = "register_layer_definitions"
+
+[info]
+status = "partial"
+notes = "register_layer_definitions: register each model layer by id with its LayerDefinition."
+since_api = "0.2"

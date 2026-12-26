@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientChatEvent"
+member = "RECEIVED"
+aliases = ["dev.architectury.event.events.client.ClientChatEvent$Received", "dev.architectury.event.events.client.ClientSystemMessageEvent#RECEIVED", "dev.architectury.event.events.client.ClientSystemMessageEvent$Received"]
+
+[to]
+hook = "client_chat_received"
+
+[info]
+status = "partial"
+notes = "client_chat_received: a message is about to show in the chat; event.system says if it is the game's. Return Flow::Cancel to hide it."
+since_api = "0.2"

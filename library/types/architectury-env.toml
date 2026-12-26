@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.utils.Env"
+aliases = ["dev.architectury.utils.EnvExecutor"]
+
+[to]
+host = "host.dist"
+
+[info]
+status = "partial"
+notes = "host.dist(): the physical process (client or dedicated server); an integrated server is still a client. A hook's own side is separate."
+since_api = "0.2"

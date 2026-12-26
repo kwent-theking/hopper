@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "SERVER_LEVEL_SAVE"
+
+[to]
+hook = "level_save"
+
+[info]
+status = "partial"
+notes = "level_save: a level was saved. event.dimension is an id, not a level object."
+since_api = "0.2"

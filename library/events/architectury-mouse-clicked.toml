@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientRawInputEvent"
+member = "MOUSE_CLICKED_PRE"
+aliases = ["dev.architectury.event.events.client.ClientRawInputEvent#MOUSE_CLICKED_POST", "dev.architectury.event.events.client.ClientRawInputEvent$MouseClicked"]
+
+[to]
+hook = "mouse_button_pre"
+
+[info]
+status = "partial"
+notes = "mouse_button_pre hears a mouse button before the game handles it; cancelling skips it. mouse_button_post comes after."
+since_api = "0.2"

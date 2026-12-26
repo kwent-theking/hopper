@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.level.biome.BiomeModifications"
+aliases = ["dev.architectury.registry.level.biome.BiomeModifications$BiomeContext", "dev.architectury.hooks.level.biome.BiomeProperties", "dev.architectury.hooks.level.biome.BiomeProperties$Mutable", "dev.architectury.hooks.level.biome.GenerationProperties", "dev.architectury.hooks.level.biome.GenerationProperties$Mutable", "dev.architectury.hooks.level.biome.SpawnProperties", "dev.architectury.hooks.level.biome.SpawnProperties$Mutable", "dev.architectury.hooks.level.biome.ClimateProperties", "dev.architectury.hooks.level.biome.ClimateProperties$Mutable", "dev.architectury.hooks.level.biome.EffectsProperties", "dev.architectury.hooks.level.biome.EffectsProperties$Mutable"]
+
+[to]
+api = "Registrar::declare_biome_modifier"
+
+[info]
+status = "partial"
+notes = "r.declare_biome_modifier(path, ...) in register adds or removes features and spawns, as the biome modifier data files do."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.gui.ClientTooltipComponentRegistry"
+
+[to]
+hook = "tooltip_component"
+
+[info]
+status = "partial"
+notes = "tooltip_component: answer the picture's size for the stack (None keeps the vanilla tooltip), then draw it in tooltip_component_draw."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_client_tooltip_component_factories"
+notes = "Register a factory for the mod's tooltip data in register_client_tooltip_component_factories: event.factories.register::<MyData, MyClientComponent>(|data| ...), a ClientTooltipComponent that measures and draws itself. The item gives the data from tooltip_image: Some(TooltipComponent::custom(data))."

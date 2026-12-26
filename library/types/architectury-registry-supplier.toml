@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.registries.RegistrySupplier"
+aliases = ["dev.architectury.registry.registries.DeferredSupplier", "dev.architectury.utils.OptionalSupplier"]
+
+[to]
+rust = "the id (mymod:ruby)"
+
+[info]
+status = "partial"
+notes = "No suppliers: refer to your item, block or entity type by its id string (\"mymod:ruby\"); host functions and stacks take ids."
+since_api = "0.2"

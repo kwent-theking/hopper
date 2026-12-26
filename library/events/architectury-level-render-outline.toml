@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientLevelRenderEvent"
+member = "BLOCK_OUTLINE"
+aliases = ["dev.architectury.event.events.client.ClientLevelRenderEvent$BlockOutline"]
+
+[to]
+hook = "block_highlight"
+
+[info]
+status = "partial"
+notes = "block_highlight: before the targeted block's outline is built, with event.pos and event.state. Set event.cancelled to hide the default outline (returning false in Fabric), and draw your own in render_level_stage."
+since_api = "0.2"

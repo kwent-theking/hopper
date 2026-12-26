@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientLevelRenderEvent"
+member = "AFTER_OPAQUE_BLOCKS"
+aliases = ["dev.architectury.event.events.client.ClientLevelRenderEvent#AFTER_OPAQUE_FEATURES", "dev.architectury.event.events.client.ClientLevelRenderEvent#AFTER_TRANSLUCENT_FEATURES", "dev.architectury.event.events.client.ClientLevelRenderEvent#AFTER_TRANSLUCENT_BLOCKS", "dev.architectury.event.events.client.ClientLevelRenderEvent#AFTER_TRANSLUCENT_PARTICLES", "dev.architectury.event.events.client.ClientLevelRenderEvent$Stage", "dev.architectury.event.events.client.ClientLevelRenderEvent$StageContext", "dev.architectury.event.events.client.ClientLevelRenderEvent$TranslucentStage", "dev.architectury.event.events.client.ClientLevelRenderEvent$TranslucentStageContext", "dev.architectury.event.events.client.ClientLevelRenderEvent$RenderContext"]
+
+[to]
+hook = "render_level_stage"
+
+[info]
+status = "partial"
+notes = "Horizon draws five stages. Match event.stage with the nearest: AfterOpaqueBlocks for AFTER_SOLID_FEATURES and BEFORE_TRANSLUCENT_TERRAIN (it comes before entities, not after), AfterTranslucentBlocks for AFTER_TRANSLUCENT_FEATURES, AfterWeather for END_MAIN."
+since_api = "0.2"
+
+[sunrise]
+notes = "Match event.stage in render_level_stage: AfterOpaqueFeatures for AFTER_SOLID_FEATURES, AfterTranslucentFeatures for AFTER_TRANSLUCENT_FEATURES and BEFORE_TRANSLUCENT_TERRAIN, AfterTranslucentParticles for END_MAIN. With improved transparency on, the translucent stages come as OitTranslucent instead."

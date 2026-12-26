@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "PLAYER_ADVANCEMENT"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$PlayerAdvancement"]
+
+[to]
+hook = "player_advancement_done"
+
+[info]
+status = "partial"
+notes = "player_advancement_done: a player completed an advancement. Server side."
+since_api = "0.2"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientGuiEvent"
+member = "INIT_PRE"
+aliases = ["dev.architectury.event.events.client.ClientGuiEvent#INIT_POST", "dev.architectury.event.events.client.ClientGuiEvent$ScreenInitPre", "dev.architectury.event.events.client.ClientGuiEvent$ScreenInitPost", "dev.architectury.hooks.client.screen.ScreenAccess", "dev.architectury.hooks.client.screen.ScreenHooks"]
+
+[to]
+hook = "screen_init_post"
+
+[info]
+status = "partial"
+notes = "screen_init_post fires when a screen opens or changes size. For a button on another screen, push a ScreenWidget to event.widgets in screen_widgets, which runs each frame the screen is open, and take its click in screen_widget_click. Only buttons can be added: draw anything else in screen_render_post and take its input in the screen hooks."
+since_api = "0.2"
+
+[sunrise]
+notes = "screen_init_post: a screen built its widgets; add buttons, text fields and your own widgets with event.widgets."

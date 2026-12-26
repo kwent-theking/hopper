@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientScreenInputEvent"
+member = "KEY_RELEASED_PRE"
+aliases = ["dev.architectury.event.events.client.ClientScreenInputEvent#KEY_RELEASED_POST", "dev.architectury.event.events.client.ClientScreenInputEvent$KeyReleased"]
+
+[to]
+hook = "screen_key_released_pre"
+
+[info]
+status = "partial"
+notes = "A key let go on the open screen, before the screen gets it: return Flow::Cancel to keep it from the screen. screen_key_released_post comes after."
+since_api = "0.2"

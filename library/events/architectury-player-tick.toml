@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.TickEvent"
+member = "PLAYER_PRE"
+aliases = ["dev.architectury.event.events.common.TickEvent#PLAYER_POST", "dev.architectury.event.events.common.TickEvent$Player"]
+
+[to]
+hook = "player_tick_post"
+
+[info]
+status = "partial"
+notes = "player_tick_pre and player_tick_post run before and after a player's tick, on both sides."
+since_api = "0.2"

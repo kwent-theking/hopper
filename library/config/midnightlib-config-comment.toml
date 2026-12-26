@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "eu.midnightdust.lib.config.MidnightConfig$Comment"
+
+[to]
+host = "Registrar.categorize_setting"
+
+[info]
+status = "partial"
+notes = "A comment on the page is a heading: r.categorize_setting(key, heading lang key) puts the settings below it. A longer text goes in a setting's .tooltip(lang key)."
+since_api = "0.2"

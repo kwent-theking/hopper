@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientScreenInputEvent"
+member = "MOUSE_RELEASED_PRE"
+aliases = ["dev.architectury.event.events.client.ClientScreenInputEvent#MOUSE_RELEASED_POST", "dev.architectury.event.events.client.ClientScreenInputEvent$MouseReleased"]
+
+[to]
+hook = "screen_mouse_button_released_pre"
+
+[info]
+status = "partial"
+notes = "A mouse button let go on the open screen, before the screen gets it: return Flow::Cancel to keep it from the screen. screen_mouse_button_released_post comes after."
+since_api = "0.2"

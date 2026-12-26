@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientScreenInputEvent"
+member = "MOUSE_SCROLLED_PRE"
+aliases = ["dev.architectury.event.events.client.ClientScreenInputEvent#MOUSE_SCROLLED_POST", "dev.architectury.event.events.client.ClientScreenInputEvent$MouseScrolled"]
+
+[to]
+hook = "screen_mouse_scrolled_pre"
+
+[info]
+status = "partial"
+notes = "Scrolling on the open screen, before the screen gets it: return Flow::Cancel to keep it from the screen. screen_mouse_scrolled_post comes after."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "BREAK_SPEED"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$BreakSpeed"]
+
+[to]
+hook = "player_break_speed"
+
+[info]
+status = "partial"
+notes = "player_break_speed: change how fast a player digs a block, or stop the digging."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "eu.midnightdust.lib.config.MidnightConfig$Entry"
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "Each field becomes a SettingSpec in register, with its min and max. Its text is the lang key you give it. The categories of @Entry are r.categorize_setting(key, heading lang key)."
+since_api = "0.2"

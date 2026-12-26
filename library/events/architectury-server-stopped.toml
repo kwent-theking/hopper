@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "SERVER_STOPPED"
+
+[to]
+hook = "server_stopped"
+
+[info]
+status = "direct"
+notes = "server_stopped: the server finished shutting down."
+since_api = "0.2"

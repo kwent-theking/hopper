@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "DROP_ITEM"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$DropItem"]
+
+[to]
+hook = "item_toss"
+
+[info]
+status = "partial"
+notes = "item_toss: a player drops an item."
+since_api = "0.2"

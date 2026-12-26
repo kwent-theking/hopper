@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "PICKUP_ITEM_PRE"
+aliases = ["dev.architectury.event.events.common.PlayerEvent#PICKUP_ITEM_POST", "dev.architectury.event.events.common.PlayerEvent$PickupItemPredicate", "dev.architectury.event.events.common.PlayerEvent$PickupItem"]
+
+[to]
+hook = "item_picked_up"
+
+[info]
+status = "partial"
+notes = "item_picked_up: a player touches an item on the ground, and you can stop the pickup. item_picked_up_post comes after it."
+since_api = "0.2"

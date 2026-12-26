@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientPlayerEvent"
+member = "CLIENT_PLAYER_RESPAWN"
+aliases = ["dev.architectury.event.events.client.ClientPlayerEvent$ClientPlayerRespawn"]
+
+[to]
+hook = "client_player_clone"
+
+[info]
+status = "partial"
+notes = "client_player_clone: the client got a new player, on respawning or changing dimension."
+since_api = "0.2"

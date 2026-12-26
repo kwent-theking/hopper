@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.rendering.BlockEntityRendererRegistry"
+
+[to]
+hook = "block_entity_submit"
+
+[info]
+status = "partial"
+notes = "No registration: block_entity_submit draws each of the mod's block entities in view, once a frame."
+since_api = "0.2"

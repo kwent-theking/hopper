@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.gui.MenuScreenRegistry"
+aliases = ["dev.architectury.registry.client.gui.MenuScreenRegistry$ScreenFactory"]
+
+[to]
+hook = "screen"
+
+[info]
+status = "partial"
+notes = "A block gives its screen through the screen hook (scope block_entity), which returns a mod_api::Screen. A menu type opened with no block of yours gets one from menu_screen on a MenuPart (r.menu_part(menu, part) in register): place every one of the type's container slots there. Giving no screen closes the window."
+since_api = "0.2"
+
+[sunrise]
+api = "Registrar::register_menu_screen"
+status = "direct"
+notes = "r.register_menu_screen(menu, factory) registers the screen for a menu type, as MenuScreens.register does."

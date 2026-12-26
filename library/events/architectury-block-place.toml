@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.BlockEvent"
+member = "PLACE"
+aliases = ["dev.architectury.event.events.common.BlockEvent$Place"]
+
+[to]
+hook = "entity_place"
+
+[info]
+status = "partial"
+notes = "entity_place: someone is about to place a block, before it is written. Return Flow::Cancel to stop it."
+since_api = "0.2"

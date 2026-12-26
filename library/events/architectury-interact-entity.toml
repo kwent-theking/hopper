@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.InteractionEvent"
+member = "INTERACT_ENTITY"
+aliases = ["dev.architectury.event.events.common.InteractionEvent$InteractEntity"]
+
+[to]
+hook = "entity_interact"
+
+[info]
+status = "partial"
+notes = "entity_interact: a player right clicks an entity; entity_interact_specific has the exact point hit."
+since_api = "0.2"

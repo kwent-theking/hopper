@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientTooltipEvent"
+member = "RENDER_PRE"
+aliases = ["dev.architectury.event.events.client.ClientTooltipEvent#RENDER_MODIFY_POSITION", "dev.architectury.event.events.client.ClientTooltipEvent$Render", "dev.architectury.event.events.client.ClientTooltipEvent$RenderModifyPosition", "dev.architectury.event.events.client.ClientTooltipEvent$PositionContext"]
+
+[to]
+hook = "render_tooltip_pre"
+
+[info]
+status = "partial"
+notes = "render_tooltip_pre: move a tooltip before it is drawn, or return Flow::Cancel to hide it."
+since_api = "0.2"

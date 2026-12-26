@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientGuiEvent"
+member = "SET_SCREEN"
+aliases = ["dev.architectury.event.events.client.ClientGuiEvent$SetScreen"]
+
+[to]
+hook = "screen_opening"
+
+[info]
+status = "partial"
+notes = "screen_opening: another screen is about to open. You can stop it; opening one of your own is a separate call."
+since_api = "0.2"

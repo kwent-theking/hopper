@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.client.rendering.ColorHandlerRegistry"
+
+[to]
+hook = "register_block_tint_sources"
+
+[info]
+status = "partial"
+notes = "register_block_tint_sources gives your blocks their tint. An item's colour comes from its model file (tints)."
+since_api = "0.2"

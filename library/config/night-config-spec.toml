@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.electronwill.nightconfig.core.ConfigSpec"
+aliases = ["com.electronwill.nightconfig.core.ConfigSpec$CorrectionListener", "com.electronwill.nightconfig.core.ConfigSpec$CorrectionAction"]
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "No spec to correct values with: a SettingSpec has its default, min and max. In a file of your own, give each field a default with #[serde(default)] and clamp the numbers after reading it from the toml crate and host.config_files()."
+since_api = "0.2"
+
+[sunrise]
+notes = "No spec to correct values with: a SettingSpec has its default, min and max. In a file of your own, give each field a default with #[serde(default)] and clamp the numbers after reading it from the toml crate, in host.config_dir() with std::fs."

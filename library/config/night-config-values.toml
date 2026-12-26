@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.electronwill.nightconfig.core.Config"
+aliases = ["com.electronwill.nightconfig.core.CommentedConfig", "com.electronwill.nightconfig.core.UnmodifiableConfig", "com.electronwill.nightconfig.core.UnmodifiableConfig$Entry", "com.electronwill.nightconfig.core.UnmodifiableCommentedConfig", "com.electronwill.nightconfig.core.UnmodifiableCommentedConfig$Entry", "com.electronwill.nightconfig.core.Config$Entry", "com.electronwill.nightconfig.core.CommentedConfig$Entry", "com.electronwill.nightconfig.core.ConfigFormat", "com.electronwill.nightconfig.core.EnumGetMethod"]
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "Settings go in register with r.register_setting: the host saves them and shows them on the mod's page, so there is no file to read or write. For a file of the mod's own, use the toml crate with serde: a struct with #[derive(Serialize, Deserialize)], or toml::Table when the keys aren't known, and host.config_files()."
+since_api = "0.2"
+
+[sunrise]
+notes = "Settings go in register with r.register_setting: the host saves them and shows them on the mod's page, so there is no file to read or write. For a file of the mod's own, use the toml crate with serde: a struct with #[derive(Serialize, Deserialize)], or toml::Table when the keys aren't known,, in host.config_dir() with std::fs."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientGuiEvent"
+member = "RENDER_HUD"
+aliases = ["dev.architectury.event.events.client.ClientGuiEvent$RenderHud"]
+
+[to]
+hook = "render_gui_post"
+
+[info]
+status = "partial"
+notes = "Draw over the HUD with event.draw; draw.size() is the GUI size. Not drawn under F1."
+since_api = "0.2"

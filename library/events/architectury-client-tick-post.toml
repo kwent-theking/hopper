@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientTickEvent"
+member = "CLIENT_POST"
+aliases = ["dev.architectury.event.events.client.ClientTickEvent$Client"]
+
+[to]
+hook = "client_tick_post"
+
+[info]
+status = "direct"
+notes = "Runs once per client tick, after the game's own tick."
+since_api = "0.2"

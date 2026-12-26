@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.LifecycleEvent"
+member = "DATAPACK_SYNC"
+aliases = ["dev.architectury.event.events.common.LifecycleEvent$DatapackSync"]
+
+[to]
+hook = "datapack_sync"
+
+[info]
+status = "partial"
+notes = "datapack_sync: a player joins, or the data packs were reloaded, and data goes to the clients."
+since_api = "0.2"

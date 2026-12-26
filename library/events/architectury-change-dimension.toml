@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "CHANGE_DIMENSION"
+aliases = ["dev.architectury.event.events.common.PlayerEvent$ChangeDimension"]
+
+[to]
+hook = "player_changed_dimension"
+
+[info]
+status = "partial"
+notes = "player_changed_dimension, on the server: event.player is the UUID, event.from and event.to are dimension ids such as minecraft:the_nether, not level objects. It also runs after a respawn in another dimension, as Architectury's does."
+since_api = "0.2"
+
+[sunrise]
+notes = "player_changed_dimension, on the server: event.player is the UUID, event.from and event.to are dimension ids such as minecraft:the_nether, not level objects. Unlike Architectury's, it does not run for a respawn: also listen to player_respawned and compare the player's dimension yourself."

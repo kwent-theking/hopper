@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "LIVING_DEATH"
+aliases = ["dev.architectury.event.events.common.EntityEvent$LivingDeath"]
+
+[to]
+hook = "living_death"
+
+[info]
+status = "partial"
+notes = "living_death: return Flow::Cancel to stop the death, and set its health above 0 (living.set_health(host, health) on its LivingRef), or it is removed after 20 ticks. Armor stands aren't told. For players only, check event.kind is minecraft:player. Server side."
+since_api = "0.2"

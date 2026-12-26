@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.PlayerEvent"
+member = "OPEN_MENU"
+aliases = ["dev.architectury.event.events.common.PlayerEvent#CLOSE_MENU", "dev.architectury.event.events.common.PlayerEvent$OpenMenu", "dev.architectury.event.events.common.PlayerEvent$CloseMenu"]
+
+[to]
+hook = "player_container_open"
+
+[info]
+status = "partial"
+notes = "player_container_open: a player opened a menu. player_container_close comes when it closes."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.ExplosionEvent"
+member = "PRE"
+aliases = ["dev.architectury.event.events.common.ExplosionEvent#DETONATE", "dev.architectury.event.events.common.ExplosionEvent$Pre", "dev.architectury.event.events.common.ExplosionEvent$Detonate"]
+
+[to]
+hook = "explosion_start"
+
+[info]
+status = "partial"
+notes = "explosion_start: an explosion is about to happen; set cancel to stop it. For DETONATE, explosion_detonate runs before any block or entity is hit: take them out of its lists to spare them."
+since_api = "0.2"

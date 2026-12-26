@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "LIVING_CONVERSION"
+aliases = ["dev.architectury.event.events.common.EntityEvent$LivingConversion"]
+
+[to]
+hook = "living_conversion_post"
+
+[info]
+status = "partial"
+notes = "living_conversion_post: a mob turned into another kind; living_conversion_pre comes before."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.networking.NetworkManager"
+member = "canPlayerReceive"
+aliases = ["dev.architectury.networking.NetworkManager#canServerReceive"]
+
+[to]
+rust = "nothing to check"
+
+[info]
+status = "partial"
+notes = "Both sides compare the payloads they know when a player joins, and someone without the mod doesn't get them. So there is usually nothing to check before you send."
+since_api = "0.2"
+
+[sunrise]
+host = "host.has_channel"
+notes = "host.has_channel(id) says whether the other side negotiated that channel."

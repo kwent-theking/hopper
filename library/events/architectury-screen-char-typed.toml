@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientScreenInputEvent"
+member = "CHAR_TYPED_PRE"
+aliases = ["dev.architectury.event.events.client.ClientScreenInputEvent#CHAR_TYPED_POST", "dev.architectury.event.events.client.ClientScreenInputEvent$KeyTyped"]
+
+[to]
+hook = "screen_char_typed_pre"
+
+[info]
+status = "partial"
+notes = "A character typed on the open screen, before the screen gets it: return Flow::Cancel to keep it from the screen. screen_char_typed_post comes after."
+since_api = "0.2"

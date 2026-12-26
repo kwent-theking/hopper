@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.utils.GameInstance"
+
+[to]
+api = "ServerHost"
+
+[info]
+status = "partial"
+notes = "There is no server object to fetch from anywhere: server hooks and server-side payload handlers get the server's host (&mut dyn ServerHost), so do the work there. On the client, host.client_session().client_server() and its integrated_local say whether this window runs the server (instead of getCurrentServer() != null)."
+since_api = "0.2"

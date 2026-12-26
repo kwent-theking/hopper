@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientGuiEvent"
+member = "RENDER_CONTAINER_BACKGROUND"
+aliases = ["dev.architectury.event.events.client.ClientGuiEvent#RENDER_CONTAINER_FOREGROUND", "dev.architectury.event.events.client.ClientGuiEvent$ContainerScreenRenderBackground", "dev.architectury.event.events.client.ClientGuiEvent$ContainerScreenRenderForeground"]
+
+[to]
+hook = "screen_render_background"
+
+[info]
+status = "partial"
+notes = "screen_render_background and screen_render_foreground: draw under or over a container screen's slots with event.draw."
+since_api = "0.2"

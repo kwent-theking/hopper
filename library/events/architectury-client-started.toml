@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientLifecycleEvent"
+member = "CLIENT_STARTED"
+aliases = ["dev.architectury.event.events.client.ClientLifecycleEvent#CLIENT_SETUP", "dev.architectury.event.events.client.ClientLifecycleEvent$ClientState"]
+
+[to]
+hook = "client_setup"
+
+[info]
+status = "partial"
+notes = "client_setup: once per game start, after the first resource load and before the title screen."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.level.entity.EntityAttributeRegistry"
+
+[to]
+api = "Registrar::declare_entity_attributes"
+
+[info]
+status = "partial"
+notes = "r.declare_entity_attributes(path, template, ...) in register: the mod's entity type's starting attributes."
+since_api = "0.2"

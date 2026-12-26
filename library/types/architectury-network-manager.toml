@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.networking.NetworkManager"
+aliases = ["dev.architectury.networking.NetworkManager$NetworkReceiver", "dev.architectury.networking.NetworkManager$Side"]
+
+[to]
+api = "PayloadRegistrar"
+
+[info]
+status = "partial"
+notes = "Declare each payload in the register hook with r.payload_handlers().registrar(\"1\"): play_to_client_typed (S2C) or play_to_server_typed (C2S), with its handler. Each gives back a token: keep it in a OnceLock field of the mod, and send with token.send(host, player, &value) to a player or token.send(host, &value) to the server. A payload is a struct with #[derive(PayloadCodec)]."
+since_api = "0.2"
+
+[sunrise]
+notes = "Declare each payload in the register hook with r.payload_handlers().registrar(\"1\"): play_to_client_typed (S2C) or play_to_server_typed (C2S), with its handler. Each gives back a token: keep it in a OnceLock field of the mod, and send with it. A payload is a struct with #[derive(Wire)]."

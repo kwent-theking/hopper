@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientLevelRenderEvent"
+member = "COLLECT_SUBMITS"
+aliases = ["dev.architectury.event.events.client.ClientLevelRenderEvent$Submit", "dev.architectury.event.events.client.ClientLevelRenderEvent$SubmitContext"]
+
+[to]
+hook = "submit_custom_geometry"
+
+[info]
+status = "partial"
+notes = "submit_custom_geometry: submit unlit geometry after particles and before opaque rendering, with the camera, partial tick and game time."
+since_api = "0.2"

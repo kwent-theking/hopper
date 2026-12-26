@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.InteractionEvent"
+member = "CLIENT_LEFT_CLICK_AIR"
+aliases = ["dev.architectury.event.events.common.InteractionEvent#CLIENT_RIGHT_CLICK_AIR", "dev.architectury.event.events.common.InteractionEvent$ClientLeftClickAir", "dev.architectury.event.events.common.InteractionEvent$ClientRightClickAir"]
+
+[to]
+hook = "left_click_empty"
+
+[info]
+status = "partial"
+notes = "left_click_empty: the local player clicks at nothing. right_click_empty is the other button, with an empty hand."
+since_api = "0.2"

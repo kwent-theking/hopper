@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.EntityEvent"
+member = "ANIMAL_TAME"
+aliases = ["dev.architectury.event.events.common.EntityEvent$AnimalTame"]
+
+[to]
+hook = "animal_tame"
+
+[info]
+status = "partial"
+notes = "animal_tame: a player is about to tame an animal. Architectury's EventResult becomes Flow::Cancel or a field of the event: see the hook's docs."
+since_api = "0.2"

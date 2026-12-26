@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "eu.midnightdust.lib.config.MidnightConfigScreen"
+aliases = ["eu.midnightdust.lib.config.MidnightConfigListWidget", "eu.midnightdust.lib.config.MidnightSliderWidget", "eu.midnightdust.lib.config.ButtonEntry", "eu.midnightdust.lib.config.AutoCommand", "eu.midnightdust.lib.config.MidnightConfig#getScreen", "eu.midnightdust.core.config.MidnightLibConfig"]
+
+[to]
+host = "Registrar.register_setting"
+
+[info]
+status = "partial"
+notes = "Not needed: a mod that registers settings gets its settings page in the game's mod list on its own."
+since_api = "0.2"

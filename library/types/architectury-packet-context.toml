@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.networking.NetworkManager$PacketContext"
+
+[to]
+api = "IPayloadContext"
+
+[info]
+status = "partial"
+notes = "The same context: getPlayer() is context.player(). queue isn't needed: handlers run on the main thread unless executes_on says otherwise."
+since_api = "0.2"

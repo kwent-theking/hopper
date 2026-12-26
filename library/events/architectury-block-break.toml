@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.common.BlockEvent"
+member = "BREAK"
+aliases = ["dev.architectury.event.events.common.BlockEvent$Break"]
+
+[to]
+hook = "break_block"
+
+[info]
+status = "partial"
+notes = "break_block: a player is about to break a block, with event.pos and event.state. Set event.cancelled to stop it; event.exp_to_drop changes the experience. Server-side; host.players().acting_player() is the player."
+since_api = "0.2"

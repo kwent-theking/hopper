@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientPlayerEvent"
+member = "CLIENT_PLAYER_QUIT"
+aliases = ["dev.architectury.event.events.client.ClientPlayerEvent$ClientPlayerQuit"]
+
+[to]
+hook = "client_player_logging_out"
+
+[info]
+status = "partial"
+notes = "client_player_logging_out: clear anything kept for the server here."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.registry.CreativeTabRegistry"
+aliases = ["dev.architectury.registry.CreativeTabRegistry$ModifyTabCallback", "dev.architectury.registry.CreativeTabOutput"]
+
+[to]
+hook = "build_creative_mode_tab_contents"
+
+[info]
+status = "partial"
+notes = "To put items in a tab of the game's (append, modify), push their stacks in build_creative_mode_tab_contents. A tab of the mod's own (create) is a file, data/<id>/horizon/creative_tab/<name>.json: a title, the icon item and the items in order."
+since_api = "0.2"
+
+[sunrise]
+notes = "To put items in a tab (append, modify), push their stacks in build_creative_mode_tab_contents."

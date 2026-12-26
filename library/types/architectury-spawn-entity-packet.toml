@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.networking.NetworkManager"
+member = "createAddEntityPacket"
+aliases = ["dev.architectury.networking.SpawnEntityPacket", "dev.architectury.networking.ClientSpawnEntityPacket"]
+
+[to]
+rust = "nothing to send"
+
+[info]
+status = "partial"
+notes = "Not needed: the game tells clients about an entity of the mod's own type by itself."
+since_api = "0.2"

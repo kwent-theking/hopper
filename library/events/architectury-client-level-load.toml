@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "dev.architectury.event.events.client.ClientLifecycleEvent"
+member = "CLIENT_LEVEL_LOAD"
+aliases = ["dev.architectury.event.events.client.ClientLifecycleEvent$ClientLevelState"]
+
+[to]
+hook = "client_level_load"
+
+[info]
+status = "partial"
+notes = "client_level_load: the client has a new level, on joining and on changing dimension."
+since_api = "0.2"
