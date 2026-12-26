@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.isxander.yacl3.gui.YACLScreen"
+aliases = ["dev.isxander.yacl3.gui.YACLScreen$CategoryTab", "dev.isxander.yacl3.gui.OptionListWidget", "dev.isxander.yacl3.gui.OptionListWidget$Entry", "dev.isxander.yacl3.gui.OptionListWidget$GroupSeparatorEntry", "dev.isxander.yacl3.gui.AbstractWidget", "dev.isxander.yacl3.gui.WidgetAndType", "dev.isxander.yacl3.gui.controllers.ControllerWidget", "dev.isxander.yacl3.gui.controllers.BooleanController$BooleanControllerElement", "dev.isxander.yacl3.gui.controllers.cycling.CyclingControllerElement", "dev.isxander.yacl3.gui.controllers.slider.SliderControllerElement", "dev.isxander.yacl3.gui.controllers.string.StringControllerElement", "dev.isxander.yacl3.gui.utils.GuiUtils", "dev.isxander.yacl3.api.utils.OptionUtils", "me.shedaniel.clothconfig2.gui.ClothConfigScreen", "fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen", "fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Context", "fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element"]
+
+[to]
+api = "Registrar::register_setting"
+
+[info]
+status = "partial"
+notes = "No settings screen to build or change: the game draws the page from the settings you register with r.register_setting. For a layout of your own, open a screen of your mod and draw it."
+since_api = "0.2"

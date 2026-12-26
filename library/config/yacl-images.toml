@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "dev.isxander.yacl3.gui.image.ImageRenderer"
+aliases = ["dev.isxander.yacl3.gui.image.ImageRendererManager", "dev.isxander.yacl3.gui.image.impl.AnimatedDynamicTextureImage"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A setting's page shows text only: a description can't have a picture or an animation."
+since_api = "0.2"

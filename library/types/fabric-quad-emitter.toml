@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter"
-aliases = ["net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView"]
+aliases = ["net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView", "net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh", "net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView", "net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh", "net.fabricmc.fabric.api.client.renderer.v1.Renderer", "net.fabricmc.fabric.api.client.renderer.v1.model.MeshQuadCollection", "net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas", "net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode"]
 
 [to]
 api = "mod_api::ModelLoaderQuad"

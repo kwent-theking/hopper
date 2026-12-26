@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder"
+aliases = ["net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinderGetter"]
+
+[to]
+api = "mod_api::BakedModelQuad"
+
+[info]
+status = "partial"
+notes = "No need to look a sprite up by its place: each quad in modify_baking_result has its sprite's name in sprite."
+since_api = "0.2"
+
+[sunrise]
+api = "RenderAssets::baked_model"
+notes = "No need to look a sprite up by its place: each quad of a model read with host.render_assets().baked_model(key) names its own."

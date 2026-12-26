@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState"
+
+[to]
+rust = "a HashMap keyed by the entity's id"
+
+[info]
+status = "partial"
+notes = "No render state to put data on. Keep it in a map of your own, keyed by the entity's id: the drawing hooks give the id, and entity_leave_level tells when to drop it."
+since_api = "0.2"

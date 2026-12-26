@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView"
+
+[to]
+api = "mod_api::BakedModelQuad"
+
+[info]
+status = "partial"
+notes = "To read a model's quads, modify_baking_result lends each as a BakedModelQuad: positions, uvs, sprite, facing, cull_face, tint_index and shade. There is no quad to read while the world is being drawn."
+since_api = "0.2"
+
+[sunrise]
+api = "RenderAssets::baked_model"
+notes = "To read a model's quads, host.render_assets().block_state_models(state) lists the models a block state can draw and baked_model(key) reads one: its quads() have the corners, the sprite and the tint. There is no quad to read while the world is being drawn."

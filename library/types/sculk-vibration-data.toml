@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.SculkSensorBlockEntity"
 member = "getVibrationData"
-aliases = ["net.minecraft.world.level.block.entity.SculkShriekerBlockEntity#getVibrationData", "net.minecraft.world.level.block.entity.CalibratedSculkSensorBlockEntity#getVibrationData", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Data", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Listener#<init>", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Ticker#tick", "net.minecraft.world.level.gameevent.vibrations.VibrationSelector", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$User"]
+aliases = ["net.minecraft.world.level.block.entity.SculkShriekerBlockEntity#getVibrationData", "net.minecraft.world.level.block.entity.CalibratedSculkSensorBlockEntity#getVibrationData", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Data", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Listener#<init>", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Ticker#tick", "net.minecraft.world.level.gameevent.vibrations.VibrationSelector", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$User", "net.fabricmc.fabric.api.registry.VibrationFrequencyRegistry"]
 
 [to]
 hook = "vanilla_game_event"

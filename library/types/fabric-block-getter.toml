@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.blockgetter.v2.FabricBlockGetter"
+aliases = ["net.fabricmc.fabric.api.blockgetter.v2.RenderDataBlockEntity"]
+
+[to]
+api = "SectionGeometryContext::level"
+
+[info]
+status = "partial"
+notes = "In add_section_geometry, the context's level() reads the blocks, light and biome colours around while a chunk is built, away from the main thread. A block entity's data isn't there: keep what the drawing needs in a map of your own, or in the block's state."
+since_api = "0.2"
