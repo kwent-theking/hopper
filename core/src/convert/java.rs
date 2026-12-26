@@ -72,6 +72,18 @@ pub(super) fn height(node: Node, most: usize) -> usize {
     found
 }
 
+/// Whether a Java string literal is the same in Rust: no text block, and only escapes that both have.
+fn is_same(literal: &str) -> bool {
+    let mut chars = literal.chars();
+    let mut escapes = std::iter::from_fn(|| chars.find(|c| *c == '\\').and_then(|_| chars.next()));
+    !literal.starts_with("\"\"\"") && escapes.all(|c| matches!(c, 'n' | 't' | 'r' | '\\' | '"' | '\''))
+}
+
+/// `x`, what a call gives, beside an operator: `Objects.equals(a, b)` is a comparison in Rust.
+fn compared(call: Node, x: String) -> String {
+    if call.kind() == "method_invocation" && x.contains(" == ") { format!("({x})") } else { x }
+}
+
 impl<'a> Translator<'a> {
     pub fn new(
         src: &'a str,
@@ -771,8 +783,11 @@ impl<'a> Translator<'a> {
     fn expr(&mut self, e: Node) -> Option<String> {
         let t = self.t(e);
         match e.kind() {
-            "string_literal" => (!t.contains("\\u")).then(|| t.to_string()),
-            "decimal_integer_literal" => Some(t.trim_end_matches(['L', 'l']).replace('_', "")),
+            "string_literal" => is_same(t).then(|| t.to_string()),
+            "decimal_integer_literal" => {
+                let n = t.trim_end_matches(['L', 'l']).replace('_', "");
+                Some(if n.parse::<i32>().is_ok() { n } else { format!("{n}i64") })
+            }
             // Java's int wraps `0xFFFFFFFF` round to -1; in Rust it is a u32 (as colours are).
             "hex_integer_literal" => {
                 let n = t.trim_end_matches(['L', 'l']).replace('_', "");
@@ -782,6 +797,8 @@ impl<'a> Translator<'a> {
             }
             "decimal_floating_point_literal" => {
                 let n = t.trim_end_matches(['f', 'F', 'd', 'D']);
+                // `.5` and `5.`: Rust wants a digit on both sides.
+                let n = format!("{}{n}{}", if n.starts_with('.') { "0" } else { "" }, if n.ends_with('.') { "0" } else { "" });
                 Some(if n.contains('.') || n.contains('e') || n.contains('E') { n.to_string() } else { format!("{n}.0") })
             }
             "true" | "false" => Some(t.to_string()),
@@ -794,7 +811,9 @@ impl<'a> Translator<'a> {
             "parenthesized_expression" => Some(format!("({})", self.expr(named(e).into_iter().next()?)?)),
             "unary_expression" => {
                 let op = self.t(e.child_by_field_name("operator")?);
-                let x = self.expr(e.child_by_field_name("operand")?)?;
+                let operand = e.child_by_field_name("operand")?;
+                let x = self.expr(operand)?;
+                let x = compared(operand, x);
                 matches!(op, "!" | "-").then(|| format!("{op}{x}"))
             }
             "binary_expression" => self.binary(e),
@@ -849,6 +868,7 @@ impl<'a> Translator<'a> {
                 _ => format!("{a} && {b}"),
             });
         }
-        Some(format!("{} {op} {}", self.expr(l)?, self.expr(r)?))
+        let (a, b) = (self.expr(l)?, self.expr(r)?);
+        Some(format!("{} {op} {}", compared(l, a), compared(r, b)))
     }
 }

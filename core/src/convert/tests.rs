@@ -68,6 +68,35 @@ class A {
 }
 
 #[test]
+fn text_that_rust_reads_otherwise_stays_java() {
+    let said = |text: &str| lines(&run(&in_block(&chat(&format!("Text.literal({text})")))))[0].clone();
+    for same in [r#""a\tb\n""#, r#""\"a\" \\ \'b\'""#, r#""§a✔ {}""#] {
+        assert_eq!(said(same), format!("let _ = host.chat_line(Text::literal({same}));"));
+    }
+    for other in [r#""a\bb""#, r#""\033[0m""#, r#""\0""#, r#""\s""#, r#""\u00a7a""#, "\"\"\"\n    a\"\"\""] {
+        assert!(said(other).starts_with("// TODO (Java): "), "{other}");
+    }
+}
+
+#[test]
+fn comparisons_in_other_expressions() {
+    let c = run(&in_block("int n = 1; boolean same = !Objects.equals(n, 2); if (same == Objects.equals(n, 3)) { return; }"));
+    assert_eq!(lines(&c)[1..3], ["let same = !(n == 2);", "if same == (n == 3) {"]);
+}
+
+#[test]
+fn fractions_without_a_digit_before_or_after_the_point() {
+    let c = run(&in_block("float a = .5f; double b = 2.; if (a < b) { return; }"));
+    assert_eq!(lines(&c)[..2], ["let a = 0.5;", "let b = 2.0;"]);
+}
+
+#[test]
+fn whole_numbers_too_big_for_rusts_own_guess() {
+    let c = run(&in_block("long big = 5_000_000_000L; if (big > 10L) return;"));
+    assert_eq!(lines(&c)[..2], ["let big = 5000000000i64;", "if big > 10 {"]);
+}
+
+#[test]
 fn hud_drawing_and_messages() {
     let c = run(r#"
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
