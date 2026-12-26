@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.bee.Bee"
+member = "isFlapping"
+aliases = ["net.minecraft.world.entity.monster.Enderman#playStareSound", "net.minecraft.world.entity.monster.Endermite#getAmbientSound", "net.minecraft.world.entity.monster.Endermite#getDeathSound", "net.minecraft.world.entity.monster.Endermite#getHurtSound", "net.minecraft.world.entity.monster.Monster#getSwimSound", "net.minecraft.world.entity.monster.Monster#getSwimSplashSound", "net.minecraft.world.entity.monster.Shulker#getHurtSound", "net.minecraft.world.entity.monster.hoglin.Hoglin#getSwimSound", "net.minecraft.world.entity.monster.hoglin.Hoglin#getSwimSplashSound"]
+
+[to]
+hook = "play_level_sound_at_entity"
+
+[info]
+status = "partial"
+notes = "play_level_sound_at_entity comes before a sound at an entity is played: change event.sound, event.volume or event.pitch, or set event.cancelled. A sound can also be changed for everyone by a resource pack's sounds.json."
+since_api = "0.2"

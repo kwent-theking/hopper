@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.Animal"
+member = "getBaseExperienceReward"
+aliases = ["net.minecraft.world.entity.animal.bee.Bee#getBreedOffspring", "net.minecraft.world.entity.animal.fox.Fox$FoxBreedGoal#breed", "net.minecraft.world.entity.ai.behavior.AnimalMakeLove#tick", "net.minecraft.world.entity.ai.behavior.VillagerMakeLove#tick"]
+
+[to]
+hook = "baby_entity_spawn"
+
+[info]
+status = "partial"
+notes = "baby_entity_spawn comes when two animals have bred and the baby is about to join the world: event.parent, event.partner and event.player, and event.cancelled for no baby. entity_breed hears it after. How long they stay in love can't be changed there."
+since_api = "0.2"

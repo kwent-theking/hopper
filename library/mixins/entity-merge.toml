@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ExperienceOrb"
+member = "merge"
+aliases = ["net.minecraft.world.entity.item.ItemEntity#merge", "net.minecraft.world.entity.item.ItemEntity#mergeWithNeighbours", "net.minecraft.world.entity.item.ItemEntity#areMergable"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "Whether two dropped items join into one can't be changed. item_spawn hears a dropped item appear, and on_entity_item_update runs each tick for an item of your own."
+since_api = "0.2"

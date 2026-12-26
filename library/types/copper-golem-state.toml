@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.golem.CopperGolem"
+member = "clearOpenedChestPos"
+aliases = ["net.minecraft.world.entity.animal.golem.CopperGolem#getInteractionDropItemAnimationState", "net.minecraft.world.entity.animal.golem.CopperGolem#getInteractionDropNoItemAnimationState", "net.minecraft.world.entity.animal.golem.CopperGolem#getInteractionGetItemAnimationState", "net.minecraft.world.entity.animal.golem.CopperGolem#getInteractionGetNoItemAnimationState", "net.minecraft.world.entity.animal.golem.CopperGolem#getWeatherState", "net.minecraft.world.entity.animal.golem.CopperGolem#nextWeatheringTick", "net.minecraft.world.entity.animal.golem.CopperGolem#setOpenedChestPos", "net.minecraft.world.entity.animal.golem.CopperGolem#setState", "net.minecraft.world.entity.animal.golem.CopperGolemState#DROPPING_ITEM", "net.minecraft.world.entity.animal.golem.CopperGolemState#DROPPING_NO_ITEM", "net.minecraft.world.entity.animal.golem.CopperGolemState#GETTING_ITEM", "net.minecraft.world.entity.animal.golem.CopperGolemState#GETTING_NO_ITEM", "net.minecraft.world.entity.animal.golem.CopperGolemState#IDLE"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has weather_state and next_weather_age. Which chest it is at and which of its animations runs aren't given."
+since_api = "0.2"

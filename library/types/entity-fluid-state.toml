@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityFluidInteraction"
+member = "isEyeInFluid"
+aliases = ["net.minecraft.world.entity.EntityFluidInteraction#isInFluid", "net.minecraft.world.entity.EntityFluidInteraction#update"]
+
+[to]
+api = "EntityRef::eye_fluid"
+
+[info]
+status = "partial"
+notes = "entity.is_in_water(host) and entity.is_in_lava(host) say what it stands in, and entity.eye_fluid(host) what its eyes are in. How a fluid pushes is worked out by the game: a fluid of your own has settings for it."
+since_api = "0.2"

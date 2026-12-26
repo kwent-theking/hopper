@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.HangingEntity"
+member = "dropItem"
+aliases = ["net.minecraft.world.entity.decoration.ItemFrame#getFramedMapId", "net.minecraft.world.entity.decoration.ItemFrame#hasFramedMap", "net.minecraft.world.entity.decoration.LeashFenceKnotEntity#playPlacementSound", "net.minecraft.world.entity.decoration.painting.Painting#setInvulnerable"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has the frame's Item; for a map, its minecraft:map_id component is the number. entity.discard(host) takes a frame or painting off the wall without a drop, and entity.set_invulnerable(host, true) keeps it from harm."
+since_api = "0.2"

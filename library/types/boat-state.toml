@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.boat.AbstractBoat"
+member = "getBubbleAngle"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractBoat#getHurtDir", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#paddlePositions", "net.minecraft.world.entity.vehicle.boat.AbstractBoat$Status#IN_AIR", "net.minecraft.world.entity.vehicle.boat.AbstractBoat$Status#ON_LAND", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#checkInWater", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#get"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "Whether a boat is in water or on land, how its bubbles rock it and how its paddles move can't be read. entity.is_in_water(host) and entity.on_ground(host) come near it."
+since_api = "0.2"

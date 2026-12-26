@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.allay.Allay"
+member = "mobInteract"
+aliases = ["net.minecraft.world.entity.animal.equine.AbstractHorse#mobInteract", "net.minecraft.world.entity.animal.feline.Cat#mobInteract", "net.minecraft.world.entity.animal.feline.Ocelot#mobInteract", "net.minecraft.world.entity.animal.golem.CopperGolem#mobInteract", "net.minecraft.world.entity.animal.wolf.Wolf#mobInteract", "net.minecraft.world.entity.decoration.ArmorStand#interact", "net.minecraft.world.entity.decoration.Cushion#interact", "net.minecraft.world.entity.decoration.ItemFrame#interact", "net.minecraft.world.entity.monster.Creeper#mobInteract", "net.minecraft.world.entity.monster.cubemob.SulfurCube#mobInteract", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#interact", "net.minecraft.world.entity.vehicle.minecart.MinecartFurnace#interact"]
+
+[to]
+hook = "entity_interact"
+
+[info]
+status = "partial"
+notes = "entity_interact comes when a player right-clicks an entity, before its own answer: check event.kind and event.hand, and return Some(result) to answer in its place. entity_interact_specific has the point clicked. For an armor stand's items there is armor_stand_manipulate."
+since_api = "0.2"

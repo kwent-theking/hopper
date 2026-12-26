@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ambient.Bat"
+member = "customServerAiStep"
+aliases = ["net.minecraft.world.entity.animal.AgeableWaterCreature#baseTick", "net.minecraft.world.entity.animal.bee.Bee#customServerAiStep", "net.minecraft.world.entity.boss.wither.WitherBoss#customServerAiStep", "net.minecraft.world.entity.monster.Guardian#travelInWater", "net.minecraft.world.entity.monster.zombie.Drowned#travelInWater", "net.minecraft.world.entity.npc.villager.Villager#customServerAiStep"]
+
+[to]
+hook = "entity_tick_pre"
+
+[info]
+status = "partial"
+notes = "entity_tick_pre and entity_tick_post run around a mob's whole tick on the server (check event.kind; implement entity_tick_listened too). One step of it can't be left out alone: Flow::Cancel in entity_tick_pre skips the whole tick."
+since_api = "0.2"
+
+[sunrise]
+notes = "entity_tick_pre and entity_tick_post run around a mob's whole tick on the server (check event.kind). One step of it can't be left out alone: Flow::Cancel in entity_tick_pre skips the whole tick."

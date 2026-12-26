@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Avatar"
+member = "DATA_PLAYER_MAIN_HAND"
+aliases = ["net.minecraft.world.entity.Avatar#DATA_PLAYER_MODE_CUSTOMISATION", "net.minecraft.world.entity.Avatar#POSES", "net.minecraft.world.entity.Avatar#getAttackAnim", "net.minecraft.world.entity.ElytraAnimationState#getRotX", "net.minecraft.world.entity.ElytraAnimationState#getRotY", "net.minecraft.world.entity.ElytraAnimationState#getRotZ", "net.minecraft.world.entity.LivingEntity$SwingState#startIfAble"]
+
+[to]
+api = "LivingRef::swing"
+
+[info]
+status = "partial"
+notes = "The synced fields of a player (hand, skin layers) can't be read by name: entity.main_arm(host) is the main hand. living.swing(host, ..) starts a swing, server side. How far a swing or the wings of an elytra are is in the render state you get in a render hook."
+since_api = "0.2"

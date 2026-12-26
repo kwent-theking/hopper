@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.PortalProcessor"
+member = "getEntryPosition"
+aliases = ["net.minecraft.world.entity.PortalProcessor#hasExpired", "net.minecraft.world.entity.PortalProcessor#isInsidePortalThisTick"]
+
+[to]
+api = "EntityRef::portal_cooldown"
+
+[info]
+status = "partial"
+notes = "Server side: entity.portal_cooldown(host) is the ticks until it may use a portal again. How long it has stood in one isn't given; entity_portal hears it enter."
+since_api = "0.2"

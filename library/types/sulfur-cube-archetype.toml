@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.SulfurCubeArchetype"
+member = "attributeModifiers"
+aliases = ["net.minecraft.world.entity.SulfurCubeArchetype#buoyant", "net.minecraft.world.entity.SulfurCubeArchetype#contactDamage", "net.minecraft.world.entity.SulfurCubeArchetype#explosion", "net.minecraft.world.entity.SulfurCubeArchetype#items", "net.minecraft.world.entity.SulfurCubeArchetype#knockbackModifiers", "net.minecraft.world.entity.SulfurCubeArchetype$AttributeEntry#attribute", "net.minecraft.world.entity.SulfurCubeArchetype$AttributeEntry#modifier", "net.minecraft.world.entity.SulfurCubeArchetype$ContactDamage#amount", "net.minecraft.world.entity.SulfurCubeArchetype$ExplosionData#causesFire", "net.minecraft.world.entity.SulfurCubeArchetype$ExplosionData#fuse", "net.minecraft.world.entity.SulfurCubeArchetype$ExplosionData#power", "net.minecraft.world.entity.SulfurCubeArchetype$KnockbackModifiers#horizontalPower", "net.minecraft.world.entity.SulfurCubeArchetype$KnockbackModifiers#verticalPower"]
+
+[to]
+rust = "a file: data/<ns>/sulfur_cube_archetype/<name>.json"
+
+[info]
+status = "partial"
+notes = "It is a data pack file, data/<ns>/sulfur_cube_archetype/<name>.json, with items, attribute_modifiers, buoyant, knockback_modifiers, explosion and contact_damage."
+since_api = "0.2"

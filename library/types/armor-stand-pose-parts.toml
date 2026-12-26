@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose"
+member = "CODEC"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose#body", "net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose#head", "net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose#leftArm", "net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose#leftLeg", "net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose#rightArm", "net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose#rightLeg", "net.minecraft.world.entity.decoration.ArmorStand$ArmorStandPose#<init>"]
+
+[to]
+api = "EntityRef::armor_stand_pose"
+
+[info]
+status = "partial"
+notes = "entity.armor_stand_pose(host) gives head, body, left_arm, right_arm, left_leg and right_leg, each three angles. To write it, server side: entity.merge_nbt(host, compound) with Pose: {Head: [x, y, z], Body, LeftArm and so on}."
+since_api = "0.2"

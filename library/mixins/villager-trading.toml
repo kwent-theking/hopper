@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.villager.AbstractVillager"
+member = "addOffersFromItemListings"
+aliases = ["net.minecraft.world.entity.npc.villager.AbstractVillager#addOffersFromItemListingsWithoutDuplicates", "net.minecraft.world.entity.npc.villager.AbstractVillager#addOffersFromTradeSet", "net.minecraft.world.entity.npc.villager.AbstractVillager#notifyTrade", "net.minecraft.world.entity.npc.villager.Villager#catchUpDemand", "net.minecraft.world.entity.npc.villager.Villager#increaseMerchantCareer", "net.minecraft.world.entity.npc.villager.Villager#needsToRestock", "net.minecraft.world.entity.npc.villager.Villager#onReputationEventFrom", "net.minecraft.world.entity.npc.villager.Villager#restock", "net.minecraft.world.entity.npc.villager.Villager#rewardTradeXp", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#aiStep"]
+
+[to]
+hook = "trade_with_villager"
+
+[info]
+status = "partial"
+notes = "trade_with_villager hears each trade made, with event.merchant and event.offer. Change what is sold with villager_trade files, or on a live one with host.merchant(entity): set_offer, add_offer and remove_offer. When a villager restocks, levels up or changes its prices by itself can't be changed."
+since_api = "0.2"

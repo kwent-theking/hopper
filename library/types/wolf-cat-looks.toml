@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.chicken.ChickenSoundVariant$ChickenSoundSet"
+member = "stepSound"
+aliases = ["net.minecraft.world.entity.animal.chicken.ChickenSoundVariants$SoundSet#CLASSIC", "net.minecraft.world.entity.animal.cow.MushroomCow#setVariant", "net.minecraft.world.entity.animal.feline.Cat#setSoundVariant", "net.minecraft.world.entity.animal.feline.CatSoundVariants$SoundSet#CLASSIC", "net.minecraft.world.entity.animal.fish.TropicalFish#DEFAULT_VARIANT", "net.minecraft.world.entity.animal.fish.TropicalFish$Variant#CODEC", "net.minecraft.world.entity.animal.fish.TropicalFish$Variant#pattern", "net.minecraft.world.entity.animal.nautilus.ZombieNautilus#getVariant", "net.minecraft.world.entity.animal.nautilus.ZombieNautilus#setVariant", "net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariant#CODEC", "net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariants#DEFAULT", "net.minecraft.world.entity.animal.nautilus.ZombieNautilusVariants#bootstrap", "net.minecraft.world.entity.animal.wolf.WolfSoundVariants$SoundSet#ANGRY", "net.minecraft.world.entity.animal.wolf.WolfSoundVariants$SoundSet#CLASSIC", "net.minecraft.world.entity.animal.wolf.WolfVariant$AssetInfo#angry", "net.minecraft.world.entity.animal.wolf.WolfVariant$AssetInfo#tame", "net.minecraft.world.entity.animal.wolf.WolfVariant$AssetInfo#wild"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has variant, the id of the variant's file, and sound_variant where the kind has sounds of its own; entity.merge_nbt(host, compound) sets it. New ones are files, such as data/<ns>/wolf_variant/<name>.json with its textures and data/<ns>/wolf_sound_variant/<name>.json."
+since_api = "0.2"

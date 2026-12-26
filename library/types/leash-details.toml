@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Leashable"
+member = "angularFriction"
+aliases = ["net.minecraft.world.entity.Leashable#canBeLeashed", "net.minecraft.world.entity.Leashable#canHaveALeashAttachedTo", "net.minecraft.world.entity.Leashable#checkElasticInteractions", "net.minecraft.world.entity.Leashable#getLeashOffset", "net.minecraft.world.entity.Leashable#leashDistanceTo", "net.minecraft.world.entity.Leashable#leashableInArea", "net.minecraft.world.entity.Leashable#readLeashData", "net.minecraft.world.entity.Leashable#setLeashData", "net.minecraft.world.entity.Leashable$Wrench#scale", "net.minecraft.world.entity.Leashable#tickLeash"]
+
+[to]
+api = "EntityRef::leash_to"
+
+[info]
+status = "partial"
+notes = "Server side: entity.leash_to(host, holder), leash_to_knot(host, pos) and detach_leash put a lead on or take it off, and entity.leash_holder(host) says who holds it. To find what someone leads, go through level.entities_in(host, min, max) and compare. How a lead pulls can't be changed."
+since_api = "0.2"

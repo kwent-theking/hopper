@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.FallingBlockEntity"
+member = "causeFallDamage"
+aliases = ["net.minecraft.world.entity.item.FallingBlockEntity#defineSynchedData", "net.minecraft.world.entity.item.PrimedTnt#explode"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "One step of a dropped item, a falling block or a lit TNT can't be changed. entity_tick_pre and entity_tick_post run around its tick on the server (check event.kind), and explosion_start comes before TNT blows up. For what is saved with it, entity.nbt(host) and an AttachmentType of yours."
+since_api = "0.2"

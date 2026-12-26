@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.attributes.AttributeInstance"
+member = "removeModifiers"
+
+[to]
+api = "LivingRef::remove_attribute_modifier"
+
+[info]
+status = "partial"
+notes = "Server side: living.remove_attribute_modifier(host, attribute, modifier), with both ids, once for each one you added."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.FallingBlockEntity"
+member = "setStartPos"
+
+[to]
+api = "LevelRef::block"
+
+[info]
+status = "partial"
+notes = "Server side: where a falling block began isn't given: note the place yourself when you make it fall with host.spawn_falling_block."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: where a falling block began isn't given: note the place yourself when you make it fall with level.spawn_falling_block."

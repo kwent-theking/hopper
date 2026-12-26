@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.behavior.GateBehavior"
+member = "tryStart"
+aliases = ["net.minecraft.world.entity.ai.behavior.HarvestFarmland#checkExtraStartConditions", "net.minecraft.world.entity.ai.behavior.LongJumpToRandomPos#getJumpCandidate", "net.minecraft.world.entity.ai.behavior.LongJumpToRandomPos#start", "net.minecraft.world.entity.ai.behavior.ShowTradesToPlayer#checkExtraStartConditions", "net.minecraft.world.entity.ai.behavior.SleepInBed#checkExtraStartConditions", "net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers#enterCooldownAfterNoMatchingTargetFound", "net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers#onReachedTarget", "net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers#pickupItemFromContainer", "net.minecraft.world.entity.ai.behavior.TransportItemsBetweenContainers#setVisitedBlockPos", "net.minecraft.world.entity.ai.behavior.ValidateNearbyPoi#bedIsOccupied", "net.minecraft.world.entity.ai.behavior.VillagerGoalPackages#getCorePackage", "net.minecraft.world.entity.ai.behavior.VillagerGoalPackages#validateBedPoi", "net.minecraft.world.entity.ai.sensing.FrogAttackablesSensor#isMatchingEntity", "net.minecraft.world.entity.ai.sensing.HoglinSpecificSensor#doTick", "net.minecraft.world.entity.ai.sensing.PiglinSpecificSensor#doTick", "net.minecraft.world.entity.ai.sensing.SecondaryPoiSensor#doTick", "net.minecraft.world.entity.ai.sensing.VillagerHostilesSensor#isClose", "net.minecraft.world.entity.ai.sensing.VillagerHostilesSensor#isHostile", "net.minecraft.world.entity.ai.village.VillageSiege#trySpawn", "net.minecraft.world.entity.npc.CatSpawner#spawnCat"]
+
+[to]
+api = "mod_api::Behavior"
+
+[info]
+status = "partial"
+notes = "A step inside one of vanilla's behaviors or sensors can't be changed or taken out. Add a Behavior of your own to the kind's brain in register_behaviors on an EntityPart, with a priority before vanilla's, and set who it goes after in living_change_target."
+since_api = "0.2"

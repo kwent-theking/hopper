@@ -366,7 +366,7 @@ const CANT = {
   "ask which villager type a biome gives": ["missing/villager-type-by-biome"],
   "tell when an enderman is screaming": ["missing/enderman-is-creepy"],
   "tell how far a creeper has swollen": ["missing/creeper-get-swelling"],
-  "read where riders sit on an entity": ["missing/entity-attachments-get", "types/entity-get-attachments"],
+  "read where riders sit on an entity": ["missing/entity-attachments-get", "types/entity-get-attachments", "types/entity-size-attachments"],
   "add a surface rule of its own": ["missing/material-rule-context"],
   "tell whether the server checks accounts": ["types/minecraft-server-uses-authentication"],
   "change the server's description or port": ["missing/dedicated-server-get-motd"],
@@ -408,6 +408,13 @@ const CANT = {
   "reach Vulkan or OpenGL directly": ["missing/gpu-backends"],
   "send commands to the graphics card": ["missing/gpu-commands"],
   "control the sound device and its channels": ["missing/sound-engine-channels"],
+  "stop dropped items from joining into one": ["mixins/entity-merge"],
+  "change a horse's inventory slots": ["mixins/horse-inventory"],
+  "change how a ridden animal steers": ["mixins/horse-riding"],
+  "change how mobs follow their path": ["mixins/navigation-steps"],
+  "change how far off one kind of entity is drawn": ["mixins/render-distance-of-entities"],
+  "read whether a boat is in water or on land": ["types/boat-state"],
+  "read a player's signing key": ["types/profile-key"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

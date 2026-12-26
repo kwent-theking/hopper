@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.raid.Raid"
+member = "isOver"
+aliases = ["net.minecraft.world.entity.raid.Raid#isVictory", "net.minecraft.world.entity.raid.Raider#canJoinRaid", "net.minecraft.world.entity.raid.Raider#getWave"]
+
+[to]
+api = "mod_api::RaidRef"
+
+[info]
+status = "partial"
+notes = "Server side: a RaidRef has status(host), is_active, groups_spawned and stop; raid_state_change hears triggered, victory, loss and stopped. A raider's entity.nbt(host) has Wave and CanJoinRaid, and mob.raid(host) is the raid it is in."
+since_api = "0.2"

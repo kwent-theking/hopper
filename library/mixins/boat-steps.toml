@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.boat.AbstractBoat"
+member = "addAdditionalSaveData"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractBoat#canAddPassenger", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#checkFallDamage", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#checkInWater", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#controlBoat", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#floatBoat", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#getGroundFriction", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#getMaxPassengers", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#getPassengerAttachmentPoint", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#getSinglePassengerXOffset", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#getWaterLevelAbove", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#hasEnoughSpaceFor", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#isUnderwater", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#readAdditionalSaveData", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#setInput", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#createMenu"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "Steering, floating and grip are steps inside a boat's tick and can't be changed one by one. entity_tick_post runs after the tick (check event.kind): change its speed there with entity.set_velocity(host, [x, y, z]). entity_mount says who may get in."
+since_api = "0.2"
+
+[sunrise]
+notes = "Steering, floating and grip are steps inside a boat's tick and can't be changed one by one. entity_tick_post runs after the tick (check event.kind): add to its speed there with entity.push(host, [x, y, z]). entity_mount says who may get in."

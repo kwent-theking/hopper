@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.boss.enderdragon.EnderDragon"
+member = "aiStep"
+aliases = ["net.minecraft.world.entity.boss.enderdragon.EnderDragon#checkCrystals", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#checkWalls", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#tickDeath", "net.minecraft.world.entity.boss.enderdragon.phases.DragonLandingPhase#doServerTick", "net.minecraft.world.entity.boss.enderdragon.phases.DragonSittingFlamingPhase#doServerTick"]
+
+[to]
+hook = "dragon_change_phase"
+
+[info]
+status = "partial"
+notes = "dragon_change_phase comes before the dragon changes phase: set event.new_phase to another, or cancel. entity_tick_pre and entity_tick_post run around its whole tick. How it breaks blocks is can_entity_destroy on a block part, and how crystals heal it can't be changed."
+since_api = "0.2"
+
+[sunrise]
+hook = "entity_tick_pre"
+notes = "No hook on the dragon's phases. entity_tick_pre and entity_tick_post run around its whole tick, and dragon_fight_tick before the fight's. host.dragon(entity) has set_phase. How it breaks blocks is can_entity_destroy on a block part."

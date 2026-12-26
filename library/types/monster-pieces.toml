@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.CrossbowAttackMob"
+member = "setChargingCrossbow"
+aliases = ["net.minecraft.world.entity.monster.Guardian#getAttackAnimationScale", "net.minecraft.world.entity.monster.Guardian#getAttackDuration", "net.minecraft.world.entity.monster.Guardian#getClientSideAttackTime", "net.minecraft.world.entity.monster.Monster#checkAnyLightMonsterSpawnRules", "net.minecraft.world.entity.monster.Monster#isPreventingPlayerRest", "net.minecraft.world.entity.monster.PatrollingMonster#findPatrolTarget", "net.minecraft.world.entity.monster.PatrollingMonster#isPatrolLeader", "net.minecraft.world.entity.monster.PatrollingMonster#setPatrolLeader", "net.minecraft.world.entity.monster.illager.AbstractIllager$IllagerArmPose#CROSSED", "net.minecraft.world.entity.monster.warden.AngerLevel#ANGRY", "net.minecraft.world.entity.monster.warden.AngerLevel#getMinimumAnger"]
+
+[to]
+api = "mod_api::MobRef"
+
+[info]
+status = "partial"
+notes = "Server side: host.mob(entity) has is_aggressive, stop, target and goals, and entity.nbt(host) what is saved (PatrolLeader and Patrolling for a patrol). Where monsters may spawn is asked in mob_spawn_placement_check, and whether one keeps you from sleeping in can_player_sleep. How far a guardian's beam or a crossbow is loaded can't be read."
+since_api = "0.2"

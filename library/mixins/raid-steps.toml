@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.raid.Raid"
+member = "findRandomSpawnPos"
+aliases = ["net.minecraft.world.entity.raid.Raid#playSound", "net.minecraft.world.entity.raid.Raid#tick", "net.minecraft.world.entity.raid.Raid#updatePlayers"]
+
+[to]
+hook = "raid_spawn_wave"
+
+[info]
+status = "partial"
+notes = "raid_spawn_wave hears each wave, raid_state_change each change of state, and finalize_spawn each raider. What a wave holds, where it comes and its horn can't be changed; a RaidRef can be stopped or given another omen level. village_siege can stop a zombie siege."
+since_api = "0.2"

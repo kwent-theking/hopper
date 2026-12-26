@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.zombie.Zombie"
+member = "setCanBreakDoors"
+aliases = ["net.minecraft.world.entity.monster.zombie.ZombieVillager#finalizeVillagerType", "net.minecraft.world.entity.monster.zombie.ZombieVillager#setGossips", "net.minecraft.world.entity.monster.zombie.ZombieVillager#setTradeOffers", "net.minecraft.world.entity.monster.zombie.ZombieVillager#setVillagerData", "net.minecraft.world.entity.monster.zombie.ZombieVillager#setVillagerXp", "net.minecraft.world.entity.monster.zombie.ZombieVillager#startConverting", "net.minecraft.world.entity.monster.zombie.ZombieVillager#villagerConversionTime"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with ConversionTime starts a zombie villager's cure, in ticks, and VillagerData, Offers, Gossips and Xp are what it keeps as a villager. CanBreakDoors is a zombie's. living_conversion_pre can refuse the change, and living_conversion_post hears it done."
+since_api = "0.2"

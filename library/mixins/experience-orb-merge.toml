@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ExperienceOrb"
+member = "canMerge"
+aliases = ["net.minecraft.world.entity.ExperienceOrb#scanForMerges", "net.minecraft.world.entity.ExperienceOrb#tryMergeToExisting"]
+
+[to]
+hook = "experience_orb_can_merge"
+
+[info]
+status = "partial"
+notes = "experience_orb_can_merge is asked for each pair of orbs near each other: set event.can_merge. experience_orb_merge comes as one takes the other in, with both values and counts, and can be cancelled."
+since_api = "0.2"

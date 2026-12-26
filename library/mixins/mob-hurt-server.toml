@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.AbstractHorse"
+member = "hurtServer"
+aliases = ["net.minecraft.world.entity.monster.Guardian#hurtServer", "net.minecraft.world.entity.monster.Shulker#hurtServer", "net.minecraft.world.entity.monster.cubemob.SulfurCube#hurtServer"]
+
+[to]
+hook = "living_incoming_damage"
+
+[info]
+status = "partial"
+notes = "living_incoming_damage comes before a living entity is hurt on the server: event.entity, event.kind and event.source. event.container.new_damage() is the amount and set_new_damage changes it; return Flow::Cancel for no damage. living_damage_post hears what it took."
+since_api = "0.2"

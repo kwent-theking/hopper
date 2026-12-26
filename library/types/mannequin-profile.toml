@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.Mannequin"
+member = "DEFAULT_DESCRIPTION"
+aliases = ["net.minecraft.world.entity.decoration.Mannequin#getDescription", "net.minecraft.world.entity.decoration.Mannequin#setProfile"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with profile (a player's name, or name, id and properties), description, hide_description, pose, main_hand and immovable."
+since_api = "0.2"
