@@ -118,6 +118,7 @@
       <li><code>src/lib.rs</code> with the hooks the mod needs. Each hook has a TODO saying what the original did there.</li>
       <li>With <code>hopper port</code> on the command line only: code Hopper could convert from the mod's public source code (only when the license allows it). Lines it couldn't convert stay as <code>// TODO (Java):</code> with the original line. It knows Fabric and NeoForge listeners, in Java (not Kotlin yet). The website doesn't read source code, so its projects have the TODOs without converted code.</li>
       <li>Key bindings with the original's default keys, the original's language file and its license.</li>
+      <li>The original's own files, such as textures, sounds and recipes: the game reads them from the original's jar, which the manifest names and players get from Modrinth. They aren't copied. When the mod has code, its tags and some other data are left out until you port the blocks and items they name.</li>
       <li>A <code>README.md</code> listing what wasn't ported. Start there.</li>
       <li><code>AGENTS.md</code> (and a <code>CLAUDE.md</code> that points to it): notes for an AI coding agent you ask to finish the port. They tell it where the hooks and host functions are documented, to port only from the original's public source code and never decompile, to use only names the pinned SDK has, to keep the credits, and that the port isn't done until it's tested in game. Hopper itself still uses no AI.</li>
     </ul>

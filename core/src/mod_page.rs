@@ -7,6 +7,7 @@ use crate::library::Library;
 use crate::limits::Limits;
 use crate::meta::{Loader, Parts};
 use serde::Serialize;
+use std::collections::BTreeSet;
 use std::io::{Read, Seek};
 use zip::ZipArchive;
 
@@ -249,10 +250,10 @@ pub(crate) fn games_of(version: &serde_json::Value) -> Vec<String> {
 
 /// Raise it whenever [`slim`] keeps something else of the same jar: jars saved before ([`crate::jars::Jars`]) aren't
 /// used then.
-pub const SLIM_VERSION: u32 = 1;
+pub const SLIM_VERSION: u32 = 2;
 
 /// Whether Hopper reads this jar entry: classes, the loader's metadata, the license, the English
-/// language file. Textures, sounds, models and the rest are left out.
+/// language file. Textures, sounds, models and the rest are left out: only their folders are kept, empty.
 fn kept(name: &str) -> bool {
     (name.ends_with(".class") && !name.starts_with("META-INF/"))
         || crate::meta::Files::wants(name)
@@ -293,6 +294,32 @@ pub(crate) fn own_code<R: Read + Seek>(zip: &ZipArchive<R>) -> bool {
     zip.file_names().any(|n| n.ends_with(".class") && !n.starts_with("META-INF/"))
 }
 
+/// The classes in a jar Hopper read, and in the bundled ones it keeps ([`slim`]): `demo/Main`, without the
+/// classes in them.
+pub(crate) fn classes(jar: &[u8]) -> Result<BTreeSet<String>, String> {
+    let limits = Limits::default();
+    let mut zip = limits.open(std::io::Cursor::new(jar))?;
+    let mut out = BTreeSet::new();
+    let add = |out: &mut BTreeSet<String>, name: &str| {
+        out.extend(name.strip_suffix(".class").filter(|n| !n.contains('$')).map(str::to_string));
+    };
+    for i in 0..zip.len() {
+        let entry = zip.by_index(i).map_err(|e| limits.check().err().unwrap_or(e.to_string()))?;
+        let name = entry.name().to_string();
+        add(&mut out, &name);
+        if !name.ends_with(".jar") {
+            continue;
+        }
+        let bytes = limits.unpack(entry, u64::MAX).map_err(|e| format!("{name}: {e}"))?;
+        // One that isn't read is empty.
+        if let Ok(inner) = limits.open(std::io::Cursor::new(&bytes)) {
+            inner.file_names().for_each(|n| add(&mut out, n));
+        }
+    }
+    limits.check()?;
+    Ok(out)
+}
+
 /// The text of a file in a jar, when it has it.
 fn metadata<R: Read + Seek>(zip: &mut ZipArchive<R>, name: &str, limits: &Limits) -> Option<String> {
     let bytes = limits.metadata(name, zip.by_name(name).ok()?).ok()?;
@@ -312,6 +339,12 @@ fn copy<R: Read + Seek>(
     // The mixin configs, which name the plugins Mixin starts.
     let configs = code.filter(|_| loader == Loader::Fabric).map(|text| crate::meta::starts(text).configs).unwrap_or_default();
     let mut out = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let folders: BTreeSet<String> =
+        zip.file_names().filter(|n| depth == 0 && !n.ends_with('/')).filter_map(crate::original::folder).collect();
+    for folder in folders {
+        let stored = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+        out.add_directory(folder, stored).map_err(|e| e.to_string())?;
+    }
     for i in 0..zip.len() {
         // From the jar's list of files, so that what isn't kept isn't read.
         let Some(name) = zip.name_for_index(i).map(str::to_string) else { continue };

@@ -65,7 +65,7 @@ pub fn project_named(id: &str) -> Result<Option<Project>, String> {
     Ok(None)
 }
 
-fn sha512(bytes: &[u8]) -> String {
+pub(crate) fn sha512(bytes: &[u8]) -> String {
     ring::digest::digest(&ring::digest::SHA512, bytes).as_ref().iter().map(|b| format!("{b:02x}")).collect()
 }
 
@@ -94,6 +94,8 @@ pub struct Fetched {
     pub jar: Option<Vec<u8>>,
     /// The project's source code link, when it gives one.
     pub source_url: Option<String>,
+    /// The hash of the whole jar: `jar` is only what Hopper reads of it.
+    pub sha512: Option<String>,
 }
 
 /// [`check`], keeping the jar (for the generator); for a private port when `private` (see
@@ -101,12 +103,18 @@ pub struct Fetched {
 pub fn fetch(library: &Library, target: &str, game: Option<&str>, max_jar: u64, private: bool) -> Result<Fetched, String> {
     match resolve(target, game, max_jar, private)? {
         Resolved::Stopped(checked, project) => {
-            Ok(Fetched { checked: *checked, license: project.license, jar: None, source_url: project.source_url })
+            Ok(Fetched { checked: *checked, license: project.license, jar: None, source_url: project.source_url, sha512: None })
         }
         Resolved::Ready(project, version) => {
             let jar = download(&version, max_jar)?;
             let checked = report(library, &project, &version, &jar, private)?;
-            Ok(Fetched { checked, license: project.license, jar: Some(jar), source_url: project.source_url })
+            Ok(Fetched {
+                checked,
+                license: project.license,
+                jar: Some(jar),
+                source_url: project.source_url,
+                sha512: version.sha512,
+            })
         }
     }
 }
@@ -373,10 +381,17 @@ mod tests {
         let mut out = zip::ZipArchive::new(std::io::Cursor::new(&small)).unwrap();
         let mut names: Vec<String> = out.file_names().map(str::to_string).collect();
         names.sort();
-        let want =
-            ["LICENSE", "META-INF/jars/library.jar", "assets/demo/lang/en_us.json", "com/demo/Demo.class", "fabric.mod.json"];
+        let want = [
+            "LICENSE",
+            "META-INF/jars/library.jar",
+            "assets/demo/lang/en_us.json",
+            "assets/demo/sounds/",
+            "assets/demo/textures/",
+            "com/demo/Demo.class",
+            "fabric.mod.json",
+        ];
         // Whatever else is kept needs another SLIM_VERSION, so that jars saved before aren't used.
-        assert_eq!((super::SLIM_VERSION, names.as_slice()), (1, &want.map(String::from)[..]));
+        assert_eq!((super::SLIM_VERSION, names.as_slice()), (2, &want.map(String::from)[..]));
         // Kept entries read back unchanged; a bundled jar is only its name.
         let mut class = Vec::new();
         out.by_name("com/demo/Demo.class").unwrap().read_to_end(&mut class).unwrap();
