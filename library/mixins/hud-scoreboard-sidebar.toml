@@ -9,5 +9,8 @@ hook = "gui_layer_pre"
 
 [info]
 status = "partial"
-notes = "The minecraft:scoreboard_sidebar layer in gui_layer_pre (cancel to hide) or gui_layer_post."
+notes = "The minecraft:scoreboard_sidebar layer in gui_layer_pre (cancel to hide) or gui_layer_post. To draw your own instead, cancel it and read the title and lines from host.client_session().client_sidebar()."
 since_api = "0.2"
+
+[sunrise]
+notes = "The minecraft:scoreboard_sidebar layer in gui_layer_pre (cancel to hide) or gui_layer_post."

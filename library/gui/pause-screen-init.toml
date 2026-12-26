@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.PauseScreen"
+member = "<init>"
+
+[to]
+host = "host.open_pause_screen"
+
+[info]
+status = "partial"
+notes = "No screen object to build: host.open_pause_screen() opens the pause menu over any screen, and single player pauses. False when it didn't open: no player, the death screen or the credits, or a mod's screen_opening kept the screen."
+since_api = "0.2"
+
+[sunrise]
+hook = "screen_opening"
+notes = "In a world, screen_opening can open the pause menu in place of another screen: return Some(ScreenOpening::Vanilla(ScreenTarget::Pause)). To open it yourself, call host.mod_screen_open(mod_id) and give that answer when event.new.mod_screen is your mod; the call then returns false. If your own screen is already open, close it first (host.mod_screen_close). host.open_vanilla_screen_child doesn't take ScreenTarget::Pause: it returns false."

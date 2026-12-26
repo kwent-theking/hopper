@@ -5,12 +5,13 @@ member = "handleContainerSetSlot"
 aliases = ["net.minecraft.client.multiplayer.ClientPacketListener#handleContainerContent"]
 
 [to]
-hook = "client_packet"
+hook = "client_menu_contents_synced"
 
 [info]
 status = "partial"
-notes = "client_packet: every play packet from the server, just before the game handles it, read-only. Look for the container slot and container content packets to follow inventory changes; client_packet_body gives their bytes to decode yourself. The game still handles them as usual, so it can't stop or change them."
+notes = "client_menu_contents_synced: runs after the server's items for the open menu are in it, once per packet, with event.menu and event.state_id. Read the items there. It only hears, so it can't stop or change them, and it isn't called for slots the client guesses from its own clicks. To see a packet before the game handles it, use client_packet, or client_packet_body for its bytes."
 since_api = "0.2"
 
 [sunrise]
+hook = "client_packet"
 notes = "client_packet: every play packet from the server, just before the game handles it, read-only. Look for the container slot and container content packets to follow inventory changes; the game still handles them as usual, so it can't stop or change them."

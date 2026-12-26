@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.CombatTracker"
+member = "getDeathMessage"
+aliases = ["net.minecraft.world.damagesource.DamageSource#getLocalizedDeathMessage"]
+
+[to]
+hook = "player_death_message"
+
+[info]
+status = "partial"
+notes = "player_death_message, for players: change event.message, or set it to None to say nothing. event.source and event.weapon are the killing blow. It's asked only when the message would be sent (the show_death_messages game rule), on the server. For a pet's message to its owner, use living_death_message."
+since_api = "0.2"
+
+[sunrise]
+hook = "living_death_message"
+notes = "living_death_message, only for the message a pet's death sends to its owner. No hook changes a player's death message: living_death hears the death, so a mod can send a message of its own, with the show_death_messages game rule off to leave vanilla's out."

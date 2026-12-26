@@ -8,7 +8,7 @@ hook = "player_died"
 
 [info]
 status = "partial"
-notes = "player_died: where ServerPlayer.die starts, with the death message's key; it only hears. living_death comes before, and can be cancelled."
+notes = "player_died: where ServerPlayer.die starts, with the death message's key; it only hears. living_death comes before, and can be cancelled. To change the death message, use player_death_message."
 since_api = "0.2"
 
 [sunrise]

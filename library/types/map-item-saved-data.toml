@@ -7,7 +7,7 @@ api = "LevelRef::map_data"
 
 [info]
 status = "partial"
-notes = "On a server, level.map_data(host, id) reads a map's centre, scale, dimension, flags and 128 by 128 colours, and level.set_map_data(host, id, colors) repaints it; a client has host.map_data(id). Keep your own data on a map with LevelRef::set_map_custom_data. Add markers in the map_decorations hook."
+notes = "On a server, level.map_data(host, id) reads a map's centre, scale, dimension, flags and 128 by 128 colours, and level.set_map_data(host, id, colors) repaints it; a client has host.map_data(id), and host.map_revision(id) changes whenever that data does, so you copy it only then. Keep your own data on a map with LevelRef::set_map_custom_data. Add markers in the map_decorations hook."
 since_api = "0.2"
 
 [sunrise]

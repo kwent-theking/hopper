@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.player.LocalPlayer"
+member = "hurtTo"
+
+[to]
+hook = "client_local_hurt"
+
+[info]
+status = "partial"
+notes = "client_local_hurt: your own health dropped by event.damage and the hurt flash is about to start. event.hurt_time is how long the red flash and the camera tilt last, in ticks (10 at first); 0 leaves both out. Not called for healing. A hit the server announces starts the same flash by itself: client_living_hurt hears that one."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::damage_cooldown_time"
+notes = "No hook hears it: read it each tick in client_tick_post. living.health(host) is your health: keep the last value and compare. entity.damage_cooldown_time(host) is set to 20 when your health drops and to 10 when it rises, then counts down. Nothing changes the red flash or the camera tilt itself."

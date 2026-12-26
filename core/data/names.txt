@@ -1,4 +1,4 @@
-# The names a mod can write with Horizon SDK ee172b7b26ebc080a62d0914363e5e3c4de68c84 (hooks are in hooks.txt), written by scripts/update_builds.py.
+# The names a mod can write with Horizon SDK 0342a42bd8279d6d5ba4b06ef6f3271b797f5667 (hooks are in hooks.txt), written by scripts/update_builds.py.
 AccessRefusal
 AccessRefusal::access_refused
 ActionOutcome
@@ -1098,6 +1098,9 @@ BlockEntityUpdateTagEvent::pos
 BlockEntityViewDistanceEvent
 BlockEntityViewDistanceEvent::block
 BlockEntityViewDistanceEvent::distance
+BlockExtension
+BlockExtensionProvider
+BlockExtensionProvider::provide -> ExtensionHandler
 BlockFace
 BlockFace::Down
 BlockFace::East
@@ -1313,6 +1316,7 @@ BlockProperties::sounds
 BlockProvider
 BlockProviderOf
 BlockProviderOf::EnergyHandler
+BlockProviderOf::Extension
 BlockProviderOf::ItemStorage
 BlockProviderOf::KineticHandler
 BlockProviderOf::LongEnergyHandler
@@ -1864,6 +1868,7 @@ CanSwimInFluidEvent::kind
 Capability
 Capability::owner
 CapabilityKey
+CapabilityKey::extension
 CapabilityKey::is_proxyable
 CapabilityKey::name
 CapabilityKey::new
@@ -2223,6 +2228,10 @@ ClientDisconnectKind::Other
 ClientDisconnectKind::ServerClosed
 ClientDisconnectKind::UserQuit
 ClientDisconnectingEvent
+ClientEntityFlags
+ClientEntityFlags::glowing
+ClientEntityFlags::invisible
+ClientEntityFlags::new
 ClientEntityRefusal
 ClientEntityRefusal::Client
 ClientEntityRefusal::InvalidData
@@ -2354,6 +2363,12 @@ ClientLivingSnapshot::max_health
 ClientLivingSnapshot::new
 ClientLivingSnapshot::sitting
 ClientLivingSnapshot::tamed
+ClientLocalHurtEvent
+ClientLocalHurtEvent::damage
+ClientLocalHurtEvent::hurt_time
+ClientMenuContentsSyncedEvent
+ClientMenuContentsSyncedEvent::menu
+ClientMenuContentsSyncedEvent::state_id
 ClientMiningPredictEvent
 ClientMiningPredictEvent::cancelled
 ClientMiningPredictEvent::prediction
@@ -2519,10 +2534,20 @@ ClientSession::client_level
 ClientSession::client_player_skins
 ClientSession::client_server
 ClientSession::client_server_brand
+ClientSession::client_sidebar
 ClientSession::client_tab_list
 ClientSession::client_titles
 ClientSession::client_waypoints
 ClientSetupEvent
+ClientSidebar
+ClientSidebar::lines
+ClientSidebar::new
+ClientSidebar::title
+ClientSidebarLine
+ClientSidebarLine::name
+ClientSidebarLine::new
+ClientSidebarLine::score
+ClientSidebarLine::value
 ClientStoppedEvent
 ClientStoppingEvent
 ClientTabList
@@ -3932,6 +3957,7 @@ DrawContext::request_cursor
 DrawContext::scroll_area
 DrawContext::size
 DrawContext::sprite
+DrawContext::sprite_quad
 DrawContext::text
 DrawContext::text_scaled
 DrawContext::text_width
@@ -3946,6 +3972,9 @@ DrawError
 DrawError::CapacityExceeded
 DrawError::InvalidWidth
 DrawError::NonFinite
+DynamicTextureAddress
+DynamicTextureAddress::ClampToEdge
+DynamicTextureAddress::Repeat
 DynamicTextureBudget
 DynamicTextureBudget::bytes
 DynamicTextureBudget::images
@@ -3959,6 +3988,13 @@ DynamicTextureError::OverBudget
 DynamicTextureError::TooLarge
 DynamicTextureError::Unavailable
 DynamicTextureError::Unknown
+DynamicTextureFilter
+DynamicTextureFilter::Linear
+DynamicTextureFilter::Nearest
+DynamicTextureSampler
+DynamicTextureSampler::address
+DynamicTextureSampler::filter
+DynamicTextureSampler::new
 EditCreativeModeTabContentsEvent
 EditCreativeModeTabContentsEvent::edits
 EditCreativeModeTabContentsEvent::has_permissions
@@ -4128,6 +4164,7 @@ EntityBreedEvent::child
 EntityBreedEvent::parent
 EntityBreedEvent::partner
 EntityCapabilityKey
+EntityCapabilityKey::extension
 EntityCapabilityKey::name
 EntityCapabilityKey::new
 EntityCapabilityProvider
@@ -4190,6 +4227,9 @@ EntityEnteringSectionEvent::old_section
 EntityEventReceivedEvent
 EntityEventReceivedEvent::entity
 EntityEventReceivedEvent::event
+EntityExtension
+EntityExtensionProvider
+EntityExtensionProvider::provide -> ExtensionHandler
 EntityFootstepEvent
 EntityFootstepEvent::cancelled
 EntityFootstepEvent::entity
@@ -4314,6 +4354,7 @@ EntityPoseChangeEvent::to
 EntityProvider
 EntityProviderOf
 EntityProviderOf::EnergyHandlerOptionDirection
+EntityProviderOf::Extension
 EntityProviderOf::LongEnergyHandlerOptionDirection
 EntityProviderOf::Own
 EntityProviderOf::ResourceHandlerFluidResourceOptionDirection
@@ -4864,6 +4905,12 @@ ExportStatus::state
 ExportStatus::width
 ExtendPoiTypesEvent
 ExtendPoiTypesEvent::extensions
+Extension
+Extension::identity
+Extension::proxy
+Extension::serve
+ExtensionHandler
+ExtensionHandler::call
 ExtractBlockScreenEffectEvent
 ExtractBlockScreenEffectEvent::cancelled
 ExtractBlockScreenEffectEvent::custom_draw
@@ -5435,6 +5482,7 @@ Goal::stop
 Goal::tick
 GoalContext
 GoalContext::add_delta_movement
+GoalContext::attack
 GoalContext::delta_movement
 GoalContext::host
 GoalContext::jump
@@ -6137,6 +6185,7 @@ ItemCanGlideEvent::entity
 ItemCanGlideEvent::stack
 ItemCapabilityKey
 ItemCapabilityKey::covers
+ItemCapabilityKey::extension
 ItemCapabilityKey::name
 ItemCapabilityKey::new
 ItemCapabilityProvider
@@ -6259,6 +6308,9 @@ ItemExpireEvent
 ItemExpireEvent::entity
 ItemExpireEvent::extra_life
 ItemExpireEvent::stack
+ItemExtension
+ItemExtensionProvider
+ItemExtensionProvider::provide -> ExtensionHandler
 ItemFished
 ItemFished::hook
 ItemFished::position
@@ -6455,6 +6507,7 @@ ItemPlace::stack
 ItemProvider
 ItemProviderOf
 ItemProviderOf::EnergyHandler
+ItemProviderOf::Extension
 ItemProviderOf::LongEnergyHandler
 ItemProviderOf::Own
 ItemProviderOf::ResourceHandlerFluidResource
@@ -6675,6 +6728,7 @@ KineticGraph::contains
 KineticGraph::insert
 KineticGraph::is_empty
 KineticGraph::len
+KineticGraph::link
 KineticGraph::neighbours
 KineticGraph::new
 KineticGraph::node_at
@@ -6682,8 +6736,10 @@ KineticGraph::positions
 KineticGraph::remove
 KineticGraph::resolve_at
 KineticGraph::speed_at
+KineticGraph::unlink
 KineticHandler
 KineticHandler::kinetic
+KineticHandler::kinetic_links
 KineticInfo
 KineticInfo::advanced_angle
 KineticInfo::conflicted
@@ -6696,6 +6752,15 @@ KineticInfo::stress_impact
 KineticKind
 KineticKind::Cog
 KineticKind::Shaft
+KineticLink
+KineticLink::new
+KineticLink::partner
+KineticLink::ratio
+KineticLinkError
+KineticLinkError::Duplicate
+KineticLinkError::InvalidRatio
+KineticLinkError::MissingEndpoint
+KineticLinkError::SelfLink
 KineticNode
 KineticNode::axis
 KineticNode::cog
@@ -8033,6 +8098,16 @@ Minimap::rotate
 Minimap::round
 Minimap::size
 MinimapEvent
+MinimapMarker
+MinimapMarker::at
+MinimapMarker::clamp_to_edge
+MinimapMarker::dimension
+MinimapMarker::label
+MinimapMarker::new
+MinimapMarker::rgb
+MinimapMarker::sprite
+MinimapMarkersEvent
+MinimapMarkersEvent::markers
 MirrorEvent
 MirrorEvent::mirror
 MirrorEvent::mirrored
@@ -9731,6 +9806,11 @@ PlayerDataRefusal::Stack
 PlayerDataRefusal::Stale
 PlayerDataRefusal::TooDeep
 PlayerDataRefusal::Unreadable
+PlayerDeathMessageEvent
+PlayerDeathMessageEvent::message
+PlayerDeathMessageEvent::player
+PlayerDeathMessageEvent::source
+PlayerDeathMessageEvent::weapon
 PlayerDeepSleepEvent
 PlayerDeepSleepEvent::name
 PlayerDeepSleepEvent::player
@@ -12030,6 +12110,20 @@ ScreenWidgetClickEvent::screen
 ScreenWidgetsEvent
 ScreenWidgetsEvent::screen
 ScreenWidgetsEvent::widgets
+ScreenWithSlots
+ScreenWithSlots::armor_x
+ScreenWithSlots::armor_y
+ScreenWithSlots::height
+ScreenWithSlots::inventory_x
+ScreenWithSlots::inventory_y
+ScreenWithSlots::offhand_x
+ScreenWithSlots::offhand_y
+ScreenWithSlots::own_background
+ScreenWithSlots::own_labels
+ScreenWithSlots::recipe_book
+ScreenWithSlots::recipe_book_toggle
+ScreenWithSlots::slots
+ScreenWithSlots::width
 ScreenshotError
 ScreenshotError::BudgetExhausted
 ScreenshotError::Busy
@@ -12953,6 +13047,7 @@ StructureTemplateBlock::pos
 StructureTemplateBlock::state
 StructureTemplateSnapshot
 StructureTemplateSnapshot::blocks
+StructureTemplateSnapshot::entities
 StructureTemplateSnapshot::new
 StructureTemplateSnapshot::size
 StructureTransform
@@ -14201,6 +14296,7 @@ entity::health::ScaleRefusal
 entity::health::ScaleRefusal::Negative
 entity::health::ScaleRefusal::NotFinite
 entity_providers
+extension
 feature::FeatureContext
 feature::FeatureContext::biome
 feature::FeatureContext::block
@@ -14562,6 +14658,7 @@ prelude::ClientRenderClientHost::block_sprites
 prelude::ClientRenderClientHost::block_sprites_version
 prelude::ClientRenderClientHost::block_tint_color
 prelude::ClientRenderClientHost::create_dynamic_texture
+prelude::ClientRenderClientHost::create_dynamic_texture_with
 prelude::ClientRenderClientHost::destroy_prepared_world_text
 prelude::ClientRenderClientHost::dynamic_texture_budget
 prelude::ClientRenderClientHost::fluid_look
@@ -14595,7 +14692,10 @@ prelude::ClientViewClientHost::camera
 prelude::ClientViewClientHost::camera_entity
 prelude::ClientViewClientHost::camera_type
 prelude::ClientViewClientHost::clear_titles
+prelude::ClientViewClientHost::client_display_text
+prelude::ClientViewClientHost::client_entity_flags
 prelude::ClientViewClientHost::client_far_surface
+prelude::ClientViewClientHost::client_item_entity_stack
 prelude::ClientViewClientHost::client_living_snapshot
 prelude::ClientViewClientHost::client_lod_columns
 prelude::ClientViewClientHost::client_surface_columns
@@ -14622,6 +14722,7 @@ prelude::ClientViewClientHost::local_item_use
 prelude::ClientViewClientHost::local_sleep_timer
 prelude::ClientViewClientHost::map_data
 prelude::ClientViewClientHost::map_palette
+prelude::ClientViewClientHost::map_revision
 prelude::ClientViewClientHost::mining_destroy_delay
 prelude::ClientViewClientHost::native_corner_shown
 prelude::ClientViewClientHost::project
@@ -14693,6 +14794,7 @@ prelude::ConfigServerHost::translate
 prelude::ConfigServerHost::watch_outgoing_packets
 prelude::ConfigServerHost::world_data_files -> ConfigFiles
 prelude::ConfigServerHost::world_dir
+prelude::ConfigServerHost::world_gen_dimensions
 prelude::DiagnosticsHost
 prelude::DiagnosticsHost::biome_registry_size
 prelude::DiagnosticsHost::block_state_registry_size
@@ -14789,6 +14891,7 @@ prelude::ItemsHost::item_from_json
 prelude::ItemsHost::item_from_snbt
 prelude::ItemsHost::item_ids
 prelude::ItemsHost::item_key
+prelude::ItemsHost::item_modify_damage
 prelude::ItemsHost::item_stack_attribute_modifiers
 prelude::ItemsHost::item_to_json
 prelude::ItemsHost::item_to_snbt
@@ -14918,6 +15021,7 @@ prelude::PlayersClientHost::set_local_body_yaw_previous
 prelude::PlayersClientHost::set_local_head_yaw
 prelude::PlayersClientHost::set_local_head_yaw_previous
 prelude::PlayersClientHost::set_local_player_on_ground
+prelude::PlayersClientHost::set_local_player_position
 prelude::PlayersClientHost::set_local_player_velocity
 prelude::PlayersClientHost::start_local_player_gliding
 prelude::PlayersClientHost::swap_chest_armor
@@ -15045,6 +15149,7 @@ prelude::ScreensClientHost::observed_screen_id
 prelude::ScreensClientHost::open_folder
 prelude::ScreensClientHost::open_inventory
 prelude::ScreensClientHost::open_mod_settings
+prelude::ScreensClientHost::open_pause_screen
 prelude::ScreensClientHost::open_url
 prelude::ScreensClientHost::options_page
 prelude::ScreensClientHost::preset_editor

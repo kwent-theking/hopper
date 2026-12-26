@@ -8,7 +8,7 @@ host = "host.scoreboard_score"
 
 [info]
 status = "partial"
-notes = "Server side: host.scoreboard_score(holder, objective) is one holder's score on one objective, None without one. The holder is a player's name, or an entity's UUID as text. No call lists scores: host.commands().run_command_with_output(\"scoreboard players list <name>\") prints a holder's as text. Client side: read the minecraft:set_score and minecraft:reset_score packets in client_packet_body (vanilla's wire format) and keep them yourself."
+notes = "Server side: host.scoreboard_score(holder, objective) is one holder's score on one objective, None without one. The holder is a player's name, or an entity's UUID as text. No call lists scores: host.commands().run_command_with_output(\"scoreboard players list <name>\") prints a holder's as text. Client side: host.client_session().client_sidebar() lists the sidebar's lines, at most 15. For more, read the minecraft:set_score and minecraft:reset_score packets in client_packet_body (vanilla's wire format) and keep them yourself."
 since_api = "0.2"
 
 [sunrise]

@@ -8,7 +8,7 @@ host = "host.create_dynamic_texture"
 
 [info]
 status = "partial"
-notes = "host.create_dynamic_texture(&id, width, height, &rgba) makes a texture of the mod's own from RGBA pixels, under an id in its namespace (mymod:dynamic/panel). It's drawn as a GUI sprite: draw.sprite(\"mymod:dynamic/panel\", src, dst, None). update_dynamic_texture changes the pixels (send it when the picture changed, not every frame) and free_dynamic_texture frees it. A side can be as long as the graphics device allows (TooLarge past that), with no pixel budget per mod. Client only. Decode a PNG with a crate such as png or image. Minecraft 26.4 makes such a texture with TextureResources.from2dImage."
+notes = "host.create_dynamic_texture(&id, width, height, &rgba) makes a texture of the mod's own from RGBA pixels, under an id in its namespace (mymod:dynamic/panel). It's drawn as a GUI sprite: draw.sprite(\"mymod:dynamic/panel\", src, dst, None). create_dynamic_texture_with takes a DynamicTextureSampler too, for smooth scaling (Linear) or no repeat at the edges (ClampToEdge). update_dynamic_texture changes the pixels (send it when the picture changed, not every frame) and free_dynamic_texture frees it. A side can be as long as the graphics device allows (TooLarge past that), with no pixel budget per mod. Client only. Decode a PNG with a crate such as png or image. Minecraft 26.4 makes such a texture with TextureResources.from2dImage."
 since_api = "0.2"
 
 [sunrise]

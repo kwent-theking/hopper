@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureEntityInfo"
+
+[to]
+api = "StructureTemplateSnapshot::entities"
+
+[info]
+status = "partial"
+notes = "Server side: host.structure_template(id, at, rotation, mirror) gives entities, the saved data of each entity placing the template would load: Pos and Rotation are already turned and moved, and there is no UUID."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::place_template"
+notes = "No call lists a template's entities: level.visit_structure_template leaves them out, and level.place_template places them with the blocks."

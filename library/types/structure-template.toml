@@ -8,7 +8,7 @@ host = "host.structure_template"
 
 [info]
 status = "partial"
-notes = "Server side: host.structure_template(id, at, rotation, mirror) reads a template's blocks and block entity data without placing it; entities are left out and no processor runs. To place it, run /place template through host.commands().run_command. There is no manager object: templates are named by id, and no call saves one."
+notes = "Server side: host.structure_template(id, at, rotation, mirror) reads a template's blocks, block entity data and entities (their saved data) without placing it; no processor runs. To place it, run /place template through host.commands().run_command. There is no manager object: templates are named by id, and no call saves one."
 since_api = "0.2"
 
 [sunrise]

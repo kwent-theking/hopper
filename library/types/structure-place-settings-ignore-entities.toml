@@ -8,7 +8,7 @@ host = "host.structure_template"
 
 [info]
 status = "partial"
-notes = "No switch. host.structure_template(id, at, rotation, mirror) reads a template's blocks without its entities (server side), so placing those blocks yourself ignores entities."
+notes = "No switch. host.structure_template(id, at, rotation, mirror) reads a template's blocks and, apart from them, its entities (server side), so placing only the blocks yourself ignores entities."
 since_api = "0.2"
 
 [sunrise]

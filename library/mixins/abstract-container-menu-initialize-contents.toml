@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractContainerMenu"
+member = "initializeContents"
+
+[to]
+hook = "client_menu_contents_synced"
+
+[info]
+status = "partial"
+notes = "client_menu_contents_synced: the client's open menu has just got its items from the server. event.menu is the menu, and reading it there gives the new items. It also runs when a single slot is sent. It only hears."
+since_api = "0.2"
+
+[sunrise]
+hook = "client_packet"
+notes = "client_packet: every play packet from the server, just before the game handles it, read-only. Look for the container content packet: the menu gets its items right after."

@@ -8,5 +8,8 @@ hook = "screen_opening"
 
 [info]
 status = "partial"
-notes = "screen_opening, when the new screen's id is paused: return ScreenOpening::Cancel to keep the pause menu shut. client_pause_change_post tells when the game actually pauses or resumes."
+notes = "To stop it: screen_opening, when the new screen's id is paused: return ScreenOpening::Cancel to keep the pause menu shut. To open the pause menu yourself: host.open_pause_screen(). client_pause_change_post tells when the game actually pauses or resumes."
 since_api = "0.2"
+
+[sunrise]
+notes = "To stop it: screen_opening, when the new screen's id is paused: return ScreenOpening::Cancel to keep the pause menu shut. To open the pause menu yourself: call host.mod_screen_open(mod_id), and answer that opening in screen_opening with ScreenOpening::Vanilla(ScreenTarget::Pause). client_pause_change_post tells when the game actually pauses or resumes."

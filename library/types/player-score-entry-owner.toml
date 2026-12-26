@@ -5,11 +5,11 @@ member = "owner"
 aliases = ["net.minecraft.world.scores.PlayerScoreEntry#value"]
 
 [to]
-hook = "client_packet_body"
+api = "mod_api::ClientSidebarLine"
 
 [info]
 status = "partial"
-notes = "No call lists scores; on a server, host.scoreboard_score(holder, objective) reads one. Client side: read the minecraft:set_score and minecraft:reset_score packets in client_packet_body (vanilla's wire format) and keep each holder's name and value. Server side: host.commands().run_command_with_output(\"scoreboard players list <name>\") prints one holder's scores as text."
+notes = "Client side, for the sidebar: each line of host.client_session().client_sidebar() has name (as drawn, with the team's prefix and colour, so not the bare owner), score (as drawn) and value. For other objectives, read the minecraft:set_score and minecraft:reset_score packets in client_packet_body (vanilla's wire format) and keep each holder's name and value. Server side: host.scoreboard_score(holder, objective) reads one score, and host.commands().run_command_with_output(\"scoreboard players list <name>\") prints one holder's scores as text."
 since_api = "0.2"
 
 [sunrise]

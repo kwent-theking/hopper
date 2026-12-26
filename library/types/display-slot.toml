@@ -8,7 +8,7 @@ api = "mod_api::DisplaySlot"
 
 [info]
 status = "partial"
-notes = "DisplaySlot::Sidebar, List, BelowName and TeamSidebar(color). player.set_score_text(host, slot, target, score, text) takes one: it shows one player a text in place of a score. No call reads or sets which objective a slot shows; a server mod can run /scoreboard objectives setdisplay with host.commands().run_command. For one player's own sidebar lines: player.set_sidebar(host, sidebar). To hide the sidebar on a client: gui_layer_pre, layer scoreboard_sidebar."
+notes = "DisplaySlot::Sidebar, List, BelowName and TeamSidebar(color). player.set_score_text(host, slot, target, score, text) takes one: it shows one player a text in place of a score. No call says or sets which objective a slot shows, but on a client host.client_session().client_sidebar() reads the sidebar's title and lines. A server mod can run /scoreboard objectives setdisplay with host.commands().run_command. For one player's own sidebar lines: player.set_sidebar(host, sidebar). To hide the sidebar on a client: gui_layer_pre, layer scoreboard_sidebar."
 since_api = "0.2"
 
 [sunrise]

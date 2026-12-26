@@ -1,14 +1,14 @@
 [from]
 loader = "fabric"
 class = "com.mojang.blaze3d.textures.FilterMode"
-aliases = ["com.mojang.blaze3d.textures.FilterMode#LINEAR", "com.mojang.blaze3d.textures.FilterMode#NEAREST"]
+aliases = ["com.mojang.renderpearl.api.textures.FilterMode", "com.mojang.renderpearl.api.textures.FilterMode#LINEAR", "com.mojang.renderpearl.api.textures.FilterMode#NEAREST", "com.mojang.blaze3d.textures.FilterMode#LINEAR", "com.mojang.blaze3d.textures.FilterMode#NEAREST"]
 
 [to]
-api = "mod_api::RenderPipeline::textured"
+api = "mod_api::DynamicTextureFilter"
 
 [info]
 status = "partial"
-notes = "No filter to choose: a pipeline's texture (RenderPipeline's textured, read with pipeline_texture) and your dynamic textures are nearest. There is no LINEAR for them."
+notes = "DynamicTextureFilter::Nearest or DynamicTextureFilter::Linear, for your own textures: host.create_dynamic_texture_with(&id, width, height, &rgba, DynamicTextureSampler::new(filter, address)). A pipeline's texture (RenderPipeline's textured, read with pipeline_texture) is always nearest."
 since_api = "0.2"
 
 [sunrise]

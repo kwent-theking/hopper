@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "isCurrentlyGlowing"
+
+[to]
+host = "host.client_entity_flags"
+
+[info]
+status = "partial"
+notes = "Client side: host.client_entity_flags(entity).glowing is what the server sent, for any entity this client is shown but your own player. It leaves out the outline spectators can turn on for players. Server side: entity.glowing(host) reads the glowing tag only, not the effect. To make an entity glow on this client, use the entity_outline hook."
+since_api = "0.2"
+
+[sunrise]
+hook = "entity_outline"
+notes = "Client side: in entity_outline, event.outline comes in as Some(colour) when the entity glows and None when it doesn't, for each mob, player, dropped item and projectile drawn. Set it to make an entity glow on this client or stop it. Server side: entity.glowing(host) reads the glowing tag only, not the effect."

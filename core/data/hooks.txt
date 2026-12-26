@@ -1,4 +1,4 @@
-# Hook signatures from Horizon SDK ee172b7b26ebc080a62d0914363e5e3c4de68c84, written by scripts/update_hooks.py.
+# Hook signatures from Horizon SDK 0342a42bd8279d6d5ba4b06ef6f3271b797f5667, written by scripts/update_hooks.py.
 add_attribute_tooltips	fn add_attribute_tooltips(&self, host: &dyn ClientHost, event: &mut AddAttributeTooltipsEvent<'_>)
 add_client_reload_listeners	fn add_client_reload_listeners(&self, host: &dyn ClientHost, event: &mut AddClientReloadListenersEvent<'_>)
 add_destroy_effects	fn add_destroy_effects(&self, host: &mut dyn ClientHost, event: &mut AddDestroyEffectsEvent<'_>)	BlockPart
@@ -147,6 +147,8 @@ client_level_event	fn client_level_event(&self, host: &dyn ClientHost, event_: &
 client_level_load	fn client_level_load(&self, host: &mut dyn ClientHost, event: &mut ClientLevelLoadEvent<'_>)
 client_level_unload	fn client_level_unload(&self, host: &mut dyn ClientHost, event: &mut ClientLevelUnloadEvent<'_>)
 client_living_hurt	fn client_living_hurt(&self, host: &mut dyn ClientHost, event: &mut ClientLivingHurtEvent)
+client_local_hurt	fn client_local_hurt(&self, host: &mut dyn ClientHost, event: &mut ClientLocalHurtEvent)
+client_menu_contents_synced	fn client_menu_contents_synced(&self, host: &mut dyn ClientHost, event: &mut ClientMenuContentsSyncedEvent)
 client_mining_predict	fn client_mining_predict(&self, host: &dyn ClientHost, event: &mut ClientMiningPredictEvent) -> Flow
 client_packet	fn client_packet(&self, host: &mut dyn ClientHost, event: &mut ClientPacketEvent<'_>)
 client_packet_body	fn client_packet_body(&self, host: &mut dyn ClientHost, event: &mut ClientPacketBodyEvent<'_>)
@@ -497,6 +499,7 @@ menu_still_valid	fn menu_still_valid(&self, context: &dyn LoopContext, event: &m
 menu_transfer	fn menu_transfer(&self, host: &mut dyn ServerHost, event: &mut MenuTransferEvent<'_>) -> Option<RecipeTransferResult>	MenuPart
 minecart_pass	fn minecart_pass(&self, host: &mut dyn ServerHost, event: &mut MinecartPassEvent)	BlockPart
 minimap	fn minimap(&self, host: &dyn ClientHost, event: &mut MinimapEvent) -> Option<Minimap>
+minimap_markers	fn minimap_markers(&self, host: &dyn ClientHost, event: &mut MinimapMarkersEvent<'_>)
 mirror	fn mirror(&self, context: &dyn WorldgenHost, event: &mut MirrorEvent<'_>)	BlockPart
 mob_despawn	fn mob_despawn(&self, host: &dyn Host, event: &mut MobDespawnEvent<'_>)
 mob_died	fn mob_died(&self, host: &mut dyn ServerHost, event: &mut MobDiedEvent<'_>)
@@ -591,6 +594,7 @@ player_command	fn player_command(&self, host: &mut dyn ServerHost, event: &mut P
 player_commands_sent	fn player_commands_sent(&self, host: &mut dyn ServerHost, event: &mut PlayerCommandsSentEvent<'_>)
 player_container_close	fn player_container_close(&self, host: &mut dyn ServerHost, event: &mut PlayerContainerCloseEvent<'_>)
 player_container_open	fn player_container_open(&self, host: &mut dyn ServerHost, event: &mut PlayerContainerOpenEvent<'_>)
+player_death_message	fn player_death_message(&self, host: &mut dyn ServerHost, event: &mut PlayerDeathMessageEvent<'_>)
 player_deep_sleep	fn player_deep_sleep(&self, host: &mut dyn ServerHost, event: &mut PlayerDeepSleepEvent<'_>)
 player_destroy_item	fn player_destroy_item(&self, host: &mut dyn ServerHost, event: &mut PlayerDestroyItemEvent<'_>)
 player_destroyed_block	fn player_destroyed_block(&self, host: &mut dyn ServerHost, event: &mut PlayerDestroyedBlockEvent)

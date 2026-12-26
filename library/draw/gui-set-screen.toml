@@ -9,9 +9,12 @@ host = "host.mod_screen_open / host.close_screen"
 
 [info]
 status = "partial"
-notes = "A mod opens only its own screen (host.mod_screen_open) or the inventory (host.open_inventory); host.close_screen() closes the open one as Escape does."
+notes = "A mod opens only its own screen (host.mod_screen_open), the inventory (host.open_inventory) or the pause menu (host.open_pause_screen); host.close_screen() closes the open one as Escape does."
 since_api = "0.2"
 seen_in = [
     "https://github.com/selfmonoraque5/macro-keys/blob/4c2c798b74bc611fe2eba1f9cce41a6b298a486f/src/lib.rs#L114",
     "https://github.com/selfmonoraque5/earshot/blob/b0e8b2948580a8f26e3b818433df5e982d4202c4/src/client.rs#L457",
 ]
+
+[sunrise]
+notes = "A mod opens its own screen (host.mod_screen_open) or the inventory (host.open_inventory). For the pause menu, open your own screen and answer it in screen_opening with ScreenOpening::Vanilla(ScreenTarget::Pause). host.close_screen() closes the open one as Escape does."

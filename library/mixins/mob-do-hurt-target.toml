@@ -8,7 +8,7 @@ hook = "living_incoming_damage"
 
 [info]
 status = "partial"
-notes = "To change or stop a mob's melee hit: living_incoming_damage, where source.causing is the mob's id and source.damage_type is usually minecraft:mob_attack; change the container's new_damage or return Flow::Cancel. To make a mob strike yourself: mob_attack(mob, target); it returns false for a guest target (a player who joined the server)."
+notes = "To change or stop a mob's melee hit: living_incoming_damage, where source.causing is the mob's id and source.damage_type is usually minecraft:mob_attack; change the container's new_damage or return Flow::Cancel. To make a mob strike yourself: mob_attack(mob, target); it returns false for a guest target (a player who joined the server). Inside a goal of your own, use cx.attack(target) in start or tick: mob_attack can't hit for the mob whose tick is running."
 since_api = "0.2"
 
 [sunrise]

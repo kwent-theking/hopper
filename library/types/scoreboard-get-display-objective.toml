@@ -4,11 +4,11 @@ class = "net.minecraft.world.scores.Scoreboard"
 member = "getDisplayObjective"
 
 [to]
-hook = "client_packet_body"
+api = "ClientSession::client_sidebar"
 
 [info]
 status = "partial"
-notes = "No call reads a display slot. Client side: the minecraft:set_display_objective packet, read in client_packet_body (vanilla's wire format), says which objective each slot shows. gui_layer_pre with layer minecraft:scoreboard_sidebar can hide the sidebar, and PlayerRef::set_sidebar shows one player your own lines."
+notes = "Client side, for the sidebar: host.client_session().client_sidebar() gives its title and its lines (at most 15, top to bottom), each with name, score (as drawn) and value; None when no objective is there. For the other slots, read the minecraft:set_display_objective packet in client_packet_body (vanilla's wire format). No call reads a slot on the server. gui_layer_pre with layer minecraft:scoreboard_sidebar can hide the sidebar, and PlayerRef::set_sidebar shows one player your own lines."
 since_api = "0.2"
 
 [sunrise]

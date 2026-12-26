@@ -9,5 +9,8 @@ host = "draw.sprite"
 
 [info]
 status = "partial"
-notes = "draw.sprite(name, src, dst, tint): part src ([x, y, w, h] in the sprite's own pixels) of a GUI sprite (gui/... or mymod:gui/...) stretched into dst ([x, y, w, h] in GUI pixels). False when there's no such sprite."
+notes = "draw.sprite(name, src, dst, tint): part src ([x, y, w, h] in the sprite's own pixels) of a GUI sprite (gui/... or mymod:gui/...) stretched into dst ([x, y, w, h] in GUI pixels). False when there's no such sprite. To turn, skew or crop it freely, draw.sprite_quad(name, corners, uv, tint) takes the four corners and the part of the sprite each one shows (0 to 1)."
 since_api = "0.2"
+
+[sunrise]
+notes = "draw.sprite(name, src, dst, tint): part src ([x, y, w, h] in the sprite's own pixels) of a GUI sprite (gui/... or mymod:gui/...) stretched into dst ([x, y, w, h] in GUI pixels). False when there's no such sprite."
