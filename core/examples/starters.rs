@@ -109,8 +109,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main implements ClientModInitializer {
     private static final Minecraft CLIENT = Minecraft.getInstance();
@@ -142,6 +146,10 @@ public class Main implements ClientModInitializer {
     private static void tick(Minecraft client) {
         if (CLIENT.level == null || client.isPaused()) return;
         greet(client.player, "Hi", open.isDown());
+        Mark mark = new Mark(Side.LEFT.other(), "mark");
+        int at = mark.steps(3);
+        if (at > 2 && !client.isPaused()) Path.keep(mark.name, new BlockPos(at, 64, 0));
+        client.player.sendSystemMessage(Component.literal(Path.last()));
         count(client.player, 7, 3);
     }
 
@@ -168,7 +176,7 @@ public class Main implements ClientModInitializer {
         player.sendSystemMessage(Component.literal("Bye"));
     }
 
-    // Classes that need nothing of the game.
+    // Classes that need little of the game, and what the listener keeps in them.
     enum Side {
         LEFT(-1), RIGHT(1);
         final int step;
@@ -176,8 +184,21 @@ public class Main implements ClientModInitializer {
         Side other() { return this == LEFT ? RIGHT : LEFT; }
     }
 
+    record Mark(Side side, String name) {
+        int steps(int count) { return side.step * count; }
+    }
+
     static class Path {
+        private static final List<String> KEPT = new ArrayList<>();
+        private static BlockPos end;
         private int at;
+
+        static void keep(String name, BlockPos pos) {
+            if (end == null || !end.equals(pos)) KEPT.add(name);
+            end = pos.above();
+        }
+
+        static String last() { return KEPT.isEmpty() ? "" : KEPT.get(KEPT.size() - 1); }
 
         int go(Side side, int steps) {
             for (int i = 0; i < steps; i++) at += side.step;
@@ -289,6 +310,7 @@ fn project(library: &Library, m: &Mod, build: &Build, out: &Path) {
     if m.java.is_some() {
         assert!(lib.contains("consume_click"), "{}: nothing converted in\n{lib}", m.id);
         assert!(made.files.iter().any(|(n, _)| n == "src/classes/main.rs"), "{}: no classes", m.id);
+        assert!(lib.contains("classes::main::Path::keep("), "{}: the listener doesn't call its classes", m.id);
     }
     println!("{}: {} hooks", out.join(m.id).display(), lib.matches("\n    fn ").count() - 1);
 }

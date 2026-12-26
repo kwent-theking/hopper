@@ -556,9 +556,10 @@ class Main {{
         assert_eq!(condition("isOff()"), "if !ON.load(Relaxed) {");
         assert_eq!(condition("twice(2) + 1 > LIMIT"), "if (2 * 2) + 1 > 3 {");
         assert_eq!(condition("half() > 0"), "if 1.0 > 0.0 {");
-        for java in ["both()", "loops()", "twice(client.fps()) > 2"] {
-            assert_eq!(condition(java), format!("// TODO (Java): if ({java}) return;"));
-        }
+        // It does more than give a value: a call of it in the port's classes.
+        assert_eq!(condition("both()"), "if classes::main::Main::both() {");
+        assert_eq!(condition("loops()"), "if classes::main::Main::loops() {");
+        assert_eq!(condition("twice(client.fps()) > 2"), "// TODO (Java): if (twice(client.fps()) > 2) return;");
     }
 
     #[test]

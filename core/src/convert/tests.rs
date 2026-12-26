@@ -1498,3 +1498,43 @@ fn small_questions_about_texts_numbers_and_the_screen() {
         assert!(converted(code)[0].contains("TODO (Java)"), "{code}");
     }
 }
+
+#[test]
+fn calls_of_the_mods_own_classes() {
+    let names = "static class Names {
+        static List<String> all = new ArrayList<>();
+        static void add(String name) { all.add(name); }
+        static String last() { return all.get(all.size() - 1); }
+    }";
+    let hook = |tick: &str| with_members(names, tick).1;
+    assert_eq!(
+        hook("Names.add(\"a\"); String last = Names.last(); client.player.sendSystemMessage(Component.literal(last));"),
+        [
+            "classes::test::Names::add(\"a\");",
+            "let last = classes::test::Names::last();",
+            "let _ = host.chat_line(Text::literal(last.clone()));",
+        ]
+    );
+    assert_eq!(
+        hook("Names.add(\"a\"); if (Names.last().isEmpty() && client.isPaused()) return;")[1..],
+        ["if classes::test::Names::last().is_empty() && host.is_paused() {", "    return;", "}"]
+    );
+    // What is in the list depends on code that stays Java, or that nothing calls: so does what `last` gives.
+    let stays = |lines: Vec<String>| assert!(lines.iter().all(|l| l.starts_with("// TODO (Java)")), "{lines:?}");
+    stays(hook("String last = Names.last(); other.run(() -> Names.add(last));"));
+    let more = format!("{names} void more() {{ Names.add(\"b\"); }}");
+    stays(with_members(&more, "Names.add(Names.last());").1);
+
+    let point = "static class Point { final int x; Point(int x) { this.x = x; } int twice() { return x * 2; } }";
+    let tick = "Point p = new Point(4); int n = p.twice(); if (n > p.x && client.isPaused()) { p = new Point(n); }";
+    assert_eq!(
+        with_members(point, tick).1,
+        [
+            "let mut p = classes::test::Point::new(4);",
+            "let n = p.twice();",
+            "if n > p.x && host.is_paused() {",
+            "    p = classes::test::Point::new(n);",
+            "}",
+        ]
+    );
+}

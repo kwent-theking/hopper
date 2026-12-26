@@ -1,4 +1,4 @@
-//! Writes one method, constructor or constant of a class that needs nothing of the game, with the type of
+//! Writes one method, constructor or constant of a class that needs little of the game, with the type of
 //! every value known.
 
 use super::game::Game;
@@ -17,7 +17,7 @@ const MAX_LOOKS: usize = 50_000;
 
 /// How a value that isn't copied is there.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum Form {
+pub(in crate::convert) enum Form {
     /// New: nothing else has it.
     New,
     /// In a variable or a field.
@@ -44,7 +44,7 @@ const EITHER: u8 = 5;
 const LOOSE: u8 = 0;
 
 #[derive(Debug, Clone)]
-pub(super) struct Ex {
+pub(in crate::convert) struct Ex {
     pub code: String,
     pub ty: Ty,
     tight: u8,
@@ -69,6 +69,13 @@ impl Ex {
     pub fn form(mut self, form: Form) -> Self {
         self.form = form;
         self
+    }
+
+    /// Code that something else has written, with its type.
+    pub fn known(code: String, ty: Ty) -> Self {
+        // `a == b` or `!a`: in parentheses it is safe anywhere.
+        let word = !code.starts_with('!') && !code.contains(' ') || code.starts_with('(') && code.ends_with(')');
+        Ex::new(code, ty, if word { ATOM } else { LOOSE })
     }
 
     /// In parentheses, if it binds less than `tight`.
@@ -129,10 +136,18 @@ impl Ex {
     }
 }
 
+/// What a hook has that the classes don't: the game's side of an expression.
+pub(in crate::convert) trait Hook<'t> {
+    fn value(&mut self, e: Node<'t>) -> Option<Ex>;
+}
+
+/// Variables, by their names in Java.
+pub(in crate::convert) type Vars<'t> = BTreeMap<&'t str, Var>;
+
 #[derive(Clone)]
-struct Var {
-    rust: String,
-    ty: Ty,
+pub(in crate::convert) struct Var {
+    pub rust: String,
+    pub ty: Ty,
     form: Form,
     /// It can be `null`, but isn't here.
     there: bool,
@@ -386,13 +401,15 @@ fn end_of_text(code: &str) -> Option<usize> {
     })
 }
 
-pub(super) struct Writer<'w, 'a, 't> {
+pub(in crate::convert) struct Writer<'w, 'a, 't> {
     all: &'w All<'a, 't>,
     class: usize,
     src: &'t str,
     /// The object's name in Rust, where there is one.
     pub this: Option<&'static str>,
-    vars: BTreeMap<&'t str, Var>,
+    pub vars: Vars<'t>,
+    /// The hook that the code is in, if it is in one.
+    pub hook: Option<&'w mut dyn Hook<'t>>,
     pub gives: Option<Ty>,
     pub constructor: bool,
     /// Writing a `static`, where `Self` means nothing.
@@ -402,7 +419,7 @@ pub(super) struct Writer<'w, 'a, 't> {
     /// What `continue` does first, in each loop around; none in a `switch`, whose `break` is another.
     loops: Vec<Option<Vec<String>>>,
     /// What this needs.
-    pub needs: BTreeSet<Item>,
+    pub(super) needs: BTreeSet<Item>,
     /// The call that may change the object, by where it starts and ends: nothing else is looked at with it.
     alone: Option<(usize, usize)>,
     /// How many more expressions it looks at: a call in the arguments of a call may be looked at again.
@@ -415,7 +432,7 @@ pub(super) struct Writer<'w, 'a, 't> {
 }
 
 impl<'w, 'a, 't> Writer<'w, 'a, 't> {
-    pub fn new(all: &'w All<'a, 't>, class: usize, nodes: &[Node<'t>]) -> Self {
+    pub(super) fn new(all: &'w All<'a, 't>, class: usize, nodes: &[Node<'t>]) -> Self {
         let src = all.src(class);
         let wraps = nodes.iter().any(|n| match n.kind() {
             "hex_integer_literal" => true,
@@ -434,6 +451,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             src,
             this: None,
             vars: BTreeMap::new(),
+            hook: None,
             gives: None,
             constructor: false,
             outside: false,
@@ -446,6 +464,11 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             changed: changed(nodes, src, false),
             missing: nullable(nodes, src),
         }
+    }
+
+    /// Notes variables that other code changes later: they are written as `mut`.
+    pub fn changing(&mut self, names: &BTreeSet<&'t str>) {
+        self.assigned.extend(names);
     }
 
     pub fn t(&self, node: Node) -> &'t str {
@@ -524,6 +547,17 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
 
     pub fn expr(&mut self, e: Node<'t>) -> Res<Ex> {
         self.left = self.left.checked_sub(1).ok_or("code too long")?;
+        let value = self.value(e);
+        if value.is_err()
+            && matches!(e.kind(), "identifier" | "field_access" | "method_invocation" | "binary_expression")
+            && let Some(of_game) = self.hook.as_mut().and_then(|hook| hook.value(e))
+        {
+            return Ok(of_game);
+        }
+        value
+    }
+
+    fn value(&mut self, e: Node<'t>) -> Res<Ex> {
         match e.kind() {
             "parenthesized_expression" => self.expr(inner(e)),
             "decimal_integer_literal" | "hex_integer_literal" => self.whole(e),
@@ -1848,7 +1882,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
     }
 
     /// An expression that is a statement.
-    fn done(&mut self, e: Node<'t>, out: &mut Vec<String>) -> Res<()> {
+    pub fn done(&mut self, e: Node<'t>, out: &mut Vec<String>) -> Res<()> {
         let from = out.len();
         self.act(e, out)?;
         // `a[a.len() - 1] = x;`: Rust wants the place first.

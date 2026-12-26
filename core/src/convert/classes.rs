@@ -14,11 +14,12 @@ use super::java::{self, height};
 use super::own::{Class, Own, Place, is, simple};
 use super::text;
 use crate::generate::Classes;
-use game::Game;
+pub(super) use game::Game;
 pub(super) use game::{style, styled};
 use std::collections::{BTreeMap, BTreeSet};
 use tree_sitter::Node;
-use writer::{Form, Writer, indent};
+pub(super) use writer::{Ex, Hook, Var, Vars, Writer};
+use writer::{Form, indent};
 
 /// The most nodes in one another that a method may have, and the most Rust written for one mod, in bytes.
 const MAX_HEIGHT: usize = 150;
@@ -26,7 +27,7 @@ const MAX_CODE: usize = 4 << 20;
 
 /// The numbers are in the order in which Java makes one of another.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-enum Ty {
+pub(super) enum Ty {
     Byte,
     Short,
     Int,
@@ -171,6 +172,8 @@ struct Field<'t> {
     nullable: bool,
     /// Of a static one that is no constant: the methods that may change it; none if other code may.
     changes: Option<BTreeSet<usize>>,
+    /// Where code may change it: the file, and the use of it there.
+    sites: Vec<(usize, Node<'t>)>,
     /// A constant in Rust too.
     constant: bool,
 }
@@ -490,15 +493,24 @@ impl<'t> All<'_, 't> {
     }
 }
 
-/// The mod's classes in Rust. `skip` says which ones have become something else.
-///
-/// `hooks` says which static fields the code of the hooks has already.
-pub(super) fn classes<'t>(
+/// The mod's classes in Rust, before it is known which of them the port needs.
+pub(super) struct Ready<'t> {
+    all: All<'t, 't>,
+    done: Done,
+}
+
+/// Something of the mod's classes that code of a hook uses.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(super) struct Used(Item);
+
+/// Writes the mod's classes in Rust. `skip` says which ones have become something else, and `hooks` which
+/// static fields the code of the hooks has already.
+pub(super) fn ready<'t>(
     own: &'t Own<'t>,
     nodes: &[Vec<Node<'t>>],
     skip: &dyn Fn(usize) -> bool,
     hooks: &dyn Fn(super::state::Field<'t>) -> bool,
-) -> Classes {
+) -> Ready<'t> {
     let first = own.classes().iter().enumerate().map(|(i, class)| first_look(own, i, class, skip(i))).collect();
     let mut all = All { own, classes: first, methods: Vec::new() };
     let uses = kept::uses(own, nodes);
@@ -521,7 +533,8 @@ pub(super) fn classes<'t>(
         }
         if !again {
             kept::changes(&mut all, &uses, hooks);
-            return write(&all);
+            let done = write(&all);
+            return Ready { all, done };
         }
     }
 }
@@ -577,6 +590,7 @@ fn first_look<'t>(own: &Own<'t>, i: usize, class: &Class<'t>, skip: bool) -> Inf
             nullable: false,
             changes: None,
             constant: false,
+            sites: Vec::new(),
         });
     }
     fields.sort_by_key(|f| class.declared[f.java].1.start_byte());
@@ -591,6 +605,7 @@ fn first_look<'t>(own: &Own<'t>, i: usize, class: &Class<'t>, skip: bool) -> Inf
         nullable: false,
         changes: None,
         constant: false,
+        sites: Vec::new(),
     }));
     let names: BTreeSet<(bool, &str)> = fields.iter().map(|f| (f.of_class, f.rust.as_str())).collect();
     if names.len() < fields.len() {
@@ -825,7 +840,7 @@ fn settle(all: &All, done: &mut Done) {
     }
 }
 
-fn write(all: &All) -> Classes {
+fn write(all: &All) -> Done {
     let mut done = Done { written: BTreeMap::new(), why: BTreeMap::new() };
     let mut items: Vec<Item> = (0..all.methods.len()).map(Item::Method).collect();
     for (c, info) in all.classes.iter().enumerate() {
@@ -850,18 +865,105 @@ fn write(all: &All) -> Classes {
     if kept::drop_circles(all, &mut done) {
         settle(all, &mut done);
     }
-    let (wanted, items) = wanted(all, &done);
-    files(all, &wanted, &items, &done)
+    done
+}
+
+impl<'t> Ready<'t> {
+    /// Lets `write` write code of a hook that is in `class`, with these variables. Gives what it needs of the
+    /// mod's classes too; none if one of those stays Java, or needs a field in `stale`.
+    pub fn code<T>(
+        &self,
+        class: usize,
+        nodes: &[Node<'t>],
+        vars: &Vars<'t>,
+        hook: &mut dyn Hook<'t>,
+        write: impl FnOnce(&mut Writer<'_, 't, 't>) -> Res<T>,
+    ) -> Option<(T, Vars<'t>, Vec<Used>)> {
+        let mut w = Writer::new(&self.all, class, nodes);
+        w.outside = true;
+        w.vars = vars.clone();
+        w.hook = Some(hook);
+        let out = write(&mut w).ok()?;
+        let good = w.needs.iter().all(|item| self.done.written.contains_key(item));
+        good.then(|| (out, w.vars, w.needs.into_iter().map(Used).collect()))
+    }
+
+    /// The type of a static field, if it has one here.
+    pub fn field_type(&self, (class, name): super::state::Field) -> Option<Ty> {
+        self.all.field_type(class, name).ok()
+    }
+
+    /// All that these need, with themselves.
+    fn all_needed(&self, used: impl Iterator<Item = Used>) -> BTreeSet<Item> {
+        let (mut next, mut seen): (Vec<Item>, _) = (used.map(|u| u.0).collect(), BTreeSet::new());
+        while let Some(item) = next.pop() {
+            if seen.insert(item) {
+                next.extend(self.done.written.get(&item).into_iter().flat_map(|w| &w.needs));
+            }
+        }
+        seen
+    }
+
+    /// The fields that change among what these need, with where they do.
+    pub fn changing(&self, used: impl Iterator<Item = Used>) -> Vec<(super::state::Field<'t>, &[(usize, Node<'t>)])> {
+        let kept = self.all_needed(used).into_iter().filter_map(|item| match item {
+            Item::Field(class, i) => Some((class, &self.all.classes[class].fields[i])),
+            _ => None,
+        });
+        kept.filter(|(_, f)| !f.sites.is_empty()).map(|(class, f)| ((class, f.java), &f.sites[..])).collect()
+    }
+
+    /// Where the methods are that are Rust now.
+    pub fn methods(&self) -> impl Iterator<Item = (usize, std::ops::Range<usize>)> + '_ {
+        self.done.written.keys().filter_map(|item| match item {
+            Item::Method(m) => {
+                let of = &self.all.methods[*m];
+                Some((self.all.own.classes()[of.class].place.file, of.node.byte_range()))
+            }
+            _ => None,
+        })
+    }
+
+    /// The files, and the names of the classes in them for [`Names::written`].
+    pub fn files(&self, used: impl Iterator<Item = Used>) -> (Classes, Names) {
+        let (wanted, items) = wanted(&self.all, &self.done, self.all_needed(used));
+        files(&self.all, &wanted, &items, &self.done)
+    }
+}
+
+/// The paths of the mod's classes in the port.
+pub(super) struct Names(BTreeMap<usize, String>);
+
+impl Names {
+    /// Code of a hook, with the paths of the classes in it.
+    pub fn written(&self, code: &str) -> String {
+        let mut parts = code.split('\u{1}');
+        let mut out = parts.next().unwrap_or("").to_string();
+        for part in parts {
+            let (class, rest) = part.split_once('\u{2}').unwrap_or(("", part));
+            out += class.parse().ok().and_then(|class: usize| self.0.get(&class)).map_or("", String::as_str);
+            out += rest;
+        }
+        out
+    }
 }
 
 /// The classes with a method that does something, and all that those need.
-fn wanted(all: &All, done: &Done) -> (BTreeSet<usize>, BTreeSet<Item>) {
+fn wanted(all: &All, done: &Done, used: BTreeSet<Item>) -> (BTreeSet<usize>, BTreeSet<Item>) {
     let (mut classes, mut items) = (BTreeSet::new(), BTreeSet::new());
     let works = |(item, w): (&Item, &Written)| match item {
         Item::Method(m) if w.works => Some(all.methods[*m].class),
         _ => None,
     };
     let mut next: Vec<usize> = done.written.iter().filter_map(works).collect();
+    for item in used {
+        next.push(match item {
+            Item::Method(m) => all.methods[m].class,
+            Item::Field(class, _) | Item::New(class) => class,
+        });
+        next.extend(done.written.get(&item).into_iter().flat_map(|w| linked(&w.code)));
+        items.insert(item);
+    }
     while let Some(class) = next.pop() {
         if !classes.insert(class) {
             continue;
@@ -910,7 +1012,7 @@ const RUST: &[&str] = &[
     "Hash",
 ];
 
-fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Done) -> Classes {
+fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Done) -> (Classes, Names) {
     let own = all.own;
     let mut by_file: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     for class in wanted {
@@ -965,7 +1067,7 @@ fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Don
         }
         size += written.len();
         if size > MAX_CODE {
-            return Classes::default();
+            return (Classes::default(), Names(BTreeMap::new()));
         }
         let gap = if imports.is_empty() { "" } else { "\n" };
         let imports: String = imports.into_iter().collect();
@@ -973,7 +1075,8 @@ fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Don
         let head = format!("//! Converted from {path} by Hopper's rules: check it.\n\n");
         out.files.push((modules[file].clone(), format!("{head}{imports}{gap}{}\n", written.trim_end())));
     }
-    out
+    let path = |(class, (file, name)): (usize, (usize, String))| (class, format!("classes::{}::{name}", modules[&file]));
+    (out, Names(names.into_iter().map(path).collect()))
 }
 
 /// A reason in one short line.

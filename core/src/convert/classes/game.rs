@@ -7,7 +7,7 @@ use std::vec::Vec as Many;
 use tree_sitter::Node;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub(super) enum Game {
+pub(in crate::convert) enum Game {
     /// `BlockPos`.
     Pos,
     /// `ChunkPos`.

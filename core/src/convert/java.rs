@@ -3,7 +3,7 @@
 
 pub(super) mod kinds;
 
-use super::classes;
+use super::classes::{self, Ex, Game, Hook, Ready, Ty, Vars};
 use super::config::{Config, Entry};
 use super::mixin::annotations;
 use super::own::{Method, Own, Place, simple};
@@ -29,6 +29,8 @@ pub(super) struct Mod<'a> {
     pub key_id: &'a dyn Fn(&str) -> String,
     pub state: &'a State<'a>,
     pub config: &'a Config<'a>,
+    /// The mod's own classes in Rust, and their fields that the port doesn't know the value of.
+    pub classes: Option<(&'a Ready<'a>, &'a BTreeSet<Field<'a>>)>,
 }
 
 impl Mod<'_> {
@@ -69,6 +71,8 @@ struct Frame<'a> {
     /// Each converted `let`: its Rust name and the Java it came from (none for a parameter), checked once
     /// the body is done.
     lets: Vec<(String, Option<String>)>,
+    /// The locals whose Rust type is known, for code that is written with the types of all its values.
+    types: Vars<'a>,
     /// Locals that code which stays Java changes: what they hold, only that code knows, so they stay Java too.
     lost: BTreeSet<String>,
     /// The body, for knowing when a statement is the last thing it does.
@@ -97,6 +101,7 @@ impl<'a> Frame<'a> {
             moved: BTreeSet::new(),
             read_again: kinds::read_again(&nodes, src),
             lets: Vec::new(),
+            types: Vars::new(),
             lost: BTreeSet::new(),
             body: code.body.id(),
             most,
@@ -112,6 +117,7 @@ impl<'a> Frame<'a> {
 
     /// Forgets what `name` meant: it is declared again.
     fn forget(&mut self, name: &str) {
+        self.types.remove(name);
         self.roles.remove(name);
         self.keys.remove(name);
         self.configs.remove(name);
@@ -143,6 +149,8 @@ pub struct Translator<'a> {
     /// It has the client's host.
     on_client: bool,
     frame: Frame<'a>,
+    /// It is asked for the game's side of code that is written with types.
+    typing: bool,
     /// The listener and the methods being written in it, by their code.
     running: Vec<(usize, usize)>,
     leaves: Vec<Leave>,
@@ -333,6 +341,7 @@ impl<'a> Translator<'a> {
             frame,
             running: vec![(listener.place.file, listener.body.start_byte())],
             leaves: Vec::new(),
+            typing: false,
             level: 0,
             seen: 0,
             done: 0,
@@ -495,7 +504,9 @@ impl<'a> Translator<'a> {
         self.written.kept.push((self.frame.place.file, node.byte_range()));
         let mut nodes = Vec::new();
         walk(node, &mut nodes);
-        let changed = reassigned(&nodes, self.frame.src).into_iter().filter(|name| self.frame.locals.contains_key(*name));
+        let changed = reassigned(&nodes, self.frame.src)
+            .into_iter()
+            .filter(|name| self.frame.locals.contains_key(*name) || self.frame.types.contains_key(*name));
         let changed: Vec<String> = changed.map(str::to_string).collect();
         self.frame.lost.extend(changed);
         let pad = "    ".repeat(depth);
@@ -510,12 +521,12 @@ impl<'a> Translator<'a> {
 
     /// The statements of a block. What is declared in it means nothing after it.
     fn block(&mut self, block: Node<'a>, depth: usize) -> Vec<String> {
-        let Frame { roles, keys, configs, locals, kinds, moved, .. } = self.frame.clone();
+        let Frame { roles, keys, configs, locals, kinds, moved, types, .. } = self.frame.clone();
         let mut out = Vec::new();
         for s in named(block) {
             out.extend(self.statement(s, depth));
         }
-        self.frame = Frame { roles, keys, configs, locals, kinds, moved, ..self.frame.clone() };
+        self.frame = Frame { roles, keys, configs, locals, kinds, moved, types, ..self.frame.clone() };
         out
     }
 
@@ -537,9 +548,137 @@ impl<'a> Translator<'a> {
 
     fn statement(&mut self, s: Node<'a>, depth: usize) -> Vec<String> {
         self.level += 1;
-        let lines = self.statement_lines(s, depth);
+        let lines = self.best_lines(s, depth);
         self.level -= 1;
         lines
+    }
+
+    /// A statement by the rules for hooks, or where those leave Java, with the mod's classes if that leaves none.
+    fn best_lines(&mut self, s: Node<'a>, depth: usize) -> Vec<String> {
+        let before = (self.frame.clone(), self.leaves.clone(), self.skip.clone(), self.seen, self.done);
+        let written = self.written.len();
+        let lines = self.statement_lines(s, depth);
+        if self.written.kept.len() == written.1 {
+            if s.kind() == "local_variable_declaration" {
+                self.learn_types(s);
+            }
+            return lines;
+        }
+        let after = std::mem::replace(&mut self.frame, before.0);
+        let kept = (std::mem::replace(&mut self.leaves, before.1), std::mem::replace(&mut self.skip, before.2));
+        let (seen, done) = (self.seen, self.done);
+        (self.seen, self.done) = (before.3, before.4);
+        let rest = self.written.split(written);
+        if let Some(lines) = self.typed_statement(s, depth) {
+            return lines;
+        }
+        (self.frame, (self.leaves, self.skip), self.seen, self.done) = (after, kept, seen, done);
+        self.written.add(rest);
+        lines
+    }
+
+    /// Lets `write` write code with the types of all its values known, and the mod's classes to call.
+    fn typed<T>(
+        &mut self,
+        code: Node<'a>,
+        write: impl FnOnce(&mut classes::Writer<'_, 'a, 'a>) -> Result<T, String>,
+    ) -> Option<(T, Vars<'a>)> {
+        let (classes, stale) = self.of.classes.filter(|_| !self.typing)?;
+        let class = self.frame.place.class?;
+        let mut nodes = Vec::new();
+        walk(code, &mut nodes);
+        // Only the hook itself knows what these end.
+        if nodes.iter().any(|n| matches!(n.kind(), "return_statement" | "throw_statement" | "lambda_expression" | "class_body")) {
+            return None;
+        }
+        let (written, vars) = (self.written.len(), self.frame.types.clone());
+        self.typing = true;
+        let done = classes.code(class, &nodes, &vars, self, write);
+        self.typing = false;
+        let done = done.filter(|(_, _, used)| {
+            stale.is_empty() || !classes.changing(used.iter().copied()).iter().any(|(field, _)| stale.contains(field))
+        });
+        let Some((out, vars, used)) = done else {
+            self.written.cut(written);
+            return None;
+        };
+        let runs = ["method_invocation", "method_reference", "assignment_expression", "update_expression"];
+        let runs = nodes.iter().filter(|n| runs.contains(&n.kind())).map(|n| (self.frame.place.file, n.start_byte()));
+        self.written.converted.extend(runs);
+        self.written.used.extend(used);
+        Some((out, vars))
+    }
+
+    /// A whole statement in that way.
+    fn typed_statement(&mut self, s: Node<'a>, depth: usize) -> Option<Vec<String>> {
+        let local = s.kind() == "local_variable_declaration";
+        let names: Vec<&'a str> =
+            named(s).into_iter().filter(|_| local).filter_map(|d| Some(self.t(d.child_by_field_name("name")?))).collect();
+        if names.iter().any(|name| self.frame.lost.contains(*name)) || !local && !can_be_typed(s) {
+            return None;
+        }
+        let assigned = self.frame.reassigned.clone();
+        let (lines, vars) = self.typed(s, |w| {
+            w.changing(&assigned);
+            let mut lines = Vec::new();
+            w.statement(s, &mut lines)?;
+            Ok(lines)
+        })?;
+        let mut nodes = Vec::new();
+        walk(s, &mut nodes);
+        let count = nodes.iter().filter(|n| n.kind().ends_with("_statement") || n.kind() == "local_variable_declaration").count();
+        self.seen += count.max(1);
+        self.done += count.max(1);
+        for name in names {
+            let Some(var) = vars.get(name).cloned() else { continue };
+            self.frame.forget(name);
+            // Without the types, only of these it is clear what they are.
+            let kind = match var.ty {
+                Ty::Bool | Ty::Int | Ty::Long => Some((None, false)),
+                Ty::Str => Some((Some(Kind::String), true)),
+                Ty::Game(Game::Text) => Some((Some(Kind::Text), true)),
+                _ => None,
+            };
+            if let Some((kind, moved)) = kind {
+                self.frame.declare(name, var.rust.clone(), kind, moved);
+            }
+            self.frame.types.insert(name, var);
+        }
+        let pad = "    ".repeat(depth);
+        Some(lines.iter().flat_map(|l| l.lines()).map(|l| format!("{pad}{l}")).collect())
+    }
+
+    /// Notes the types of variables that were declared by the rules for hooks.
+    fn learn_types(&mut self, s: Node<'a>) {
+        let written = self.written.len();
+        let found = self.typed(s, |w| w.statement(s, &mut Vec::new()));
+        self.written.cut(written);
+        let Some((_, vars)) = found else { return };
+        for d in named(s) {
+            let Some(name) = d.child_by_field_name("name").map(|n| self.t(n)) else { continue };
+            let same = |var: &&classes::Var| self.frame.locals.get(name) == Some(&var.rust);
+            if let Some(var) = vars.get(name).filter(same).filter(|var| matches!(var.ty, Ty::Bool | Ty::Int)) {
+                self.frame.types.insert(name, var.clone());
+            }
+        }
+    }
+
+    /// A value in that way, where the rules for hooks have none.
+    fn typed_value(&mut self, e: Node<'a>) -> Option<String> {
+        let kinds =
+            ["method_invocation", "binary_expression", "ternary_expression", "field_access", "array_access", "unary_expression"];
+        if !kinds.contains(&e.kind()) {
+            return None;
+        }
+        let (value, _) = self.typed(e, |w| w.expr(e))?;
+        let given = e.parent().is_some_and(|p| p.kind() == "argument_list");
+        match value.ty {
+            Ty::Bool | Ty::Int => Some(value.at(20)),
+            Ty::Float if self.kind(e) == Some(Kind::Fraction) => Some(format!("f64::from({})", value.code)),
+            Ty::Double if self.kind(e) == Some(Kind::Fraction) => Some(value.at(20)),
+            Ty::Str if given && self.kind(e) == Some(Kind::String) => Some(value.at(20)),
+            _ => None,
+        }
     }
 
     fn statement_lines(&mut self, s: Node<'a>, depth: usize) -> Vec<String> {
@@ -783,6 +922,18 @@ impl<'a> Translator<'a> {
     fn effect(&mut self, e: Node<'a>, depth: usize) -> Option<Vec<String>> {
         if self.saves_config(e) {
             return Some(Vec::new());
+        }
+        // A call of a method that is in the port's classes stays a call.
+        let own = self.of.own;
+        if e.kind() == "method_invocation" && own.called(self.frame.place, e, &self.frame.variables).is_some() {
+            let typed = self.typed(e, |w| {
+                let mut lines = Vec::new();
+                w.done(e, &mut lines).map(|()| lines)
+            });
+            if let Some((lines, _)) = typed {
+                let pad = "    ".repeat(depth);
+                return Some(lines.iter().flat_map(|l| l.lines()).map(|l| format!("{pad}{l}")).collect());
+            }
         }
         match self.statement_expr(e) {
             Some(line) => Some(vec![format!("{}{line}", "    ".repeat(depth))]),
@@ -1677,6 +1828,17 @@ impl<'a> Translator<'a> {
     }
 
     fn expr(&mut self, e: Node<'a>) -> Option<String> {
+        let written = self.written.len();
+        let value = self.hook_value(e);
+        if value.is_some() || self.typing {
+            return value;
+        }
+        self.written.cut(written);
+        self.typed_value(e)
+    }
+
+    /// A value by the rules for hooks.
+    fn hook_value(&mut self, e: Node<'a>) -> Option<String> {
         let t = self.t(e);
         match e.kind() {
             "string_literal" => kinds::is_same(t).then(|| t.to_string()),
@@ -1806,4 +1968,49 @@ impl<'a> Translator<'a> {
         let (a, b) = (self.looked_at(l)?, self.looked_at(r)?);
         Some(format!("{} {op} {}", compared(l, a), compared(r, b)))
     }
+}
+
+/// The game's side of code that is written with types.
+impl<'a> Hook<'a> for Translator<'a> {
+    fn value(&mut self, e: Node<'a>) -> Option<Ex> {
+        let own = self.of.own.field(self.frame.place, e, &self.frame.variables).filter(|_| e.kind() != "method_invocation");
+        let ty = if let Some(option) = self.read_option(e) {
+            match option.setting.kind {
+                SettingKind::Toggle(_) => Ty::Bool,
+                SettingKind::Range { .. } if !option.fraction => Ty::Int,
+                _ => return None,
+            }
+        } else if let Some(field) = own {
+            self.of.state.variable(field)?;
+            self.of.classes?.0.field_type(field).filter(|ty| matches!(ty, Ty::Bool | Ty::Int | Ty::Long))?
+        } else {
+            match (self.role(e), self.kind(e)) {
+                (Some(Role::Overlay), _) => Ty::Bool,
+                (_, Some(Kind::Text)) => Ty::Game(Game::Text),
+                (_, Some(Kind::String)) if e.kind() == "method_invocation" => Ty::Str,
+                // A variable's type isn't known here.
+                (Some(_), _) | (_, Some(_)) => return None,
+                _ if e.kind() == "identifier" => return None,
+                _ => {
+                    let code = self.hook_value(e)?;
+                    let asks = code.trim_start_matches('!');
+                    let is = ["host.is_", "host.playing()", "host.consume_click(", "host.local_player().is_"];
+                    let ty = if is.iter().any(|start| asks.starts_with(start)) && !code.contains(" ") {
+                        Ty::Bool
+                    } else if code.starts_with("(event.draw.size()[") {
+                        Ty::Int
+                    } else {
+                        return None;
+                    };
+                    return Some(Ex::known(code, ty));
+                }
+            }
+        };
+        Some(Ex::known(self.hook_value(e)?, ty))
+    }
+}
+
+/// Whether a statement is one that can be written with types as a whole.
+fn can_be_typed(s: Node) -> bool {
+    !matches!(s.kind(), "line_comment" | "block_comment" | "break_statement" | "continue_statement")
 }

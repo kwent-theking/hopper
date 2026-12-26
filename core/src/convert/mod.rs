@@ -636,20 +636,30 @@ pub fn convert(library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> S
     // Which of the mod's variables only converted code changes shows once that code is written; without the
     // others, less of it may be.
     let mut rounds = 0;
+    let mut stale = std::collections::BTreeSet::new();
     loop {
         own.start_again();
-        let of = Mod { own: &own, keys: &keys, key_id, state: &state, config: &config };
+        let classes = classes::ready(&own, &nodes, &|class| config.has(class) || own.classes()[class].mixin, &|field| {
+            state.variable(field).is_some() || config.option(field).is_some()
+        });
+        // At last without the classes: then nothing depends on what else is converted.
+        let known = (rounds < MAX_ROUNDS).then_some((&classes, &stale));
+        let of = Mod { own: &own, keys: &keys, key_id, state: &state, config: &config, classes: known };
         let (mut out, written) = listeners(library, of, &nodes);
-        if !state.check(&own, &nodes, &written) {
+        let more: Vec<_> = State::stale(&own, &nodes, &written, &classes).into_iter().filter(|f| !stale.contains(f)).collect();
+        if !state.check(&own, &nodes, &written) && more.is_empty() {
             out.keys = keys.values().flat_map(|kept| kept.values().cloned()).collect();
             out.key_defaults = key_defaults;
             out.variables = state.declarations().collect();
             out.settings = config.settings().collect();
-            out.classes = classes::classes(&own, &nodes, &|class| config.has(class) || own.classes()[class].mixin, &|field| {
-                state.variable(field).is_some() || config.option(field).is_some()
-            });
+            let (files, names) = classes.files(written.used.iter().copied());
+            for block in out.hooks.values_mut().chain(out.sunrise.values_mut()).flatten() {
+                block.lines.iter_mut().for_each(|line| *line = names.written(line));
+            }
+            out.classes = files;
             return out;
         }
+        stale.extend(more);
         rounds += 1;
         if rounds == MAX_ROUNDS {
             state.give_up();

@@ -1,6 +1,7 @@
 //! The mod's own variables: a field that only converted code changes becomes a `static` of the port, and one that
 //! never changes is its value. One that anything else changes too stays Java, since the port's would be wrong.
 
+use super::classes::{Ready, Used};
 use super::java::kinds::{Kind, is_same};
 use super::mixin::annotations;
 use super::own::{Own, is, simple};
@@ -20,6 +21,8 @@ pub(super) struct Written {
     pub converted: Vec<At>,
     /// The code that stayed Java, by its file: that wins, since code can be written in more than one place.
     pub kept: Vec<(usize, std::ops::Range<usize>)>,
+    /// What it uses of the mod's classes.
+    pub used: Vec<Used>,
     /// The code of the listeners, and what names a method as one.
     pub listeners: Vec<At>,
     pub given: Vec<At>,
@@ -27,19 +30,31 @@ pub(super) struct Written {
 
 impl Written {
     /// How much there is, for [`Written::cut`].
-    pub fn len(&self) -> (usize, usize) {
-        (self.converted.len(), self.kept.len())
+    pub fn len(&self) -> (usize, usize, usize) {
+        (self.converted.len(), self.kept.len(), self.used.len())
     }
 
     /// Forgets what came after that: that code is written again, or not at all.
-    pub fn cut(&mut self, (converted, kept): (usize, usize)) {
+    pub fn cut(&mut self, (converted, kept, used): (usize, usize, usize)) {
+        self.used.truncate(used);
         self.converted.truncate(converted);
         self.kept.truncate(kept);
+    }
+
+    /// Takes what came after that out of it.
+    pub fn split(&mut self, (converted, kept, used): (usize, usize, usize)) -> Written {
+        Written {
+            converted: self.converted.split_off(converted),
+            kept: self.kept.split_off(kept),
+            used: self.used.split_off(used),
+            ..Written::default()
+        }
     }
 
     pub fn add(&mut self, other: Written) {
         self.converted.extend(other.converted);
         self.kept.extend(other.kept);
+        self.used.extend(other.used);
         self.listeners.extend(other.listeners);
         self.given.extend(other.given);
     }
@@ -212,6 +227,21 @@ impl<'t> State<'t> {
         self.variables.len() < before
     }
 
+    /// The fields among what the hooks use of the mod's classes that code changes which nobody calls yet. What
+    /// they are, the port doesn't know.
+    pub fn stale(own: &'t Own<'t>, nodes: &[Vec<Node<'t>>], written: &Written, classes: &Ready<'t>) -> BTreeSet<Field<'t>> {
+        let fields = classes.changing(written.used.iter().copied());
+        if fields.is_empty() {
+            return BTreeSet::new();
+        }
+        let mut check = Check::new(own, nodes, written);
+        check.methods = classes.methods().collect();
+        let runs = |(file, node): &(usize, Node<'t>)| {
+            check.is_converted(*file, *node) && check.runs_converted(*file, *node, &mut BTreeSet::new())
+        };
+        fields.into_iter().filter(|(_, sites)| !sites.iter().all(runs)).map(|(field, _)| field).collect()
+    }
+
     /// None is left: each stays Java.
     pub fn give_up(&mut self) {
         self.variables.clear();
@@ -243,6 +273,8 @@ struct Check<'o, 't> {
     changes: BTreeMap<&'t str, Vec<(usize, Node<'t>, Node<'t>)>>,
     /// The calls and method references, by the method's name.
     calls: BTreeMap<&'t str, Vec<(usize, Node<'t>)>>,
+    /// The methods that are Rust in the port's classes.
+    methods: Vec<(usize, std::ops::Range<usize>)>,
 }
 
 impl<'o, 't> Check<'o, 't> {
@@ -279,11 +311,15 @@ impl<'o, 't> Check<'o, 't> {
             given: written.given.iter().copied().collect(),
             changes,
             calls,
+            methods: Vec::new(),
         }
     }
 
     fn is_converted(&self, file: usize, node: Node) -> bool {
         let at = node.start_byte();
+        if self.methods.iter().any(|(f, range)| *f == file && range.contains(&at)) {
+            return true;
+        }
         self.converted.contains(&(file, at)) && !self.written.kept.iter().any(|(f, range)| *f == file && range.contains(&at))
     }
 
@@ -332,7 +368,7 @@ impl<'o, 't> Check<'o, 't> {
         false
     }
 
-    /// Whether each call of a method is converted code.
+    /// Whether something calls a method, and each call is converted code.
     fn called_converted(&self, file: usize, method: Node<'t>, listener: bool, seen: &mut BTreeSet<At>) -> bool {
         let src = self.own.files[file].text;
         let overrides = method.child(0).filter(|m| m.kind() == "modifiers").is_some_and(|m| text(m, src).contains("@Override"));
@@ -344,6 +380,7 @@ impl<'o, 't> Check<'o, 't> {
         let class = place.class.map_or("", |c| self.own.classes()[c].written);
         let takes = method.child_by_field_name("parameters").map_or(0, args);
         let body = method.child_by_field_name("body").map(|b| (file, b.start_byte()));
+        let mut any = listener;
         for &(at, call) in self.calls.get(name).map_or(&[][..], Vec::as_slice) {
             if is(method, "private") && at != file {
                 continue;
@@ -355,7 +392,11 @@ impl<'o, 't> Check<'o, 't> {
             } else {
                 self.own.called(place, call, &finder.variables(call))
             };
-            if self.given.contains(&(at, call.start_byte())) || found.is_some_and(|f| Some(f.key()) != body) {
+            if found.is_some_and(|f| Some(f.key()) != body) {
+                continue;
+            }
+            if self.given.contains(&(at, call.start_byte())) {
+                any = true;
                 continue;
             }
             if found.is_none() {
@@ -376,8 +417,9 @@ impl<'o, 't> Check<'o, 't> {
             if !self.is_converted(at, call) || !self.runs_converted(at, call, seen) {
                 return false;
             }
+            any = true;
         }
-        true
+        any
     }
 }
 

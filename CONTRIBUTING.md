@@ -91,9 +91,11 @@ worse than a TODO.
   rest).
 - `copies.rs`: which copy of a class counts when a repository has one per Minecraft version or loader.
 - `commands.rs`: Brigadier client commands.
-- `classes.rs` and `classes/writer.rs`: the mod's own classes that need nothing of the game (numbers,
+- `classes.rs` and `classes/writer.rs`: the mod's own classes that need little of the game (numbers,
   text, lists, enums, records), for the port's `src/classes/`. A method is converted as a whole, with
-  the type of every value known, or stays Java.
+  the type of every value known, or stays Java. `classes/game.rs` has the things of the game they may
+  use (positions, directions, ids, chat text), `classes/kept.rs` the static fields that change. A
+  listener calls these classes where `java.rs` has no rule of its own.
 - `tests.rs`: one test per rule. Add a test with a small, made-up Java snippet (not copied from a
   mod) and the exact Rust you expect.
 

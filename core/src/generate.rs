@@ -45,7 +45,7 @@ pub struct Block {
     pub lines: Vec<String>,
 }
 
-/// The mod's own classes that need nothing of the game, in Rust.
+/// The mod's own classes that need little of the game, in Rust.
 #[derive(Debug, Clone, Default)]
 pub struct Classes {
     /// Their files in `src/classes/`, by the name of the module.
@@ -62,7 +62,7 @@ pub struct Classes {
 /// What the converter made of a mod's Java source (see `convert`).
 #[derive(Clone, Debug, Default)]
 pub struct Converted {
-    /// The mod's own classes that need nothing of the game.
+    /// The mod's own classes that need little of the game.
     pub classes: Classes,
     /// Hook name → the code converted for it.
     pub hooks: BTreeMap<String, Vec<Block>>,
@@ -794,7 +794,7 @@ fn lib_rs(
     let after_imports = s.len();
     s.push('\n');
     if converted.is_some_and(|c| !c.classes.files.is_empty()) {
-        s.push_str("/// The original's own classes that need nothing of the game, for the port's code to use.\n");
+        s.push_str("/// The original's own classes that need little of the game, for the port's code to use.\n");
         s.push_str("#[allow(unused)]\nmod classes;\n\n");
     }
     let _ = writeln!(s, "pub const ID: &str = {};", toml_str(id));
@@ -1132,7 +1132,7 @@ fn readme(
         if c.classes.methods > 0 {
             let _ = writeln!(
                 s,
-                "`src/classes/` has the mod's own classes that need nothing of the game, in Rust: {} methods with {} Java statements. {} more methods of these classes are listed there as `// TODO (Java):`. Call them from the hooks as `classes::name::Name::method(..)`.\n",
+                "`src/classes/` has the mod's own classes that need little of the game, in Rust: {} methods with {} Java statements. {} more methods of these classes are listed there as `// TODO (Java):`. Call them from the hooks as `classes::name::Name::method(..)`.\n",
                 c.classes.methods, c.classes.statements, c.classes.left
             );
         }

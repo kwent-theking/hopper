@@ -156,7 +156,7 @@ pub(super) fn changes<'t>(all: &mut All<'_, 't>, uses: &[Use<'t>], hooks: &dyn F
                 continue;
             }
             let shared = ty.is_shared() || *ty == Ty::Game(super::Game::Text);
-            let mut found = Some(BTreeSet::new());
+            let (mut found, mut sites) = (Some(BTreeSet::new()), Vec::new());
             for of in by_name.get(field.java).into_iter().flatten() {
                 let src = all.own.files[of.file].text;
                 if of.deep {
@@ -186,6 +186,7 @@ pub(super) fn changes<'t>(all: &mut All<'_, 't>, uses: &[Use<'t>], hooks: &dyn F
                 if !ty.has_shared() && !may_change(of, shared, src) {
                     continue;
                 }
+                sites.push((of.file, of.node));
                 match around(of.file, of.node).filter(|_| known) {
                     Some(method) => drop(found.as_mut().map(|f| f.insert(method))),
                     None => found = None,
@@ -199,6 +200,7 @@ pub(super) fn changes<'t>(all: &mut All<'_, 't>, uses: &[Use<'t>], hooks: &dyn F
                 found = None;
             }
             all.classes[class].fields[i].changes = found;
+            all.classes[class].fields[i].sites = sites;
             all.classes[class].fields[i].constant = is_constant(&all.classes[class].fields[i]);
         }
     }
