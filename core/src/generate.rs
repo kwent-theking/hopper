@@ -59,11 +59,33 @@ pub struct Converted {
     pub keys: BTreeSet<String>,
     /// The mod's own variables that the code uses: their names, and their declarations.
     pub variables: Vec<(String, String)>,
+    /// The options of the mod's config that Horizon has settings for.
+    pub settings: Vec<Setting>,
     /// Java statements seen inside listeners, and how many became Rust.
     pub statements: usize,
     pub converted: usize,
     /// Java statements in the listeners of events without rules, which are in their hooks as Java.
     pub kept: usize,
+}
+
+/// An option of the mod's config, as a setting of the port.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Setting {
+    pub key: String,
+    /// What it is called, where the mod's lang file has no name for it.
+    pub label: String,
+    /// The lang keys its name may have, or how they end.
+    pub lang: Vec<String>,
+    pub kind: SettingKind,
+    /// The Java class and field.
+    pub java: String,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum SettingKind {
+    Toggle(bool),
+    Range { min: f64, max: f64, step: f64, default: f64 },
+    Choice { options: Vec<String>, default: usize },
 }
 
 /// The id a key mapping is registered under: `key.<mod>.main.edit` becomes `main_edit`, unique
@@ -202,7 +224,7 @@ fn for_build(c: &Converted, target: Target) -> Converted {
             }
         }
         for line in out.hooks.values_mut().flatten().flat_map(|b| &mut b.lines) {
-            *line = sunrise_keys(line);
+            *line = sunrise_keys(line).replace("host.set_setting(ID, ", "host.set_setting(");
         }
     }
     out
@@ -359,16 +381,13 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
     };
 
     // Lang keys of key mappings: `key.<mod>.<action>`, not the categories.
-    let mut keys: Vec<String> = lang
-        .as_deref()
-        .and_then(|l| serde_json::from_slice::<serde_json::Map<String, serde_json::Value>>(l).ok())
-        .map(|m| {
-            m.keys()
-                .filter(|k| k.starts_with("key.") && !k.starts_with("key.categories") && !k.starts_with("key.category"))
-                .cloned()
-                .collect()
-        })
-        .unwrap_or_default();
+    let named = lang.as_deref().and_then(|l| serde_json::from_slice::<serde_json::Map<String, serde_json::Value>>(l).ok());
+    let named = named.unwrap_or_default();
+    let mut keys: Vec<String> = named
+        .keys()
+        .filter(|k| k.starts_with("key.") && !k.starts_with("key.categories") && !k.starts_with("key.category"))
+        .cloned()
+        .collect();
     // Not every mod starts them with `key.`: the converted code reads these too, so they must exist.
     for k in source.converted.iter().flat_map(|(c, _)| &c.keys) {
         if keys.iter().all(|known| key_id(known) != key_id(k)) {
@@ -379,7 +398,10 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
     let entries: BTreeMap<&str, &Entry> = library.entries.iter().map(|e| (e.id.as_str(), e)).collect();
     let mut files = Vec::new();
     let target = source.build.target;
-    let code = lib_rs(&id, &name, source, &scan, &entries, &keys);
+    // Settings are the client's.
+    let settings = source.converted.filter(|_| scan.environment != "server").map_or(&[][..], |(c, _)| &c.settings);
+    let settings: Vec<String> = settings.iter().map(|s| setting(s, &named)).collect();
+    let code = lib_rs(&id, &name, source, &scan, &entries, (&keys, &settings));
     let logs = code.lines().any(|l| !l.trim_start().starts_with("//") && l.contains("log::"));
     files.push(("Cargo.toml".to_string(), cargo_toml(&id, &name, &license.id, target, logs).into_bytes()));
     files.push((
@@ -623,7 +645,32 @@ fn imports(signatures: &[&str], extra: &[&str]) -> String {
     format!("use mod_api::{{self, {}}};", names.join(", "))
 }
 
-fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap<&str, &Entry>, keys: &[String]) -> String {
+/// The Rust that registers a setting, under the name the mod's lang file has for it.
+fn setting(s: &Setting, named: &serde_json::Map<String, serde_json::Value>) -> String {
+    let lang =
+        s.lang.iter().find_map(|end| named.keys().find(|k| *k == end || end.starts_with('.') && k.ends_with(end.as_str())));
+    let start = format!("{}, {}", toml_str(&s.key), toml_str(lang.unwrap_or(&s.label)));
+    let spec = match &s.kind {
+        SettingKind::Toggle(default) => format!("toggle({start}, {default})"),
+        SettingKind::Range { min, max, step, default } => format!("range({start}, {min:?}, {max:?}, {step:?}, {default:?})"),
+        SettingKind::Choice { options, default } => {
+            let options = options.iter().map(|o| toml_str(o)).collect::<Vec<_>>().join(", ");
+            format!("choice({start}, [{options}], {default})")
+        }
+    };
+    format!("        // `{}` in the original.\n        let _ = r.register_setting(SettingSpec::{spec});", s.java)
+}
+
+/// `own`: the lang keys of the mod's key mappings, and the Rust that registers each of its settings.
+fn lib_rs(
+    id: &str,
+    name: &str,
+    source: &Source,
+    scan: &Scan,
+    entries: &BTreeMap<&str, &Entry>,
+    own: (&[String], &[String]),
+) -> String {
+    let (keys, settings) = own;
     let build = source.build;
     // Only the hooks the targeted build has, and for a server-only mod not the client's.
     let all = hook_signatures(build.target);
@@ -667,6 +714,9 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
     }
     if !keys.is_empty() {
         extra.push("KeyRegistration");
+    }
+    if !settings.is_empty() {
+        extra.push("SettingSpec");
     }
     let any_code = |word: &str| by_hook.keys().flat_map(|h| code(h)).flat_map(|b| &b.lines).any(|l| l.contains(word));
     if any_code("Text::") {
@@ -723,7 +773,8 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
 
     // register: the key mappings, and a TODO for settings.
     let config = scan.mapped.iter().any(|m| m.entry.starts_with("config/"));
-    let reg = if keys.is_empty() { register.replace("r:", "_r:") } else { register.to_string() }.replace("cx:", "_cx:");
+    let reg = if keys.is_empty() && settings.is_empty() { register.replace("r:", "_r:") } else { register.to_string() }
+        .replace("cx:", "_cx:");
     let _ = writeln!(s, "    {reg} {{");
     for k in keys {
         let action = key_id(k);
@@ -745,14 +796,28 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
             toml_str(k)
         );
     }
-    if config {
+    if !settings.is_empty() {
+        let _ =
+            writeln!(s, "        // The options of the original's config. One changes nothing until your code reads it, with");
+        let _ =
+            writeln!(s, "        // host.setting_bool, setting_f64 or setting_choice: take out the ones the port doesn't need.");
+    }
+    for setting in settings {
+        let _ = writeln!(s, "{setting}");
+    }
+    if config && !settings.is_empty() {
+        let _ = writeln!(
+            s,
+            "        // TODO: the other options of the original's config screen, if there are any (r.register_setting)."
+        );
+    } else if config {
         let _ = writeln!(s, "        // TODO: one SettingSpec per option of the original's config screen (r.register_setting).");
     }
     for part in by_part.keys() {
         let _ =
             writeln!(s, "        // TODO: attach `{ty}{part}` (below) to {} it is for: r.{}(...).", owner(part), part_call(part));
     }
-    if keys.is_empty() && !config && by_part.is_empty() {
+    if keys.is_empty() && settings.is_empty() && !config && by_part.is_empty() {
         let _ = writeln!(s, "        // Nothing to register: the original has no key mappings or config screen Hopper found.");
     }
     let _ = writeln!(s, "    }}");
@@ -1402,6 +1467,38 @@ mod tests {
         );
         assert_eq!(after("if host.playing() {")[1..4], ["break 'listener0;", "}", "}"]);
         assert!(!lib.contains(&"'listener1: {"));
+    }
+
+    #[test]
+    fn options_become_settings() {
+        let setting = |key: &str, lang: &str, kind| Setting {
+            key: key.into(),
+            label: "A \"label\"".into(),
+            lang: vec![lang.into()],
+            kind,
+            java: format!("Config.{key}"),
+        };
+        let c = Converted {
+            settings: vec![
+                setting("hide", ".option.hide", SettingKind::Toggle(true)),
+                setting("size", "key.keys.open", SettingKind::Range { min: 0.0, max: 2.5, step: 0.1, default: 1.0 }),
+                setting("side", "side", SettingKind::Choice { options: vec!["Left".into(), "Right".into()], default: 1 }),
+            ],
+            ..Converted::default()
+        };
+        for target in [Target::Horizon, Target::Sunrise] {
+            let (lib, _) = files(&c, target);
+            for line in [
+                "// `Config.hide` in the original.\n        let _ = r.register_setting(SettingSpec::toggle(\"hide\", \"A \\\"label\\\"\", true));",
+                "r.register_setting(SettingSpec::range(\"size\", \"A \\\"label\\\"\", 0.0, 2.5, 0.1, 1.0));",
+                "r.register_setting(SettingSpec::choice(\"side\", \"A \\\"label\\\"\", [\"Left\", \"Right\"], 1));",
+            ] {
+                assert!(lib.contains(line), "{line}\n{lib}");
+            }
+            assert!(lib.contains("SettingSpec, ") || lib.contains(", SettingSpec}"), "{lib}");
+        }
+        let named = serde_json::from_str(r#"{"text.autoconfig.keys.option.hide":"Hide it"}"#).unwrap();
+        assert!(super::setting(&c.settings[0], &named).contains("toggle(\"hide\", \"text.autoconfig.keys.option.hide\", true)"));
     }
 
     #[test]

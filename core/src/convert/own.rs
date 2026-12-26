@@ -37,6 +37,7 @@ pub(super) struct Class<'t> {
     name: String,
     /// Its own name: `Inner`.
     pub written: &'t str,
+    pub node: Node<'t>,
     pub place: Place,
     pub interface: bool,
     /// The game makes one of it, when it loads the mod.
@@ -50,6 +51,22 @@ pub(super) struct Class<'t> {
     pub fields: BTreeMap<&'t str, &'t str>,
     /// The same with their declaration, and their own part of it.
     pub declared: BTreeMap<&'t str, (Node<'t>, Node<'t>)>,
+    /// An enum's values.
+    pub constants: Vec<&'t str>,
+}
+
+impl<'t> Class<'t> {
+    /// A place in it: `index` is its own.
+    pub fn place(&self, index: usize) -> Place {
+        Place { file: self.place.file, class: Some(index) }
+    }
+
+    /// What it extends and implements, as it is written.
+    pub fn parents(&self, own: &Own<'t>) -> String {
+        let src = own.files[self.place.file].text;
+        let parts = ["superclass", "interfaces"].iter().filter_map(|part| self.node.child_by_field_name(part));
+        parts.map(|n| text(n, src)).collect::<Vec<_>>().join(" ")
+    }
 }
 
 pub(super) struct Own<'t> {
@@ -162,6 +179,7 @@ impl<'t> Own<'t> {
         self.classes.push(Class {
             name: name.clone(),
             written,
+            node,
             interface,
             main: loaded || marked,
             place: Place { file, class: outer },
@@ -170,6 +188,11 @@ impl<'t> Own<'t> {
             methods: BTreeMap::new(),
             fields: BTreeMap::new(),
             declared: BTreeMap::new(),
+            constants: children(body)
+                .into_iter()
+                .filter(|n| n.kind() == "enum_constant")
+                .filter_map(|n| n.child_by_field_name("name").map(|name| text(name, src)))
+                .collect(),
         });
         self.members(index, children(body), src);
         self.bodies.insert((file, body.start_byte()), index);
@@ -221,7 +244,7 @@ impl<'t> Own<'t> {
     }
 
     /// The mod's class that `written` means there: `Helper`, `Main.Inner`, or a full name.
-    fn class(&self, place: Place, written: &str) -> Option<usize> {
+    pub fn class(&self, place: Place, written: &str) -> Option<usize> {
         let inside = self.around(place).map(|c| format!("{}.{written}", self.classes[c].name));
         let imported = resolve_type(written, &self.imports[place.file]);
         let package = self.packages[place.file];
@@ -273,8 +296,30 @@ impl<'t> Own<'t> {
                 field(class, self.text(place, e.child_by_field_name("field")?))
             }
             "method_invocation" => {
-                let method = self.called(place, e, variables)?;
-                Some((method.place, self.text(method.place, method.node.child_by_field_name("type")?)))
+                if let Some(method) = self.called(place, e, variables) {
+                    return Some((method.place, self.text(method.place, method.node.child_by_field_name("type")?)));
+                }
+                // `HOLDER.get()` of a `ConfigHolder<Config>`: what it holds.
+                let gives = matches!(self.text(place, e.child_by_field_name("name")?), "get" | "getConfig" | "instance");
+                if !gives || !children(e.child_by_field_name("arguments")?).is_empty() {
+                    return None;
+                }
+                let holder = e.child_by_field_name("object")?;
+                // `AutoConfig.getConfigHolder(Config.class)`.
+                if holder.kind() == "method_invocation"
+                    && self.text(place, holder.child_by_field_name("name")?) == "getConfigHolder"
+                {
+                    let class = children(holder.child_by_field_name("arguments")?).into_iter().next()?;
+                    return Some((place, self.text(place, class).strip_suffix(".class")?));
+                }
+                // Of a longer chain, looking at each part twice would double the work at each call.
+                if holder.child_by_field_name("object").is_some_and(|o| o.kind() == "method_invocation") {
+                    return None;
+                }
+                let (at, ty) = self.declared(place, holder, variables)?;
+                let (of, held) = ty.split_once('<')?;
+                let holds = matches!(simple(of), "ConfigHolder" | "ConfigClassHandler" | "Supplier" | "Lazy");
+                Some((at, held.strip_suffix('>').filter(|held| holds && !held.contains(['<', ',']))?.trim()))
             }
             _ => None,
         }
@@ -301,6 +346,16 @@ impl<'t> Own<'t> {
             _ => self.declared(place, object, variables)?,
         };
         Some((self.class(at, ty)?, false))
+    }
+
+    /// The mod's class that `e` is, or is an instance of.
+    pub fn class_index(&self, place: Place, e: Node, variables: &BTreeSet<&str>) -> Option<usize> {
+        self.object(place, e, variables).map(|(class, _)| class)
+    }
+
+    /// The mod's class that `e` is an instance of.
+    pub fn instance(&self, place: Place, e: Node, variables: &BTreeSet<&str>) -> Option<usize> {
+        self.object(place, e, variables).filter(|(_, of_class)| !of_class).map(|(class, _)| class)
     }
 
     /// What a method gives back, as it writes that.

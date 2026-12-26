@@ -7,6 +7,7 @@
 //! their default keys to the generator.
 
 mod commands;
+mod config;
 mod copies;
 mod java;
 mod mixin;
@@ -14,8 +15,9 @@ mod own;
 mod state;
 
 use crate::builds::Target;
-pub use crate::generate::{Block, Converted};
+pub use crate::generate::{Block, Converted, Setting, SettingKind};
 use crate::library::Library;
+use config::Config;
 pub use copies::one_of_each;
 use java::{Mod, Translator};
 use own::{Method, Own, Place, Source};
@@ -629,17 +631,19 @@ pub fn convert(library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> S
     let own = Own::new(&files, files.iter().map(|f| imports(f.tree.root_node(), f.text)).collect(), &extended);
     let nodes = state::nodes(&own);
     let mut state = State::new(&own, &nodes);
+    let config = Config::new(&own, &nodes);
     // Which of the mod's variables only converted code changes shows once that code is written; without the
     // others, less of it may be.
     let mut rounds = 0;
     loop {
         own.start_again();
-        let of = Mod { own: &own, keys: &keys, key_id, state: &state };
+        let of = Mod { own: &own, keys: &keys, key_id, state: &state, config: &config };
         let (mut out, written) = listeners(library, of, &nodes);
         if !state.check(&own, &nodes, &written) {
             out.keys = keys.values().flat_map(|kept| kept.values().cloned()).collect();
             out.key_defaults = key_defaults;
             out.variables = state.declarations().collect();
+            out.settings = config.settings().collect();
             return out;
         }
         rounds += 1;

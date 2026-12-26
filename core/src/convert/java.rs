@@ -3,11 +3,13 @@
 
 pub(super) mod kinds;
 
+use super::config::{Config, Entry};
 use super::mixin::annotations;
 use super::own::{Method, Own, Place, simple};
 use super::state::{Field, State, Written};
 use super::{HookShape, Listener, Role, text, walk};
 use crate::builds::Target;
+use crate::generate::SettingKind;
 use kinds::Kind;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
@@ -25,6 +27,7 @@ pub(super) struct Mod<'a> {
     pub keys: &'a BTreeMap<String, BTreeMap<usize, String>>,
     pub key_id: &'a dyn Fn(&str) -> String,
     pub state: &'a State<'a>,
+    pub config: &'a Config<'a>,
 }
 
 impl Mod<'_> {
@@ -51,6 +54,8 @@ struct Frame<'a> {
     shadowed: BTreeMap<&'static str, Role>,
     /// Its variables that hold a key mapping → that one's id.
     keys: BTreeMap<String, String>,
+    /// Its variables that hold the mod's config → their class.
+    configs: BTreeMap<String, usize>,
     /// Locals declared so far (Java name → Rust name, or the value itself).
     locals: BTreeMap<String, String>,
     /// Locals assigned after their declaration, which need `let mut`.
@@ -84,6 +89,7 @@ impl<'a> Frame<'a> {
             roles: BTreeMap::new(),
             shadowed: BTreeMap::new(),
             keys: BTreeMap::new(),
+            configs: BTreeMap::new(),
             locals: BTreeMap::new(),
             reassigned: reassigned(&nodes, src),
             kinds: BTreeMap::new(),
@@ -107,6 +113,7 @@ impl<'a> Frame<'a> {
     fn forget(&mut self, name: &str) {
         self.roles.remove(name);
         self.keys.remove(name);
+        self.configs.remove(name);
         self.locals.remove(name);
         self.kinds.remove(name);
         self.moved.remove(name);
@@ -132,6 +139,8 @@ pub struct Translator<'a> {
     sunrise: bool,
     /// The hook can only read the game: no clicks are taken there, and nothing is said.
     read_only: bool,
+    /// It has the client's host.
+    on_client: bool,
     frame: Frame<'a>,
     /// The listener and the methods being written in it, by their code.
     running: Vec<(usize, usize)>,
@@ -308,6 +317,7 @@ fn is_code(e: Node) -> bool {
 impl<'a> Translator<'a> {
     pub(super) fn new(of: Mod<'a>, listener: &Listener<'a>, shape: HookShape) -> Self {
         let mut frame = Frame::new(of.own, listener, MAX_HEIGHT);
+        let sig = Target::Horizon.hooks().iter().find(|(hook, _)| *hook == shape.hook).map_or("", |(_, sig)| sig);
         // One that is given another value isn't what the hook has any longer.
         let role = |p: &str, r: Role| if frame.reassigned.contains(p) { Role::Other } else { r };
         frame.roles = listener.params.iter().zip(shape.params).map(|(p, r)| (p.to_string(), role(p, *r))).collect();
@@ -317,7 +327,8 @@ impl<'a> Translator<'a> {
             args: BTreeMap::new(),
             skip: BTreeSet::new(),
             sunrise: false,
-            read_only: Target::Horizon.hooks().iter().any(|(hook, sig)| hook == shape.hook && sig.contains("host: &dyn ")),
+            read_only: sig.contains("host: &dyn "),
+            on_client: sig.contains("ClientHost"),
             frame,
             running: vec![(listener.place.file, listener.body.start_byte())],
             leaves: Vec::new(),
@@ -498,12 +509,12 @@ impl<'a> Translator<'a> {
 
     /// The statements of a block. What is declared in it means nothing after it.
     fn block(&mut self, block: Node<'a>, depth: usize) -> Vec<String> {
-        let Frame { roles, keys, locals, kinds, moved, .. } = self.frame.clone();
+        let Frame { roles, keys, configs, locals, kinds, moved, .. } = self.frame.clone();
         let mut out = Vec::new();
         for s in named(block) {
             out.extend(self.statement(s, depth));
         }
-        self.frame = Frame { roles, keys, locals, kinds, moved, ..self.frame.clone() };
+        self.frame = Frame { roles, keys, configs, locals, kinds, moved, ..self.frame.clone() };
         out
     }
 
@@ -716,6 +727,12 @@ impl<'a> Translator<'a> {
                 self.frame.keys.insert(java.to_string(), key);
                 continue;
             }
+            // `Config config = Config.get();`: its options are what is read.
+            if let Some(class) = self.config_class(value).filter(|_| !changes) {
+                self.frame.forget(java);
+                self.frame.configs.insert(java.to_string(), class);
+                continue;
+            }
             let (value, kind, moved) = self.first_value(ty, value, changes)?;
             let rust = variable(java);
             // `int count = getInteger(context, "count")`: already bound by that name.
@@ -763,6 +780,9 @@ impl<'a> Translator<'a> {
 
     /// An expression for what it does: a change, or a call, also of one of the mod's own methods.
     fn effect(&mut self, e: Node<'a>, depth: usize) -> Option<Vec<String>> {
+        if self.saves_config(e) {
+            return Some(Vec::new());
+        }
         match self.statement_expr(e) {
             Some(line) => Some(vec![format!("{}{line}", "    ".repeat(depth))]),
             None => self.own_method(e, depth),
@@ -829,6 +849,10 @@ impl<'a> Translator<'a> {
                 frame.keys.extend((!changes).then(|| (java.to_string(), key)));
                 continue;
             }
+            if let Some(class) = self.config_class(arg) {
+                frame.configs.extend((!changes).then(|| (java.to_string(), class)));
+                continue;
+            }
             let Some((value, kind, moved)) = self.first_value(ty, arg, changes) else {
                 // What it is, only the call says, so what uses it stays Java: something has to.
                 let mut nodes = Vec::new();
@@ -870,6 +894,13 @@ impl<'a> Translator<'a> {
                 }
                 let (rust, result) = self.call(e)?;
                 Some(if result { format!("let _ = {rust};") } else { format!("{rust};") })
+            }
+            // An option of the config: it is kept too.
+            "assignment_expression" if self.option(e.child_by_field_name("left")?).is_some_and(|o| !o.holder) => {
+                let right = e
+                    .child_by_field_name("right")
+                    .filter(|_| e.child_by_field_name("operator").is_some_and(|o| self.t(o) == "="))?;
+                self.set_option(e.child_by_field_name("left")?, right)
             }
             "assignment_expression" => {
                 let (left, right) = (e.child_by_field_name("left")?, e.child_by_field_name("right")?);
@@ -948,8 +979,118 @@ impl<'a> Translator<'a> {
         Some(if t.starts_with(['+', '-']) { format!("({before} {op} 1)") } else { before })
     }
 
+    /// The class of the mod's config that `e` is, if it is one.
+    fn config_class(&self, e: Node) -> Option<usize> {
+        if let ("identifier", Some(class)) = (e.kind(), self.frame.configs.get(self.t(e))) {
+            return Some(*class);
+        }
+        if !self.is_players(e) {
+            return None;
+        }
+        // A part of it: `config.hud`.
+        if e.kind() == "field_access"
+            && let Some(class) = self.frame.configs.get(self.t(e.child_by_field_name("object")?))
+        {
+            let (own, class) = (self.of.own, *class);
+            let ty = own.classes()[class].fields.get(self.t(e.child_by_field_name("field")?))?;
+            return own.class(own.classes()[class].place(class), ty).filter(|c| self.of.config.has(*c));
+        }
+        let class = self.of.own.instance(self.frame.place, e, &self.frame.variables)?;
+        self.of.config.has(class).then_some(class)
+    }
+
+    /// Whether `e` can be the player's config or a part of it: not one that is made here, and no `DEFAULTS`.
+    fn is_players(&self, e: Node) -> bool {
+        let java = self.t(e);
+        !java.contains("new ") && !java.to_lowercase().contains("default")
+    }
+
+    /// The option of the mod's config that `e` is. Only a client's code reads settings.
+    fn option(&self, e: Node) -> Option<&'a Entry> {
+        if !self.on_client || !self.is_players(e) {
+            return None;
+        }
+        let field = match e.kind() {
+            "field_access" => match self.config_class(e.child_by_field_name("object")?) {
+                Some(class) => (class, self.t(e.child_by_field_name("field")?)),
+                None => self.of.own.field(self.frame.place, e, &self.frame.variables)?,
+            },
+            _ => self.of.own.field(self.frame.place, e, &self.frame.variables)?,
+        };
+        self.of.config.option(field)
+    }
+
+    /// The option that `e` reads: a field, or `OPTION.get()`.
+    fn read_option(&self, e: Node) -> Option<&'a Entry> {
+        if e.kind() != "method_invocation" {
+            return self.option(e).filter(|o| !o.holder);
+        }
+        let reads =
+            ["get", "getAsBoolean", "getAsInt", "getAsDouble", "isTrue"].contains(&self.t(e.child_by_field_name("name")?));
+        self.option(e.child_by_field_name("object")?).filter(|o| o.holder && reads && self.arg_nodes(e).is_empty())
+    }
+
+    /// An option's value. One of an enum's values is only compared: see [`Self::binary`].
+    fn option_value(&self, option: &Entry) -> Option<String> {
+        let key = &option.setting.key;
+        match option.setting.kind {
+            SettingKind::Toggle(default) => Some(format!("host.setting_bool({key:?}).unwrap_or({default})")),
+            SettingKind::Range { default, .. } => {
+                let value = format!("host.setting_f64({key:?}).unwrap_or({default:?})");
+                Some(if option.fraction { value } else { format!("({value} as i32)") })
+            }
+            SettingKind::Choice { .. } => None,
+        }
+    }
+
+    /// `config.mode == Mode.LEFT`.
+    fn option_is(&self, option: Node, value: Node) -> Option<String> {
+        let option = self.read_option(option)?;
+        let (class, constant) = self.t(value).rsplit_once('.')?;
+        let own = self.of.own;
+        let class = own.class(self.frame.place, class).filter(|class| Some(*class) == option.values)?;
+        let at = own.classes()[class].constants.iter().position(|c| *c == constant)?;
+        Some(format!("host.setting_choice({:?}) == Some({at})", option.setting.key))
+    }
+
+    /// `config.enabled = !config.enabled;`: the game keeps settings itself.
+    fn set_option(&mut self, option: Node<'a>, value: Node<'a>) -> Option<String> {
+        let option = self.option(option)?;
+        if self.read_only || !matches!(option.setting.kind, SettingKind::Toggle(_)) {
+            return None;
+        }
+        let value = match self.expr(value)?.as_str() {
+            on @ ("true" | "false") => format!("{on:?}"),
+            on => format!("if {on} {{ \"true\" }} else {{ \"false\" }}"),
+        };
+        Some(format!("host.set_setting(ID, {:?}, {value});", option.setting.key))
+    }
+
+    /// `Config.save()`, `AutoConfig.getConfigHolder(Config.class).save()`: a setting is kept when it is set.
+    fn saves_config(&self, e: Node) -> bool {
+        let name = e.child_by_field_name("name").map_or("", |n| self.t(n));
+        if e.kind() != "method_invocation" || !matches!(name, "save" | "saveConfig" | "write") || !self.arg_nodes(e).is_empty() {
+            return false;
+        }
+        let Some(object) = e.child_by_field_name("object") else { return false };
+        let own = self.of.own;
+        let class = own.class_index(self.frame.place, object, &self.frame.variables);
+        let holds = |class: usize| {
+            let of = &own.classes()[class];
+            let held =
+                of.fields.values().filter_map(|ty| own.class(of.place(class), ty.trim_end_matches('>').rsplit('<').next()?));
+            self.of.config.has(class) || held.into_iter().any(|c| self.of.config.has(c))
+        };
+        let named = object.kind() == "method_invocation"
+            && object.child_by_field_name("name").is_some_and(|n| self.t(n) == "getConfigHolder");
+        named || class.is_some_and(holds) || self.config_class(object).is_some() || self.option(object).is_some_and(|o| o.holder)
+    }
+
     /// One of the mod's own fields: a constant's value, or a variable of the port.
     fn field(&self, e: Node) -> Option<String> {
+        if let Some(option) = self.option(e) {
+            return self.option_value(option).filter(|_| !option.holder);
+        }
         let field = self.of.own.field(self.frame.place, e, &self.frame.variables)?;
         let constant = self.of.state.constant(field).map(|(value, _)| value.clone());
         constant.or_else(|| self.of.state.variable(field).map(|name| format!("{name}.load(Relaxed)")))
@@ -1157,6 +1298,16 @@ impl<'a> Translator<'a> {
             }
             let value = self.args.get(self.t(*arg).trim_matches('"'))?.clone();
             return Some((value, false));
+        }
+
+        // An option of the config: `ENABLED.get()`, `ENABLED.set(true)`.
+        if let Some(option) = self.read_option(e) {
+            return self.option_value(option).map(|value| (value, false));
+        }
+        if let ("set", [value], Some(o)) = (name, &args[..], object)
+            && self.option(o).is_some_and(|o| o.holder)
+        {
+            return self.set_option(o, *value).map(|line| (line.trim_end_matches(';').to_string(), false));
         }
 
         // Key mappings: `KEY.consumeClick()` / Yarn's `KEY.wasPressed()`, `isDown()` / `isPressed()`.
@@ -1547,6 +1698,12 @@ impl<'a> Translator<'a> {
                 return Some((op == "!=").to_string());
             }
             return None;
+        }
+        // An option of the config that is one of an enum's values.
+        if matches!(op, "==" | "!=")
+            && let Some(is) = self.option_is(l, r).or_else(|| self.option_is(r, l))
+        {
+            return Some(if op == "==" { is } else { is.replacen("==", "!=", 1) });
         }
         // String joining: `"FPS: " + fps`.
         if self.kind(e) == Some(Kind::String) {

@@ -73,6 +73,11 @@ fn format(parts: &[String]) -> String {
 impl<'a> Translator<'a> {
     /// What a value is, where that makes a difference.
     pub(super) fn kind(&self, e: Node) -> Option<Kind> {
+        if matches!(e.kind(), "identifier" | "field_access" | "method_invocation")
+            && let Some(option) = self.read_option(e)
+        {
+            return option.fraction.then_some(Kind::Fraction);
+        }
         match e.kind() {
             "string_literal" => Some(Kind::String),
             "decimal_floating_point_literal" => Some(Kind::Fraction),
