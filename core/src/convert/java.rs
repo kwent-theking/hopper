@@ -30,6 +30,8 @@ pub struct Translator<'a> {
     reassigned: BTreeSet<String>,
     /// Each converted `let`: its Rust name and the Java it came from, checked once the body is done.
     lets: Vec<(String, String)>,
+    /// Locals that code which stays Java changes: what they hold, only that code knows, so they stay Java too.
+    lost: BTreeSet<String>,
     /// A command's arguments: Java name → the Rust value bound for it.
     args: BTreeMap<String, String>,
     /// The listener's body block, for knowing when a statement is the last thing it does.
@@ -194,6 +196,7 @@ impl<'a> Translator<'a> {
             locals: BTreeMap::new(),
             reassigned: BTreeSet::new(),
             lets: Vec::new(),
+            lost: BTreeSet::new(),
             args: BTreeMap::new(),
             body: None,
             skip: BTreeSet::new(),
@@ -223,22 +226,14 @@ impl<'a> Translator<'a> {
 
     /// The listener's body: a block, or a lambda's single expression.
     pub fn body(&mut self, body: Node) -> Vec<String> {
-        self.find_reassigned(body);
+        self.reassigned = self.changed_in(body);
+        // A parameter that is given another value isn't what the hook has any longer.
+        for name in &self.reassigned {
+            self.roles.entry(name.clone()).and_modify(|role| *role = Role::Other);
+        }
         self.body = Some(body.id());
         if body.kind() == "block" {
-            let mut lines = Vec::new();
-            for s in named(body) {
-                if height(s, MAX_HEIGHT + 1) > MAX_HEIGHT {
-                    self.seen += 1;
-                    lines.extend(self.keep_java(s, 0));
-                } else {
-                    lines.extend(self.statement(s, 0));
-                }
-            }
-            // Where only more Java follows, there is nothing to say.
-            let needed: Vec<bool> = (0..lines.len()).map(|i| lines[i].trim() != ONLY_THEN || code_follows(&lines, i)).collect();
-            let mut needed = needed.into_iter();
-            lines.retain(|_| needed.next().unwrap_or(true));
+            let lines = self.code(body);
             self.tidy_lets(lines)
         } else {
             self.seen += 1;
@@ -259,18 +254,51 @@ impl<'a> Translator<'a> {
         }
     }
 
-    fn find_reassigned(&mut self, node: Node) {
+    /// The statements of the body. Again when some of them stayed Java and change a variable: what was
+    /// written before that was known took it for the value it had.
+    fn code(&mut self, body: Node) -> Vec<String> {
+        let roles = self.roles.clone();
+        loop {
+            let lost = self.lost.len();
+            let mut lines = Vec::new();
+            for s in named(body) {
+                if height(s, MAX_HEIGHT + 1) > MAX_HEIGHT {
+                    self.seen += 1;
+                    lines.extend(self.keep_java(s, 0));
+                } else {
+                    lines.extend(self.statement(s, 0));
+                }
+            }
+            if self.lost.len() == lost {
+                // Where only more Java follows, there is nothing to say.
+                let needed: Vec<bool> =
+                    (0..lines.len()).map(|i| lines[i].trim() != ONLY_THEN || code_follows(&lines, i)).collect();
+                let mut needed = needed.into_iter();
+                lines.retain(|_| needed.next().unwrap_or(true));
+                return lines;
+            }
+            self.roles = roles.clone();
+            self.locals.clear();
+            self.lets.clear();
+            self.skip.clear();
+            (self.seen, self.done) = (0, 0);
+        }
+    }
+
+    /// The variables that `node` assigns after their declaration.
+    fn changed_in(&self, node: Node) -> BTreeSet<String> {
+        let mut changed = BTreeSet::new();
         let mut stack = vec![node];
         while let Some(n) = stack.pop() {
             match n.kind() {
                 "assignment_expression" => {
                     if let Some(l) = n.child_by_field_name("left").filter(|l| l.kind() == "identifier") {
-                        self.reassigned.insert(self.t(l).to_string());
+                        changed.insert(self.t(l).to_string());
                     }
                 }
                 "update_expression" => {
                     if let Some(l) = named(n).into_iter().find(|c| c.kind() == "identifier") {
-                        self.reassigned.insert(self.t(l).to_string());
+                        changed.insert(self.t(l).to_string());
                     }
                 }
                 _ => {}
@@ -278,6 +306,7 @@ impl<'a> Translator<'a> {
             let mut c = n.walk();
             stack.extend(n.children(&mut c));
         }
+        changed
     }
 
     /// A converted variable that no converted line uses goes back to Java (it would only be an
@@ -343,7 +372,9 @@ impl<'a> Translator<'a> {
     }
 
     /// Keeps `node`'s Java as TODO comments, one per line.
-    fn keep_java(&self, node: Node, depth: usize) -> Vec<String> {
+    fn keep_java(&mut self, node: Node, depth: usize) -> Vec<String> {
+        let changed = self.changed_in(node);
+        self.lost.extend(changed.into_iter().filter(|name| self.locals.contains_key(name)));
         let pad = "    ".repeat(depth);
         let java = self.t(node).lines().map(str::trim).filter(|l| !l.is_empty());
         let mut lines: Vec<String> = java.map(|l| format!("{pad}// TODO (Java): {l}")).collect();
@@ -370,11 +401,14 @@ impl<'a> Translator<'a> {
         Some(lines.into_iter().map(|l| format!("{}{l}", "    ".repeat(depth))).collect())
     }
 
+    /// The statements of a block. What is declared in it means nothing after it.
     fn block(&mut self, block: Node, depth: usize) -> Vec<String> {
+        let (roles, locals) = (self.roles.clone(), self.locals.clone());
         let mut out = Vec::new();
         for s in named(block) {
             out.extend(self.statement(s, depth));
         }
+        (self.roles, self.locals) = (roles, locals);
         out
     }
 
@@ -469,37 +503,15 @@ impl<'a> Translator<'a> {
             }
             "local_variable_declaration" => {
                 self.seen += 1;
-                let mut out = Vec::new();
-                for d in named(s).into_iter().filter(|d| d.kind() == "variable_declarator") {
-                    let (Some(name), Some(value)) = (d.child_by_field_name("name"), d.child_by_field_name("value")) else {
-                        return self.keep_java(s, depth);
-                    };
-                    // `Minecraft client = Minecraft.getInstance();`: the host stands for it. And
-                    // `GuiGraphics g = event.getGuiGraphics();`: `event.draw` stands for it.
-                    let role = if self.is_client(value) {
-                        Some(Role::Client)
-                    } else {
-                        self.role(value).filter(|r| !matches!(r, Role::Other | Role::Event))
-                    };
-                    if let Some(role) = role.filter(|_| !self.reassigned.contains(self.t(name))) {
-                        self.roles.insert(self.t(name).to_string(), role);
-                        continue;
-                    }
-                    let Some(v) = self.expr(value) else { return self.keep_java(s, depth) };
-                    let java = self.t(name).to_string();
-                    let rust = variable(&java);
-                    let m = if self.reassigned.contains(&java) { "mut " } else { "" };
-                    // `int count = getInteger(context, "count")`: already bound by that name.
-                    if v == rust && m.is_empty() {
-                        self.locals.insert(java, rust);
-                        continue;
-                    }
-                    out.push(format!("{pad}let {m}{rust} = {v};"));
-                    self.lets.push((rust.clone(), self.t(s).to_string()));
-                    self.locals.insert(java, rust);
+                if let Some(lines) = self.declaration(s, depth) {
+                    self.done += 1;
+                    return lines;
                 }
-                self.done += 1;
-                out
+                // The name means this one from here on.
+                for name in named(s).into_iter().filter_map(|d| d.child_by_field_name("name")) {
+                    self.forget(self.t(name));
+                }
+                self.keep_java(s, depth)
             }
             "expression_statement" => {
                 self.seen += 1;
@@ -581,6 +593,46 @@ impl<'a> Translator<'a> {
         let mut labels = std::iter::once(name.to_string()).chain((2..).map(|n| format!("{name}{n}")));
         let label = labels.find(|l| !taken(l)).unwrap_or_default();
         self.leaves.push(Leave { label, used: false, body: body.id() });
+    }
+
+    fn forget(&mut self, name: &str) {
+        self.roles.remove(name);
+        self.locals.remove(name);
+    }
+
+    /// `int count = 0;`: a `let` for each variable, or none for one that something else stands for.
+    fn declaration(&mut self, s: Node, depth: usize) -> Option<Vec<String>> {
+        let pad = "    ".repeat(depth);
+        let mut out = Vec::new();
+        for d in named(s).into_iter().filter(|d| d.kind() == "variable_declarator") {
+            let (java, value) = (self.t(d.child_by_field_name("name")?), d.child_by_field_name("value")?);
+            if self.lost.contains(java) {
+                return None;
+            }
+            let changes = self.reassigned.contains(java);
+            // `Minecraft client = Minecraft.getInstance();`: the host stands for it. And
+            // `GuiGraphics g = event.getGuiGraphics();`: `event.draw` stands for it.
+            let role = if self.is_client(value) {
+                Some(Role::Client)
+            } else {
+                self.role(value).filter(|r| !matches!(r, Role::Other | Role::Event))
+            };
+            if let Some(role) = role.filter(|_| !changes) {
+                self.forget(java);
+                self.roles.insert(java.to_string(), role);
+                continue;
+            }
+            let value = self.expr(value)?;
+            let rust = variable(java);
+            // `int count = getInteger(context, "count")`: already bound by that name.
+            if value != rust || changes {
+                out.push(format!("{pad}let {}{rust} = {value};", if changes { "mut " } else { "" }));
+                self.lets.push((rust.clone(), self.t(s).to_string()));
+            }
+            self.forget(java);
+            self.locals.insert(java.to_string(), rust);
+        }
+        Some(out)
     }
 
     /// An expression used as a statement: calls whose result Horizon gives as a `Result` are

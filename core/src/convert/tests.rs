@@ -238,6 +238,68 @@ class D {
 }
 
 #[test]
+fn a_variable_that_java_changes_stays_java() {
+    let c = run(&in_block(
+        r#"int n = 0; int m = 1; if (n > 3) { client.player.sendMessage(Text.literal("a"), false); } n = count(); m += 2;
+        for (String s : names) { m++; } int sure = 2; client.player.sendMessage(Text.literal("b" + sure), false);"#,
+    ));
+    assert_eq!(
+        lines(&c),
+        &[
+            "// TODO (Java): int n = 0;",
+            "// TODO (Java): int m = 1;",
+            "// TODO (Java): if (n > 3) { client.player.sendMessage(Text.literal(\"a\"), false); }",
+            "// TODO (Java): n = count();",
+            "// TODO (Java): m += 2;",
+            "// TODO (Java): for (String s : names) { m++; }",
+            "let sure = 2;",
+            "let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"b\", sure)));",
+        ]
+    );
+    assert_eq!((c.statements, c.converted), (8, 2));
+}
+
+#[test]
+fn a_parameter_that_java_changes_stays_java() {
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+class A {
+    void init() {
+        ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> { overlay = shown(); if (overlay) return false; return true; });
+    }
+}"#);
+    assert!(lines(&c).iter().all(|l| !l.contains("event.overlay")), "{:?}", lines(&c));
+}
+
+#[test]
+fn a_name_declared_again_means_the_new_one() {
+    let c = run(&in_block(
+        r#"{ int n = 1; client.player.sendMessage(Text.literal("" + n), false); }
+        { int n = count(); client.player.sendMessage(Text.literal("" + n), false); }"#,
+    ));
+    assert_eq!(
+        lines(&c),
+        &[
+            "{",
+            "    let n = 1;",
+            "    let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"\", n)));",
+            "}",
+            "{",
+            "    // TODO (Java): int n = count();",
+            "    // TODO (Java): client.player.sendMessage(Text.literal(\"\" + n), false);",
+            "}",
+        ]
+    );
+}
+
+#[test]
+fn a_variable_means_nothing_after_its_block() {
+    let c = run(&in_block("{ int n = 1; n++; } n++; if (true) { int k = 2; k++; } k = 3;"));
+    let after: Vec<&String> = lines(&c).iter().filter(|l| l.starts_with("//")).collect();
+    assert_eq!(after, ["// TODO (Java): n++;", "// TODO (Java): k = 3;"], "{:?}", lines(&c));
+}
+
+#[test]
 fn client_commands() {
     let c = run(r#"
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
