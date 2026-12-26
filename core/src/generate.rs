@@ -60,6 +60,8 @@ pub struct Converted {
     /// Java statements seen inside listeners, and how many became Rust.
     pub statements: usize,
     pub converted: usize,
+    /// Java statements in the listeners of events without rules, which are in their hooks as Java.
+    pub kept: usize,
 }
 
 /// The id a key mapping is registered under: `key.<mod>.main.edit` becomes `main_edit`, unique
@@ -375,12 +377,13 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
     let entries: BTreeMap<&str, &Entry> = library.entries.iter().map(|e| (e.id.as_str(), e)).collect();
     let mut files = Vec::new();
     let target = source.build.target;
+    let code = lib_rs(&id, &name, source, &scan, &entries, &keys);
     files.push(("Cargo.toml".to_string(), cargo_toml(&id, &name, &license.id, target).into_bytes()));
     files.push((
         format!("{}-mod.toml", target.id()),
         manifest(&id, &name, &meta.description, &license.id, &credits, side, source.build).into_bytes(),
     ));
-    files.push(("src/lib.rs".to_string(), lib_rs(&id, &name, source, &scan, &entries, &keys).into_bytes()));
+    files.push(("src/lib.rs".to_string(), code.into_bytes()));
     // A private port copies nothing from the mod: its key names are read from the lang file, but
     // the file itself and the license text stay out.
     let (lang, license_text) = if private { (None, None) } else { (lang, license_text) };
@@ -808,7 +811,10 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
                 }
                 continue;
             }
-            let _ = writeln!(s, "        // Converted from {} by Hopper's rules: check it.", b.file);
+            let _ = match b.lines.iter().all(|l| l.trim_start().starts_with("//")) {
+                true => writeln!(s, "        // From {}, which Hopper has no rules for:", b.file),
+                false => writeln!(s, "        // Converted from {} by Hopper's rules: check it.", b.file),
+            };
             // In a labelled block, so that a `return` in it goes on with the next one.
             let label = i + 1 < blocks.len() && b.lines.iter().any(|l| ends(l));
             if label {
@@ -972,8 +978,15 @@ fn readme(
         } else {
             let _ = writeln!(
                 s,
-                "Hopper converted {} of the {} Java statements in the listeners it knows, from the source at {from}. Each converted block starts with `// Converted from ...: check it.`, and what it couldn't convert is kept as `// TODO (Java):` lines. Converted code may still need fixing before it builds.\n",
+                "Hopper converted {} of the {} Java statements in the listeners it has rules for, from the source at {from}. Each converted block starts with `// Converted from ...: check it.`, and what it couldn't convert is kept as `// TODO (Java):` lines. Converted code may still need fixing before it builds.\n",
                 c.converted, c.statements
+            );
+        }
+        if c.kept > 0 {
+            let _ = writeln!(
+                s,
+                "Hopper also put {} of the Java statements in the other listeners in the hooks that their events map to, as `// TODO (Java):` lines. Those blocks start with `// From ...`: port them by hand.\n",
+                c.kept
             );
         }
         // Code converted for a hook this build doesn't have has no method to go in: say so.
@@ -1274,7 +1287,7 @@ mod tests {
 
     #[test]
     fn an_older_build_is_warned_about_handle_methods_it_lacks() {
-        let library = Library::load(std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../library"))).unwrap();
+        let library = crate::library::whole();
         // The newest build before `LevelRef::is_village` and `PlayerRef::award_advancement`.
         let old = builds::find(Target::Horizon, "7ec3f5b").unwrap();
         let warned = |build: &'static Build, class: &str, member: &str, shown: &str| {
@@ -1288,7 +1301,7 @@ mod tests {
                 build,
                 private: false,
             };
-            let p = generate(&library, &source, &calling(class, member)).unwrap();
+            let p = generate(library, &source, &calling(class, member)).unwrap();
             let lib = String::from_utf8(p.files.into_iter().find(|(n, _)| n == "src/lib.rs").unwrap().1).unwrap();
             let line = lib.lines().find(|l| l.contains(shown)).unwrap_or_else(|| panic!("no {shown} in {lib}"));
             line.contains("needs a newer Horizon build")
@@ -1347,6 +1360,27 @@ mod tests {
         );
         assert_eq!(after("if host.playing() {")[1..4], ["break 'listener0;", "}", "}"]);
         assert!(!lib.contains(&"'listener1: {"));
+    }
+
+    #[test]
+    fn code_without_rules_says_so() {
+        let kept = Block { file: "Keys.java".into(), lines: vec!["// TODO (Java): load(server);".into()] };
+        let converted = block(&["let _ = host.is_paused();", "// TODO (Java): load(client);"]);
+        let c = Converted {
+            hooks: BTreeMap::from([("client_tick_post".into(), converted), ("server_started".into(), vec![kept])]),
+            statements: 2,
+            converted: 1,
+            kept: 1,
+            ..Converted::default()
+        };
+        let (lib, readme) = files(&c, Target::Horizon);
+        assert!(readme.contains("converted 1 of the 2 Java statements in the listeners it has rules for"), "{readme}");
+        assert!(readme.contains("1 of the Java statements in the other listeners"), "{readme}");
+        assert!(
+            lib.contains("        // From Keys.java, which Hopper has no rules for:\n        // TODO (Java): load(server);\n"),
+            "{lib}"
+        );
+        assert_eq!(lib.matches("// Converted from").count(), 1, "{lib}");
     }
 
     #[test]

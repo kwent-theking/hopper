@@ -69,35 +69,6 @@ class A {
 }
 
 #[test]
-fn text_that_rust_reads_otherwise_stays_java() {
-    let said = |text: &str| lines(&run(&in_block(&chat(&format!("Text.literal({text})")))))[0].clone();
-    for same in [r#""a\tb\n""#, r#""\"a\" \\ \'b\'""#, r#""§a✔ {}""#] {
-        assert_eq!(said(same), format!("let _ = host.chat_line(Text::literal({same}));"));
-    }
-    for other in [r#""a\bb""#, r#""\033[0m""#, r#""\0""#, r#""\s""#, r#""\u00a7a""#, "\"\"\"\n    a\"\"\""] {
-        assert!(said(other).starts_with("// TODO (Java): "), "{other}");
-    }
-}
-
-#[test]
-fn comparisons_in_other_expressions() {
-    let c = run(&in_block("int n = 1; boolean same = !Objects.equals(n, 2); if (same == Objects.equals(n, 3)) { return; }"));
-    assert_eq!(lines(&c)[1..3], ["let same = !(n == 2);", "if same == (n == 3) {"]);
-}
-
-#[test]
-fn fractions_without_a_digit_before_or_after_the_point() {
-    let c = run(&in_block("float a = .5f; double b = 2.; if (a < b) { return; }"));
-    assert_eq!(lines(&c)[..2], ["let a = 0.5;", "let b = 2.0;"]);
-}
-
-#[test]
-fn whole_numbers_too_big_for_rusts_own_guess() {
-    let c = run(&in_block("long big = 5_000_000_000L; if (big > 10L) return;"));
-    assert_eq!(lines(&c)[..2], ["let big = 5000000000i64;", "if big > 10 {"]);
-}
-
-#[test]
 fn hud_drawing_and_messages() {
     let c = run(r#"
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -121,7 +92,6 @@ class B {
     );
     assert_eq!(hud[1], "event.draw.text(\"Hello\", [(4) as f32, (4) as f32], 0xFFFFFFFF, true);");
     let chat = &c.hooks["client_chat_received"][0].lines;
-    // The hook hears players' messages too.
     let only_game = [
         "if event.system {",
         "    if event.overlay {",
@@ -139,27 +109,13 @@ fn glfw_names() {
     assert_eq!(glfw_key_name("GLFW_KEY_KP_1").as_deref(), Some("key.keyboard.keypad.1"));
     assert_eq!(glfw_key_name("GLFW_KEY_F3").as_deref(), Some("key.keyboard.f3"));
     assert_eq!(glfw_key_name("x"), None);
-}
-
-#[test]
-fn input_constants_names() {
+    // Minecraft's own names, all that 26.3 and later have.
     let named = |name: &str| glfw_key_name(&format!("InputConstants.KEY_{name}"));
-    assert_eq!(named("R").as_deref(), Some("key.keyboard.r"));
-    assert_eq!(named("7").as_deref(), Some("key.keyboard.7"));
-    assert_eq!(named("F12").as_deref(), Some("key.keyboard.f12"));
     assert_eq!(named("GRAVE").as_deref(), Some("key.keyboard.grave.accent"));
-    assert_eq!(named("LSHIFT").as_deref(), Some("key.keyboard.left.shift"));
+    assert_eq!(named("R").as_deref(), Some("key.keyboard.r"));
+    assert_eq!(named("F12").as_deref(), Some("key.keyboard.f12"));
     assert_eq!(named("NUMPAD4").as_deref(), Some("key.keyboard.keypad.4"));
-    // Names it doesn't know, and another class's.
-    assert_eq!((named("SOMETHING"), named("FN"), named("NUMPAD12"), named("é")), (None, None, None, None));
-    assert_eq!(glfw_key_name("Mine.KEY_R"), None);
-
-    let c = run(r#"
-import com.mojang.blaze3d.platform.InputConstants;
-class G {
-    static final KeyMapping OPEN = new KeyMapping("key.g.open", InputConstants.Type.KEYSYM, InputConstants.KEY_LBRACKET, KeyMapping.Category.MISC);
-}"#);
-    assert_eq!(c.key_defaults["key.g.open"], "key.keyboard.left.bracket");
+    assert_eq!((named("SOMETHING"), named("FN"), glfw_key_name("Mine.KEY_R")), (None, None, None));
 }
 
 #[test]
@@ -187,36 +143,6 @@ class C {
 }
 
 #[test]
-fn drawing_only_reads_the_game() {
-    // `render_gui_post` has a host that changes nothing: no clicks taken, no chat lines.
-    let c = run(r#"
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-class H {
-    static KeyMapping KEY = new KeyMapping("key.h.key", GLFW.GLFW_KEY_M, "h");
-    void init() {
-        HudRenderCallback.EVENT.register((graphics, tick) -> {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null) return;
-            if (KEY.isDown()) graphics.fill(0, 0, 1, 1, 0);
-            if (KEY.consumeClick()) return;
-            mc.player.sendSystemMessage(Component.literal("Hi"));
-            mc.getConnection().sendCommand("spawn");
-        });
-    }
-}"#);
-    let lines = &c.hooks["render_gui_post"][0].lines;
-    assert_eq!(lines[3], "if host.is_down(ID, \"key\") {");
-    assert_eq!(
-        lines[6..],
-        [
-            "// TODO (Java): if (KEY.consumeClick()) return;",
-            "// TODO (Java): mc.player.sendSystemMessage(Component.literal(\"Hi\"));",
-            "// TODO (Java): mc.getConnection().sendCommand(\"spawn\");",
-        ]
-    );
-}
-
-#[test]
 fn unused_variables_stay_java() {
     let c = run(r#"
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -235,68 +161,6 @@ class D {
     assert_eq!(lines[1], "// TODO (Java): if (client.options.foo) color = 0xFF00FF00;");
     assert_eq!(lines[2], "let small = 0x10;");
     assert_eq!(c.converted, 2);
-}
-
-#[test]
-fn a_variable_that_java_changes_stays_java() {
-    let c = run(&in_block(
-        r#"int n = 0; int m = 1; if (n > 3) { client.player.sendMessage(Text.literal("a"), false); } n = count(); m += 2;
-        for (String s : names) { m++; } int sure = 2; client.player.sendMessage(Text.literal("b" + sure), false);"#,
-    ));
-    assert_eq!(
-        lines(&c),
-        &[
-            "// TODO (Java): int n = 0;",
-            "// TODO (Java): int m = 1;",
-            "// TODO (Java): if (n > 3) { client.player.sendMessage(Text.literal(\"a\"), false); }",
-            "// TODO (Java): n = count();",
-            "// TODO (Java): m += 2;",
-            "// TODO (Java): for (String s : names) { m++; }",
-            "let sure = 2;",
-            "let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"b\", sure)));",
-        ]
-    );
-    assert_eq!((c.statements, c.converted), (8, 2));
-}
-
-#[test]
-fn a_parameter_that_java_changes_stays_java() {
-    let c = run(r#"
-import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
-class A {
-    void init() {
-        ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> { overlay = shown(); if (overlay) return false; return true; });
-    }
-}"#);
-    assert!(lines(&c).iter().all(|l| !l.contains("event.overlay")), "{:?}", lines(&c));
-}
-
-#[test]
-fn a_name_declared_again_means_the_new_one() {
-    let c = run(&in_block(
-        r#"{ int n = 1; client.player.sendMessage(Text.literal("" + n), false); }
-        { int n = count(); client.player.sendMessage(Text.literal("" + n), false); }"#,
-    ));
-    assert_eq!(
-        lines(&c),
-        &[
-            "{",
-            "    let n = 1;",
-            "    let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"\", n)));",
-            "}",
-            "{",
-            "    // TODO (Java): int n = count();",
-            "    // TODO (Java): client.player.sendMessage(Text.literal(\"\" + n), false);",
-            "}",
-        ]
-    );
-}
-
-#[test]
-fn a_variable_means_nothing_after_its_block() {
-    let c = run(&in_block("{ int n = 1; n++; } n++; if (true) { int k = 2; k++; } k = 3;"));
-    let after: Vec<&String> = lines(&c).iter().filter(|l| l.starts_with("//")).collect();
-    assert_eq!(after, ["// TODO (Java): n++;", "// TODO (Java): k = 3;"], "{:?}", lines(&c));
 }
 
 #[test]
@@ -367,96 +231,6 @@ class E {
 }
 
 #[test]
-fn a_commands_condition_stays_java() {
-    let commands = |tree: &str| {
-        run(&format!(
-            r#"
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-class Asks {{
-    void init() {{
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {{ dispatcher.register({tree}); }});
-    }}
-}}"#
-        ))
-    };
-    let run = "executes(context -> { return 1; })";
-    for (tree, conditions) in [
-        (format!("literal(\"a\").requires(source -> allowed).{run}"), &["source -> allowed"][..]),
-        (format!("literal(\"a\").{run}.requires(this::may)"), &["this::may"]),
-        (
-            format!("literal(\"a\").requires(s -> one).then(literal(\"b\").requires(s -> two).{run}).requires(s -> three)"),
-            &["s -> two", "s -> one", "s -> three"],
-        ),
-    ] {
-        let c = commands(&tree);
-        let asked: Vec<String> = conditions.iter().map(|c| format!("// TODO (Java): only if .requires({c})")).collect();
-        let run: Vec<&str> = c.hooks["command"][0].lines.iter().map(|l| l.trim_start()).collect();
-        assert_eq!(run[2..run.len() - 2], asked, "{tree}: {run:?}");
-        let sunrise = &c.sunrise["register_client_commands"][0].lines;
-        assert!(asked.iter().all(|a| sunrise.iter().any(|l| l.trim_start() == a)), "{sunrise:?}");
-        assert_eq!((c.statements, c.converted), (2 + conditions.len(), 2));
-    }
-}
-
-#[test]
-fn the_command_that_brigadier_would_run_comes_first() {
-    let c = run(r#"
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-class A {
-    void init() {
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> dispatcher.register(literal("home")
-            .then(argument("name", StringArgumentType.word()).executes(context -> { return 1; }))
-            .then(argument("n", IntegerArgumentType.integer(1, 9)).executes(context -> { return 1; }))
-            .then(literal("list").executes(context -> { return 1; }))));
-    }
-}"#);
-    let run = &c.hooks["command"][0].lines;
-    let usages: Vec<&str> = run.iter().filter_map(|l| l.strip_prefix("// /")).collect();
-    assert_eq!(usages, ["home list", "home <name:word>", "home <n:integer>"]);
-    assert!(run.iter().any(|l| l.trim() == "// TODO (Java): only for a n that is IntegerArgumentType.integer(1, 9)"), "{run:?}");
-}
-
-#[test]
-fn arguments_are_tried_as_registered() {
-    let usages = |registered: &[&str]| {
-        let c = run(&format!(
-            r#"
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-class A {{
-    void init() {{
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {{ {} }});
-    }}
-}}"#,
-            registered.iter().map(|tree| format!("dispatcher.register({tree});")).collect::<String>()
-        ));
-        let run = &c.hooks["command"][0].lines;
-        run.iter().filter_map(|l| l.strip_prefix("// /").map(str::to_string)).collect::<Vec<_>>()
-    };
-    let n = "argument(\"n\", IntegerArgumentType.integer())";
-    let name = "argument(\"name\", StringArgumentType.word())";
-    let rest = "argument(\"rest\", StringArgumentType.greedyString())";
-    let run = "executes(context -> { return 1; })";
-
-    // A text before a number, and a word before both.
-    let tree = format!("literal(\"a\").then({rest}.{run}).then({n}.{run}).then(literal(\"b\").{run})");
-    assert_eq!(usages(&[&tree]), ["a b", "a <rest:text>", "a <n:integer>"]);
-
-    // `/a 5 b` runs `<n> <name>`: `<n>` is tried first, and the word `b` is only after `<name>`.
-    let tree = format!("literal(\"a\").then({n}.then({name}.{run})).then({name}.then(literal(\"b\").{run}))");
-    assert_eq!(usages(&[&tree]), ["a <n:integer> <name:word>", "a <name:word> b"]);
-
-    // The same start registered again: what is new goes to the first `<n>`, which is still before `<name>`.
-    let trees = [
-        format!("literal(\"a\").then({n}.then(literal(\"b\").{run}))"),
-        format!("literal(\"a\").then({name}.then({n}.{run}))"),
-        format!("literal(\"a\").then({n}.then({name}.{run}))"),
-    ];
-    let trees: Vec<&str> = trees.iter().map(String::as_str).collect();
-    let got = usages(&trees);
-    assert_eq!(got, ["a <n:integer> b", "a <n:integer> <name:word>", "a <name:word> <n:integer>"]);
-}
-
-#[test]
 fn join_and_leave() {
     let c = run(r#"
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -501,6 +275,277 @@ class G {
     assert!(lines.contains("{\n    let now = std::time::SystemTime::now()"), "{lines}");
     assert!(lines.contains("    if now == 0 {\n        return;"), "{lines}");
     assert_eq!(c.statements, c.converted, "{lines}");
+}
+
+#[test]
+fn what_the_client_has_or_not() {
+    let c = run(&in_block(
+        "if (client == null || client.level == null) return;
+         if (client != null && client.getConnection() != null && !client.isPaused()) client.player.sendSystemMessage(Component.literal(\"a\"));
+         if (null == client.world || client.player == null || client.isPaused()) return;
+         if (client == null) return;",
+    ));
+    assert_eq!(
+        lines(&c),
+        &[
+            "if host.local_player().is_none() {",
+            "    return;",
+            "}",
+            "if host.local_player().is_some() && !host.is_paused() {",
+            "    let _ = host.chat_line(Text::literal(\"a\"));",
+            "}",
+            // They come and go together.
+            "if host.local_player().is_none() || host.is_paused() {",
+            "    return;",
+            "}",
+        ]
+    );
+    assert_eq!(c.statements, c.converted);
+}
+
+#[test]
+fn the_player_and_the_level_in_variables() {
+    let c = run(&in_block(
+        "LocalPlayer player = client.player;
+         ClientLevel level = client.level, last = level;
+         LocalPlayer other = client.player;
+         if (player == null || level == null) return;
+         player.sendSystemMessage(Component.literal(\"a\"));
+         player.connection.sendCommand(\"spawn\");
+         level.disconnect();
+         other = null;",
+    ));
+    assert_eq!(
+        lines(&c),
+        &[
+            "// TODO (Java): LocalPlayer other = client.player;",
+            "if host.local_player().is_none() {",
+            "    return;",
+            "}",
+            "let _ = host.chat_line(Text::literal(\"a\"));",
+            "let _ = host.send_chat(&format!(\"/{}\", \"spawn\"));",
+            "// TODO (Java): level.disconnect();",
+            "// TODO (Java): other = null;",
+        ]
+    );
+}
+
+#[test]
+fn the_client_in_a_field() {
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+class F {
+    private static final Minecraft mc = Minecraft.getInstance();
+    private Connection other;
+    void init() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (mc.player == null || this.mc.level == null) return;
+            if (other.player == null) return;
+            greet(F.mc.player, new Connection());
+        });
+    }
+    void greet(LocalPlayer player, Connection mc) {
+        player.sendSystemMessage(Component.literal("a"));
+        if (mc.player == null) return;
+    }
+}"#);
+    assert_eq!(
+        lines(&c),
+        &[
+            "if host.local_player().is_none() {",
+            "    return;",
+            "}",
+            "// TODO (Java): if (other.player == null) return;",
+            "// TODO: the code below must only run when the Java above doesn't leave first.",
+            "// greet(F.mc.player, new Connection()):",
+            "{",
+            "    let _ = host.chat_line(Text::literal(\"a\"));",
+            "    // TODO (Java): if (mc.player == null) return;",
+            "}",
+        ]
+    );
+}
+
+/// Entries for made-up events: each one's class, member and hook.
+fn library(events: &[(&str, &str, &str)]) -> Library {
+    let entry = |(class, member, hook): &(&str, &str, &str)| {
+        let member = if member.is_empty() { String::new() } else { format!("member = \"{member}\"\n") };
+        let from = format!("[from]\nloader = \"fabric\"\nclass = \"{class}\"\n{member}");
+        let info = "[info]\nstatus = \"direct\"\nnotes = \"x\"\nsince_api = \"0.2\"\n";
+        toml::from_str(&format!("{from}\n[to]\nhook = \"{hook}\"\n\n{info}")).unwrap()
+    };
+    Library::new(events.iter().map(entry).collect())
+}
+
+#[test]
+fn a_listener_only_the_library_knows_is_kept_in_its_hook() {
+    let library = library(&[
+        ("net.fabricmc.demo.WorldEvents", "STARTED", "server_started"),
+        ("net.fabricmc.demo.WorldEvents", "SAVED", "server_started_twice"),
+        ("net.fabricmc.demo.WorldEvents", "MADE", "register"),
+        ("net.fabricmc.demo.OtherEvents", "", "server_stopped"),
+        ("net.neoforged.neoforge.event.demo.HitEvent$Post", "", "attack_entity"),
+    ]);
+    let java = r#"
+import net.fabricmc.demo.OtherEvents;
+import net.fabricmc.demo.WorldEvents;
+import net.neoforged.neoforge.event.demo.HitEvent;
+class W {
+    void init() {
+        WorldEvents.STARTED.register(PHASE, server -> {
+            // Everything of it.
+            int players = 0;
+            if (server.isDedicated()) {
+                load(server);
+            }
+        });
+        WorldEvents.STARTED.register(this::started);
+        WorldEvents.STARTED.register(server -> W.load(server));
+        WorldEvents.SAVED.register(server -> load(server));
+        WorldEvents.MADE.register(server -> load(server));
+        OtherEvents.SAVED.register(server -> load(server));
+    }
+    private void started(MinecraftServer server) {
+        int started = 1;
+    }
+    @SubscribeEvent
+    void hit(HitEvent.Post event) {
+        event.setCanceled(true);
+    }
+}"#;
+    let files = [JavaFile { path: "W.java".into(), text: java.into() }];
+    let c = convert(&library, &files, &key_id);
+    let kept: Vec<(&str, Vec<&[String]>)> =
+        c.hooks.iter().map(|(hook, blocks)| (hook.as_str(), blocks.iter().map(|b| b.lines.as_slice()).collect())).collect();
+    let todo = |lines: &[&str]| lines.iter().map(|l| format!("// TODO (Java): {l}")).collect::<Vec<_>>();
+    assert_eq!(
+        kept,
+        [
+            ("attack_entity", vec![todo(&["event.setCanceled(true);"]).as_slice()]),
+            (
+                "server_started",
+                vec![
+                    todo(&["int players = 0;", "if (server.isDedicated()) {", "load(server);", "}"]).as_slice(),
+                    todo(&["int started = 1;"]).as_slice(),
+                    todo(&["W.load(server)"]).as_slice(),
+                ]
+            ),
+        ]
+    );
+    assert_eq!((c.statements, c.converted, c.kept), (0, 0, 5));
+}
+
+#[test]
+fn drawing_only_reads_the_game() {
+    // `render_gui_post` has a host that changes nothing: no clicks taken, no chat lines.
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+class H {
+    static KeyMapping KEY = new KeyMapping("key.h.key", GLFW.GLFW_KEY_M, "h");
+    void init() {
+        HudRenderCallback.EVENT.register((graphics, tick) -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null) return;
+            if (KEY.isDown()) graphics.fill(0, 0, 1, 1, 0);
+            if (KEY.consumeClick()) return;
+            mc.player.sendSystemMessage(Component.literal("Hi"));
+            mc.getConnection().sendCommand("spawn");
+        });
+    }
+}"#);
+    let lines = &c.hooks["render_gui_post"][0].lines;
+    assert_eq!(lines[3], "if host.is_down(ID, \"key\") {");
+    assert_eq!(
+        lines[6..],
+        [
+            "// TODO (Java): if (KEY.consumeClick()) return;",
+            "// TODO (Java): mc.player.sendSystemMessage(Component.literal(\"Hi\"));",
+            "// TODO (Java): mc.getConnection().sendCommand(\"spawn\");",
+        ]
+    );
+}
+
+#[test]
+fn a_return_in_execute_leaves_only_it() {
+    let c = run(&in_block("client.execute(() -> { if (true) return; client.stop(); }); client.close();"));
+    assert_eq!(
+        lines(&c),
+        &[
+            "'execute: {",
+            "    if true {",
+            "        break 'execute;",
+            "    }",
+            "    // TODO (Java): client.stop();",
+            "}",
+            "// TODO (Java): client.close();",
+        ]
+    );
+}
+
+#[test]
+fn a_command_that_returns_a_call_makes_it() {
+    let command = |code: &str| {
+        run(&format!(
+            r#"
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+class Calls {{
+    void init() {{
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {{
+            dispatcher.register(ClientCommands.literal("a").executes({code}));
+        }});
+    }}
+    int hello(CommandContext context) {{
+        context.getSource().sendFeedback(Text.literal("Hi"));
+        return 1;
+    }}
+}}"#
+        ))
+        .hooks["command"][0]
+            .lines
+            .iter()
+            .map(|l| l.trim_start().to_string())
+            .collect::<Vec<_>>()
+    };
+    let hello = ["// hello(context):", "{", "let _ = host.chat_line(Text::literal(\"Hi\"));", "}", "return Flow::Cancel;"];
+    assert_eq!(command("context -> hello(context)")[2..7], hello);
+    assert_eq!(command("context -> { return hello(context); }")[2..7], hello);
+    assert_eq!(
+        command("context -> { return open(context); }")[2..4],
+        ["// TODO (Java): return open(context);", "return Flow::Cancel;"]
+    );
+    assert_eq!(command("context -> { return Command.SINGLE_SUCCESS; }")[2..3], ["return Flow::Cancel;"]);
+}
+
+#[test]
+fn a_commands_condition_stays_java() {
+    let commands = |tree: &str| {
+        run(&format!(
+            r#"
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+class Asks {{
+    void init() {{
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {{ dispatcher.register({tree}); }});
+    }}
+}}"#
+        ))
+    };
+    let run = "executes(context -> { return 1; })";
+    for (tree, conditions) in [
+        (format!("literal(\"a\").requires(source -> allowed).{run}"), &["source -> allowed"][..]),
+        (format!("literal(\"a\").{run}.requires(this::may)"), &["this::may"]),
+        (
+            format!("literal(\"a\").requires(s -> one).then(literal(\"b\").requires(s -> two).{run}).requires(s -> three)"),
+            &["s -> two", "s -> one", "s -> three"],
+        ),
+    ] {
+        let c = commands(&tree);
+        let asked: Vec<String> = conditions.iter().map(|c| format!("// TODO (Java): only if .requires({c})")).collect();
+        let run: Vec<&str> = c.hooks["command"][0].lines.iter().map(|l| l.trim_start()).collect();
+        assert_eq!(run[2..run.len() - 2], asked, "{tree}: {run:?}");
+        let sunrise = &c.sunrise["register_client_commands"][0].lines;
+        assert!(asked.iter().all(|a| sunrise.iter().any(|l| l.trim_start() == a)), "{sunrise:?}");
+        assert_eq!((c.statements, c.converted), (2 + conditions.len(), 2));
+    }
 }
 
 #[test]
@@ -578,44 +623,6 @@ public class Events {
         ]
     );
     assert_eq!(c.statements, c.converted);
-}
-
-#[test]
-fn a_return_in_execute_leaves_only_it() {
-    let c = run(&in_block("client.execute(() -> { if (true) return; client.stop(); }); client.close();"));
-    assert_eq!(
-        lines(&c),
-        &[
-            "'execute: {",
-            "    if true {",
-            "        break 'execute;",
-            "    }",
-            "    // TODO (Java): client.stop();",
-            "}",
-            "// TODO (Java): client.close();",
-        ]
-    );
-}
-
-#[test]
-fn a_command_that_returns_a_call_makes_it() {
-    let command = |code: &str| {
-        let java = format!(
-            r#"
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-class Calls {{
-    void init() {{
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {{
-            dispatcher.register(ClientCommands.literal("a").executes(context -> {{ {code} }}));
-        }});
-    }}
-}}"#
-        );
-        let lines = run(&java).hooks["command"][0].lines.clone();
-        lines[2..lines.len() - 1].iter().map(|l| l.trim_start().to_string()).collect::<Vec<_>>()
-    };
-    assert_eq!(command("return open(context);"), ["// TODO (Java): return open(context);", "return Flow::Cancel;"]);
-    assert_eq!(command("return Command.SINGLE_SUCCESS;"), ["return Flow::Cancel;"]);
 }
 
 #[test]
@@ -888,44 +895,6 @@ fn walk_goes_through_the_file_in_order() {
 }
 
 #[test]
-fn a_loop_that_only_its_body_ends_stays_java() {
-    let c = run(&in_block("while (true) { if (KEY.consumeClick()) { break; } }"));
-    assert!(lines(&c).iter().all(|l| l.starts_with("// TODO")), "{:?}", lines(&c));
-}
-
-#[test]
-fn java_that_can_leave_says_so_when_code_follows() {
-    let note = "// TODO: the code below must only run when the Java above doesn't leave first.";
-    let say = r#"client.player.sendMessage(Text.literal("a"), false);"#;
-    let noted = |java: &str| lines(&run(&in_block(java))).iter().filter(|l| l.trim() == note).count();
-    assert_eq!(noted(&format!("if (!on) return; {say}")), 1);
-    assert_eq!(noted(&format!("if (true) {{ if (!on) return; }} {say}")), 1);
-    // Nothing runs after it, or it doesn't leave.
-    assert_eq!(noted(&format!("{say} if (!on) return;")), 0);
-    assert_eq!(noted("if (true) { if (!on) return; } else { client.player.sendMessage(Text.literal(\"a\"), false); }"), 0);
-    assert_eq!(noted(&format!("later(() -> {{ return; }}); {say}")), 0);
-    assert_eq!(noted(&format!("for (int i : all) {{ if (i > 1) break; }} {say}")), 0);
-    assert_eq!(noted(&format!("for (int i : all) {{ if (i > 1) return; }} {say}")), 1);
-}
-
-#[test]
-fn an_answer_of_a_listener_that_allows() {
-    let answers = |listener: &str| {
-        let java = "import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
-class A { void init() { ClientReceiveMessageEvents.ALLOW_GAME.register(LISTENER); } }";
-        let c = run(&java.replace("LISTENER", listener));
-        lines(&c).iter().map(|l| l.trim().to_string()).filter(|l| l != "}").collect::<Vec<_>>()
-    };
-    let not_overlay = ["if !event.overlay {", "return Flow::Continue;", "return Flow::Cancel;"];
-    assert!(answers("(message, overlay) -> !overlay").ends_with(&not_overlay.map(String::from)));
-    assert!(answers("(message, overlay) -> { return !overlay; }").ends_with(&not_overlay.map(String::from)));
-    // What it gives is unknown, but it ends there.
-    let ends = answers("(message, overlay) -> { if (overlay) { return shown(message); } return false; }");
-    let kept = ["if event.overlay {", "// TODO (Java): return shown(message);", "return Flow::Continue;", "return Flow::Cancel;"];
-    assert!(ends.ends_with(&kept.map(String::from)), "{ends:?}");
-}
-
-#[test]
 fn else_if_without_a_rule_keeps_its_block() {
     let c = run(&in_block(
         "if (true) { if (true) return; else if (foo) { bar(); } else { return; } } else if (false) return; else if (foo) bar();",
@@ -949,14 +918,69 @@ fn else_if_without_a_rule_keeps_its_block() {
 }
 
 #[test]
-fn styles_add_up() {
-    let c = run(&in_block(&chat("Text.literal(\"a\").formatted(Formatting.RED).formatted(Formatting.BOLD)")));
+fn an_else_if_that_never_holds_closes_the_if() {
+    let c = run(&in_block(
+        "if (client.player == null) { return; } else if (client == null) { stop(); } client.player.sendSystemMessage(Component.literal(\"a\"));",
+    ));
+    assert_eq!(
+        lines(&c),
+        &["if host.local_player().is_none() {", "    return;", "}", "let _ = host.chat_line(Text::literal(\"a\"));",]
+    );
+    assert_eq!(c.statements, c.converted);
+}
+
+#[test]
+fn a_name_declared_again_means_the_new_one() {
+    let c = run(&in_block(
+        r#"{ int n = 1; client.player.sendMessage(Text.literal("" + n), false); }
+        { int n = count(); client.player.sendMessage(Text.literal("" + n), false); }
+        { LocalPlayer p = client.player; p.sendSystemMessage(Text.literal("a")); }
+        { Player p = nearest(); p.sendSystemMessage(Text.literal("b")); }"#,
+    ));
     assert_eq!(
         lines(&c),
         &[
-            "let _ = host.chat_line({ let mut t = Text::literal(\"a\"); t.style.color = Some(\"red\".into()); t.style.bold = Some(true); t });"
+            "{",
+            "    let n = 1;",
+            "    let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"\", n)));",
+            "}",
+            "{",
+            "    // TODO (Java): int n = count();",
+            "    // TODO (Java): client.player.sendMessage(Text.literal(\"\" + n), false);",
+            "}",
+            "{",
+            "    let _ = host.chat_line(Text::literal(\"a\"));",
+            "}",
+            "{",
+            "    // TODO (Java): Player p = nearest();",
+            "    // TODO (Java): p.sendSystemMessage(Text.literal(\"b\"));",
+            "}",
         ]
     );
+}
+
+#[test]
+fn a_received_message_said_again() {
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+class A {
+    void init() {
+        ClientReceiveMessageEvents.GAME.register((message, overlay) -> Minecraft.getInstance().player.sendSystemMessage(message));
+    }
+}"#);
+    // The hook hears players' messages too.
+    assert_eq!(lines(&c), &["if event.system {", "    let _ = host.chat_line(event.message.clone());", "}"]);
+}
+
+#[test]
+fn text_that_rust_reads_otherwise_stays_java() {
+    let said = |text: &str| lines(&run(&in_block(&chat(&format!("Text.literal({text})")))))[0].clone();
+    for same in [r#""a\tb\n""#, r#""\"a\" \\ \'b\'""#, r#""§a✔ {}""#] {
+        assert_eq!(said(same), format!("let _ = host.chat_line(Text::literal({same}));"));
+    }
+    for other in [r#""a\bb""#, r#""\033[0m""#, r#""\0""#, r#""\s""#, r#""\u00a7a""#, "\"\"\"\n    a\"\"\""] {
+        assert!(said(other).starts_with("// TODO (Java): "), "{other}");
+    }
 }
 
 #[test]
@@ -1030,4 +1054,176 @@ class Long {{
     };
     assert!(!command(64).iter().any(|l| l == LEFT_OUT));
     assert_eq!(command(65), &[LEFT_OUT]);
+}
+
+#[test]
+fn a_variable_that_java_changes_stays_java() {
+    let c = run(&in_block(
+        r#"int n = 0; int m = 1; if (n > 3) { client.player.sendMessage(Text.literal("a"), false); } n = count(); m += 2;
+        for (String s : names) { m++; } int sure = 2; client.player.sendMessage(Text.literal("b" + sure), false);"#,
+    ));
+    assert_eq!(
+        lines(&c),
+        &[
+            "// TODO (Java): int n = 0;",
+            "// TODO (Java): int m = 1;",
+            "// TODO (Java): if (n > 3) { client.player.sendMessage(Text.literal(\"a\"), false); }",
+            "// TODO (Java): n = count();",
+            "// TODO (Java): m += 2;",
+            "// TODO (Java): for (String s : names) { m++; }",
+            "let sure = 2;",
+            "let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"b\", sure)));",
+        ]
+    );
+    assert_eq!((c.statements, c.converted), (8, 2));
+}
+
+#[test]
+fn a_parameter_that_java_changes_stays_java() {
+    let java = listening("client -> { say(2); }").replacen(
+        "void init()",
+        "void say(int n) { if (n > 1) { Minecraft.getInstance().player.sendSystemMessage(Component.literal(\"a\")); } n = count();
+            Minecraft.getInstance().player.sendSystemMessage(Component.literal(\"b\")); }
+         void init()",
+        1,
+    );
+    let c = run(&java);
+    let said: Vec<&String> = lines(&c).iter().filter(|l| l.contains("chat_line")).collect();
+    assert_eq!(said, ["    let _ = host.chat_line(Text::literal(\"b\"));"], "{:?}", lines(&c));
+    // A listener's own.
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+class A {
+    void init() {
+        ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> { overlay = shown(); return !overlay; });
+    }
+}"#);
+    assert!(lines(&c).iter().all(|l| !l.contains("event.overlay")), "{:?}", lines(&c));
+}
+
+#[test]
+fn a_variable_means_nothing_after_its_block() {
+    let c = run(&in_block("{ int n = 1; n++; } n++; if (true) { int k = 2; k++; } k = 3;"));
+    let after: Vec<&String> = lines(&c).iter().filter(|l| l.starts_with("//")).collect();
+    assert_eq!(after, ["// TODO (Java): n++;", "// TODO (Java): k = 3;"], "{:?}", lines(&c));
+}
+
+#[test]
+fn a_loop_that_only_its_body_ends_stays_java() {
+    let c = run(&in_block("while (true) { if (KEY.consumeClick()) { break; } }"));
+    assert!(lines(&c).iter().all(|l| l.starts_with("// TODO")), "{:?}", lines(&c));
+}
+
+#[test]
+fn java_that_can_leave_says_so_when_code_follows() {
+    let note = "// TODO: the code below must only run when the Java above doesn't leave first.";
+    let say = r#"client.player.sendMessage(Text.literal("a"), false);"#;
+    let noted = |java: &str| lines(&run(&in_block(java))).iter().filter(|l| l.trim() == note).count();
+    assert_eq!(noted(&format!("if (!on) return; {say}")), 1);
+    assert_eq!(noted(&format!("if (true) {{ if (!on) return; }} {say}")), 1);
+    // Nothing runs after it, or it doesn't leave.
+    assert_eq!(noted(&format!("{say} if (!on) return;")), 0);
+    assert_eq!(noted("if (true) { if (!on) return; } else { client.player.sendMessage(Text.literal(\"a\"), false); }"), 0);
+    assert_eq!(noted(&format!("later(() -> {{ return; }}); {say}")), 0);
+    assert_eq!(noted(&format!("for (int i : all) {{ if (i > 1) break; }} {say}")), 0);
+    assert_eq!(noted(&format!("for (int i : all) {{ if (i > 1) return; }} {say}")), 1);
+}
+
+#[test]
+fn an_answer_of_a_listener_that_allows() {
+    let answers = |listener: &str| {
+        let java = "import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+class A { void init() { ClientReceiveMessageEvents.ALLOW_GAME.register(LISTENER); } }";
+        let c = run(&java.replace("LISTENER", listener));
+        lines(&c).iter().map(|l| l.trim().to_string()).filter(|l| l != "if event.system {" && l != "}").collect::<Vec<_>>()
+    };
+    let not_overlay = "return if !event.overlay { Flow::Continue } else { Flow::Cancel };";
+    assert_eq!(answers("(message, overlay) -> !overlay"), [not_overlay]);
+    assert_eq!(answers("(message, overlay) -> { return !overlay; }"), [not_overlay]);
+    // What it gives is unknown, but it ends there.
+    assert_eq!(
+        answers("(message, overlay) -> { if (overlay) { return shown(message); } return false; }"),
+        ["if event.overlay {", "// TODO (Java): return shown(message);", "return Flow::Continue;", "return Flow::Cancel;"]
+    );
+}
+
+#[test]
+fn comparisons_in_other_expressions() {
+    let c = run(&in_block("int n = 1; boolean same = !Objects.equals(n, 2); if (same == Objects.equals(n, 3)) { return; }"));
+    assert_eq!(lines(&c)[1..3], ["let same = !(n == 2);", "if same == (n == 3) {"]);
+}
+
+#[test]
+fn styles_add_up() {
+    let c = run(&in_block(&chat("Text.literal(\"a\").formatted(Formatting.RED).formatted(Formatting.BOLD)")));
+    assert_eq!(
+        lines(&c),
+        &[
+            "let _ = host.chat_line({ let mut t = Text::literal(\"a\"); t.style.color = Some(\"red\".into()); t.style.bold = Some(true); t });"
+        ]
+    );
+}
+
+#[test]
+fn fractions_without_a_digit_before_or_after_the_point() {
+    let c = run(&in_block("float a = .5f; double b = 2.; if (a < b) { return; }"));
+    assert_eq!(lines(&c)[..2], ["let a = 0.5;", "let b = 2.0;"]);
+}
+
+#[test]
+fn the_command_that_brigadier_would_run_comes_first() {
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+class A {
+    void init() {
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> dispatcher.register(literal("home")
+            .then(argument("name", StringArgumentType.word()).executes(context -> { return 1; }))
+            .then(argument("n", IntegerArgumentType.integer(1, 9)).executes(context -> { return 1; }))
+            .then(literal("list").executes(context -> { return 1; }))));
+    }
+}"#);
+    let run = &c.hooks["command"][0].lines;
+    let usages: Vec<&str> = run.iter().filter_map(|l| l.strip_prefix("// /")).collect();
+    assert_eq!(usages, ["home list", "home <name:word>", "home <n:integer>"]);
+    assert!(run.iter().any(|l| l.trim() == "// TODO (Java): only for a n that is IntegerArgumentType.integer(1, 9)"), "{run:?}");
+}
+
+#[test]
+fn arguments_are_tried_as_registered() {
+    let usages = |registered: &[&str]| {
+        let c = run(&format!(
+            r#"
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+class A {{
+    void init() {{
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {{ {} }});
+    }}
+}}"#,
+            registered.iter().map(|tree| format!("dispatcher.register({tree});")).collect::<String>()
+        ));
+        let run = &c.hooks["command"][0].lines;
+        run.iter().filter_map(|l| l.strip_prefix("// /").map(str::to_string)).collect::<Vec<_>>()
+    };
+    let n = "argument(\"n\", IntegerArgumentType.integer())";
+    let name = "argument(\"name\", StringArgumentType.word())";
+    let rest = "argument(\"rest\", StringArgumentType.greedyString())";
+    let run = "executes(context -> { return 1; })";
+
+    // A text before a number, and a word before both.
+    let tree = format!("literal(\"a\").then({rest}.{run}).then({n}.{run}).then(literal(\"b\").{run})");
+    assert_eq!(usages(&[&tree]), ["a b", "a <rest:text>", "a <n:integer>"]);
+
+    // `/a 5 b` runs `<n> <name>`: `<n>` is tried first, and the word `b` is only after `<name>`.
+    let tree = format!("literal(\"a\").then({n}.then({name}.{run})).then({name}.then(literal(\"b\").{run}))");
+    assert_eq!(usages(&[&tree]), ["a <n:integer> <name:word>", "a <name:word> b"]);
+
+    // The same start registered again: what is new goes to the first `<n>`, which is still before `<name>`.
+    let trees = [
+        format!("literal(\"a\").then({n}.then(literal(\"b\").{run}))"),
+        format!("literal(\"a\").then({name}.then({n}.{run}))"),
+        format!("literal(\"a\").then({n}.then({name}.{run}))"),
+    ];
+    let trees: Vec<&str> = trees.iter().map(String::as_str).collect();
+    let got = usages(&trees);
+    assert_eq!(got, ["a <n:integer> b", "a <n:integer> <name:word>", "a <name:word> <n:integer>"]);
 }

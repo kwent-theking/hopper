@@ -97,14 +97,22 @@ fn fabric(id: &str) -> (String, Vec<u8>) {
 const KEYS_JAVA: &str = r#"
 package demo;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public class Main implements ClientModInitializer {
+    private static final Minecraft CLIENT = Minecraft.getInstance();
     private static KeyMapping open;
 
     @Override
@@ -115,6 +123,33 @@ public class Main implements ClientModInitializer {
                 client.player.sendSystemMessage(Component.literal("Hello"));
             }
         });
+        // A second listener on the same hook, and methods of the mod's own.
+        ClientTickEvents.END_CLIENT_TICK.register(Main::tick);
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> dispatcher.register(ClientCommands.literal("demo")
+            .requires(source -> source.getPlayer() != null)
+            .then(ClientCommands.argument("type", IntegerArgumentType.integer()).executes(context -> {
+                context.getSource().sendFeedback(Component.literal("Type " + IntegerArgumentType.getInteger(context, "type")));
+                return 1;
+            }))));
+        ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
+            if (!overlay) CLIENT.player.sendSystemMessage(message);
+        });
+        // An event that only the library knows.
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> server.getPlayerList().reloadResources());
+    }
+
+    private static void tick(Minecraft client) {
+        if (CLIENT.level == null || client.isPaused()) return;
+        greet(client.player, "Hi", open.isDown());
+    }
+
+    private static void greet(LocalPlayer player, String text, boolean again) {
+        CLIENT.execute(() -> {
+            if (!again) return;
+            player.sendSystemMessage(Component.literal(text));
+        });
+        if (again) return;
+        player.sendSystemMessage(Component.literal("Bye"));
     }
 }
 "#;
@@ -144,7 +179,7 @@ fn mods(library: &Library) -> Vec<Mod> {
             id: "converted",
             jar: [simple("converted", &keys, None), lang("converted")].concat(),
             java: Some(KEYS_JAVA),
-            hooks: &["client_tick_post"],
+            hooks: &["client_tick_post", "client_chat_received", "register_client_commands", "server_started"],
         },
         Mod {
             id: "hud",

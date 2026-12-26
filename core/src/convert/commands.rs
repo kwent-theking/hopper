@@ -5,8 +5,8 @@
 //! Only trees built in the registration listener itself are followed; a usage whose argument
 //! type has no rule is left out, and its code stays Java.
 
-use super::java::{Translator, snake, variable};
-use super::{HookShape, LEFT_OUT, Role, code_size, listener_body, text};
+use super::java::{Mod, Translator, has_word, snake, variable};
+use super::{Finder, HookShape, LEFT_OUT, Role, code_size, text, walk};
 use std::collections::BTreeMap;
 use tree_sitter::Node;
 
@@ -214,29 +214,16 @@ pub struct Commands {
     pub done: usize,
 }
 
-/// The commands a `ClientCommandRegistrationCallback` listener registers. `room` is how much more code
-/// may be written, in bytes.
-pub fn commands<'t>(
-    body: Node<'t>,
-    root: Node<'t>,
-    src: &'t str,
-    keys: &BTreeMap<String, String>,
-    key_id: &dyn Fn(&str) -> String,
-    room: &mut usize,
-) -> Commands {
+/// The commands a `ClientCommandRegistrationCallback` listener registers, whose code is `body`. `room` is how
+/// much more code may be written, in bytes.
+pub(super) fn commands<'a>(of: Mod<'a>, body: Node<'a>, finder: &Finder<'a>, room: &mut usize) -> Commands {
+    let src = finder.src();
     let mut out = Commands { register: Vec::new(), run: Vec::new(), sunrise: Vec::new(), seen: 0, done: 0 };
     let mut tried = Tried::default();
     let mut ordered: Vec<(Vec<usize>, Vec<String>)> = Vec::new();
-    let mut stack = vec![body];
     let mut found = Vec::new();
-    while let Some(n) = stack.pop() {
-        if n.kind() == "method_invocation" && n.child_by_field_name("name").map(|x| text(x, src)) == Some("executes") {
-            found.push(n);
-        }
-        let mut c = n.walk();
-        stack.extend(n.children(&mut c));
-    }
-    found.sort_by_key(|n| n.start_byte());
+    walk(body, &mut found);
+    found.retain(|n| n.kind() == "method_invocation" && n.child_by_field_name("name").map(|x| text(x, src)) == Some("executes"));
     for executes in found {
         out.seen += 1;
         let Some((parts, asked)) = usage(executes, src) else { continue };
@@ -249,7 +236,7 @@ pub fn commands<'t>(
         let Some(listener) = executes.child_by_field_name("arguments").and_then(|a| named(a).into_iter().next()) else {
             continue;
         };
-        let Some((params, code)) = listener_body(listener, root, src) else { continue };
+        let Some(listener) = finder.listener(listener, Some(1)) else { continue };
         out.done += 1;
         let line = usage_text(&parts);
         out.register.push(format!("event.commands.push(Command::new({line:?}));"));
@@ -263,10 +250,8 @@ pub fn commands<'t>(
                 Part::Word(_) => None,
             })
             .collect();
-        let shape =
-            HookShape { hook: "command", params: &[Role::Command], flow: true, allow: false, getters: &[], cancel: false };
-        let roles = params.iter().map(|p| (p.clone(), Role::Command)).collect();
-        let mut t = Translator::new(src, roles, keys, key_id, shape).with_args(args);
+        let shape = HookShape { hook: "command", params: &[Role::Command], flow: true, ..HookShape::default() };
+        let mut t = Translator::new(of, &listener, shape).with_args(args);
         let only_if = asked.iter().map(|c| c.split_whitespace().collect::<Vec<_>>().join(" "));
         let mut code_lines: Vec<String> = only_if.map(|c| format!("// TODO (Java): only if .requires{c}")).collect();
         let limits =
@@ -275,7 +260,7 @@ pub fn commands<'t>(
             limits.map(|(name, only)| format!("// TODO (Java): only for a {name} that is {only}")).collect();
         let conditions = asked.len() + limits.len();
         code_lines.extend(limits);
-        code_lines.extend(t.body(code));
+        code_lines.extend(t.body(listener.body));
         *room = room.saturating_sub(code_size(&code_lines) + code_lines.len() * parts.len() * 4);
         out.seen += t.seen + conditions;
         out.done += t.done;
@@ -283,14 +268,7 @@ pub fn commands<'t>(
             code_lines.push("return Flow::Cancel;".into());
         }
         // An argument the converted code doesn't read (its code stayed Java) is bound as `_name`.
-        let used = |v: &str| {
-            code_lines.iter().filter(|l| !l.trim_start().starts_with("//")).any(|l| {
-                l.match_indices(v).any(|(i, _)| {
-                    let edge = |c: Option<char>| c.is_none_or(|c| !(c.is_ascii_alphanumeric() || c == '_'));
-                    edge(l[..i].chars().next_back()) && edge(l[i + v.len()..].chars().next())
-                })
-            })
-        };
+        let used = |v: &str| code_lines.iter().any(|l| !l.trim_start().starts_with("//") && has_word(l, v));
         let bound = |name: &str| {
             let v = variable(name);
             if used(&v) { v } else { format!("_{v}") }

@@ -9,12 +9,16 @@
 mod commands;
 mod copies;
 mod java;
+mod own;
 
+use crate::builds::Target;
 pub use crate::generate::{Block, Converted};
 use crate::library::Library;
 pub use copies::one_of_each;
-use java::Translator;
-use std::collections::BTreeMap;
+use java::{Mod, Translator};
+use own::{Method, Own, Place, Source};
+use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 use tree_sitter::{Node, Parser};
 
 /// A Java source file: its path in the repository, and its text.
@@ -28,6 +32,9 @@ pub struct JavaFile {
 pub enum Role {
     /// `MinecraftClient` / `Minecraft`: reached through the host.
     Client,
+    /// The client's own player, and the level it is in.
+    Player,
+    Level,
     /// The HUD's draw context: `event.draw`.
     Draw,
     /// A chat message (`event.message`) and whether it is for the action bar (`event.overlay`).
@@ -44,7 +51,7 @@ pub enum Role {
 }
 
 /// How a hook's listener is converted: its parameters, and what its `return`s become.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Default)]
 pub struct HookShape {
     pub hook: &'static str,
     pub params: &'static [Role],
@@ -56,12 +63,14 @@ pub struct HookShape {
     pub getters: &'static [(&'static str, Role)],
     /// The NeoForge event can be cancelled (`event.setCanceled(true)`): the hook returns `Flow`.
     pub cancel: bool,
+    /// There are no rules for the event: its listener's code is kept as Java.
+    pub kept: bool,
 }
 
 /// The Fabric events the converter knows, by `Class#FIELD` (the class's simple name).
 fn shape(class: &str, field: &str) -> Option<HookShape> {
     use Role::*;
-    let s = |hook, params, flow, allow| Some(HookShape { hook, params, flow, allow, getters: &[], cancel: false });
+    let s = |hook, params, flow, allow| Some(HookShape { hook, params, flow, allow, ..HookShape::default() });
     match (class, field) {
         ("ClientTickEvents", "END_CLIENT_TICK") => s("client_tick_post", &[Client], false, false),
         ("ClientTickEvents", "START_CLIENT_TICK") => s("client_tick_pre", &[Client], false, false),
@@ -118,7 +127,7 @@ fn hud_element<'t>(call: Node<'t>, name: &str, src: &str) -> Option<(HookShape, 
         let constant = text(*n?, src).rsplit('.').next()?;
         Some((hud_layer(constant, false)?, hud_layer(constant, true)?))
     };
-    let shape = |hook, flow| HookShape { hook, params: &[Draw, Other], flow, allow: false, getters: &[], cancel: false };
+    let shape = |hook, flow| HookShape { hook, params: &[Draw, Other], flow, ..HookShape::default() };
     Some(match name {
         "addLast" => (shape("render_gui_post", false), None, element),
         "addFirst" => (shape("gui_layer_pre", true), Some(("crosshair", "crosshair")), element),
@@ -153,7 +162,7 @@ fn neoforge_shape(full: &str) -> Option<(HookShape, Option<&'static str>)> {
     const CHAT: &[(&str, Role)] = &[("getMessage", Message), ("isOverlay", Overlay)];
     // `cancel`: the event can be cancelled, and the hook returns `Flow`.
     let s = |hook, getters, cancel, guard| {
-        Some((HookShape { hook, params: &[Event], flow: cancel, allow: false, getters, cancel }, guard))
+        Some((HookShape { hook, params: &[Event], flow: cancel, getters, cancel, ..HookShape::default() }, guard))
     };
     let name = full.strip_prefix("net.neoforged.neoforge.client.event.")?;
     match name {
@@ -172,6 +181,22 @@ fn neoforge_shape(full: &str) -> Option<(HookShape, Option<&'static str>)> {
         "ClientPlayerNetworkEvent.LoggingOut" => s("client_player_logging_out", &[], false, None),
         _ => None,
     }
+}
+
+/// An event the converter has no rules for, by its class and field, when the library has a hook for it.
+fn library_shape(library: &Library, class: &str, field: Option<&str>) -> Option<HookShape> {
+    let entries = library.find(class, field);
+    let entry = entries.iter().find(|e| e.keys().any(|key| key == (class, field)))?;
+    let named = entry.on(Target::Horizon).hook.filter(|h| *h != "register")?;
+    let (hook, _) = Target::Horizon.hooks().iter().find(|(hook, _)| *hook == named)?;
+    Some(HookShape { hook, kept: true, ..HookShape::default() })
+}
+
+/// A full name as the library has it: `demo.Outer$Inner` for `demo.Outer.Inner`.
+fn library_name(full: &str) -> String {
+    let package = full.split('.').take_while(|part| !part.starts_with(char::is_uppercase));
+    let (package, classes) = full.split_at(package.map(|part| part.len() + 1).sum::<usize>().min(full.len()));
+    package.to_string() + &classes.replace('.', "$")
 }
 
 /// A NeoForge `VanillaGuiLayers` constant's HUD layer, when it is one layer on both sides.
@@ -220,23 +245,151 @@ fn first_param_type<'a>(method: Node, src: &'a str) -> Option<&'a str> {
     Some(text(first.child_by_field_name("type")?, src))
 }
 
-/// The method of that name in this file.
-fn method_named<'t>(root: Node<'t>, name: &str, src: &str) -> Option<Node<'t>> {
+/// The names of the variables and parameters declared in `node`: there, a field of the same name isn't meant.
+fn variables<'s>(node: Node, src: &'s str) -> BTreeSet<&'s str> {
     let mut nodes = Vec::new();
-    walk(root, &mut nodes);
-    nodes
-        .into_iter()
-        .find(|n| n.kind() == "method_declaration" && n.child_by_field_name("name").map(|x| text(x, src)) == Some(name))
+    walk(node, &mut nodes);
+    let mut out = BTreeSet::new();
+    for n in nodes {
+        match n.kind() {
+            "variable_declarator"
+            | "formal_parameter"
+            | "catch_formal_parameter"
+            | "enhanced_for_statement"
+            | "resource"
+            | "instanceof_expression" => out.extend(n.child_by_field_name("name").map(|name| text(name, src))),
+            "lambda_expression" => {
+                out.extend(n.child_by_field_name("parameters").filter(|p| p.kind() == "identifier").map(|p| text(p, src)));
+            }
+            "inferred_parameters" | "type_pattern" | "record_pattern_component" => {
+                let names = n
+                    .named_children(&mut n.walk())
+                    .filter(|c| c.kind() == "identifier")
+                    .map(|c| text(c, src))
+                    .collect::<Vec<_>>();
+                out.extend(names);
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+/// A listener's code: where it is, its parameters' names and its body.
+struct Listener<'t> {
+    place: Place,
+    params: Vec<&'t str>,
+    body: Node<'t>,
+    /// The names of the variables it can use, and of them the ones declared in it.
+    variables: Rc<BTreeSet<&'t str>>,
+    declared: Rc<BTreeSet<&'t str>>,
+}
+
+impl<'t> Listener<'t> {
+    fn of_method(method: Method<'t>, own: &Own<'t>) -> Option<Self> {
+        let variables = Rc::new(variables(method.node, own.files[method.place.file].text));
+        let declared = variables.clone();
+        Some(Listener { place: method.place, params: method.params(own)?, body: method.body, variables, declared })
+    }
+}
+
+/// Finds the listeners of one file.
+struct Finder<'t> {
+    own: &'t Own<'t>,
+    file: usize,
+    /// The bodies of the file's classes, and its methods, each before what is in it.
+    bodies: Vec<(std::ops::Range<usize>, Option<usize>)>,
+    methods: Vec<Node<'t>>,
+    /// The variables of the methods looked at so far, by where they start.
+    known: std::cell::RefCell<BTreeMap<usize, Rc<BTreeSet<&'t str>>>>,
+}
+
+impl<'t> Finder<'t> {
+    /// `nodes` are all the file's.
+    fn new(own: &'t Own<'t>, file: usize, nodes: &[Node<'t>]) -> Self {
+        let method = |n: &&Node| matches!(n.kind(), "method_declaration" | "constructor_declaration" | "static_initializer");
+        let methods = nodes.iter().filter(method).copied().collect();
+        Finder { own, file, bodies: own.bodies(file, nodes), methods, known: Default::default() }
+    }
+
+    fn src(&self) -> &'t str {
+        self.own.files[self.file].text
+    }
+
+    fn place(&self, node: Node) -> Place {
+        let class = self.bodies.iter().rev().find(|(range, _)| range.contains(&node.start_byte())).and_then(|(_, c)| *c);
+        Place { file: self.file, class }
+    }
+
+    /// The same for another file.
+    fn of(&self, file: usize) -> Finder<'t> {
+        let mut nodes = Vec::new();
+        walk(self.own.files[file].tree.root_node(), &mut nodes);
+        Finder::new(self.own, file, &nodes)
+    }
+
+    /// The variables a listener given in `node` can use: those of the method around it.
+    fn variables(&self, node: Node<'t>) -> Rc<BTreeSet<&'t str>> {
+        let around = self.methods.iter().rev().find(|m| m.byte_range().contains(&node.start_byte())).copied().unwrap_or(node);
+        self.known.borrow_mut().entry(around.start_byte()).or_insert_with(|| Rc::new(variables(around, self.src()))).clone()
+    }
+
+    /// The method that a method reference names.
+    fn referenced(&self, reference: Node<'t>, takes: Option<usize>) -> Option<Method<'t>> {
+        if java::height(reference, java::MAX_HEIGHT + 1) > java::MAX_HEIGHT {
+            return None;
+        }
+        self.own.referenced(self.place(reference), reference, takes, &self.variables(reference))
+    }
+
+    /// The code of a listener that takes `takes` arguments, if that is known: a lambda, a method reference,
+    /// or a method itself.
+    fn listener(&self, listener: Node<'t>, takes: Option<usize>) -> Option<Listener<'t>> {
+        let src = self.src();
+        match listener.kind() {
+            "lambda_expression" => {
+                let params = listener.child_by_field_name("parameters")?;
+                // `client -> ...`, `(context, counter) -> ...`, or typed `(MinecraftClient client) -> ...`.
+                let names = match params.kind() {
+                    "identifier" => vec![text(params, src)],
+                    _ => {
+                        let mut c = params.walk();
+                        params
+                            .named_children(&mut c)
+                            .filter_map(|p| match p.kind() {
+                                "identifier" => Some(text(p, src)),
+                                "formal_parameter" => p.child_by_field_name("name").map(|n| text(n, src)),
+                                _ => None,
+                            })
+                            .collect()
+                    }
+                };
+                Some(Listener {
+                    place: self.place(listener),
+                    params: names,
+                    body: listener.child_by_field_name("body")?,
+                    variables: self.variables(listener),
+                    declared: Rc::new(variables(listener, src)),
+                })
+            }
+            "method_reference" => Listener::of_method(self.referenced(listener, takes)?, self.own),
+            "method_declaration" => {
+                let body = listener.child_by_field_name("body")?;
+                Listener::of_method(Method { place: self.place(listener), node: listener, body }, self.own)
+            }
+            _ => None,
+        }
+    }
 }
 
 /// NeoForge listeners in a file: `@SubscribeEvent` methods, and the listeners given to
 /// `addListener(...)` (a method reference, a lambda with a typed parameter, or after
 /// `Event.class`). Each with the event's full name.
-fn neoforge_listeners<'t>(root: Node<'t>, src: &str, imported: &BTreeMap<String, String>) -> Vec<(String, Node<'t>)> {
-    let mut nodes = Vec::new();
-    walk(root, &mut nodes);
+fn neoforge_listeners<'t>(nodes: &[Node<'t>], finder: &Finder<'t>) -> Vec<(String, Node<'t>)> {
+    let own = finder.own;
+    let (src, imported) = (finder.src(), &own.imports[finder.file]);
     let mut out = Vec::new();
-    for n in nodes {
+    for &n in nodes {
         match n.kind() {
             "method_declaration" => {
                 let subscribed = n.children(&mut n.walk()).find(|c| c.kind() == "modifiers").is_some_and(|m| {
@@ -258,20 +411,21 @@ fn neoforge_listeners<'t>(root: Node<'t>, src: &str, imported: &BTreeMap<String,
                 let Some(&listener) = args.last() else { continue };
                 let class_arg =
                     args.iter().find(|a| a.kind() == "class_literal").and_then(|a| a.named_child(0)).map(|t| text(t, src));
-                let ty = class_arg.or_else(|| match listener.kind() {
+                let ty = class_arg.map(|ty| resolve_type(ty, imported)).or_else(|| match listener.kind() {
                     "lambda_expression" => {
                         let params = listener.child_by_field_name("parameters")?;
                         let mut c = params.walk();
                         let first = params.named_children(&mut c).find(|p| p.kind() == "formal_parameter")?;
-                        Some(text(first.child_by_field_name("type")?, src))
+                        Some(resolve_type(text(first.child_by_field_name("type")?, src), imported))
                     }
                     "method_reference" => {
-                        first_param_type(method_named(root, text(listener, src).rsplit("::").next()?.trim(), src)?, src)
+                        let Method { place, node, .. } = finder.referenced(listener, Some(1))?;
+                        Some(resolve_type(first_param_type(node, own.files[place.file].text)?, &own.imports[place.file]))
                     }
                     _ => None,
                 });
                 if let Some(ty) = ty {
-                    out.push((resolve_type(ty, imported), listener));
+                    out.push((ty, listener));
                 }
             }
             _ => {}
@@ -280,13 +434,16 @@ fn neoforge_listeners<'t>(root: Node<'t>, src: &str, imported: &BTreeMap<String,
     out
 }
 
-/// The key of Minecraft's own `InputConstants.KEY_LSHIFT`, given as `LSHIFT` → `key.keyboard.left.shift`.
-/// `None` for a name it doesn't know, so that no wrong default key is written.
+/// Minecraft's own `InputConstants.KEY_LSHIFT`, all that 26.3 and later have → `key.keyboard.left.shift`.
 fn input_key_name(name: &str) -> Option<String> {
+    let numbered = |rest: &str| (!rest.is_empty() && rest.bytes().all(|b| b.is_ascii_digit())).then_some(());
     let key = match name {
         "RETURN" => "enter",
         "NUMPADENTER" => "keypad.enter",
+        "NUMPADCOMMA" => "keypad.comma",
         "NUMPADEQUALS" => "keypad.equal",
+        "ADD" => "keypad.add",
+        "MULTIPLY" => "keypad.multiply",
         "LSHIFT" => "left.shift",
         "RSHIFT" => "right.shift",
         "LCONTROL" => "left.control",
@@ -307,21 +464,21 @@ fn input_key_name(name: &str) -> Option<String> {
         "PRINTSCREEN" => "print.screen",
         "ESCAPE" | "SPACE" | "TAB" | "BACKSPACE" | "DELETE" | "INSERT" | "HOME" | "END" | "PAUSE" | "UP" | "DOWN" | "LEFT"
         | "RIGHT" | "MINUS" | "COMMA" | "PERIOD" | "SLASH" | "BACKSLASH" | "SEMICOLON" | "APOSTROPHE" => name,
-        _ => match name.as_bytes() {
-            [b'A'..=b'Z' | b'0'..=b'9'] | [b'F', b'1'..=b'9'] | [b'F', b'1', b'0'..=b'9'] | [b'F', b'2', b'0'..=b'4'] => name,
-            [b'N', b'U', b'M', b'P', b'A', b'D', digit @ b'0'..=b'9'] => {
-                return Some(format!("key.keyboard.keypad.{}", *digit as char));
-            }
-            _ => return None,
-        },
+        _ if name.len() == 1 => name,
+        _ if name.strip_prefix('F').and_then(numbered).is_some() => name,
+        _ => {
+            let digit = name.strip_prefix("NUMPAD").filter(|rest| rest.len() == 1 && numbered(rest).is_some())?;
+            return Some(format!("key.keyboard.keypad.{digit}"));
+        }
     };
     Some(format!("key.keyboard.{}", key.to_ascii_lowercase()))
 }
 
-/// `GLFW.GLFW_KEY_LEFT_SHIFT`, or `InputConstants.KEY_LSHIFT` → `key.keyboard.left.shift`, as Controls names keys.
+/// `GLFW.GLFW_KEY_LEFT_SHIFT` → `key.keyboard.left.shift`, as Controls names keys.
 pub fn glfw_key_name(constant: &str) -> Option<String> {
-    if let Some((class, name)) = constant.rsplit_once(".KEY_")
+    if let Some((class, name)) = constant.rsplit_once('.')
         && class.rsplit('.').next() == Some("InputConstants")
+        && let Some(name) = name.strip_prefix("KEY_")
     {
         return input_key_name(name);
     }
@@ -344,19 +501,23 @@ fn parser() -> Parser {
 }
 
 fn text<'a>(node: Node, src: &'a str) -> &'a str {
-    node.utf8_text(src.as_bytes()).unwrap_or("")
+    src.get(node.byte_range()).unwrap_or("")
 }
 
 /// `node` and everything in it, each before what is in it, in the order of the file. A loop, since
 /// Java nested deep enough would overflow the stack.
 fn walk<'t>(node: Node<'t>, out: &mut Vec<Node<'t>>) {
-    let mut stack = vec![node];
-    while let Some(n) = stack.pop() {
-        out.push(n);
-        let first = stack.len();
-        let mut c = n.walk();
-        stack.extend(n.children(&mut c));
-        stack[first..].reverse();
+    let mut c = node.walk();
+    loop {
+        out.push(c.node());
+        if c.goto_first_child() {
+            continue;
+        }
+        while !c.goto_next_sibling() {
+            if !c.goto_parent() {
+                return;
+            }
+        }
     }
 }
 
@@ -375,19 +536,34 @@ fn imports(root: Node, src: &str) -> BTreeMap<String, String> {
     out
 }
 
-/// Key mappings made with `new KeyMapping("key...", ..., GLFW.GLFW_KEY_X, ...)` (or Yarn's
-/// `KeyBinding`): the variable or field it is kept in → its lang key, and lang key → default key.
-fn key_mappings(files: &[(String, &str, tree_sitter::Tree)]) -> (BTreeMap<String, String>, BTreeMap<String, String>) {
-    let mut vars = BTreeMap::new();
-    let mut defaults = BTreeMap::new();
-    for (_, src, tree) in files {
+/// What the converter must know of all files before it reads their listeners.
+#[derive(Default)]
+struct Overview<'s> {
+    /// Key mappings made with `new KeyMapping("key...", ..., GLFW.GLFW_KEY_X, ...)` (or Yarn's `KeyBinding`):
+    /// the variable or field it is kept in → its lang key, by file; and lang key → default key.
+    keys: BTreeMap<String, BTreeMap<usize, String>>,
+    key_defaults: BTreeMap<String, String>,
+    /// The names of the classes that others extend, also ones without a name: `new Screen(title) { ... }`.
+    extended: BTreeSet<&'s str>,
+}
+
+fn overview<'s>(files: &'s [Source]) -> Overview<'s> {
+    let mut out = Overview::default();
+    let Overview { keys: vars, key_defaults: defaults, extended } = &mut out;
+    for (file, Source { text: src, tree, .. }) in files.iter().enumerate() {
         let mut nodes = Vec::new();
         walk(tree.root_node(), &mut nodes);
         for node in nodes {
+            if node.kind() == "superclass" {
+                extended.extend(node.named_child(0).map(|t| own::simple(text(t, src))));
+            }
             if node.kind() != "object_creation_expression" {
                 continue;
             }
             let ty = node.child_by_field_name("type").map(|t| text(t, src)).unwrap_or("");
+            if node.named_children(&mut node.walk()).any(|c| c.kind() == "class_body") {
+                extended.insert(own::simple(ty));
+            }
             if !matches!(ty.rsplit('.').next(), Some("KeyMapping" | "KeyBinding")) {
                 continue;
             }
@@ -408,14 +584,14 @@ fn key_mappings(files: &[(String, &str, tree_sitter::Tree)]) -> (BTreeMap<String
                 match p.kind() {
                     "variable_declarator" => {
                         if let Some(n) = p.child_by_field_name("name") {
-                            vars.insert(text(n, src).to_string(), lang.clone());
+                            vars.entry(text(n, src).to_string()).or_default().insert(file, lang.clone());
                         }
                         break;
                     }
                     "assignment_expression" => {
                         if let Some(l) = p.child_by_field_name("left") {
                             let name = text(l, src).rsplit('.').next().unwrap_or("").to_string();
-                            vars.insert(name, lang.clone());
+                            vars.entry(name).or_default().insert(file, lang.clone());
                         }
                         break;
                     }
@@ -425,7 +601,7 @@ fn key_mappings(files: &[(String, &str, tree_sitter::Tree)]) -> (BTreeMap<String
             }
         }
     }
-    (vars, defaults)
+    out
 }
 
 /// The most code one mod's listeners may become, in bytes; what comes after it is left out. The same Java
@@ -440,23 +616,40 @@ fn code_size(lines: &[String]) -> usize {
 
 /// Converts what it can of `files`. `key_id` turns a key mapping's lang key into the id the
 /// generator registers it under.
-pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> String) -> Converted {
+pub fn convert(library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> String) -> Converted {
     let mut parser = parser();
-    let parsed: Vec<(String, &str, tree_sitter::Tree)> =
-        files.iter().filter_map(|f| Some((f.path.clone(), f.text.as_str(), parser.parse(&f.text, None)?))).collect();
-    let (key_vars, key_defaults) = key_mappings(&parsed);
-    let keys = key_vars.values().cloned().collect();
-    let mut out = Converted { key_defaults, keys, ..Converted::default() };
+    let files: Vec<Source> =
+        files.iter().filter_map(|f| Some(Source { path: &f.path, text: &f.text, tree: parser.parse(&f.text, None)? })).collect();
+    let Overview { keys, key_defaults, extended } = overview(&files);
+    let own = Own::new(&files, files.iter().map(|f| imports(f.tree.root_node(), f.text)).collect(), &extended);
+    let nodes: Vec<Vec<Node>> = files
+        .iter()
+        .map(|f| {
+            let mut nodes = Vec::new();
+            walk(f.tree.root_node(), &mut nodes);
+            nodes
+        })
+        .collect();
+    let mut out = listeners(library, Mod { own: &own, keys: &keys, key_id }, &nodes);
+    out.keys = keys.values().flat_map(|kept| kept.values().cloned()).collect();
+    out.key_defaults = key_defaults;
+    out
+}
+
+/// Converts all listeners.
+fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> Converted {
+    let own = of.own;
+    let files = own.files;
+    let mut out = Converted::default();
     // Each listener's code as Sunrise has it, and the hooks where that differs from Horizon's.
     let mut sunrise_hooks: BTreeMap<String, Vec<Block>> = BTreeMap::new();
     let mut sunrise_differs = std::collections::BTreeSet::new();
     let mut room = MAX_CODE;
+    // A method both subscribed and given to addListener is converted once.
+    let mut done_bodies = BTreeSet::new();
 
-    for (path, src, tree) in &parsed {
-        let root = tree.root_node();
-        let imported = imports(root, src);
-        let mut nodes = Vec::new();
-        walk(root, &mut nodes);
+    for (i, (Source { text: src, .. }, nodes)) in files.iter().zip(nodes).enumerate() {
+        let (finder, imported) = (Finder::new(own, i, nodes), &own.imports[i]);
         // Every listener found, with its shape and the condition its code runs under (on Horizon,
         // and on Sunrise, whose HUD layers differ).
         let mut found: Vec<(HookShape, Option<String>, Option<String>, Node)> = Vec::new();
@@ -476,35 +669,36 @@ pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> 
                     let Some(args) = call.child_by_field_name("arguments") else { continue };
                     let mut c = args.walk();
                     let Some(listener) = args.named_children(&mut c).next() else { continue };
-                    let Some((_, body)) = listener_body(listener, root, src) else { continue };
-                    let found = commands::commands(body, root, src, &key_vars, key_id, &mut room);
+                    let Some(listener) = finder.listener(listener, Some(2)) else { continue };
+                    let path = files[listener.place.file].path;
+                    let found = commands::commands(of, listener.body, &finder.of(listener.place.file), &mut room);
                     out.statements += found.seen;
                     out.converted += found.done;
                     if !found.register.is_empty() {
-                        let block = Block { file: path.clone(), lines: found.register };
+                        let block = Block { file: path.into(), lines: found.register };
                         out.hooks.entry("register_client_commands".into()).or_default().push(block);
                     }
                     if !found.run.is_empty() {
-                        out.hooks.entry("command".into()).or_default().push(Block { file: path.clone(), lines: found.run });
+                        out.hooks.entry("command".into()).or_default().push(Block { file: path.into(), lines: found.run });
                         // Sunrise has no `command` hook: each command carries its code.
                         out.sunrise.entry("command".into()).or_default();
                     }
                     if !found.sunrise.is_empty() {
-                        let block = Block { file: path.clone(), lines: found.sunrise };
+                        let block = Block { file: path.into(), lines: found.sunrise };
                         out.sunrise.entry("register_client_commands".into()).or_default().push(block);
                     }
                     continue;
                 }
-                if !EVENT_PACKAGES.contains(&full) {
-                    continue;
-                }
                 let field = text(field, src);
-                let Some(shape) = shape(class, field) else { continue };
+                let known = shape(class, field).filter(|_| EVENT_PACKAGES.contains(&full));
+                let Some(shape) = known.or_else(|| library_shape(library, full, Some(field))) else { continue };
                 let Some(args) = call.child_by_field_name("arguments") else { continue };
                 let mut c = args.walk();
-                let Some(listener) = args.named_children(&mut c).next() else { continue };
+                // The last one: the phase of the event it is for can come first.
+                let Some(listener) = args.named_children(&mut c).last() else { continue };
                 // The hook hears players' messages too, which these events don't.
-                if class.ends_with("ClientReceiveMessageEvents") && matches!(field, "GAME" | "ALLOW_GAME") {
+                let game = class.ends_with("ClientReceiveMessageEvents") && matches!(field, "GAME" | "ALLOW_GAME");
+                if game && !shape.kept {
                     let guard = Some("event.system".to_string());
                     found.push((shape, guard.clone(), guard, listener));
                     continue;
@@ -523,26 +717,27 @@ pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> 
             let guard = |l: &str| format!("event.layer.ends_with(\"{l}\")");
             found.push((shape, layer.map(|(h, _)| guard(h)), layer.map(|(_, s)| guard(s)), listener));
         }
-        for (event, listener) in neoforge_listeners(root, src, &imported) {
-            if let Some((shape, guard)) = neoforge_shape(&event) {
+        for (event, listener) in neoforge_listeners(nodes, &finder) {
+            let known = neoforge_shape(&event);
+            if let Some((shape, guard)) = known.or_else(|| Some((library_shape(library, &library_name(&event), None)?, None))) {
                 found.push((shape, guard.map(str::to_string), guard.map(str::to_string), listener));
             }
         }
-        // A method both subscribed and given to addListener is converted once.
-        let mut done_bodies = std::collections::BTreeSet::new();
         for (shape, guard, sunrise_guard, listener) in found {
-            let Some((params, body)) = listener_body(listener, root, src) else { continue };
-            if !done_bodies.insert(body.start_byte()) {
+            let takes = (!shape.kept).then_some(shape.params.len());
+            let Some(listener) = finder.listener(listener, takes) else { continue };
+            let (path, body) = (files[listener.place.file].path, listener.body);
+            if !done_bodies.insert((shape.hook, guard.clone(), listener.place.file, body.start_byte())) {
                 continue;
             }
+            let seen = if shape.kept { &mut out.kept } else { &mut out.statements };
             if room == 0 {
-                let block = Block { file: path.clone(), lines: vec![LEFT_OUT.to_string()] };
+                let block = Block { file: path.into(), lines: vec![LEFT_OUT.to_string()] };
                 sunrise_hooks.entry(shape.hook.into()).or_default().push(block.clone());
                 out.hooks.entry(shape.hook.into()).or_default().push(block);
-                out.statements += 1;
+                *seen += 1;
                 continue;
             }
-            let roles: BTreeMap<String, Role> = params.iter().zip(shape.params.iter()).map(|(p, r)| (p.clone(), *r)).collect();
             let guarded = |guard: Option<String>, lines: Vec<String>| match guard {
                 Some(guard) => std::iter::once(format!("if {guard} {{"))
                     .chain(lines.into_iter().map(|l| format!("    {l}")))
@@ -550,13 +745,14 @@ pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> 
                     .collect(),
                 None => lines,
             };
-            let mut t = Translator::new(src, roles.clone(), &key_vars, key_id, shape);
+            let mut t = Translator::new(of, &listener, shape);
             let lines = guarded(guard, t.body(body));
-            out.statements += t.seen;
+            *seen += t.seen;
             out.converted += t.done;
             // Code about HUD layers again, as Sunrise has them.
             let sunrise = if matches!(shape.hook, "gui_layer_pre" | "gui_layer_post") {
-                guarded(sunrise_guard, Translator::new(src, roles, &key_vars, key_id, shape).for_sunrise().body(body))
+                let mut t = Translator::new(of, &listener, shape).for_sunrise();
+                guarded(sunrise_guard, t.body(body))
             } else {
                 lines.clone()
             };
@@ -565,8 +761,8 @@ pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> 
             if sunrise != lines {
                 sunrise_differs.insert(hook.clone());
             }
-            sunrise_hooks.entry(hook.clone()).or_default().push(Block { file: path.clone(), lines: sunrise });
-            out.hooks.entry(hook).or_default().push(Block { file: path.clone(), lines });
+            sunrise_hooks.entry(hook.clone()).or_default().push(Block { file: path.into(), lines: sunrise });
+            out.hooks.entry(hook).or_default().push(Block { file: path.into(), lines });
         }
     }
     // A hook whose code reads otherwise on Sunrise gets all of its blocks, as Sunrise has them.
@@ -576,51 +772,6 @@ pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> 
         }
     }
     out
-}
-
-/// A listener's parameter names and body: a lambda's, or the method a method reference names.
-pub(super) fn listener_body<'t>(listener: Node<'t>, root: Node<'t>, src: &str) -> Option<(Vec<String>, Node<'t>)> {
-    match listener.kind() {
-        "lambda_expression" => {
-            let params = listener.child_by_field_name("parameters")?;
-            // `client -> ...`, `(context, counter) -> ...`, or typed `(MinecraftClient client) -> ...`.
-            let names = match params.kind() {
-                "identifier" => vec![text(params, src).to_string()],
-                _ => {
-                    let mut c = params.walk();
-                    params
-                        .named_children(&mut c)
-                        .filter_map(|p| match p.kind() {
-                            "identifier" => Some(text(p, src).to_string()),
-                            "formal_parameter" => p.child_by_field_name("name").map(|n| text(n, src).to_string()),
-                            _ => None,
-                        })
-                        .collect()
-                }
-            };
-            Some((names, listener.child_by_field_name("body")?))
-        }
-        "method_reference" | "method_declaration" => {
-            // `this::onTick`, `MyMod::onTick`: the method of that name in this file; or a
-            // NeoForge `@SubscribeEvent` method itself.
-            let method = if listener.kind() == "method_declaration" {
-                listener
-            } else {
-                method_named(root, text(listener, src).rsplit("::").next()?.trim(), src)?
-            };
-            let mut names = Vec::new();
-            if let Some(ps) = method.child_by_field_name("parameters") {
-                let mut c = ps.walk();
-                for p in ps.named_children(&mut c) {
-                    if let Some(n) = p.child_by_field_name("name") {
-                        names.push(text(n, src).to_string());
-                    }
-                }
-            }
-            Some((names, method.child_by_field_name("body")?))
-        }
-        _ => None,
-    }
 }
 
 #[cfg(test)]

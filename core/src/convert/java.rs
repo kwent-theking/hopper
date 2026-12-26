@@ -1,16 +1,94 @@
 //! Java statements and expressions to Rust, by rules. Every rule either produces Rust it is sure
 //! of or gives up (None): the statement around it is then kept as Java in a TODO comment.
 
-use super::{HookShape, Role, text};
+use super::own::{Method, Own, Place, simple};
+use super::{HookShape, Listener, Role, text, walk};
 use crate::builds::Target;
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 use tree_sitter::Node;
 
 /// The most levels a statement in a listener may have; a deeper one stays Java, since each level takes
 /// stack. A debug build has room for 130 in 1 MB, a Windows program's stack.
 pub(super) const MAX_HEIGHT: usize = 64;
 
-/// The code of `client.execute(...)`, written in place: a `return` in it leaves only that.
+/// What is known of the whole mod.
+#[derive(Clone, Copy)]
+pub(super) struct Mod<'a> {
+    pub own: &'a Own<'a>,
+    /// Variables and fields holding a key mapping → its lang key, by the file they are in.
+    pub keys: &'a BTreeMap<String, BTreeMap<usize, String>>,
+    pub key_id: &'a dyn Fn(&str) -> String,
+}
+
+impl Mod<'_> {
+    /// The id of the key mapping kept in `name`, as the code of `file` means it: none when others keep
+    /// different ones by that name, and it none itself.
+    fn key(&self, name: &str, file: usize) -> Option<String> {
+        let kept = self.keys.get(name)?;
+        let first = kept.values().next()?;
+        let lang = kept.get(&file).or_else(|| kept.values().all(|k| k == first).then_some(first))?;
+        Some((self.key_id)(lang))
+    }
+}
+
+/// A listener, or a method written in place of a call: what its names mean.
+#[derive(Clone)]
+struct Frame<'a> {
+    place: Place,
+    src: &'a str,
+    /// The variables it can use, and of them the ones declared in it.
+    variables: Rc<BTreeSet<&'a str>>,
+    declared: Rc<BTreeSet<&'a str>>,
+    roles: BTreeMap<String, Role>,
+    /// Its variables that hold a key mapping → that one's id.
+    keys: BTreeMap<String, String>,
+    /// Locals declared so far (Java name → Rust name, or the value itself).
+    locals: BTreeMap<String, String>,
+    /// Locals assigned after their declaration, which need `let mut`.
+    reassigned: BTreeSet<&'a str>,
+    /// Each converted `let`: its Rust name and the Java it came from (none for a parameter), checked once
+    /// the body is done.
+    lets: Vec<(String, Option<String>)>,
+    /// Locals that code which stays Java changes: what they hold, only that code knows, so they stay Java too.
+    lost: BTreeSet<String>,
+    /// The body, for knowing when a statement is the last thing it does.
+    body: usize,
+    /// The most levels a statement in it may have.
+    most: usize,
+}
+
+impl<'a> Frame<'a> {
+    fn new(own: &Own<'a>, code: &Listener<'a>, most: usize) -> Self {
+        let src = own.files[code.place.file].text;
+        let mut nodes = Vec::new();
+        walk(code.body, &mut nodes);
+        Self {
+            place: code.place,
+            src,
+            variables: code.variables.clone(),
+            declared: code.declared.clone(),
+            roles: BTreeMap::new(),
+            keys: BTreeMap::new(),
+            locals: BTreeMap::new(),
+            reassigned: reassigned(&nodes, src),
+            lets: Vec::new(),
+            lost: BTreeSet::new(),
+            body: code.body.id(),
+            most,
+        }
+    }
+
+    /// Forgets what `name` meant: it is declared again.
+    fn forget(&mut self, name: &str) {
+        self.roles.remove(name);
+        self.keys.remove(name);
+        self.locals.remove(name);
+    }
+}
+
+/// The block of a method or lambda written in place, which a `return` in it leaves.
+#[derive(Clone)]
 struct Leave {
     label: String,
     used: bool,
@@ -18,32 +96,22 @@ struct Leave {
 }
 
 pub struct Translator<'a> {
-    src: &'a str,
-    roles: BTreeMap<String, Role>,
-    /// Variables holding a key mapping → its lang key.
-    keys: &'a BTreeMap<String, String>,
-    key_id: &'a dyn Fn(&str) -> String,
+    of: Mod<'a>,
     shape: HookShape,
-    /// Locals declared so far (Java name → Rust name).
-    locals: BTreeMap<String, String>,
-    /// Locals assigned after their declaration, which need `let mut`.
-    reassigned: BTreeSet<String>,
-    /// Each converted `let`: its Rust name and the Java it came from, checked once the body is done.
-    lets: Vec<(String, String)>,
-    /// Locals that code which stays Java changes: what they hold, only that code knows, so they stay Java too.
-    lost: BTreeSet<String>,
     /// A command's arguments: Java name → the Rust value bound for it.
     args: BTreeMap<String, String>,
-    /// The listener's body block, for knowing when a statement is the last thing it does.
-    body: Option<usize>,
     /// Statements already written as part of the one before (`return;` after `setCanceled`).
     skip: BTreeSet<usize>,
-    /// The labelled blocks being written, which a `return` in them leaves.
-    leaves: Vec<Leave>,
     /// Writing for Sunrise, whose HUD layers are NeoForge's own (armour, food and air apart).
     sunrise: bool,
     /// The hook can only read the game: no clicks are taken there, and nothing is said.
     read_only: bool,
+    frame: Frame<'a>,
+    /// The listener and the methods being written in it, by their code.
+    running: Vec<(usize, usize)>,
+    leaves: Vec<Leave>,
+    /// How many statements are being written, each in the one before.
+    level: usize,
     /// Statements seen, and converted.
     pub seen: usize,
     pub done: usize,
@@ -78,10 +146,58 @@ pub fn variable(name: &str) -> String {
     if name == "invocation" || TAKEN.contains(&name.as_str()) { name + "_" } else { name }
 }
 
+/// `lines` in a block, with its label if something leaves it.
+fn in_block(leave: Option<Leave>, lines: Vec<String>, pad: &str) -> Vec<String> {
+    let label = leave.filter(|l| l.used).map_or(String::new(), |l| format!("'{}: ", l.label));
+    std::iter::once(format!("{pad}{label}{{")).chain(lines).chain(std::iter::once(format!("{pad}}}"))).collect()
+}
+
+fn named<'t>(node: Node<'t>) -> Vec<Node<'t>> {
+    let mut c = node.walk();
+    node.named_children(&mut c).filter(|n| n.kind() != "line_comment" && n.kind() != "block_comment").collect()
+}
+
+/// How many levels of Java are nested in `node`, itself included, counted up to `most`. A loop, so
+/// that it can't overflow the stack itself.
+pub(super) fn height(node: Node, most: usize) -> usize {
+    let mut c = node.walk();
+    let (mut level, mut found) = (1, 1);
+    while found < most {
+        if c.goto_first_child() {
+            level += 1;
+            found = found.max(level);
+            continue;
+        }
+        while !c.goto_next_sibling() {
+            if !c.goto_parent() {
+                return found;
+            }
+            level -= 1;
+        }
+    }
+    found
+}
+
+/// The variables that code (all its `nodes`) assigns after their declaration.
+fn reassigned<'a>(nodes: &[Node], src: &'a str) -> BTreeSet<&'a str> {
+    let changed = nodes.iter().filter_map(|n| match n.kind() {
+        "assignment_expression" => n.child_by_field_name("left").filter(|l| l.kind() == "identifier"),
+        "update_expression" => named(*n).into_iter().find(|c| c.kind() == "identifier"),
+        _ => None,
+    });
+    changed.map(|n| text(n, src)).collect()
+}
+
+/// Whether `line` has `name` as a word of its own.
+pub(super) fn has_word(line: &str, name: &str) -> bool {
+    let edge = |c: Option<char>| c.is_none_or(|c| !(c.is_ascii_alphanumeric() || c == '_'));
+    line.match_indices(name).any(|(i, _)| edge(line[..i].chars().next_back()) && edge(line[i + name.len()..].chars().next()))
+}
+
 /// A value that only has to be read, and does nothing else: `1`, `count`, `Command.SINGLE_SUCCESS`, `!found`.
 fn is_plain(e: Node) -> bool {
     let mut nodes = Vec::new();
-    super::walk(e, &mut nodes);
+    walk(e, &mut nodes);
     nodes.iter().filter(|n| n.is_named()).all(|n| {
         n.kind().ends_with("_literal")
             || matches!(
@@ -99,11 +215,6 @@ fn is_plain(e: Node) -> bool {
                     | "ternary_expression"
             )
     })
-}
-
-fn named<'t>(node: Node<'t>) -> Vec<Node<'t>> {
-    let mut c = node.walk();
-    node.named_children(&mut c).filter(|n| n.kind() != "line_comment" && n.kind() != "block_comment").collect()
 }
 
 /// Written after Java that can end the listener, when code follows it.
@@ -151,22 +262,6 @@ fn code_follows(lines: &[String], i: usize) -> bool {
     false
 }
 
-/// How many levels of Java are nested in `node`, itself included, counted up to `most`. A loop, so
-/// that it can't overflow the stack itself.
-pub(super) fn height(node: Node, most: usize) -> usize {
-    let mut found = 0;
-    let mut stack = vec![(node, 1)];
-    while let Some((n, level)) = stack.pop() {
-        found = found.max(level);
-        if found >= most {
-            break;
-        }
-        let mut c = n.walk();
-        stack.extend(n.children(&mut c).map(|child| (child, level + 1)));
-    }
-    found
-}
-
 /// Whether a Java string literal is the same in Rust: no text block, and only escapes that both have.
 fn is_same(literal: &str) -> bool {
     let mut chars = literal.chars();
@@ -179,30 +274,31 @@ fn compared(call: Node, x: String) -> String {
     if call.kind() == "method_invocation" && x.contains(" == ") { format!("({x})") } else { x }
 }
 
+/// An argument whose place is only in the call: it changes something, or is code itself.
+fn is_code(e: Node) -> bool {
+    let mut nodes = Vec::new();
+    walk(e, &mut nodes);
+    let code = ["assignment_expression", "update_expression", "lambda_expression", "method_reference", "class_body"];
+    nodes.iter().any(|n| code.contains(&n.kind()))
+}
+
 impl<'a> Translator<'a> {
-    pub fn new(
-        src: &'a str,
-        roles: BTreeMap<String, Role>,
-        keys: &'a BTreeMap<String, String>,
-        key_id: &'a dyn Fn(&str) -> String,
-        shape: HookShape,
-    ) -> Self {
+    pub(super) fn new(of: Mod<'a>, listener: &Listener<'a>, shape: HookShape) -> Self {
+        let mut frame = Frame::new(of.own, listener, MAX_HEIGHT);
+        // One that is given another value isn't what the hook has any longer.
+        let role = |p: &str, r: Role| if frame.reassigned.contains(p) { Role::Other } else { r };
+        frame.roles = listener.params.iter().zip(shape.params).map(|(p, r)| (p.to_string(), role(p, *r))).collect();
         Self {
-            src,
-            roles,
-            keys,
-            key_id,
+            of,
             shape,
-            locals: BTreeMap::new(),
-            reassigned: BTreeSet::new(),
-            lets: Vec::new(),
-            lost: BTreeSet::new(),
             args: BTreeMap::new(),
-            body: None,
             skip: BTreeSet::new(),
-            leaves: Vec::new(),
             sunrise: false,
             read_only: Target::Horizon.hooks().iter().any(|(hook, sig)| hook == shape.hook && sig.contains("host: &dyn ")),
+            frame,
+            running: vec![(listener.place.file, listener.body.start_byte())],
+            leaves: Vec::new(),
+            level: 0,
             seen: 0,
             done: 0,
         }
@@ -221,19 +317,17 @@ impl<'a> Translator<'a> {
     }
 
     fn t(&self, node: Node) -> &'a str {
-        text(node, self.src)
+        text(node, self.frame.src)
     }
 
     /// The listener's body: a block, or a lambda's single expression.
-    pub fn body(&mut self, body: Node) -> Vec<String> {
-        self.reassigned = self.changed_in(body);
-        // A parameter that is given another value isn't what the hook has any longer.
-        for name in &self.reassigned {
-            self.roles.entry(name.clone()).and_modify(|role| *role = Role::Other);
-        }
-        self.body = Some(body.id());
-        if body.kind() == "block" {
-            let lines = self.code(body);
+    pub fn body(&mut self, body: Node<'a>) -> Vec<String> {
+        if self.shape.kept {
+            let statements = if body.kind() == "block" { named(body) } else { vec![body] };
+            self.seen += statements.len();
+            statements.into_iter().flat_map(|s| self.keep_java(s, 0)).collect()
+        } else if body.kind() == "block" {
+            let lines = self.code(body, 0);
             self.tidy_lets(lines)
         } else {
             self.seen += 1;
@@ -244,7 +338,7 @@ impl<'a> Translator<'a> {
                 self.done += 1;
                 return vec!["return Flow::Cancel;".to_string()];
             }
-            match if self.shape.allow { self.allowed(body, 0) } else { self.statement_expr(body).map(|s| vec![s]) } {
+            match if self.shape.allow { self.allowed(body, 0) } else { self.effect(body, 0) } {
                 Some(lines) => {
                     self.done += 1;
                     lines
@@ -254,59 +348,38 @@ impl<'a> Translator<'a> {
         }
     }
 
-    /// The statements of the body. Again when some of them stayed Java and change a variable: what was
-    /// written before that was known took it for the value it had.
-    fn code(&mut self, body: Node) -> Vec<String> {
-        let roles = self.roles.clone();
+    /// The statements of a body. Again when some of them stayed Java and change a variable: what was written
+    /// before that was known took it for the value it had.
+    fn code(&mut self, body: Node<'a>, depth: usize) -> Vec<String> {
         loop {
-            let lost = self.lost.len();
-            let mut lines = Vec::new();
-            for s in named(body) {
-                if height(s, MAX_HEIGHT + 1) > MAX_HEIGHT {
-                    self.seen += 1;
-                    lines.extend(self.keep_java(s, 0));
-                } else {
-                    lines.extend(self.statement(s, 0));
-                }
-            }
-            if self.lost.len() == lost {
-                // Where only more Java follows, there is nothing to say.
-                let needed: Vec<bool> =
-                    (0..lines.len()).map(|i| lines[i].trim() != ONLY_THEN || code_follows(&lines, i)).collect();
-                let mut needed = needed.into_iter();
-                lines.retain(|_| needed.next().unwrap_or(true));
+            let before = (self.frame.clone(), self.leaves.clone(), self.skip.clone(), self.seen, self.done);
+            let lines = self.code_once(body, depth);
+            if self.frame.lost.len() == before.0.lost.len() {
                 return lines;
             }
-            self.roles = roles.clone();
-            self.locals.clear();
-            self.lets.clear();
-            self.skip.clear();
-            (self.seen, self.done) = (0, 0);
+            let lost = std::mem::take(&mut self.frame.lost);
+            (self.frame, self.leaves, self.skip, self.seen, self.done) = before;
+            lost.iter().for_each(|name| self.frame.forget(name));
+            self.frame.lost = lost;
         }
     }
 
-    /// The variables that `node` assigns after their declaration.
-    fn changed_in(&self, node: Node) -> BTreeSet<String> {
-        let mut changed = BTreeSet::new();
-        let mut stack = vec![node];
-        while let Some(n) = stack.pop() {
-            match n.kind() {
-                "assignment_expression" => {
-                    if let Some(l) = n.child_by_field_name("left").filter(|l| l.kind() == "identifier") {
-                        changed.insert(self.t(l).to_string());
-                    }
-                }
-                "update_expression" => {
-                    if let Some(l) = named(n).into_iter().find(|c| c.kind() == "identifier") {
-                        changed.insert(self.t(l).to_string());
-                    }
-                }
-                _ => {}
+    fn code_once(&mut self, body: Node<'a>, depth: usize) -> Vec<String> {
+        let most = self.frame.most;
+        let mut lines = Vec::new();
+        for s in named(body) {
+            if height(s, most + 1) > most {
+                self.seen += 1;
+                lines.extend(self.keep_java(s, depth));
+            } else {
+                lines.extend(self.statement(s, depth));
             }
-            let mut c = n.walk();
-            stack.extend(n.children(&mut c));
         }
-        changed
+        // Where only more Java follows, there is nothing to say.
+        let needed: Vec<bool> = (0..lines.len()).map(|i| lines[i].trim() != ONLY_THEN || code_follows(&lines, i)).collect();
+        let mut needed = needed.into_iter();
+        lines.retain(|_| needed.next().unwrap_or(true));
+        lines
     }
 
     /// A converted variable that no converted line uses goes back to Java (it would only be an
@@ -314,7 +387,7 @@ impl<'a> Translator<'a> {
     fn tidy_lets(&mut self, mut lines: Vec<String>) -> Vec<String> {
         // Later variables first, and again until nothing changes: a variable used only by one
         // that goes back to Java goes back too.
-        let mut lets = std::mem::take(&mut self.lets);
+        let mut lets = std::mem::take(&mut self.frame.lets);
         lets.reverse();
         loop {
             let before = lines.len();
@@ -326,7 +399,7 @@ impl<'a> Translator<'a> {
         lines
     }
 
-    fn tidy_once(&mut self, mut lines: Vec<String>, lets: &[(String, String)]) -> Vec<String> {
+    fn tidy_once(&mut self, mut lines: Vec<String>, lets: &[(String, Option<String>)]) -> Vec<String> {
         let code = |lines: &[String], skip: usize| -> Vec<String> {
             lines
                 .iter()
@@ -335,16 +408,7 @@ impl<'a> Translator<'a> {
                 .map(|(_, l)| l.clone())
                 .collect()
         };
-        let word = |line: &str, name: &str| {
-            line.match_indices(name).any(|(i, _)| {
-                let before = line[..i].chars().next_back();
-                let after = line[i + name.len()..].chars().next();
-                let edge = |c: Option<char>| c.is_none_or(|c| !(c.is_ascii_alphanumeric() || c == '_'));
-                edge(before) && edge(after)
-            })
-        };
         for (name, java) in lets {
-            let (name, java) = (name.clone(), java.clone());
             let Some(at) = lines.iter().position(|l| {
                 let t = l.trim_start();
                 t.starts_with(&format!("let {name} = ")) || t.starts_with(&format!("let mut {name} = "))
@@ -353,11 +417,11 @@ impl<'a> Translator<'a> {
             };
             let rest = code(&lines, at);
             let pad: String = lines[at].chars().take_while(|c| *c == ' ').collect();
-            if !rest.iter().any(|l| word(l, &name)) {
-                let back: Vec<String> =
-                    java.lines().map(str::trim).filter(|l| !l.is_empty()).map(|l| format!("{pad}// TODO (Java): {l}")).collect();
+            if !rest.iter().any(|l| has_word(l, name)) {
+                let java_lines = java.iter().flat_map(|j| j.lines()).map(str::trim).filter(|l| !l.is_empty());
+                let back: Vec<String> = java_lines.map(|l| format!("{pad}// TODO (Java): {l}")).collect();
                 lines.splice(at..=at, back);
-                self.done -= 1;
+                self.done -= usize::from(java.is_some());
                 continue;
             }
             let changed = rest.iter().any(|l| {
@@ -373,8 +437,11 @@ impl<'a> Translator<'a> {
 
     /// Keeps `node`'s Java as TODO comments, one per line.
     fn keep_java(&mut self, node: Node, depth: usize) -> Vec<String> {
-        let changed = self.changed_in(node);
-        self.lost.extend(changed.into_iter().filter(|name| self.locals.contains_key(name)));
+        let mut nodes = Vec::new();
+        walk(node, &mut nodes);
+        let changed = reassigned(&nodes, self.frame.src).into_iter().filter(|name| self.frame.locals.contains_key(*name));
+        let changed: Vec<String> = changed.map(str::to_string).collect();
+        self.frame.lost.extend(changed);
         let pad = "    ".repeat(depth);
         let java = self.t(node).lines().map(str::trim).filter(|l| !l.is_empty());
         let mut lines: Vec<String> = java.map(|l| format!("{pad}// TODO (Java): {l}")).collect();
@@ -385,39 +452,41 @@ impl<'a> Translator<'a> {
         lines
     }
 
-    /// What a listener that allows gives back, as the hook's answer.
-    fn allowed(&mut self, value: Node, depth: usize) -> Option<Vec<String>> {
-        let allows = self.expr(value)?;
-        let lines = match allows.as_str() {
-            "true" => vec!["return Flow::Continue;".to_string()],
-            "false" => vec!["return Flow::Cancel;".to_string()],
-            _ => vec![
-                format!("if {allows} {{"),
-                "    return Flow::Continue;".to_string(),
-                "}".to_string(),
-                "return Flow::Cancel;".to_string(),
-            ],
-        };
-        Some(lines.into_iter().map(|l| format!("{}{l}", "    ".repeat(depth))).collect())
-    }
-
     /// The statements of a block. What is declared in it means nothing after it.
-    fn block(&mut self, block: Node, depth: usize) -> Vec<String> {
-        let (roles, locals) = (self.roles.clone(), self.locals.clone());
+    fn block(&mut self, block: Node<'a>, depth: usize) -> Vec<String> {
+        let Frame { roles, keys, locals, .. } = self.frame.clone();
         let mut out = Vec::new();
         for s in named(block) {
             out.extend(self.statement(s, depth));
         }
-        (self.roles, self.locals) = (roles, locals);
+        self.frame = Frame { roles, keys, locals, ..self.frame.clone() };
         out
     }
 
+    /// What a listener that allows gives back, as the hook's answer.
+    fn allowed(&mut self, value: Node, depth: usize) -> Option<Vec<String>> {
+        let allows = self.expr(value)?;
+        let answer = match allows.as_str() {
+            "true" => "Flow::Continue".to_string(),
+            "false" => "Flow::Cancel".to_string(),
+            _ => format!("if {allows} {{ Flow::Continue }} else {{ Flow::Cancel }}"),
+        };
+        Some(vec![format!("{}return {answer};", "    ".repeat(depth))])
+    }
+
     /// A statement or a block in a statement's place.
-    fn nested(&mut self, node: Node, depth: usize) -> Vec<String> {
+    fn nested(&mut self, node: Node<'a>, depth: usize) -> Vec<String> {
         if node.kind() == "block" { self.block(node, depth) } else { self.statement(node, depth) }
     }
 
-    fn statement(&mut self, s: Node, depth: usize) -> Vec<String> {
+    fn statement(&mut self, s: Node<'a>, depth: usize) -> Vec<String> {
+        self.level += 1;
+        let lines = self.statement_lines(s, depth);
+        self.level -= 1;
+        lines
+    }
+
+    fn statement_lines(&mut self, s: Node<'a>, depth: usize) -> Vec<String> {
         let pad = "    ".repeat(depth);
         if self.skip.contains(&s.id()) {
             return Vec::new();
@@ -429,6 +498,10 @@ impl<'a> Translator<'a> {
                     return self.keep_java(s, depth);
                 };
                 self.done += 1;
+                // `if (client == null) return;`: it never does.
+                if cond == "false" && s.child_by_field_name("alternative").is_none() {
+                    return Vec::new();
+                }
                 let mut out = vec![format!("{pad}if {cond} {{")];
                 if let Some(then) = s.child_by_field_name("consequence") {
                     out.extend(self.nested(then, depth + 1));
@@ -436,6 +509,11 @@ impl<'a> Translator<'a> {
                 if let Some(other) = s.child_by_field_name("alternative") {
                     if other.kind() == "if_statement" {
                         let mut rest = self.statement(other, depth);
+                        // It never holds.
+                        if rest.is_empty() {
+                            out.push(format!("{pad}}}"));
+                            return out;
+                        }
                         // Kept as Java, it is only comments: they go in a block of their own.
                         if rest.first().is_some_and(|l| l.trim_start().starts_with("//")) {
                             out.push(format!("{pad}}} else {{"));
@@ -507,15 +585,16 @@ impl<'a> Translator<'a> {
                     self.done += 1;
                     return lines;
                 }
-                // The name means this one from here on.
                 for name in named(s).into_iter().filter_map(|d| d.child_by_field_name("name")) {
-                    self.forget(self.t(name));
+                    self.frame.forget(self.t(name));
                 }
                 self.keep_java(s, depth)
             }
-            "expression_statement" => {
+            // On its own, an expression is the code of a lambda without a block.
+            "expression_statement" | "method_invocation" | "assignment_expression" | "update_expression" => {
                 self.seen += 1;
-                let Some(e) = named(s).into_iter().next() else { return Vec::new() };
+                let own = if s.kind() == "expression_statement" { named(s).into_iter().next() } else { Some(s) };
+                let Some(e) = own else { return Vec::new() };
                 // `event.setCanceled(true)`: Java goes on after it, so it becomes `return
                 // Flow::Cancel` only where nothing follows (or a plain `return;` does).
                 if self.shape.cancel && self.leaves.is_empty() && self.is_cancel(e) {
@@ -540,22 +619,24 @@ impl<'a> Translator<'a> {
                         self.enter("execute", body);
                     }
                     let code = self.nested(body, depth + 1);
-                    let leave = if ends { None } else { self.leaves.pop() };
-                    let label = leave.filter(|l| l.used).map_or(String::new(), |l| format!("'{}: ", l.label));
-                    let mut out = vec![format!("{pad}{label}{{")];
-                    out.extend(code);
-                    out.push(format!("{pad}}}"));
-                    return out;
+                    let label = if ends { None } else { self.leaves.pop() };
+                    return in_block(label, code, &pad);
                 }
-                match self.statement_expr(e) {
-                    Some(line) => {
+                match self.effect(e, depth) {
+                    Some(lines) => {
                         self.done += 1;
-                        vec![format!("{pad}{line}")]
+                        lines
                     }
                     None => self.keep_java(s, depth),
                 }
             }
             "line_comment" | "block_comment" => Vec::new(),
+            // The game runs without these.
+            "assert_statement" => {
+                self.seen += 1;
+                self.done += 1;
+                Vec::new()
+            }
             _ => {
                 self.seen += 1;
                 self.keep_java(s, depth)
@@ -563,9 +644,49 @@ impl<'a> Translator<'a> {
         }
     }
 
-    /// A `return` in `client.execute(...)`, which leaves only that, or in a command, whose code gives back a
-    /// result: it ran.
-    fn leave(&mut self, s: Node, value: Option<Node>, depth: usize) -> Vec<String> {
+    /// `int count = 0;`: a `let` for each variable, or none for one that something else stands for.
+    fn declaration(&mut self, s: Node<'a>, depth: usize) -> Option<Vec<String>> {
+        let pad = "    ".repeat(depth);
+        let mut out = Vec::new();
+        for d in named(s).into_iter().filter(|d| d.kind() == "variable_declarator") {
+            let (java, value) = (self.t(d.child_by_field_name("name")?), d.child_by_field_name("value")?);
+            if self.frame.lost.contains(java) {
+                return None;
+            }
+            let changes = self.frame.reassigned.contains(java);
+            // `Minecraft client = Minecraft.getInstance();`: the host stands for it. And
+            // `GuiGraphics g = event.getGuiGraphics();`: `event.draw` stands for it.
+            let role = if self.is_client(value) {
+                Some(Role::Client)
+            } else {
+                self.role(value).filter(|r| !matches!(r, Role::Other | Role::Event))
+            };
+            if let Some(role) = role.filter(|_| !changes) {
+                self.frame.forget(java);
+                self.frame.roles.insert(java.to_string(), role);
+                continue;
+            }
+            if let Some(key) = self.key_var(value).filter(|_| !changes) {
+                self.frame.forget(java);
+                self.frame.keys.insert(java.to_string(), key);
+                continue;
+            }
+            let value = self.expr(value)?;
+            let rust = variable(java);
+            // `int count = getInteger(context, "count")`: already bound by that name.
+            if value != rust || changes {
+                out.push(format!("{pad}let {}{rust} = {value};", if changes { "mut " } else { "" }));
+                self.frame.lets.push((rust.clone(), Some(self.t(s).to_string())));
+            }
+            self.frame.forget(java);
+            self.frame.locals.insert(java.to_string(), rust);
+        }
+        Some(out)
+    }
+
+    /// A `return` in a method or lambda written in place, which leaves only that, or in a command, whose
+    /// code gives back a result: it ran.
+    fn leave(&mut self, s: Node<'a>, value: Option<Node<'a>>, depth: usize) -> Vec<String> {
         let pad = "    ".repeat(depth);
         let leaving = match self.leaves.last() {
             None => Some(format!("{pad}return Flow::Cancel;")),
@@ -576,7 +697,7 @@ impl<'a> Translator<'a> {
         // `return run(context);`: the call has to stay.
         let lines = match value.filter(|v| !is_plain(*v)) {
             None => Some(Vec::new()),
-            Some(v) => self.statement_expr(v).map(|line| vec![format!("{pad}{line}")]),
+            Some(v) => self.effect(v, depth),
         };
         self.done += usize::from(lines.is_some());
         let mut lines = lines.unwrap_or_else(|| self.keep_java(s, depth));
@@ -587,7 +708,7 @@ impl<'a> Translator<'a> {
         lines
     }
 
-    /// Starts code that is written in place, in a block with a label of its own.
+    /// Starts the code of a method or lambda that is written in place, in a block with a label of its own.
     fn enter(&mut self, name: &str, body: Node) {
         let taken = |label: &String| self.leaves.iter().any(|l| l.label == *label);
         let mut labels = std::iter::once(name.to_string()).chain((2..).map(|n| format!("{name}{n}")));
@@ -595,44 +716,95 @@ impl<'a> Translator<'a> {
         self.leaves.push(Leave { label, used: false, body: body.id() });
     }
 
-    fn forget(&mut self, name: &str) {
-        self.roles.remove(name);
-        self.locals.remove(name);
+    /// An expression for what it does: a change, or a call, also of one of the mod's own methods.
+    fn effect(&mut self, e: Node<'a>, depth: usize) -> Option<Vec<String>> {
+        match self.statement_expr(e) {
+            Some(line) => Some(vec![format!("{}{line}", "    ".repeat(depth))]),
+            None => self.own_method(e, depth),
+        }
     }
 
-    /// `int count = 0;`: a `let` for each variable, or none for one that something else stands for.
-    fn declaration(&mut self, s: Node, depth: usize) -> Option<Vec<String>> {
+    /// A call of one of the mod's own methods, as that method's code. None when that might do something else
+    /// than the call, or nothing of the code has a rule: then the call itself says more.
+    fn own_method(&mut self, call: Node<'a>, depth: usize) -> Option<Vec<String>> {
+        if call.kind() != "method_invocation" {
+            return None;
+        }
+        let own = self.of.own;
+        let method = own.called(self.frame.place, call, &self.frame.variables)?;
+        // Each statement around the call is up to two levels, and the method some of its own.
+        let most = MAX_HEIGHT.saturating_sub(2 * (self.level + self.running.len()));
+        if most == 0 || self.running.contains(&method.key()) || !own.take(method.body) {
+            return None;
+        }
+        let before = (self.seen, self.done);
+        let (frame, mut lines) = self.given(method, call, most, depth + 1)?;
+        let name = self.t(call.child_by_field_name("name")?);
+        let label: String = snake(name).chars().filter(|c| c.is_alphanumeric() || *c == '_').collect();
+        self.enter(&format!("in_{label}"), method.body);
+        self.running.push(method.key());
+        let around = std::mem::replace(&mut self.frame, frame);
+        lines.extend(self.code(method.body, depth + 1));
+        let lines = self.tidy_lets(lines);
+        self.frame = around;
+        self.running.pop();
+        let label = self.leaves.pop();
+        if lines.iter().all(|l| l.trim_start().starts_with("//")) {
+            (self.seen, self.done) = before;
+            return None;
+        }
         let pad = "    ".repeat(depth);
-        let mut out = Vec::new();
-        for d in named(s).into_iter().filter(|d| d.kind() == "variable_declarator") {
-            let (java, value) = (self.t(d.child_by_field_name("name")?), d.child_by_field_name("value")?);
-            if self.lost.contains(java) {
-                return None;
-            }
-            let changes = self.reassigned.contains(java);
-            // `Minecraft client = Minecraft.getInstance();`: the host stands for it. And
-            // `GuiGraphics g = event.getGuiGraphics();`: `event.draw` stands for it.
-            let role = if self.is_client(value) {
-                Some(Role::Client)
-            } else {
-                self.role(value).filter(|r| !matches!(r, Role::Other | Role::Event))
-            };
-            if let Some(role) = role.filter(|_| !changes) {
-                self.forget(java);
-                self.roles.insert(java.to_string(), role);
+        let java = self.t(call).split_whitespace().collect::<Vec<_>>().join(" ");
+        let from = match method.place.file {
+            file if file == self.frame.place.file => String::new(),
+            file => format!(", from {}", own.files[file].path),
+        };
+        Some(std::iter::once(format!("{pad}// {java}{from}:")).chain(in_block(label, lines, &pad)).collect())
+    }
+
+    /// What a method's code starts with when `call` runs it: its parameters, as what the call gives.
+    fn given(&mut self, method: Method<'a>, call: Node<'a>, most: usize, depth: usize) -> Option<(Frame<'a>, Vec<String>)> {
+        let pad = "    ".repeat(depth);
+        let code = Listener::of_method(method, self.of.own)?;
+        let mut frame = Frame::new(self.of.own, &code, most);
+        let mut lines = Vec::new();
+        for (&java, arg) in code.params.iter().zip(self.arg_nodes(call)) {
+            let changes = frame.reassigned.contains(java);
+            let role = if self.is_client(arg) { Some(Role::Client) } else { self.role(arg) };
+            if let Some(role) = role {
+                frame.roles.extend((!changes).then(|| (java.to_string(), role)));
                 continue;
             }
-            let value = self.expr(value)?;
-            let rust = variable(java);
-            // `int count = getInteger(context, "count")`: already bound by that name.
-            if value != rust || changes {
-                out.push(format!("{pad}let {}{rust} = {value};", if changes { "mut " } else { "" }));
-                self.lets.push((rust.clone(), self.t(s).to_string()));
+            if let Some(key) = self.key_var(arg) {
+                frame.keys.extend((!changes).then(|| (java.to_string(), key)));
+                continue;
             }
-            self.forget(java);
-            self.locals.insert(java.to_string(), rust);
+            let Some(value) = self.expr(arg) else {
+                // What it is, only the call says, so what uses it stays Java: something has to.
+                let mut nodes = Vec::new();
+                walk(method.body, &mut nodes);
+                let used = nodes.iter().any(|n| n.kind() == "identifier" && text(*n, frame.src) == java);
+                if is_plain(arg) || used && !is_code(arg) {
+                    continue;
+                }
+                return None;
+            };
+            let rust = variable(java);
+            let literal = arg.kind().ends_with("_literal") || matches!(arg.kind(), "true" | "false");
+            if !changes && (literal || value == rust) {
+                frame.locals.insert(java.to_string(), value);
+                continue;
+            }
+            // A click is taken once, by the call. And a value with a name that means the parameter before it by
+            // now would be that one's.
+            if value.contains("host.consume_click(") || frame.lets.iter().any(|(name, _)| has_word(&value, name)) {
+                return None;
+            }
+            lines.push(format!("{pad}let {}{rust} = {value};", if changes { "mut " } else { "" }));
+            frame.lets.push((rust.clone(), None));
+            frame.locals.insert(java.to_string(), rust);
         }
-        Some(out)
+        Some((frame, lines))
     }
 
     /// An expression used as a statement: calls whose result Horizon gives as a `Result` are
@@ -645,7 +817,7 @@ impl<'a> Translator<'a> {
             }
             "assignment_expression" => {
                 let left = e.child_by_field_name("left")?;
-                let name = self.locals.get(self.t(left))?.clone();
+                let name = self.frame.locals.get(self.t(left))?.clone();
                 let op = e.child_by_field_name("operator").map(|o| self.t(o))?;
                 if !matches!(op, "=" | "+=" | "-=" | "*=" | "/=") {
                     return None;
@@ -656,7 +828,7 @@ impl<'a> Translator<'a> {
             "update_expression" => {
                 let t = self.t(e);
                 let var = named(e).into_iter().find(|c| c.kind() == "identifier")?;
-                let name = self.locals.get(self.t(var))?.clone();
+                let name = self.frame.locals.get(self.t(var))?.clone();
                 if t.contains("++") {
                     Some(format!("{name} += 1;"))
                 } else if t.contains("--") {
@@ -712,17 +884,17 @@ impl<'a> Translator<'a> {
 
     /// `client.player`, `MinecraftClient.getInstance().player`: the local player.
     fn is_player(&self, e: Node) -> bool {
-        if e.kind() != "field_access" {
-            return false;
-        }
-        let field = e.child_by_field_name("field").map(|f| self.t(f));
-        field == Some("player") && e.child_by_field_name("object").is_some_and(|o| self.is_client(o))
+        self.role(e) == Some(Role::Player)
     }
 
-    /// The client: a listener parameter in that role, or `Minecraft.getInstance()`.
+    /// The client: a listener parameter in that role, a field of its type, or `Minecraft.getInstance()`.
     fn is_client(&self, e: Node) -> bool {
         match e.kind() {
-            "identifier" => self.roles.get(self.t(e)) == Some(&Role::Client),
+            "identifier" if self.frame.roles.contains_key(self.t(e)) => self.role(e) == Some(Role::Client),
+            "identifier" | "field_access" => {
+                let field = self.of.own.declared(self.frame.place, e, &self.frame.variables);
+                field.is_some_and(|(_, ty)| matches!(simple(ty), "Minecraft" | "MinecraftClient"))
+            }
             "method_invocation" => {
                 let name = e.child_by_field_name("name").map(|n| self.t(n));
                 let object = e.child_by_field_name("object").map(|o| self.t(o));
@@ -734,7 +906,12 @@ impl<'a> Translator<'a> {
 
     fn role(&self, e: Node) -> Option<Role> {
         match e.kind() {
-            "identifier" => self.roles.get(self.t(e)).copied(),
+            "identifier" => self.frame.roles.get(self.t(e)).copied(),
+            "field_access" if self.is_client(e.child_by_field_name("object")?) => match self.t(e.child_by_field_name("field")?) {
+                "player" => Some(Role::Player),
+                "level" | "world" => Some(Role::Level),
+                _ => None,
+            },
             // `event.getGuiGraphics()`: what that getter of the NeoForge event stands for.
             "method_invocation" if self.arg_nodes(e).is_empty() => {
                 if self.role(e.child_by_field_name("object")?) != Some(Role::Event) {
@@ -774,7 +951,7 @@ impl<'a> Translator<'a> {
                     if Self::next_code(n).is_some() {
                         return false;
                     }
-                    if Some(p.id()) == self.body {
+                    if p.id() == self.frame.body {
                         return true;
                     }
                 }
@@ -798,15 +975,19 @@ impl<'a> Translator<'a> {
     /// A key mapping variable: `OPEN_CONFIG`, `Keys.OPEN_CONFIG`, `this.zoomKey`, or NeoForge's
     /// `Lazy<KeyMapping>` read with `OPEN_CONFIG.get()`.
     fn key_var(&self, e: Node) -> Option<String> {
-        let name = match e.kind() {
-            "identifier" => self.t(e),
-            "field_access" => self.t(e.child_by_field_name("field")?),
-            "method_invocation" if self.t(e.child_by_field_name("name")?) == "get" && self.arg_nodes(e).is_empty() => {
-                return self.key_var(e.child_by_field_name("object")?);
+        let place = self.frame.place;
+        match e.kind() {
+            "identifier" if self.frame.declared.contains(self.t(e)) => self.frame.keys.get(self.t(e)).cloned(),
+            "identifier" => self.of.key(self.t(e), place.file),
+            "field_access" => {
+                let class = self.of.own.class_of(place, e.child_by_field_name("object")?, &self.frame.variables);
+                self.of.key(self.t(e.child_by_field_name("field")?), class.map_or(place.file, |c| c.file))
             }
-            _ => return None,
-        };
-        self.keys.get(name).map(|lang| (self.key_id)(lang))
+            "method_invocation" if self.t(e.child_by_field_name("name")?) == "get" && self.arg_nodes(e).is_empty() => {
+                self.key_var(e.child_by_field_name("object")?)
+            }
+            _ => None,
+        }
     }
 
     /// A method call: its Rust, and whether that returns a `Result` to be let go.
@@ -847,6 +1028,10 @@ impl<'a> Translator<'a> {
             };
         }
 
+        if name == "isPaused" && args.is_empty() && object.is_some_and(|o| self.is_client(o)) {
+            return Some(("host.is_paused()".to_string(), false));
+        }
+
         // Text: `Component.literal("x")` / `Text.literal("x")`, `translatable("key")`.
         if let Some(o) = object.filter(|o| matches!(self.t(*o), "Component" | "Text")) {
             let _ = o;
@@ -877,7 +1062,6 @@ impl<'a> Translator<'a> {
             let text = self.expr(*text)?;
             return Some((format!("host.chat_line({text})"), true));
         }
-
         // Sending chat and commands: `client.player.networkHandler.sendChatMessage(s)`,
         // `client.getConnection().sendChat(s)`, `...sendCommand(s)` / `sendChatCommand(s)`.
         if matches!(name, "sendChatMessage" | "sendChat" | "sendChatCommand" | "sendCommand")
@@ -1027,11 +1211,11 @@ impl<'a> Translator<'a> {
                 Some(if n.contains('.') || n.contains('e') || n.contains('E') { n.to_string() } else { format!("{n}.0") })
             }
             "true" | "false" => Some(t.to_string()),
-            "identifier" => match self.roles.get(t) {
-                Some(Role::Message) => Some("event.message".into()),
+            "identifier" => match self.frame.roles.get(t) {
+                Some(Role::Message) => Some("event.message.clone()".into()),
                 Some(Role::Overlay) => Some("event.overlay".into()),
                 Some(_) => None,
-                None => self.locals.get(t).cloned(),
+                None => self.frame.locals.get(t).cloned(),
             },
             "parenthesized_expression" => Some(format!("({})", self.expr(named(e).into_iter().next()?)?)),
             "unary_expression" => {
@@ -1044,7 +1228,7 @@ impl<'a> Translator<'a> {
             "binary_expression" => self.binary(e),
             "method_invocation" => match self.role(e) {
                 // `event.getMessage()`, `event.isOverlay()` on a NeoForge chat event.
-                Some(Role::Message) => Some("event.message".into()),
+                Some(Role::Message) => Some("event.message.clone()".into()),
                 Some(Role::Overlay) => Some("event.overlay".into()),
                 Some(_) => None,
                 // `fill` gives nothing back. And its Rust has two arguments twice: one in another
@@ -1062,16 +1246,16 @@ impl<'a> Translator<'a> {
         // `client.player == null` / `!= null`.
         if matches!(op, "==" | "!=") && (self.t(r) == "null" || self.t(l) == "null") {
             let other = if self.t(r) == "null" { l } else { r };
-            if self.is_player(other) {
-                let test = if op == "==" { "is_none" } else { "is_some" };
-                return Some(format!("host.local_player().{test}()"));
+            // The connection is the player's own, and the level comes and goes with the player.
+            if matches!(self.role(other), Some(Role::Player | Role::Level)) || self.is_connection(other) {
+                return Some(format!("host.local_player().{}()", if op == "==" { "is_none" } else { "is_some" }));
             }
             // No screen open: playing.
             if self.is_screen(other) {
                 return Some(if op == "==" { "host.playing()" } else { "!host.playing()" }.to_string());
             }
-            // A key mapping is never null on Horizon: it is registered.
-            if self.key_var(other).is_some() {
+            // Neither is ever null on Horizon: the game runs, and a key mapping is registered.
+            if self.is_client(other) || self.key_var(other).is_some() {
                 return Some((op == "!=").to_string());
             }
             return None;
@@ -1084,13 +1268,17 @@ impl<'a> Translator<'a> {
         if !matches!(op, "+" | "-" | "*" | "/" | "%" | "<" | ">" | "<=" | ">=" | "==" | "!=" | "&&" | "||") {
             return None;
         }
-        // `KEY != null && KEY.consumeClick()`: the always-true half goes.
-        if op == "&&" {
+        // `KEY != null && KEY.consumeClick()`: a half that is always the same goes, or decides.
+        if matches!(op, "&&" | "||") {
             let (a, b) = (self.expr(l)?, self.expr(r)?);
+            let (goes, decides) = if op == "&&" { ("true", "false") } else { ("false", "true") };
             return Some(match (a.as_str(), b.as_str()) {
-                ("true", _) => b,
-                (_, "true") => a,
-                _ => format!("{a} && {b}"),
+                (x, _) if x == goes => b,
+                (x, _) if x == decides => a,
+                (_, y) if y == goes => a,
+                // `client.player == null || client.level == null`: one question.
+                (x, y) if x == y && x.starts_with("host.local_player().") => a,
+                _ => format!("{a} {op} {b}"),
             });
         }
         let (a, b) = (self.expr(l)?, self.expr(r)?);
