@@ -56,6 +56,51 @@ fn named<'t>(node: Node<'t>) -> Vec<Node<'t>> {
     node.named_children(&mut c).filter(|n| n.kind() != "line_comment" && n.kind() != "block_comment").collect()
 }
 
+/// Written after Java that can end the listener, when code follows it.
+const ONLY_THEN: &str = "// TODO: the code below must only run when the Java above doesn't leave first.";
+
+/// Whether a statement can end the code around it: it has a `return`, `break`, `continue` or `throw` that isn't in
+/// a lambda or class of its own, or for the last two in a loop or `switch` of its own.
+fn can_leave(s: Node) -> bool {
+    let mut c = s.walk();
+    let mut inside = vec![(s, false)];
+    while let Some((n, own)) = inside.pop() {
+        let own = match n.kind() {
+            "return_statement" | "throw_statement" => return true,
+            "break_statement" | "continue_statement" if !own => return true,
+            "lambda_expression" | "class_body" => continue,
+            kind => {
+                own || kind.starts_with("switch")
+                    || kind.ends_with("for_statement")
+                    || matches!(kind, "while_statement" | "do_statement")
+            }
+        };
+        inside.extend(n.named_children(&mut c).map(|n| (n, own)));
+    }
+    false
+}
+
+/// Whether a line after line `i` runs after it: not in another branch of an `if` around it, nor a comment.
+fn code_follows(lines: &[String], i: usize) -> bool {
+    let depth = |l: &str| l.len() - l.trim_start().len();
+    // The `if` whose other branches are being passed over, by its depth, and how deep the line is by now.
+    let (mut other, mut around) = (None, depth(&lines[i]));
+    for line in &lines[i + 1..] {
+        let (at, code) = (depth(line), line.trim_start());
+        if other.is_some_and(|d| at > d || code.starts_with("} else")) || code.starts_with("//") {
+            continue;
+        }
+        other = None;
+        if code.starts_with("} else") && at < around {
+            other = Some(at);
+        } else if code != "}" {
+            return true;
+        }
+        around = around.min(at);
+    }
+    false
+}
+
 /// How many levels of Java are nested in `node`, itself included, counted up to `most`. A loop, so
 /// that it can't overflow the stack itself.
 pub(super) fn height(node: Node, most: usize) -> usize {
@@ -140,6 +185,10 @@ impl<'a> Translator<'a> {
                     lines.extend(self.statement(s, 0));
                 }
             }
+            // Where only more Java follows, there is nothing to say.
+            let needed: Vec<bool> = (0..lines.len()).map(|i| lines[i].trim() != ONLY_THEN || code_follows(&lines, i)).collect();
+            let mut needed = needed.into_iter();
+            lines.retain(|_| needed.next().unwrap_or(true));
             self.tidy_lets(lines)
         } else {
             self.seen += 1;
@@ -150,10 +199,10 @@ impl<'a> Translator<'a> {
                 self.done += 1;
                 return vec!["return Flow::Cancel;".to_string()];
             }
-            match self.statement_expr(body) {
-                Some(s) => {
+            match if self.shape.allow { self.allowed(body, 0) } else { self.statement_expr(body).map(|s| vec![s]) } {
+                Some(lines) => {
                     self.done += 1;
-                    vec![s]
+                    lines
                 }
                 None => self.keep_java(body, 0),
             }
@@ -246,7 +295,29 @@ impl<'a> Translator<'a> {
     /// Keeps `node`'s Java as TODO comments, one per line.
     fn keep_java(&self, node: Node, depth: usize) -> Vec<String> {
         let pad = "    ".repeat(depth);
-        self.t(node).lines().map(str::trim).filter(|l| !l.is_empty()).map(|l| format!("{pad}// TODO (Java): {l}")).collect()
+        let java = self.t(node).lines().map(str::trim).filter(|l| !l.is_empty());
+        let mut lines: Vec<String> = java.map(|l| format!("{pad}// TODO (Java): {l}")).collect();
+        // `if (!config.enabled) return;`: without it, what follows always runs.
+        if node.kind() != "return_statement" && can_leave(node) {
+            lines.push(format!("{pad}{ONLY_THEN}"));
+        }
+        lines
+    }
+
+    /// What a listener that allows gives back, as the hook's answer.
+    fn allowed(&mut self, value: Node, depth: usize) -> Option<Vec<String>> {
+        let allows = self.expr(value)?;
+        let lines = match allows.as_str() {
+            "true" => vec!["return Flow::Continue;".to_string()],
+            "false" => vec!["return Flow::Cancel;".to_string()],
+            _ => vec![
+                format!("if {allows} {{"),
+                "    return Flow::Continue;".to_string(),
+                "}".to_string(),
+                "return Flow::Cancel;".to_string(),
+            ],
+        };
+        Some(lines.into_iter().map(|l| format!("{}{l}", "    ".repeat(depth))).collect())
     }
 
     fn block(&mut self, block: Node, depth: usize) -> Vec<String> {
@@ -302,7 +373,9 @@ impl<'a> Translator<'a> {
             }
             "while_statement" => {
                 self.seen += 1;
-                let Some(cond) = s.child_by_field_name("condition").and_then(|c| self.condition(c)) else {
+                // One that only its body ends would never end if that part stays Java.
+                let cond = s.child_by_field_name("condition").and_then(|c| self.condition(c)).filter(|c| c != "true");
+                let Some(cond) = cond else {
                     return self.keep_java(s, depth);
                 };
                 self.done += 1;
@@ -322,22 +395,25 @@ impl<'a> Translator<'a> {
             "return_statement" => {
                 self.seen += 1;
                 let value = named(s).into_iter().next();
-                let command = self.shape.hook == "command";
-                let line = match (value.map(|v| self.t(v)), self.shape.flow, self.shape.allow) {
+                let plain = if self.shape.flow { "return Flow::Continue;" } else { "return;" };
+                let lines = match value {
                     // A command's code returns a result: it ran.
-                    (_, _, _) if command => Some("return Flow::Cancel;".to_string()),
-                    (None, false, _) => Some("return;".to_string()),
-                    (None, true, _) => Some("return Flow::Continue;".to_string()),
-                    (Some("true"), true, true) => Some("return Flow::Continue;".to_string()),
-                    (Some("false"), true, true) => Some("return Flow::Cancel;".to_string()),
-                    _ => None,
+                    _ if self.shape.hook == "command" => Some(vec![format!("{pad}return Flow::Cancel;")]),
+                    None => Some(vec![format!("{pad}{plain}")]),
+                    Some(v) if self.shape.allow => self.allowed(v, depth),
+                    Some(_) => None,
                 };
-                match line {
-                    Some(l) => {
+                match lines {
+                    Some(lines) => {
                         self.done += 1;
-                        vec![format!("{pad}{l}")]
+                        lines
                     }
-                    None => self.keep_java(s, depth),
+                    None => {
+                        let mut lines = self.keep_java(s, depth);
+                        // Whatever it gives back, the code after it doesn't run.
+                        lines.extend((!self.at_end(s)).then(|| format!("{pad}{plain}")));
+                        lines
+                    }
                 }
             }
             "local_variable_declaration" => {

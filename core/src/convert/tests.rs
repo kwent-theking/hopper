@@ -179,8 +179,9 @@ class C {
     let pre = &c.hooks["gui_layer_pre"][0].lines;
     assert_eq!(pre[0], "if event.layer.ends_with(\"chat\") {");
     assert_eq!(pre[1], "    // TODO (Java): if (!enabled) return;");
-    assert!(pre[2].starts_with("    event.draw.fill("));
-    assert_eq!(pre[3], "}");
+    assert_eq!(pre[2], "    // TODO: the code below must only run when the Java above doesn't leave first.");
+    assert!(pre[3].starts_with("    event.draw.fill("));
+    assert_eq!(pre[4], "}");
     assert!(c.hooks["render_gui_post"][0].lines[0].starts_with("event.draw.fill("));
 }
 
@@ -504,7 +505,7 @@ const SHAPES: &[Shape] = &[
     ("ifs with blocks", |n| format!("{}return;{}", "if (true) {".repeat(n), "}".repeat(n))),
     ("elses", |n| format!("{}return;", "if (true) return; else { ".repeat(n)) + &"}".repeat(n)),
     ("else ifs", |n| format!("if (true) return;{}", " else if (true) return;".repeat(n))),
-    ("whiles", |n| format!("{}return;{}", "while (true) {".repeat(n), "}".repeat(n))),
+    ("whiles", |n| format!("{}return;{}", "while (client.player == null) {".repeat(n), "}".repeat(n))),
     ("parentheses", |n| format!("if ({}true{}) return;", "(".repeat(n), ")".repeat(n))),
     ("unary", |n| format!("if ({}true) return;", "!".repeat(n))),
     ("plus", |n| format!("if (1{} > 0) return;", "+1".repeat(n))),
@@ -624,6 +625,44 @@ fn walk_goes_through_the_file_in_order() {
     walk(tree.root_node(), &mut found);
     assert!(found.len() > 1000);
     assert_eq!(found, expected);
+}
+
+#[test]
+fn a_loop_that_only_its_body_ends_stays_java() {
+    let c = run(&in_block("while (true) { if (KEY.consumeClick()) { break; } }"));
+    assert!(lines(&c).iter().all(|l| l.starts_with("// TODO")), "{:?}", lines(&c));
+}
+
+#[test]
+fn java_that_can_leave_says_so_when_code_follows() {
+    let note = "// TODO: the code below must only run when the Java above doesn't leave first.";
+    let say = r#"client.player.sendMessage(Text.literal("a"), false);"#;
+    let noted = |java: &str| lines(&run(&in_block(java))).iter().filter(|l| l.trim() == note).count();
+    assert_eq!(noted(&format!("if (!on) return; {say}")), 1);
+    assert_eq!(noted(&format!("if (true) {{ if (!on) return; }} {say}")), 1);
+    // Nothing runs after it, or it doesn't leave.
+    assert_eq!(noted(&format!("{say} if (!on) return;")), 0);
+    assert_eq!(noted("if (true) { if (!on) return; } else { client.player.sendMessage(Text.literal(\"a\"), false); }"), 0);
+    assert_eq!(noted(&format!("later(() -> {{ return; }}); {say}")), 0);
+    assert_eq!(noted(&format!("for (int i : all) {{ if (i > 1) break; }} {say}")), 0);
+    assert_eq!(noted(&format!("for (int i : all) {{ if (i > 1) return; }} {say}")), 1);
+}
+
+#[test]
+fn an_answer_of_a_listener_that_allows() {
+    let answers = |listener: &str| {
+        let java = "import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+class A { void init() { ClientReceiveMessageEvents.ALLOW_GAME.register(LISTENER); } }";
+        let c = run(&java.replace("LISTENER", listener));
+        lines(&c).iter().map(|l| l.trim().to_string()).filter(|l| l != "}").collect::<Vec<_>>()
+    };
+    let not_overlay = ["if !event.overlay {", "return Flow::Continue;", "return Flow::Cancel;"];
+    assert!(answers("(message, overlay) -> !overlay").ends_with(&not_overlay.map(String::from)));
+    assert!(answers("(message, overlay) -> { return !overlay; }").ends_with(&not_overlay.map(String::from)));
+    // What it gives is unknown, but it ends there.
+    let ends = answers("(message, overlay) -> { if (overlay) { return shown(message); } return false; }");
+    let kept = ["if event.overlay {", "// TODO (Java): return shown(message);", "return Flow::Continue;", "return Flow::Cancel;"];
+    assert!(ends.ends_with(&kept.map(String::from)), "{ends:?}");
 }
 
 #[test]
