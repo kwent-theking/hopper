@@ -170,3 +170,68 @@ fn calls_in_calls_end() {
     );
     assert!(one(&java).contains("`f` (no rule for `code too long`)"));
 }
+
+const IMPORTS: &str = "import net.minecraft.core.*; import net.minecraft.core.BlockPos; import net.minecraft.core.Direction;
+    import net.minecraft.world.phys.Vec3; import net.minecraft.world.level.ChunkPos; import net.minecraft.resources.Identifier;
+    import net.minecraft.network.chat.Component; import net.minecraft.network.chat.MutableComponent;";
+
+/// The same as `body`, in a file that imports Minecraft's classes.
+fn game(signature: &str, code: &str) -> String {
+    let rust =
+        one(&format!("{IMPORTS} class Demo {{ static {signature} {{ {code} }} static int zz(int a) {{ return a + 1; }} }}"));
+    let Some((_, rest)) = rust.split_once("pub fn f(") else { return String::new() };
+    let (_, rest) = rest.split_once('\n').unwrap();
+    rest.split_once("\n    }").unwrap().0.replace("        ", "")
+}
+
+#[test]
+fn the_games_simple_values() {
+    for (signature, java, rust) in [
+        ("BlockPos f(BlockPos p)", "return p.above(2).north();", "p.offset(0, 2, 0).offset(0, 0, -1)"),
+        ("int f(BlockPos p)", "return p.getX() + new BlockPos(1, 2, 3).getY();", "p.x + mod_api::BlockPos::new(1, 2, 3).y"),
+        ("boolean f(BlockPos p)", "return p.equals(BlockPos.ZERO);", "p == mod_api::BlockPos::new(0, 0, 0)"),
+        (
+            "int f(ChunkPos c)",
+            "return c.getMinBlockX() + ChunkPos.containing(BlockPos.ZERO).z();",
+            "c.x * 16 + mod_api::BlockPos::new(0, 0, 0).chunk().z",
+        ),
+        ("Vec3 f(Vec3 v)", "return v.scale(2);", "{ let (v, n) = (v, 2.0); std::array::from_fn::<f64, 3, _>(|i| v[i] * n) }"),
+        ("double f(Vec3 v)", "return v.x + v.y();", "v[0] + v[1]"),
+        ("boolean f(Direction d)", "return d.getOpposite() == Direction.UP;", "d.opposite() == mod_api::Direction::Up"),
+        (
+            "Identifier f(String s)",
+            "return Identifier.fromNamespaceAndPath(\"demo\", s);",
+            "mod_api::Identifier::from_parts(\"demo\", s).unwrap()",
+        ),
+        ("String f(Identifier id)", "return id + id.getPath();", "format!(\"{}{}\", id, id.path())"),
+        (
+            "Component f(int n)",
+            "return Component.translatable(\"a.b\", n);",
+            "mod_api::Text::translate(\"a.b\", vec![mod_api::Text::literal(format!(\"{}\", n))])",
+        ),
+        (
+            "Component f(int n)",
+            "return Component.literal(\"a\").withStyle(ChatFormatting.RED).append(\"b\");",
+            "({ let mut t = mod_api::Text::literal(\"a\"); t.style.color = Some(\"red\".into()); t }).append(mod_api::Text::literal(\"b\"))",
+        ),
+    ] {
+        assert_eq!(game(signature, java), rust, "{java}");
+    }
+}
+
+#[test]
+fn a_text_that_others_have_isnt_added_to() {
+    let rust = game("Component f(int n)", "MutableComponent t = Component.literal(\"a\"); if (n > 1) t.append(\"b\"); return t;");
+    assert!(rust.contains("t.children.push(mod_api::Text::literal(\"b\"));") && rust.ends_with("\nt"), "{rust}");
+    for java in ["a.append(\"b\"); return a;", "MutableComponent t = a; t.append(\"b\"); return t;", "return a.append(\"b\");"] {
+        assert_eq!(game("Component f(MutableComponent a)", java), "", "{java}");
+    }
+}
+
+#[test]
+fn another_class_of_the_same_name_stays_java() {
+    let rust = one(
+        "import java.awt.Component; class Demo { static int f(Component c) { return 1 + 1; } static int zz(int a) { return a + 1; } }",
+    );
+    assert!(rust.contains("`f` (no rule for `Component`)"), "{rust}");
+}

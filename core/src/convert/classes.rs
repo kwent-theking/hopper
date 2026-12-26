@@ -1,16 +1,20 @@
-//! The mod's own classes that need nothing of the game: numbers, text, lists, enums and records. Their methods
+//! The mod's own classes that need no more of the game than simple values: numbers, text, lists, enums,
+//! records, positions and ids. Their methods
 //! become Rust as a whole or not at all, with every value's type known, so what is written means what the Java
 //! does. A method that uses anything else stays Java, and so does each method that calls it.
 //!
 //! Whole numbers go around at their end in Java. Mods are built with optimizations, where Rust's `+` does so
 //! too; code that counts on it, such as a hash, says so with `wrapping_add`.
 
+mod game;
 mod writer;
 
 use super::java::{self, height};
 use super::own::{Class, Own, Place, is, simple};
 use super::text;
 use crate::generate::Classes;
+use game::Game;
+pub(super) use game::{style, styled};
 use std::collections::{BTreeMap, BTreeSet};
 use tree_sitter::Node;
 use writer::{Form, Writer, indent};
@@ -39,13 +43,15 @@ enum Ty {
     Map(Box<Ty>, Box<Ty>),
     /// A `StringBuilder`.
     Builder,
+    /// One of the game's simple values.
+    Game(Game),
 }
 
 use Ty::{Array, Bool, Builder, Byte, Double, Enum, Float, Int, List, Long, Map, Set, Short, Str, Value};
 
 impl Ty {
     fn is_copy(&self) -> bool {
-        self.is_number() || matches!(self, Bool | Enum(_))
+        self.is_number() || matches!(self, Bool | Enum(_)) || matches!(self, Ty::Game(kind) if kind.is_copy())
     }
 
     fn is_number(&self) -> bool {
@@ -63,7 +69,7 @@ impl Ty {
 
     /// What Java compares by its value, and Rust can look up.
     fn is_key(&self) -> bool {
-        self.is_whole() || matches!(self, Bool | Str | Enum(_))
+        self.is_whole() || matches!(self, Bool | Str | Enum(_)) || matches!(self, Ty::Game(kind) if kind.is_key())
     }
 
     /// Whether there are lists in the list.
@@ -85,6 +91,7 @@ impl Ty {
             Bool => "bool".into(),
             Str | Builder => "String".into(),
             Enum(class) | Value(class) => link(*class),
+            Ty::Game(kind) => kind.rust().into(),
             List(of) | Array(of) => format!("Vec<{}>", of.rust()),
             Set(of) => format!("std::collections::HashSet<{}>", of.rust()),
             Map(key, of) => format!("std::collections::HashMap<{}, {}>", key.rust(), of.rust()),
@@ -290,7 +297,7 @@ impl<'t> All<'_, 't> {
                     _ => return no(written),
                 },
                 None if written == "String" => Str,
-                None => return no(simple(written)),
+                None => Ty::Game(self.game(class, written).ok_or(simple(written))?),
             },
             "generic_type" => {
                 let name = simple(written);
@@ -306,6 +313,12 @@ impl<'t> All<'_, 't> {
             }
             _ => return no(written),
         })
+    }
+
+    /// The game's value that a class's name means in a class's file, which imports it by that name.
+    fn game(&self, class: usize, written: &str) -> Option<Game> {
+        let known = self.own.imports[self.own.classes()[class].place.file].get(written);
+        Game::of_class(known.map_or(written, String::as_str))
     }
 
     /// A type in `<...>`: `Integer` is a number there.

@@ -1,6 +1,7 @@
 //! Writes one method, constructor or constant of a class that needs nothing of the game, with the type of
 //! every value known.
 
+use super::game::Game;
 use super::{
     All, Array, Bool, Builder, Byte, Double, Enum, Field, Float, Info, Int, Item, List, Long, Map, Res, Set, Shape, Short, Str,
     Ty, Value, all_nodes, children, enum_field, inner, link, no, part, variable,
@@ -51,30 +52,30 @@ pub(super) struct Ex {
 }
 
 impl Ex {
-    fn new(code: impl Into<String>, ty: Ty, tight: u8) -> Self {
+    pub fn new(code: impl Into<String>, ty: Ty, tight: u8) -> Self {
         Ex { code: code.into(), ty, tight, form: Form::New, literal: false }
     }
 
-    fn atom(code: impl Into<String>, ty: Ty) -> Self {
+    pub fn atom(code: impl Into<String>, ty: Ty) -> Self {
         Ex::new(code, ty, ATOM)
     }
 
-    fn number(code: impl Into<String>, ty: Ty) -> Self {
+    pub fn number(code: impl Into<String>, ty: Ty) -> Self {
         Ex { literal: true, ..Ex::atom(code, ty) }
     }
 
-    fn form(mut self, form: Form) -> Self {
+    pub fn form(mut self, form: Form) -> Self {
         self.form = form;
         self
     }
 
     /// In parentheses, if it binds less than `tight`.
-    fn at(&self, tight: u8) -> String {
+    pub fn at(&self, tight: u8) -> String {
         if self.tight < tight { format!("({})", self.code) } else { self.code.clone() }
     }
 
     /// With its type, where Rust would take a number's for another.
-    fn typed(&self) -> Ex {
+    pub fn typed(&self) -> Ex {
         let mut out = self.clone();
         if self.literal && !matches!(self.ty, Int | Double) {
             out.code = format!("{}_{}", self.code, self.ty.rust());
@@ -84,12 +85,12 @@ impl Ex {
     }
 
     /// In front of `.name()`: Rust must know a number's type there.
-    fn object(&self) -> String {
+    pub fn object(&self) -> String {
         if self.literal { format!("({}_{})", self.code, self.ty.rust()) } else { self.at(ATOM) }
     }
 
     /// Its `.name(args)`.
-    fn method(&self, name: &str, args: &str) -> String {
+    pub fn method(&self, name: &str, args: &str) -> String {
         if self.tight == ATOM {
             return format!("{}.{name}({args})", self.object());
         }
@@ -97,8 +98,13 @@ impl Ex {
         format!("{}::{name}({}{args})", self.ty.rust(), self.code)
     }
 
+    /// With `.name()` after it.
+    pub fn then(self, code: &str) -> Ex {
+        Ex { code: format!("{}{code}", self.object()), tight: ATOM, literal: false, ..self }
+    }
+
     /// Only to look at.
-    fn lent(&self) -> String {
+    pub fn lent(&self) -> String {
         if self.ty.is_copy() || self.form == Form::Lent { self.code.clone() } else { format!("&{}", self.at(UNARY)) }
     }
 
@@ -322,7 +328,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         }
     }
 
-    fn t(&self, node: Node) -> &'t str {
+    pub fn t(&self, node: Node) -> &'t str {
         text(node, self.src)
     }
 
@@ -333,11 +339,12 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
     // Values.
 
     /// As a value of its own of type `ty`.
-    fn as_type(&self, e: &Ex, ty: &Ty) -> Res<Ex> {
+    pub fn as_type(&self, e: &Ex, ty: &Ty) -> Res<Ex> {
         if e.ty == *ty {
             return match e.form {
                 _ if ty.is_copy() => Ok(e.clone()),
                 Form::New => Ok(e.clone()),
+                _ if self.is_changed_text(e) => no("a shared text"),
                 // Two would have the same list.
                 _ if ty.is_shared() => no("a shared list"),
                 Form::Lent if *ty == Str => Ok(Ex::atom(format!("{}.to_string()", e.at(ATOM)), Str)),
@@ -348,6 +355,12 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             return no("a cast");
         }
         self.cast(e, ty)
+    }
+
+    /// Whether a value is a text that the code still adds to: another one of it would not get that.
+    fn is_changed_text(&self, e: &Ex) -> bool {
+        let is = |(java, var): (&&str, &Var)| var.rust == e.code && self.changed.contains(java);
+        e.ty == Ty::Game(Game::Text) && e.form == Form::Kept && self.vars.iter().any(is)
     }
 
     pub fn give(&self, e: &Ex, ty: &Ty) -> Res<String> {
@@ -610,6 +623,13 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         plain.then(|| self.all.own.class(self.all.place(self.class), name)).flatten()
     }
 
+    /// The game's value whose class a name in front of a dot is.
+    fn game(&self, e: Node<'t>) -> Option<Game> {
+        let name = self.t(e);
+        let hidden = self.vars.contains_key(name) || self.class_named(e).is_some();
+        if hidden { None } else { self.all.game(self.class, name) }
+    }
+
     fn field(&mut self, e: Node<'t>) -> Res<Ex> {
         let (object, name) = (part(e, "object")?, self.t(part(e, "field")?));
         let find = |info: &Info, of_class: bool| info.fields.iter().position(|f| f.java == name && f.of_class == of_class);
@@ -626,6 +646,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             }
             return self.own_field(class, find(info, true).ok_or(self.t(e))?, None);
         }
+        if let Some(kind) = self.game(object) {
+            return self.game_constant(kind, name);
+        }
         match (self.t(object), name) {
             ("Math", "PI") => return Ok(Ex::atom("std::f64::consts::PI", Double)),
             ("Math", "E") => return Ok(Ex::atom("std::f64::consts::E", Double)),
@@ -640,6 +663,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         }
         let object = self.expr(object)?;
         match object.ty {
+            Ty::Game(kind) => self.game_field(kind, &object, name),
             Array(_) if name == "length" => Ok(Ex::new(format!("{}.len() as i32", object.at(ATOM)), Int, CAST)),
             Value(class) | Enum(class) => {
                 let i = find(&self.all.classes[class], false).ok_or(name)?;
@@ -712,7 +736,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 let left = if op.starts_with('<') && a.code.contains(" as ") { ATOM } else { COMPARE + 1 };
                 Ok(Ex::new(format!("{} {op} {}", a.at(left), b.at(COMPARE + 1)), Bool, COMPARE))
             }
-            "==" | "!=" if a.ty == b.ty && matches!(a.ty, Bool | Enum(_)) => {
+            "==" | "!=" if a.ty == b.ty && matches!(a.ty, Bool | Enum(_) | Ty::Game(Game::Direction)) => {
                 Ok(Ex::new(format!("{} {op} {}", a.at(COMPARE + 1), b.at(COMPARE + 1)), Bool, COMPARE))
             }
             // Of texts, Java asks whether they are the same object.
@@ -750,7 +774,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
     }
 
     /// Texts and other values joined by `+`.
-    fn join(&mut self, parts: &[Ex]) -> Res<Ex> {
+    pub fn join(&mut self, parts: &[Ex]) -> Res<Ex> {
         let (mut format, mut args) = (String::new(), String::new());
         for e in parts {
             // What is joined already goes on.
@@ -776,7 +800,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
     /// A value that `{}` writes as Java does.
     fn shown(&self, e: &Ex) -> Res<String> {
         match e.ty {
-            Str | Builder | Bool | Byte | Short | Int | Long => Ok(e.typed().code),
+            Str | Builder | Bool | Byte | Short | Int | Long | Ty::Game(Game::Id) => Ok(e.typed().code),
             Enum(class) if !self.has_method(class, "toString") => Ok(format!("{}.name()", e.at(ATOM))),
             // Java has its own way: `1.0E10`.
             Float | Double => no("a fraction as text"),
@@ -798,6 +822,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         }
         let (ty, args) = (part(e, "type")?, self.arguments(e));
         let name = simple(self.t(ty));
+        if let Some(kind) = self.game(ty) {
+            return self.new_game(kind, &args);
+        }
         let class = self.all.own.class(self.all.place(self.class), self.t(ty)).ok_or_else(|| format!("new {name}"))?;
         let info = &self.all.classes[class];
         if info.shape != Shape::Value {
@@ -924,6 +951,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 Some(made) => made,
                 None => self.expr(*arg)?,
             };
+            if self.is_changed_text(&value) {
+                return no("a shared text");
+            }
             out.push(if value.ty != *ty {
                 self.give(&value, ty)?
             } else if of.changes && !ty.is_copy() && self.this.is_some_and(|this| value.code.contains(this)) {
@@ -967,6 +997,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             Some(object) => match self.class_named(object) {
                 Some(class) => (class, None, true),
                 None => {
+                    if let Some(kind) = self.game(object) {
+                        return self.game_static(kind, name, &args).map(Some);
+                    }
                     if let Some(done) = self.of_java(self.t(object), name, &args)? {
                         return Ok(Some(done));
                     }
@@ -1119,7 +1152,12 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         }))
     }
 
-    fn same(&self, a: &Ex, b: &Ex) -> Res<Ex> {
+    pub fn same(&self, a: &Ex, b: &Ex) -> Res<Ex> {
+        if let Ty::Game(kind) = a.ty
+            && a.ty == b.ty
+        {
+            return self.same_game(kind, a, b).ok_or_else(|| "equals()".into());
+        }
         if a.ty != b.ty || !a.ty.is_key() {
             return no("equals()");
         }
@@ -1175,7 +1213,13 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
 
     /// A method of a text, list, set, map or builder that only looks at it.
     fn of_value(&mut self, of: Ex, name: &str, args: &[Node<'t>]) -> Res<Ex> {
+        if of.ty == Ty::Game(Game::Text) && name == "withStyle" {
+            return self.styled(&of, args);
+        }
         let given = args.iter().map(|arg| self.expr(*arg)).collect::<Res<Vec<Ex>>>()?;
+        if let Ty::Game(kind) = of.ty {
+            return self.of_game(kind, &of, name, &given);
+        }
         let o = of.typed().at(ATOM);
         let call = |name: &str, args: String, ty: Ty| Ok(Ex::atom(format!("{o}.{name}({args})"), ty));
         let count = |code: String| Ok(Ex::new(format!("{code} as i32"), Int, CAST));
@@ -1318,7 +1362,8 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                     return Ok(());
                 };
                 let ty = self.gives.clone().ok_or("return")?;
-                if ty.is_shared() && e.kind() == "identifier" {
+                let text = ty == Ty::Game(Game::Text) && self.changed.contains(self.t(e));
+                if (ty.is_shared() || text) && e.kind() == "identifier" {
                     // The method's own list goes to whoever called it.
                     let var = self.vars.get(self.t(e)).filter(|v| v.form == Form::Kept && v.ty == ty).ok_or("a shared list")?;
                     out.push(format!("return {};", var.rust));
@@ -1384,6 +1429,11 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 _ => self.all.ty(self.class, written)?,
             };
             let e = value.map(|value| self.whole_value(value, &ty)).transpose()?;
+            // Text that is added to later must be new here.
+            let new = |e: &Ex| e.code.starts_with("mod_api::Text::") || e.code.starts_with("{ let mut t = mod_api::Text::");
+            if ty == Ty::Game(Game::Text) && self.changed.contains(java) && !e.as_ref().is_some_and(new) {
+                return no("a shared text");
+            }
             let mutable = if self.assigned.contains(java) || self.changed.contains(java) { "mut " } else { "" };
             let rust = self.declare(java, ty.clone(), Form::Kept)?;
             // Rust sees what the others are.
@@ -1633,6 +1683,14 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             }
         }
         let of = self.expr(builder)?;
+        if of.ty == Ty::Game(Game::Text) {
+            // `text.append(more);`, of a text that nothing else has: see `Self::local`.
+            let own = builder.kind() == "identifier" && self.vars.contains_key(self.t(builder)) && of.form == Form::Kept;
+            let ("append", [more], true) = (name, &args[..], own) else { return no("a shared text") };
+            let more = self.expr(*more)?;
+            out.push(format!("{}.children.push({});", of.code, self.text(&more)?));
+            return Ok(true);
+        }
         if !of.ty.is_shared() {
             return Ok(false);
         }
@@ -1691,6 +1749,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                     let rust = &self.all.classes[*class].values.iter().find(|v| v.0 == name).ok_or(name)?.1;
                     format!("{}::{rust}", self.path(*class))
                 }
+                (Ty::Game(Game::Direction), "identifier") => self.game_constant(Game::Direction, self.t(value))?.code,
                 (Int | Short | Byte, "decimal_integer_literal" | "unary_expression") | (Str, "string_literal") => {
                     let e = self.expr(value)?;
                     if !e.literal && e.ty != Str {
@@ -1708,7 +1767,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         let of = self.expr(inner(part(s, "condition")?))?;
         let code = match of.ty {
             Str if of.form != Form::Lent => format!("{}.as_str()", of.at(ATOM)),
-            Str | Int | Short | Byte | Enum(_) => in_condition(of.code.clone()),
+            Str | Int | Short | Byte | Enum(_) | Ty::Game(Game::Direction) => in_condition(of.code.clone()),
             _ => return no("switch"),
         };
         Ok((of.ty, code))

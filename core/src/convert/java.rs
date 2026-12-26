@@ -3,6 +3,7 @@
 
 pub(super) mod kinds;
 
+use super::classes;
 use super::config::{Config, Entry};
 use super::mixin::annotations;
 use super::own::{Method, Own, Place, simple};
@@ -1421,26 +1422,13 @@ impl<'a> Translator<'a> {
         if matches!(name, "withStyle" | "formatted") {
             let [format] = args.as_slice() else { return None };
             let field = self.t(*format).rsplit('.').next()?;
-            let setting = match field {
-                "BOLD" => "t.style.bold = Some(true)".to_string(),
-                "ITALIC" => "t.style.italic = Some(true)".to_string(),
-                "UNDERLINE" => "t.style.underlined = Some(true)".to_string(),
-                "STRIKETHROUGH" => "t.style.strikethrough = Some(true)".to_string(),
-                "OBFUSCATED" => "t.style.obfuscated = Some(true)".to_string(),
-                "BLACK" | "DARK_BLUE" | "DARK_GREEN" | "DARK_AQUA" | "DARK_RED" | "DARK_PURPLE" | "GOLD" | "GRAY"
-                | "DARK_GRAY" | "BLUE" | "GREEN" | "AQUA" | "RED" | "LIGHT_PURPLE" | "YELLOW" | "WHITE" => {
-                    format!("t.style.color = Some({:?}.into())", field.to_ascii_lowercase())
-                }
-                _ => return None,
-            };
+            let style = classes::style(field)?;
             if object.is_some_and(|o| self.is_kept_text(o)) {
                 return None;
             }
             let text = self.expr(object?)?;
             // It keeps the style the text has: `with_style` would take that away.
-            let styled = text.strip_suffix("; t }").filter(|t| t.starts_with("{ let mut t = "));
-            let start = styled.map_or(format!("{{ let mut t = {text}"), str::to_string);
-            return Some((format!("{start}; {setting}; t }}"), false));
+            return Some((classes::styled(&text, &style), false));
         }
         // `System.currentTimeMillis()`.
         if name == "currentTimeMillis" && object.map(|o| self.t(o)) == Some("System") && args.is_empty() {
