@@ -7,18 +7,18 @@ use crate::meta::Loader;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A Minecraft version as its numbers: `26.4.1` is `[26, 4, 1]`, and `26.x` is `[26]`.
-type Version = Vec<u32>;
+pub(crate) type Version = Vec<u32>;
 
 /// The versions a folder is for: the first and the last.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
-struct Span {
-    from: Version,
-    to: Version,
+pub(crate) struct Span {
+    pub from: Version,
+    pub to: Version,
 }
 
 impl Span {
     /// `26.4` is also for 26.4.1.
-    fn holds(&self, game: &[u32]) -> bool {
+    pub fn holds(&self, game: &[u32]) -> bool {
         *game >= *self.from && (*game <= *self.to || game.starts_with(&self.to))
     }
 }
@@ -49,7 +49,7 @@ fn undotted(digits: &str) -> Option<Version> {
 }
 
 /// `1.21.6`, `v1_21_6`, `mc26.4`, `26.x` or `1216` as numbers; none for anything else.
-fn version(word: &str) -> Option<Version> {
+pub(crate) fn version(word: &str) -> Option<Version> {
     let word = word.trim_start_matches(|c: char| c.is_ascii_alphabetic());
     if let Some(version) = undotted(word) {
         return Some(version);
@@ -64,7 +64,7 @@ fn version(word: &str) -> Option<Version> {
 }
 
 /// The versions a folder's name has (`fabric-1.21.9-1.21.11`), and the name without them.
-fn span(folder: &str) -> Option<(String, Span)> {
+pub(crate) fn span(folder: &str) -> Option<(String, Span)> {
     let words = folder.split(|c: char| !(c.is_ascii_alphanumeric() || c == '.' || c == '_'));
     let (versions, names): (Vec<_>, Vec<_>) = words.map(|w| (w, version(w))).partition(|(_, v)| v.is_some());
     let versions: BTreeSet<Version> = versions.into_iter().filter_map(|(_, v)| v).collect();
@@ -102,7 +102,7 @@ impl Place {
 
 /// Of the versions there are folders for, the ones to read for `game`: those that hold it, or else the last
 /// before it, or else the first.
-fn wanted<'a>(spans: &BTreeSet<&'a Span>, game: &[u32]) -> BTreeSet<&'a Span> {
+pub(crate) fn wanted<'a>(spans: &BTreeSet<&'a Span>, game: &[u32]) -> BTreeSet<&'a Span> {
     let holding: BTreeSet<&Span> = spans.iter().copied().filter(|s| s.holds(game)).collect();
     if !holding.is_empty() {
         return holding;

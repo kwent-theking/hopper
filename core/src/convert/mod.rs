@@ -9,7 +9,7 @@
 mod classes;
 mod commands;
 mod config;
-mod copies;
+pub(crate) mod copies;
 mod java;
 mod mixin;
 mod own;

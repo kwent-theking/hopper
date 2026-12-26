@@ -11,8 +11,8 @@ use crate::modrinth::{self, Checked};
 use std::collections::BTreeSet;
 use std::io::{Cursor, Read, Seek};
 
-/// The source zip is at most this big.
-const MAX_SOURCE: u64 = 30 << 20;
+/// The source zip is at most this big. Most of a big one is textures and sounds, which aren't kept.
+const MAX_SOURCE: u64 = 200 << 20;
 
 pub struct Ported {
     pub checked: Checked,
@@ -206,6 +206,41 @@ fn in_jar(classes: &BTreeSet<String>, path: &str) -> bool {
     std::iter::once(path).chain(folders).any(|class| classes.contains(class))
 }
 
+/// The Java files of the mod's classes, and the address they were read from: the branch or tag for the
+/// jar's version, or else the default branch.
+fn read_source(src: &str, jar: &[u8], build: &Build) -> Result<(Vec<JavaFile>, String), String> {
+    let loader = crate::meta::loader_of(jar).unwrap_or_default();
+    let classes = crate::mod_page::classes(jar)?;
+    if classes.is_empty() {
+        return Err("the mod has no code of its own".into());
+    }
+    let read = |at: Option<&modrinth::Ref>| -> Result<Vec<JavaFile>, String> {
+        let files = modrinth::java_sources(src, at, loader, MAX_SOURCE)?.into_iter();
+        let files = files.filter(|(path, _)| in_jar(&classes, path)).map(|(path, text)| JavaFile { path, text }).collect();
+        Ok(convert::one_of_each(files, &build.game, loader))
+    };
+    let refs = modrinth::refs(src).unwrap_or_default();
+    let version = generate::metadata(jar)?.version;
+    let at = crate::branches::fitting(&refs, &version, &build.game, loader);
+    let fitting = at.zip(modrinth::github_repo(src)).and_then(|(at, (owner, repo))| {
+        let files = read(Some(at)).ok().filter(|files| !files.is_empty())?;
+        Some((files, format!("https://github.com/{owner}/{repo}/tree/{}", at.name)))
+    });
+    // Its name can mislead: when it lacks more than a few of the jar's classes, the default branch may have more.
+    let files = match fitting {
+        Some((files, from)) if files.len() * 20 >= classes.len() * 19 => return Ok((files, from)),
+        Some((files, from)) => match read(None) {
+            Ok(others) if others.len() > files.len() => others,
+            _ => return Ok((files, from)),
+        },
+        None => read(None)?,
+    };
+    if files.is_empty() {
+        return Err(format!("the source at {src} has none of the mod's classes as Java"));
+    }
+    Ok((files, src.to_string()))
+}
+
 /// The project for a downloaded jar: converts what the mod's public source allows (only called
 /// once the license allowed the jar to be downloaded), then generates. Also gives why nothing
 /// was converted, when nothing was. A private port reads no source.
@@ -221,23 +256,10 @@ pub fn generate_for(
         _ if private => (None, Some("A private port: Hopper didn't read the mod's source code.".to_string())),
         None if p.slug.is_empty() => (None, Some("Hopper had only the mod's jar, so nothing was converted.".to_string())),
         None => (None, Some("The mod links no source code on Modrinth, so nothing was converted.".to_string())),
-        Some(src) => {
-            let loader = crate::meta::loader_of(jar).unwrap_or_default();
-            match modrinth::java_sources(src, loader, MAX_SOURCE) {
-                Ok(files) => {
-                    let classes = crate::mod_page::classes(jar)?;
-                    let files = files.into_iter().filter(|(path, _)| in_jar(&classes, path));
-                    let files: Vec<JavaFile> = files.map(|(path, text)| JavaFile { path, text }).collect();
-                    let files = convert::one_of_each(files, &build.game, loader);
-                    if files.is_empty() {
-                        (None, Some(format!("Nothing was converted: the source at {src} has none of the mod's classes as Java.")))
-                    } else {
-                        (Some((convert::convert(library, &files, &generate::key_id), src.to_string())), None)
-                    }
-                }
-                Err(e) => (None, Some(format!("Nothing was converted: {e}."))),
-            }
-        }
+        Some(src) => match read_source(src, jar, build) {
+            Ok((files, from)) => (Some((convert::convert(library, &files, &generate::key_id), from)), None),
+            Err(why) => (None, Some(format!("Nothing was converted: {why}."))),
+        },
     };
     let source = Source {
         title: &p.title,

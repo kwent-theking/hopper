@@ -346,6 +346,19 @@ fn comment_line(s: &str) -> String {
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+/// What a jar's metadata file says.
+pub(crate) fn metadata(jar: &[u8]) -> Result<crate::meta::Meta, String> {
+    let limits = Limits::default();
+    let mut zip = limits.open(Cursor::new(jar))?;
+    let mut files = crate::meta::Files::default();
+    for name in ["fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/MANIFEST.MF"] {
+        if let Some(bytes) = zip.by_name(name).ok().and_then(|f| limits.metadata(name, f).ok()) {
+            files.add(name, String::from_utf8_lossy(&bytes).into_owned());
+        }
+    }
+    crate::meta::read(&files)
+}
+
 /// Generates the project. Refuses a license that stops porting (unless it allows a private
 /// port and one was asked for), and an obfuscated mod.
 pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Project, String> {
@@ -366,16 +379,10 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
         return Err("This mod is obfuscated, so Hopper doesn't port it.".into());
     }
 
+    // The scan already read it, so this succeeds; its environment also knows NeoForge's `@Mod(dist)`.
+    let mut meta = metadata(jar)?;
     let limits = Limits::default();
     let mut zip = limits.open(Cursor::new(jar))?;
-    let mut meta_files = crate::meta::Files::default();
-    for name in ["fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/MANIFEST.MF"] {
-        if let Some(bytes) = zip.by_name(name).ok().and_then(|f| limits.metadata(name, f).ok()) {
-            meta_files.add(name, String::from_utf8_lossy(&bytes).into_owned());
-        }
-    }
-    // The scan already read it, so this succeeds; its environment also knows NeoForge's `@Mod(dist)`.
-    let mut meta = crate::meta::read(&meta_files)?;
     meta.environment = scan.environment.clone();
     let mut read = |name: &str| -> Option<Vec<u8>> { limits.unpack(zip.by_name(name).ok()?, MAX_FILE).ok() };
     let lang = read(&format!("assets/{}/lang/en_us.json", meta.id)).map(plain_lang);

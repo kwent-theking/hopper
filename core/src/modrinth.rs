@@ -233,42 +233,125 @@ fn other_loader_folder(segment: &str, loader: crate::meta::Loader) -> bool {
 /// Java files larger than this aren't read.
 const MAX_SOURCE: u64 = 1 << 20;
 
-/// The Java files of a GitHub repository's default branch: path and text, without tests and
-/// without the folders of other loaders than `loader` in a multi-loader project. At most `max`
-/// bytes are downloaded.
-pub fn java_sources(source_url: &str, loader: crate::meta::Loader, max: u64) -> Result<Vec<(String, String)>, String> {
-    let (owner, repo) = github_repo(source_url).ok_or("Hopper reads source code from GitHub only, for now")?;
-    let url = format!("https://codeload.github.com/{owner}/{repo}/zip/HEAD");
+/// A branch or a tag of a repository.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Ref {
+    pub name: String,
+    pub tag: bool,
+}
+
+/// The branches and tags of a repository, and the name of its default branch.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Refs {
+    pub default: String,
+    pub all: Vec<Ref>,
+}
+
+/// The most a repository's list of branches and tags may take.
+const MAX_REFS: u64 = 8 << 20;
+
+/// Asks for them as `git ls-remote` does. None when there is no answer.
+pub fn refs(source_url: &str) -> Option<Refs> {
+    let (owner, repo) = github_repo(source_url)?;
+    // Git's protocol, version 2: each line has its length in front, `0001` parts and `0000` ends them.
+    let mut ask = String::new();
+    for line in
+        ["command=ls-refs\n", "\u{1}", "symrefs\n", "ref-prefix HEAD\n", "ref-prefix refs/heads/\n", "ref-prefix refs/tags/\n"]
+    {
+        ask += &if line == "\u{1}" { "0001".to_string() } else { format!("{:04x}{line}", line.len() + 4) };
+    }
+    let answer = AGENT
+        .post(&format!("https://github.com/{owner}/{repo}.git/git-upload-pack"))
+        .set("Content-Type", "application/x-git-upload-pack-request")
+        .set("Git-Protocol", "version=2")
+        .send_string(&(ask + "0000"))
+        .ok()?;
     let mut bytes = Vec::new();
-    get(&url)
-        .map_err(|e| format!("couldn't download the source: {e}"))?
-        .into_reader()
-        .take(max + 1)
-        .read_to_end(&mut bytes)
-        .map_err(|e| e.to_string())?;
-    if bytes.len() as u64 > max {
-        return Err("the source is larger than Hopper downloads".into());
+    answer.into_reader().take(MAX_REFS).read_to_end(&mut bytes).ok()?;
+    Some(read_refs(&bytes))
+}
+
+/// Lines such as `<commit> refs/heads/main` and `<commit> HEAD symref-target:refs/heads/main`.
+fn read_refs(mut bytes: &[u8]) -> Refs {
+    let mut refs = Refs::default();
+    while let Some((length, rest)) = bytes.split_at_checked(4) {
+        let length = std::str::from_utf8(length).ok().and_then(|l| usize::from_str_radix(l, 16).ok());
+        let Some((line, rest)) = length.filter(|l| *l > 4).and_then(|l| rest.split_at_checked(l - 4)) else { break };
+        bytes = rest;
+        let line = String::from_utf8_lossy(line);
+        let mut words = line.split_whitespace().skip(1);
+        let name = words.next().unwrap_or("");
+        if name == "HEAD" {
+            let branch = words.find_map(|w| w.strip_prefix("symref-target:refs/heads/"));
+            refs.default = branch.unwrap_or("").to_string();
+        } else if let Some((tag, name)) =
+            name.strip_prefix("refs/heads/").map(|n| (false, n)).or(name.strip_prefix("refs/tags/").map(|n| (true, n)))
+        {
+            refs.all.push(Ref { name: name.to_string(), tag });
+        }
     }
-    // A repository holds far more files than a jar.
+    refs
+}
+
+/// The Java files of a GitHub repository, as they are in `at` or else in its default branch: path and
+/// text, without tests and without the folders of other loaders than `loader` in a multi-loader
+/// project. At most `max` bytes are downloaded, and only the Java files are kept in memory.
+pub fn java_sources(
+    source_url: &str,
+    at: Option<&Ref>,
+    loader: crate::meta::Loader,
+    max: u64,
+) -> Result<Vec<(String, String)>, String> {
+    let (owner, repo) = github_repo(source_url).ok_or("Hopper reads source code from GitHub only, for now")?;
+    let at = at.map_or("HEAD".to_string(), |at| {
+        let name: String = at.name.bytes().map(in_address).collect();
+        format!("refs/{}/{name}", if at.tag { "tags" } else { "heads" })
+    });
+    let answer = AGENT.get(&format!("https://codeload.github.com/{owner}/{repo}/zip/{at}")).call().map_err(|e| match e {
+        ureq::Error::Status(404, _) => "the repository the mod links isn't on GitHub".to_string(),
+        ureq::Error::Status(code, _) => format!("couldn't download the source: GitHub answered {code}"),
+        _ => "couldn't download the source: no answer from GitHub".to_string(),
+    })?;
+    java_files(answer.into_reader(), loader, max)
+}
+
+/// A byte of a branch's name, as an address has it.
+fn in_address(byte: u8) -> String {
+    match byte {
+        b'/' | b'-' | b'_' | b'.' => char::from(byte).to_string(),
+        _ if byte.is_ascii_alphanumeric() => char::from(byte).to_string(),
+        _ => format!("%{byte:02X}"),
+    }
+}
+
+/// The Java files of a repository's zip, read while it comes.
+fn java_files(zip: impl Read, loader: crate::meta::Loader, max: u64) -> Result<Vec<(String, String)>, String> {
     let limits = Limits::default();
-    limits.list.set(64 << 20);
-    limits.files.set(500_000);
-    let mut zip = limits.open(std::io::Cursor::new(bytes)).map_err(|e| format!("can't read the source: {e}"))?;
+    let mut zip = zip.take(max);
     let mut out = Vec::new();
-    for i in 0..zip.len() {
-        let f = zip.by_index(i).map_err(|e| e.to_string())?;
-        // Paths start with the `<repo>-<branch>/` folder.
-        let name = f.name().split_once('/').map_or("", |(_, rest)| rest).to_string();
-        let skip = name.split('/').any(|seg| matches!(seg, "test" | "tests") || other_loader_folder(seg, loader));
-        if !name.ends_with(".java") || skip || f.size() > MAX_SOURCE {
-            continue;
+    loop {
+        let entry = zip::read::read_zipfile_from_stream(&mut zip).map(|entry| {
+            let mut entry = entry?;
+            // Paths start with the `<repo>-<branch>/` folder.
+            let name = entry.name().split_once('/').map_or("", |(_, rest)| rest).to_string();
+            let skip = name.split('/').any(|seg| matches!(seg, "test" | "tests") || other_loader_folder(seg, loader));
+            if name.ends_with(".java")
+                && !skip
+                && entry.size() <= MAX_SOURCE
+                && let Some(text) = limits.unpack(&mut entry, MAX_SOURCE).ok().and_then(|t| String::from_utf8(t).ok())
+            {
+                out.push((name, text));
+            }
+            Some(())
+        });
+        if zip.limit() == 0 {
+            return Err("the source is larger than Hopper downloads".into());
         }
-        if let Some(text) = limits.unpack(f, MAX_SOURCE).ok().and_then(|t| String::from_utf8(t).ok()) {
-            out.push((name, text));
+        limits.check()?;
+        if entry.map_err(|e| format!("can't read the source: {e}"))?.is_none() {
+            return Ok(out);
         }
     }
-    limits.check()?;
-    Ok(out)
 }
 
 #[cfg(test)]
@@ -306,6 +389,53 @@ mod tests {
         let address = version.file_url.trim_start_matches("http://").trim_end_matches("/demo.jar");
         std::net::TcpStream::connect(address).unwrap().write_all(b"stop").unwrap();
         assert_eq!(asked.join().unwrap(), 1);
+    }
+
+    #[test]
+    fn a_repositorys_branches_and_tags() {
+        let lines = [
+            "aa11 HEAD symref-target:refs/heads/26.4\n",
+            "aa11 refs/heads/26.4\n",
+            "bb22 refs/heads/dev/1.21\n",
+            "cc33 refs/tags/v1.0+26.4\n",
+            "dd44 refs/pull/7/head\n",
+        ];
+        let answer: String = lines.iter().map(|l| format!("{:04x}{l}", l.len() + 4)).collect();
+        let refs = super::read_refs((answer.clone() + "0000").as_bytes());
+        let names: Vec<_> = refs.all.iter().map(|r| (r.name.as_str(), r.tag)).collect();
+        assert_eq!((refs.default.as_str(), names), ("26.4", vec![("26.4", false), ("dev/1.21", false), ("v1.0+26.4", true)]));
+        // An answer that isn't one, or that stops early.
+        for other in ["<html>not git</html>", "", "00", "0003", "ffffaa11 HEAD", "00é0"] {
+            assert_eq!(super::read_refs(other.as_bytes()), super::Refs::default(), "{other}");
+        }
+        assert_eq!(super::read_refs(&answer.as_bytes()[..100]).default, "26.4");
+        assert_eq!("dev/1.0+a b#".bytes().map(super::in_address).collect::<String>(), "dev/1.0%2Ba%20b%23");
+    }
+
+    #[test]
+    fn keeps_only_the_java_files_of_a_repository() {
+        use crate::meta::Loader::Fabric;
+        let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        let deflate = zip::write::SimpleFileOptions::default();
+        for (name, body) in [
+            ("demo-main/README.md", &b"# Demo"[..]),
+            ("demo-main/src/main/java/demo/Main.java", b"class Main {}"),
+            ("demo-main/src/main/resources/big.png", &[7; 9000]),
+            ("demo-main/src/test/java/demo/MainTest.java", b"class MainTest {}"),
+            ("demo-main/neoforge/src/main/java/demo/Neo.java", b"class Neo {}"),
+            ("demo-main/src/main/java/demo/Last.java", b"class Last {}"),
+        ] {
+            z.start_file(name, deflate).unwrap();
+            z.write_all(body).unwrap();
+        }
+        let zip = z.finish().unwrap().into_inner();
+        let files = super::java_files(&zip[..], Fabric, 1 << 20).unwrap();
+        let names: Vec<_> = files.iter().map(|(name, _)| name.as_str()).collect();
+        assert_eq!(names, ["src/main/java/demo/Main.java", "src/main/java/demo/Last.java"]);
+        assert_eq!(files[1].1, "class Last {}");
+        assert_eq!(super::java_files(&zip[..], Fabric, 100).unwrap_err(), "the source is larger than Hopper downloads");
+        assert!(super::java_files(&zip[..200], Fabric, 1 << 20).unwrap_err().starts_with("can't read the source"));
+        assert!(super::java_files(&b"<html>"[..], Fabric, 1 << 20).is_err());
     }
 
     #[test]

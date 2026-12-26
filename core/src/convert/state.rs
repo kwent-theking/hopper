@@ -248,11 +248,11 @@ impl<'t> State<'t> {
     }
 }
 
-/// `fooBar` and `FOO_BAR` → `FOO_BAR`.
+/// `fooBar`, `foo$bar` and `FOO_BAR` → `FOO_BAR`.
 fn constant_name(name: &str) -> String {
     let mut out = String::new();
     let mut lower = false;
-    for c in name.chars() {
+    for c in name.replace('$', "_").chars() {
         if c.is_uppercase() && lower {
             out.push('_');
         }
@@ -435,4 +435,14 @@ pub(super) fn nodes<'t>(own: &Own<'t>) -> Vec<Vec<Node<'t>>> {
         nodes
     });
     all.collect()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn constant_names() {
+        for (java, rust) in [("fooBar", "FOO_BAR"), ("demo$wasOpen", "DEMO_WAS_OPEN"), ("FOO_BAR", "FOO_BAR")] {
+            assert_eq!(super::constant_name(java), rust);
+        }
+    }
 }
