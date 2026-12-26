@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.cauldron.CauldronInteraction"
+aliases = ["net.minecraft.core.cauldron.CauldronInteraction#interact", "net.minecraft.core.cauldron.CauldronInteraction$Dispatcher#put", "net.minecraft.core.cauldron.CauldronInteraction$Dispatcher", "net.minecraft.core.cauldron.CauldronInteractions#EMPTY", "net.minecraft.core.cauldron.CauldronInteractions#WATER", "net.minecraft.core.cauldron.CauldronInteractions#LAVA", "net.minecraft.core.cauldron.CauldronInteractions#POWDER_SNOW", "net.minecraft.core.cauldron.CauldronInteractions#fillBucket", "net.minecraft.core.cauldron.CauldronInteractions#emptyBucket"]
+
+[to]
+hook = "register_cauldron_interaction"
+
+[info]
+status = "partial"
+notes = "In register_cauldron_interaction, event.interactions.register(block, item, Arc::new(MyInteraction)) adds one for minecraft:cauldron, water_cauldron, lava_cauldron or powder_snow_cauldron; register_tag takes an item tag. Your type implements Interaction: decide answers CauldronDecision::Success with a CauldronPlan (the block it becomes, the item exchange, the sound), and the server does it. An item that vanilla already uses there can't be taken over."
+since_api = "0.2"
+
+[sunrise]
+notes = "In register_cauldron_interaction, event.interactions.register(block, item, Arc::new(MyInteraction)) adds one for minecraft:cauldron, water_cauldron, lava_cauldron or powder_snow_cauldron. Your type implements Interaction: interact runs on the server and answers CauldronDecision::Success, Consume or Pass. An item that vanilla already uses there can't be taken over."

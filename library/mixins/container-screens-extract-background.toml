@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.BrewingStandScreen"
+member = "extractBackground"
+aliases = ["net.minecraft.client.gui.screens.inventory.BeaconScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.EnchantmentScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.MerchantScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.LoomScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.CartographyTableScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.StonecutterScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.CraftingScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.DispenserScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.GrindstoneScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.CrafterScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.SmithingScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.ItemCombinerScreen#extractBackground"]
+
+[to]
+hook = "screen_render_background"
+
+[info]
+status = "partial"
+notes = "screen_render_background: after the screen draws its panel, before its slots and items. It is for every screen: check event.screen.menu (minecraft:brewing_stand, beacon, enchantment, merchant, shulker_box, loom...; a mount's starts with horizon:mount), then draw over the panel at event.screen.rect with event.draw. You can't change how vanilla draws it."
+since_api = "0.2"
+
+[sunrise]
+notes = "screen_render_background: after the screen draws its panel, before its slots and items. It is for every screen: check event.screen.menu, then draw over the panel at event.screen.rect with event.draw. You can't change how vanilla draws it."

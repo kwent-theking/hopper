@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.scores.PlayerTeam"
+member = "setNameTagVisibility"
+aliases = ["net.minecraft.world.scores.PlayerTeam#getNameTagVisibility", "net.minecraft.world.scores.PlayerTeam#setCollisionRule", "net.minecraft.world.scores.PlayerTeam#getCollisionRule", "net.minecraft.world.scores.PlayerTeam#setDisplayName", "net.minecraft.world.scores.PlayerTeam#setDeathMessageVisibility", "net.minecraft.world.scores.PlayerTeam#getDeathMessageVisibility"]
+
+[to]
+host = "host.commands"
+
+[info]
+status = "partial"
+notes = "No call reads or sets these. Server side, set them with vanilla's command: host.commands().run_command(\"team modify <team> nametagVisibility never\"), or collisionRule, deathMessageVisibility and displayName."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::TeamRef"
+notes = "Server side, on the TeamRef from host.team(name): set_name_tag_visibility, set_collision_rule, set_death_message_visibility and set_display_name, and the calls without set_ to read them."

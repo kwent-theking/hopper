@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.scores.Scoreboard"
+member = "getObjective"
+aliases = ["net.minecraft.world.scores.Scoreboard#addObjective", "net.minecraft.world.scores.Scoreboard#removeObjective", "net.minecraft.world.scores.Scoreboard#setDisplayObjective", "net.minecraft.world.scores.Scoreboard#getObjectives", "net.minecraft.world.scores.Scoreboard#getObjectiveNames"]
+
+[to]
+host = "host.commands"
+
+[info]
+status = "partial"
+notes = "No call makes or lists objectives. Server side, run vanilla's commands: host.commands().run_command(\"scoreboard objectives add <name> dummy\"), objectives remove, and objectives setdisplay sidebar <name>; run_command_with_output(\"scoreboard objectives list\") answers as text. For a sidebar of your own lines, player.set_sidebar(host, sidebar) needs no objective."
+since_api = "0.2"
+
+[sunrise]
+host = "host.add_objective"
+notes = "Server side: host.objective(name) and host.add_objective(name, criteria, display name, render type); objective.remove(host) takes it away, and host.visit_objectives goes through them all. host.display_slot_objective(slot) is the one shown in a slot. Client side, read only: host.client_scoreboard()."

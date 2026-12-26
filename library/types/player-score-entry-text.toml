@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.scores.PlayerScoreEntry"
+member = "ownerName"
+aliases = ["net.minecraft.world.scores.PlayerScoreEntry#display", "net.minecraft.world.scores.PlayerScoreEntry#formatValue", "net.minecraft.world.scores.PlayerScoreEntry#isHidden", "net.minecraft.world.scores.PlayerScoreEntry#numberFormatOverride"]
+
+[to]
+api = "mod_api::ClientSidebarLine"
+
+[info]
+status = "partial"
+notes = "Client side, for the sidebar: each line of host.client_session().client_sidebar() has name and score as they are drawn, so there is nothing to format. It leaves out what vanilla hides (names that start with #), and has at most 15 lines."
+since_api = "0.2"
+
+[sunrise]
+api = "ObjectiveRef::visit_scores"
+notes = "Client side: host.client_scoreboard(), then visit_objectives and each objective's visit_scores, whose rows also have the hidden holders (names that start with #). Server side: objective.visit_scores(host, ...)."

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.scores.ScoreAccess"
+aliases = ["net.minecraft.world.scores.Scoreboard#getOrCreatePlayerScore", "net.minecraft.world.scores.Scoreboard#getPlayerScoreInfo", "net.minecraft.world.scores.Scoreboard#resetSinglePlayerScore", "net.minecraft.world.scores.ReadOnlyScoreInfo", "net.minecraft.world.scores.Score"]
+
+[to]
+host = "host.scoreboard_score"
+
+[info]
+status = "partial"
+notes = "Server side: host.scoreboard_score(holder, objective) reads a score, None without one. To change it, run vanilla's command: host.commands().run_command(\"scoreboard players set <name> <objective> 5\"), or add, remove and reset. Client side, for the sidebar: each line of host.client_session().client_sidebar() has its value."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::ObjectiveRef"
+notes = "Server side: host.objective(name), then objective.score(host, holder), ObjectiveRef::set_score, add_score and reset_score. Client side, read only: host.client_scoreboard(), then visit_objectives and each objective's visit_scores."
