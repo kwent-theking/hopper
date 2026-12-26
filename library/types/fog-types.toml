@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.fog.FogRenderer"
+aliases = ["net.minecraft.client.renderer.fog.FogRenderer$FogMode", "net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment", "net.minecraft.client.renderer.fog.environment.FogEnvironment", "net.minecraft.client.renderer.fog.environment.PowderedSnowFogEnvironment", "net.minecraft.client.renderer.fog.environment.WaterFogEnvironment"]
+
+[to]
+hook = "render_fog"
+
+[info]
+status = "partial"
+notes = "render_fog gives the frame's fog in event.fog, a FogData with where it starts and ends, and event.fog_type says what the eye is in: change it there. compute_fog_color changes the colour. No fog buffer or environment of your own to add."
+since_api = "0.2"

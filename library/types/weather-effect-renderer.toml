@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.WeatherEffectRenderer$ColumnInstance"
+
+[to]
+hook = "submit_custom_geometry"
+
+[info]
+status = "partial"
+notes = "No renderer of the game's to call. Draw rain of your own as tall quads around the camera, in submit_custom_geometry."
+since_api = "0.2"

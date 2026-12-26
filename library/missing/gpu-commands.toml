@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.GpuFormat"
+aliases = ["com.mojang.blaze3d.buffers.GpuBuffer$MappedView", "com.mojang.blaze3d.framegraph.FrameGraphBuilder", "com.mojang.blaze3d.framegraph.FramePass", "com.mojang.blaze3d.pipeline.GlslCompiler", "com.mojang.blaze3d.pipeline.MainTarget", "com.mojang.blaze3d.pipeline.PipelineCache", "com.mojang.blaze3d.pipeline.PipelineCache$Key", "com.mojang.blaze3d.pipeline.RenderTarget", "com.mojang.blaze3d.pipeline.ShaderSource", "com.mojang.blaze3d.pipeline.ShaderSource$CachedIncludeSource", "com.mojang.blaze3d.pipeline.TextureTarget", "com.mojang.blaze3d.resource.CrossFrameResourcePool", "com.mojang.blaze3d.resource.GraphicsResourceAllocator", "com.mojang.blaze3d.resource.RenderTargetDescriptor", "com.mojang.blaze3d.resource.RenderTargetDescriptor$TextureProperties", "com.mojang.blaze3d.resource.ResourceHandle", "com.mojang.blaze3d.systems.GpuDevice", "com.mojang.blaze3d.systems.SamplerCache", "com.mojang.blaze3d.textures.AddressMode", "com.mojang.blaze3d.textures.GpuSampler", "com.mojang.blaze3d.textures.GpuTexture", "com.mojang.blaze3d.textures.TextureFormat", "com.mojang.renderpearl.api.GpuFormat$ComponentType", "com.mojang.renderpearl.api.buffers.TransientMemory", "com.mojang.renderpearl.api.commands.CommandEncoder", "com.mojang.renderpearl.api.commands.GpuFence", "com.mojang.renderpearl.api.commands.GpuQueryPool", "com.mojang.renderpearl.api.commands.RenderPass$Draw", "com.mojang.renderpearl.api.commands.RenderPass$RenderArea", "com.mojang.renderpearl.api.commands.RenderPassDescriptor", "com.mojang.renderpearl.api.commands.RenderPassDescriptor$Attachment", "com.mojang.renderpearl.api.commands.RenderPassDescriptor$Attachment$ClearValue", "com.mojang.renderpearl.api.commands.RenderPassDescriptor$Builder", "com.mojang.renderpearl.api.device.BackendCreationException", "com.mojang.renderpearl.api.device.DeviceFeatures", "com.mojang.renderpearl.api.device.DeviceLimits", "com.mojang.renderpearl.api.device.DeviceType", "com.mojang.renderpearl.api.device.GpuBackend", "com.mojang.renderpearl.api.device.GpuDevice", "com.mojang.renderpearl.api.device.GpuOutOfMemoryException", "com.mojang.renderpearl.api.device.GpuSurface", "com.mojang.renderpearl.api.device.GpuSurface$Configuration", "com.mojang.renderpearl.api.device.GpuSurface$PresentMode", "com.mojang.renderpearl.api.device.HintsAndWorkarounds", "com.mojang.renderpearl.api.device.SurfaceException", "com.mojang.renderpearl.api.textures.GpuTexture$Usage"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "Mods get no graphics device, command encoder, buffer, sampler or render target of their own. Draw in the hooks: sprites, models and quads with draw, your own shader with a RenderPipeline and pipeline_quads, its data with write_pipeline_buffer, and a full-screen effect with mod_post_effects."
+since_api = "0.2"
+
+[sunrise]
+host = "host.create_render_target"
+status = "partial"
+notes = "No device or encoder, but the same work: host.create_render_target makes a target, host.create_uniform_buffer and create_storage_buffer make buffers, host.create_mesh keeps geometry, and passes are recorded in frame_graph_setup. A RenderPipeline has the blend, the depth and the samplers."

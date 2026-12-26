@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.LevelRenderer"
+member = "addSkyPass"
+aliases = ["net.minecraft.client.renderer.LevelRenderer#blitEntityOutline", "net.minecraft.client.renderer.LevelRenderer#clearVisibleSections", "net.minecraft.client.renderer.LevelRenderer#close", "net.minecraft.client.renderer.LevelRenderer#compileSections", "net.minecraft.client.renderer.LevelRenderer#endFrame", "net.minecraft.client.renderer.LevelRenderer#executeAlwaysOnTop", "net.minecraft.client.renderer.LevelRenderer#executeOit", "net.minecraft.client.renderer.LevelRenderer#executeOutline", "net.minecraft.client.renderer.LevelRenderer#executeSolid", "net.minecraft.client.renderer.LevelRenderer#extractLevel", "net.minecraft.client.renderer.LevelRenderer#extractSectionDrawGroups", "net.minecraft.client.renderer.LevelRenderer#finalizeGizmoCollection", "net.minecraft.client.renderer.LevelRenderer#frameHasAlwaysOnTopGizmos", "net.minecraft.client.renderer.LevelRenderer#getLightCoords", "net.minecraft.client.renderer.LevelRenderer#invalidateCompiledGeometry", "net.minecraft.client.renderer.LevelRenderer#isSectionCompiledAndVisible", "net.minecraft.client.renderer.LevelRenderer#prepareChunkRenders", "net.minecraft.client.renderer.LevelRenderer#prepareChunkRendersIndirect", "net.minecraft.client.renderer.LevelRenderer#prepareTranslucents", "net.minecraft.client.renderer.LevelRenderer#repositionCamera", "net.minecraft.client.renderer.LevelRenderer#resetLevelRenderData", "net.minecraft.client.renderer.LevelRenderer#shouldRenderClouds", "net.minecraft.client.renderer.LevelRenderer#shouldRenderSky", "net.minecraft.client.renderer.LevelRenderer#submitBlockDestroyAnimation", "net.minecraft.client.renderer.LevelRenderer#submitBlockEntities", "net.minecraft.client.renderer.LevelRenderer#submitHitOutline", "net.minecraft.client.renderer.extract.LevelExtractor#blockChanged", "net.minecraft.client.renderer.extract.LevelExtractor#extractBlockDestroyAnimation", "net.minecraft.client.renderer.extract.LevelExtractor#extractEntity", "net.minecraft.client.renderer.extract.LevelExtractor#extractPlayerState", "net.minecraft.client.renderer.extract.LevelExtractor#extractVisibleBlockEntities", "net.minecraft.client.renderer.extract.LevelExtractor#getViewBlockingState", "net.minecraft.client.renderer.extract.LevelExtractor#isEntityVisible", "net.minecraft.client.renderer.extract.LevelExtractor#onResourceManagerReload", "net.minecraft.client.renderer.extract.LevelExtractor#setLevel"]
+
+[to]
+hook = "render_level_stage"
+
+[info]
+status = "partial"
+notes = "render_level_stage is asked at each stage of a world view, from the sky to the end, and event.draw adds lines, quads and text there. The game's own passes can't be stopped, moved or run again. What it draws is chosen by other hooks: render_living_pre, block_render_visibility, block_highlight, render_weather."
+since_api = "0.2"
+
+[sunrise]
+hook = "render_level_stage"
+notes = "Get the geometry ready in prepare_render_buffers (event.context.lines and quads), then draw it at its stage in render_level_stage with event.context.world_pass(); when one moment is enough, event.draw in submit_custom_geometry is simpler. The game's own passes can't be stopped or run again; frame_graph_setup adds passes of your own before them. What it draws is chosen by other hooks: render_living_pre, block_render_visibility, section_visibility, block_highlight."

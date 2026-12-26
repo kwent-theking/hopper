@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.SectionBufferBuilderPack"
+aliases = ["net.minecraft.client.renderer.SectionBufferBuilderPool", "net.minecraft.client.renderer.SectionOcclusionGraph", "net.minecraft.client.renderer.ViewArea", "net.minecraft.client.renderer.chunk.ChunkSectionLayerGroup", "net.minecraft.client.renderer.chunk.ChunkSectionsToRender", "net.minecraft.client.renderer.chunk.ChunkSectionsToRender$ImprovedFogTextures", "net.minecraft.client.renderer.chunk.CompiledSectionMesh", "net.minecraft.client.renderer.chunk.RenderRegionCache", "net.minecraft.client.renderer.chunk.RenderSectionRegion", "net.minecraft.client.renderer.chunk.SectionCompiler$Results", "net.minecraft.client.renderer.chunk.SectionCopy", "net.minecraft.client.renderer.chunk.SectionMesh", "net.minecraft.client.renderer.chunk.SectionRenderDispatcher", "net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection", "net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSectionBufferSlice", "net.minecraft.client.renderer.chunk.VisGraph", "net.minecraft.client.renderer.chunk.VisibilitySet", "net.minecraft.client.renderer.RenderBuffers"]
+
+[to]
+hook = "add_section_geometry"
+
+[info]
+status = "partial"
+notes = "How chunks are meshed, sent to the graphics card and culled can't be read or changed. add_section_geometry adds quads to a section's mesh, block_render_visibility leaves a block state out of it, and host.refresh_render_visibility() has it asked again."
+since_api = "0.2"
+
+[sunrise]
+hook = "add_section_geometry"
+notes = "How chunks are meshed, sent to the graphics card and culled can't be changed. add_section_geometry adds quads to a section's mesh, block_render_visibility and section_visibility leave things out of it, host.set_blocks_dirty(min, max) has sections meshed again, and host.visit_rendered_chunk_columns lists the columns drawn."

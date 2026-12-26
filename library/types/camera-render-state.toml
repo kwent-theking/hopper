@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.state.level.CameraEntityRenderState"
+aliases = ["net.minecraft.client.renderer.state.level.CameraRenderState"]
+
+[to]
+host = "host.camera"
+
+[info]
+status = "partial"
+notes = "host.camera() has the frame's camera: position, yaw, pitch, fov_degrees, near, far, and the view and projection matrices. The fog and what the eye is in are heard in render_fog and compute_fog_color, as event.fog_type. Values of your own are kept in your mod."
+since_api = "0.2"

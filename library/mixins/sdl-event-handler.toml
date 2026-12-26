@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.platform.SDLEventHandler"
+member = "handleDropBeginEvent"
+aliases = ["com.mojang.blaze3d.platform.SDLEventHandler#handleDropCompleteEvent", "com.mojang.blaze3d.platform.SDLEventHandler#handleDropFileEvent", "com.mojang.blaze3d.platform.SDLEventHandler#handleKeymapChangedEvent", "com.mojang.blaze3d.platform.SDLEventHandler#handleMouseMotionEvent", "com.mojang.blaze3d.platform.SDLEventHandler#handleTextEditingEvent", "com.mojang.blaze3d.platform.SDLEventHandler#pollEvents"]
+
+[to]
+hook = "input_key"
+
+[info]
+status = "partial"
+notes = "input_key, mouse_button_pre and mouse_scrolling hear the keys, buttons and wheel before the game does, screen_char_typed_pre typed text, and player_turn the mouse as it turns the player. Files dropped on the window while a screen is open go to screen_files_dropped. The window's own events can't be read."
+since_api = "0.2"

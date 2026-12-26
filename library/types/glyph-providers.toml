@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.font.GlyphInfo"
+aliases = ["com.mojang.blaze3d.font.GlyphProvider", "com.mojang.blaze3d.font.GlyphProvider$Conditional", "com.mojang.blaze3d.font.TrueTypeGlyphProvider$Glyph$1"]
+
+[to]
+rust = "a font file: assets/<ns>/font/<name>.json"
+
+[info]
+status = "partial"
+notes = "A font is a file, assets/<ns>/font/<name>.json, with providers of type bitmap, ttf, space, unihex or reference. How wide a text gets is draw.text_width. No provider in code."
+since_api = "0.2"

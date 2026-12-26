@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.state.level.BlockBreakingRenderState"
+aliases = ["net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState$HandRenderSelection", "net.minecraft.client.renderer.state.level.LevelRenderState", "net.minecraft.client.renderer.state.level.ParticleGroupRenderState", "net.minecraft.client.renderer.state.level.ParticlesRenderState", "net.minecraft.client.renderer.state.level.PlayerRenderState$BlockOverlay", "net.minecraft.client.renderer.state.level.PlayerRenderState$ItemActivationRenderState", "net.minecraft.client.renderer.state.level.PlayerRenderState$WaterOverlay", "net.minecraft.client.renderer.state.level.QuadParticleRenderState", "net.minecraft.client.renderer.state.level.QuadParticleRenderState$Storage", "net.minecraft.client.renderer.state.level.WeatherRenderState", "net.minecraft.client.renderer.state.level.WorldBorderRenderState", "net.minecraft.client.renderer.state.LightmapRenderState", "net.minecraft.client.renderer.state.OptionsRenderState"]
+
+[to]
+hook = "submit_custom_geometry"
+
+[info]
+status = "partial"
+notes = "No render state to read or add to: collect what you want to draw in a tick hook or in render_frame_pre, keep it in your mod, and draw it in submit_custom_geometry. The hook brings the camera and the partial tick with it, in event.view."
+since_api = "0.2"

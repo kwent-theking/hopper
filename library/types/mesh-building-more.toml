@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.vertex.ByteBufferBuilder$Result"
+aliases = ["com.mojang.blaze3d.vertex.CompactVectorArray", "com.mojang.blaze3d.vertex.MeshData$SortState#<init>", "com.mojang.blaze3d.vertex.MeshData$SortState#buildSortedIndexBuffer", "com.mojang.blaze3d.vertex.SectionBufferBuilder#<init>", "com.mojang.blaze3d.vertex.SectionBufferBuilder#packPositionChannel", "com.mojang.blaze3d.vertex.Tesselator", "com.mojang.blaze3d.vertex.VertexFormatElement", "com.mojang.blaze3d.vertex.VertexSorting#DISTANCE_TO_ORIGIN", "com.mojang.blaze3d.vertex.VertexSorting#byDistance", "com.mojang.blaze3d.vertex.VertexSorting$DistanceFunction", "com.mojang.blaze3d.vertex.SectionBufferBuilder", "com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator"]
+
+[to]
+api = "mod_api::PipelineQuad"
+
+[info]
+status = "partial"
+notes = "No vertex buffers to fill or sort: hand over whole quads, as a PipelineQuad for your own pipeline or a WorldQuad for the plain one. The game sorts the see-through ones."
+since_api = "0.2"

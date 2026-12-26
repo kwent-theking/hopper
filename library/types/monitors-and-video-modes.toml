@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.platform.Monitor"
+aliases = ["com.mojang.blaze3d.platform.MonitorManager", "com.mojang.blaze3d.platform.ScreenManager", "com.mojang.blaze3d.platform.VideoMode", "com.mojang.blaze3d.platform.Window$FramebufferSize", "com.mojang.blaze3d.platform.WindowEventHandler"]
+
+[to]
+host = "host.window_size"
+
+[info]
+status = "partial"
+notes = "Monitors and their modes can't be read or chosen. host.window_size() gives the window in real pixels and host.gui_scale() the scale; full screen is the player's own option."
+since_api = "0.2"

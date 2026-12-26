@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.WeatherEffectRenderer"
+member = "createRainColumnInstance"
+aliases = ["net.minecraft.client.renderer.WeatherEffectRenderer#prepare", "net.minecraft.client.renderer.WeatherEffectRenderer#render", "net.minecraft.client.renderer.WeatherEffectRenderer#renderInstances"]
+
+[to]
+hook = "render_weather"
+
+[info]
+status = "partial"
+notes = "render_weather comes before rain and snow are drawn: return Flow::Cancel to leave them out. To draw your own, use submit_custom_geometry."
+since_api = "0.2"
+
+[sunrise]
+hook = "submit_custom_geometry"
+notes = "Rain and snow can't be left out while the game runs; their pictures are assets/minecraft/textures/environment/rain.png and snow.png. submit_custom_geometry draws weather of your own."

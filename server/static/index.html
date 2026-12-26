@@ -405,6 +405,9 @@ const CANT = {
   "change the code of vanilla structures": ["missing/vanilla-structure-pieces"],
   "change how chunks are saved to disk": ["missing/chunk-storage"],
   "change how light spreads": ["missing/light-engine-internals"],
+  "reach Vulkan or OpenGL directly": ["missing/gpu-backends"],
+  "send commands to the graphics card": ["missing/gpu-commands"],
+  "control the sound device and its channels": ["missing/sound-engine-channels"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

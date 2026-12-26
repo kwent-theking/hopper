@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.LevelRenderer$BrightnessGetter"
+
+[to]
+api = "LevelRef::brightness"
+
+[info]
+status = "partial"
+notes = "level.brightness(host, layer, pos) gives the sky or block light at a place. What draw draws is lit by the light where it stands, and draw.set_light takes another."
+since_api = "0.2"

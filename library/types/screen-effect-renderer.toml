@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.ScreenEffectRenderer"
+member = "buildFireQuad"
+aliases = ["net.minecraft.client.renderer.ScreenEffectRenderer#renderScreenEffect", "net.minecraft.client.renderer.ScreenEffectRenderer#renderTex", "net.minecraft.client.renderer.ScreenEffectRenderer#submitBlockSprite", "net.minecraft.client.renderer.ScreenEffectRenderer#submitWater", "net.minecraft.client.renderer.ScreenEffectRenderer#tick"]
+
+[to]
+hook = "extract_block_screen_effect"
+
+[info]
+status = "partial"
+notes = "extract_block_screen_effect comes before the fire, the water or the block over the view is drawn: cancel it, or set custom_draw and draw yours in block_screen_effect_draw. item_activation is the totem's animation."
+since_api = "0.2"
+
+[sunrise]
+hook = "extract_block_screen_effect"
+notes = "extract_block_screen_effect comes before the fire, the water or the block over the view is drawn: cancel it to leave it out. The totem's animation can't be changed."

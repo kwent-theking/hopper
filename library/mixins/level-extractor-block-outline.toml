@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.extract.LevelExtractor"
+member = "extractBlockOutline"
+
+[to]
+hook = "block_highlight"
+
+[info]
+status = "partial"
+notes = "block_highlight comes before the outline of the block looked at: cancel it, and draw your own lines in submit_custom_geometry."
+since_api = "0.2"

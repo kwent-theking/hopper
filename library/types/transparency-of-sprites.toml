@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.platform.Transparency"
+
+[to]
+host = "host.block_sprites"
+
+[info]
+status = "partial"
+notes = "host.block_sprites(&states) gives each side's sprites with a translucent flag. In a model, see-through pixels in the texture decide it."
+since_api = "0.2"

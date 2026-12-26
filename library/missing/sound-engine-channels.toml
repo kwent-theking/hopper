@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.audio.Channel"
+aliases = ["com.mojang.blaze3d.audio.DeviceList", "com.mojang.blaze3d.audio.DeviceTracker", "com.mojang.blaze3d.audio.Library", "com.mojang.blaze3d.audio.Library$Pool", "com.mojang.blaze3d.audio.ListenerTransform", "com.mojang.blaze3d.audio.SoundBuffer"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The sound device and its channels can't be reached: no pausing, no sound made from samples in code. Play a sound of yours by its id with host.play_local_sound: the SoundRef it gives back controls it. music_layers plays a track of yours over the music."
+since_api = "0.2"

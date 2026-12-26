@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.rendertype.RenderTypes"
+
+[to]
+hook = "register_render_pipelines"
+
+[info]
+status = "partial"
+notes = "You don't choose a render type: draw.model_part, draw.quad, draw.item and draw.text each have their own, draw.unlit(true) is the one for eyes, and event.draw.lines in a world hook is the one for lines. For a blend or a shader of your own, make a RenderPipeline in register_render_pipelines and draw with pipeline_quads."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_render_pipelines"
+notes = "Most draws choose for you: draw.model_part, draw.quad, draw.item and draw.text each have their own, draw.unlit(true) is the one for eyes, and event.draw.lines in a world hook is the one for lines. For one of your own, register a RenderPipeline and a RenderSetup in register_render_pipelines."

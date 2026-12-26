@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer"
+member = "applyItemArmAttackTransform"
+aliases = ["net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer#applyItemSwingAnimation", "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer#renderOneHandedMap", "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer#renderPlayerHand", "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer#renderTwoHandedMap", "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer#submitPlayerArm", "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer#swingArm", "net.minecraft.client.renderer.ItemInHandRenderer#renderItem", "net.minecraft.client.renderer.ItemInHandRenderer#renderMapHand", "net.minecraft.client.renderer.ItemInHandRenderer#renderOneHandedMap", "net.minecraft.client.renderer.ItemInHandRenderer#renderTwoHandedMap", "net.minecraft.client.renderer.ItemInHandRenderer#shouldInstantlyReplaceVisibleItem", "net.minecraft.client.renderer.ItemInHandRenderer#submitHandsWithItems", "net.minecraft.client.renderer.ItemInHandRenderer#tick"]
+
+[to]
+hook = "render_hand"
+
+[info]
+status = "partial"
+notes = "render_hand comes before each first-person hand is drawn: event.render moves, turns and sizes it, and cancelling leaves it out so that event.draw can draw another. render_arm is the same for a bare arm. How far a swing or an item swap has come can't be set."
+since_api = "0.2"

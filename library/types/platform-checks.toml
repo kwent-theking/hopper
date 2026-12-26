@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.platform.ClientShutdownWatchdog"
+aliases = ["com.mojang.blaze3d.platform.IconSet", "com.mojang.blaze3d.platform.MacosUtil"]
+
+[to]
+rust = "cfg!(target_os = \"macos\")"
+
+[info]
+status = "partial"
+notes = "cfg!(target_os = \"macos\") tells the system you were built for. The window's icon is changed with host.set_window_icon(png)."
+since_api = "0.2"
+
+[sunrise]
+notes = "cfg!(target_os = \"macos\") tells the system you were built for. The window's icon can't be changed."

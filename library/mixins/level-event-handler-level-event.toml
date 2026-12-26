@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.renderer.LevelEventHandler"
 member = "levelEvent"
+aliases = ["net.minecraft.client.renderer.LevelEventHandler#globalLevelEvent", "net.minecraft.client.renderer.LevelEventHandler#playJukeboxSong", "net.minecraft.client.renderer.LevelEventHandler#potionSplashParticles", "net.minecraft.client.renderer.LevelEventHandler#stopJukeboxSong"]
 
 [to]
 hook = "client_level_event"
