@@ -10,6 +10,13 @@ use tree_sitter::Node;
 /// stack. A debug build has room for 130 in 1 MB, a Windows program's stack.
 pub(super) const MAX_HEIGHT: usize = 64;
 
+/// The code of `client.execute(...)`, written in place: a `return` in it leaves only that.
+struct Leave {
+    label: String,
+    used: bool,
+    body: usize,
+}
+
 pub struct Translator<'a> {
     src: &'a str,
     roles: BTreeMap<String, Role>,
@@ -29,6 +36,8 @@ pub struct Translator<'a> {
     body: Option<usize>,
     /// Statements already written as part of the one before (`return;` after `setCanceled`).
     skip: BTreeSet<usize>,
+    /// The labelled blocks being written, which a `return` in them leaves.
+    leaves: Vec<Leave>,
     /// Writing for Sunrise, whose HUD layers are NeoForge's own (armour, food and air apart).
     sunrise: bool,
     /// The hook can only read the game: no clicks are taken there, and nothing is said.
@@ -65,6 +74,29 @@ pub fn variable(name: &str) -> String {
     let name = snake(name);
     // `invocation`: where a command's code finds its arguments.
     if name == "invocation" || TAKEN.contains(&name.as_str()) { name + "_" } else { name }
+}
+
+/// A value that only has to be read, and does nothing else: `1`, `count`, `Command.SINGLE_SUCCESS`, `!found`.
+fn is_plain(e: Node) -> bool {
+    let mut nodes = Vec::new();
+    super::walk(e, &mut nodes);
+    nodes.iter().filter(|n| n.is_named()).all(|n| {
+        n.kind().ends_with("_literal")
+            || matches!(
+                n.kind(),
+                "true"
+                    | "false"
+                    | "this"
+                    | "identifier"
+                    | "field_access"
+                    | "string_fragment"
+                    | "escape_sequence"
+                    | "parenthesized_expression"
+                    | "unary_expression"
+                    | "binary_expression"
+                    | "ternary_expression"
+            )
+    })
 }
 
 fn named<'t>(node: Node<'t>) -> Vec<Node<'t>> {
@@ -165,6 +197,7 @@ impl<'a> Translator<'a> {
             args: BTreeMap::new(),
             body: None,
             skip: BTreeSet::new(),
+            leaves: Vec::new(),
             sunrise: false,
             read_only: Target::Horizon.hooks().iter().any(|(hook, sig)| hook == shape.hook && sig.contains("host: &dyn ")),
             seen: 0,
@@ -412,10 +445,11 @@ impl<'a> Translator<'a> {
             "return_statement" => {
                 self.seen += 1;
                 let value = named(s).into_iter().next();
+                if !self.leaves.is_empty() || self.shape.hook == "command" {
+                    return self.leave(s, value, depth);
+                }
                 let plain = if self.shape.flow { "return Flow::Continue;" } else { "return;" };
                 let lines = match value {
-                    // A command's code returns a result: it ran.
-                    _ if self.shape.hook == "command" => Some(vec![format!("{pad}return Flow::Cancel;")]),
                     None => Some(vec![format!("{pad}{plain}")]),
                     Some(v) if self.shape.allow => self.allowed(v, depth),
                     Some(_) => None,
@@ -472,7 +506,7 @@ impl<'a> Translator<'a> {
                 let Some(e) = named(s).into_iter().next() else { return Vec::new() };
                 // `event.setCanceled(true)`: Java goes on after it, so it becomes `return
                 // Flow::Cancel` only where nothing follows (or a plain `return;` does).
-                if self.shape.cancel && self.is_cancel(e) {
+                if self.shape.cancel && self.leaves.is_empty() && self.is_cancel(e) {
                     let next = Self::next_code(s);
                     if let Some(ret) = next.filter(|n| n.kind() == "return_statement" && named(*n).is_empty()) {
                         self.skip.insert(ret.id());
@@ -488,8 +522,16 @@ impl<'a> Translator<'a> {
                 }
                 if let Some(body) = self.client_execute(e) {
                     self.done += 1;
-                    let mut out = vec![format!("{pad}{{")];
-                    out.extend(self.nested(body, depth + 1));
+                    // Where nothing follows, a `return` in it may end the code around it too.
+                    let ends = self.at_end(s);
+                    if !ends {
+                        self.enter("execute", body);
+                    }
+                    let code = self.nested(body, depth + 1);
+                    let leave = if ends { None } else { self.leaves.pop() };
+                    let label = leave.filter(|l| l.used).map_or(String::new(), |l| format!("'{}: ", l.label));
+                    let mut out = vec![format!("{pad}{label}{{")];
+                    out.extend(code);
                     out.push(format!("{pad}}}"));
                     return out;
                 }
@@ -507,6 +549,38 @@ impl<'a> Translator<'a> {
                 self.keep_java(s, depth)
             }
         }
+    }
+
+    /// A `return` in `client.execute(...)`, which leaves only that, or in a command, whose code gives back a
+    /// result: it ran.
+    fn leave(&mut self, s: Node, value: Option<Node>, depth: usize) -> Vec<String> {
+        let pad = "    ".repeat(depth);
+        let leaving = match self.leaves.last() {
+            None => Some(format!("{pad}return Flow::Cancel;")),
+            // The last thing it does ends it anyway.
+            Some(l) if s.parent().map(|p| p.id()) == Some(l.body) && Self::next_code(s).is_none() => None,
+            Some(l) => Some(format!("{pad}break '{};", l.label)),
+        };
+        // `return run(context);`: the call has to stay.
+        let lines = match value.filter(|v| !is_plain(*v)) {
+            None => Some(Vec::new()),
+            Some(v) => self.statement_expr(v).map(|line| vec![format!("{pad}{line}")]),
+        };
+        self.done += usize::from(lines.is_some());
+        let mut lines = lines.unwrap_or_else(|| self.keep_java(s, depth));
+        if let Some(l) = self.leaves.last_mut() {
+            l.used |= leaving.is_some();
+        }
+        lines.extend(leaving);
+        lines
+    }
+
+    /// Starts code that is written in place, in a block with a label of its own.
+    fn enter(&mut self, name: &str, body: Node) {
+        let taken = |label: &String| self.leaves.iter().any(|l| l.label == *label);
+        let mut labels = std::iter::once(name.to_string()).chain((2..).map(|n| format!("{name}{n}")));
+        let label = labels.find(|l| !taken(l)).unwrap_or_default();
+        self.leaves.push(Leave { label, used: false, body: body.id() });
     }
 
     /// An expression used as a statement: calls whose result Horizon gives as a `Result` are

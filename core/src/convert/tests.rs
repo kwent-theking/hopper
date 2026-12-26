@@ -519,6 +519,44 @@ public class Events {
 }
 
 #[test]
+fn a_return_in_execute_leaves_only_it() {
+    let c = run(&in_block("client.execute(() -> { if (true) return; client.stop(); }); client.close();"));
+    assert_eq!(
+        lines(&c),
+        &[
+            "'execute: {",
+            "    if true {",
+            "        break 'execute;",
+            "    }",
+            "    // TODO (Java): client.stop();",
+            "}",
+            "// TODO (Java): client.close();",
+        ]
+    );
+}
+
+#[test]
+fn a_command_that_returns_a_call_makes_it() {
+    let command = |code: &str| {
+        let java = format!(
+            r#"
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+class Calls {{
+    void init() {{
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {{
+            dispatcher.register(ClientCommands.literal("a").executes(context -> {{ {code} }}));
+        }});
+    }}
+}}"#
+        );
+        let lines = run(&java).hooks["command"][0].lines.clone();
+        lines[2..lines.len() - 1].iter().map(|l| l.trim_start().to_string()).collect::<Vec<_>>()
+    };
+    assert_eq!(command("return open(context);"), ["// TODO (Java): return open(context);", "return Flow::Cancel;"]);
+    assert_eq!(command("return Command.SINGLE_SUCCESS;"), ["return Flow::Cancel;"]);
+}
+
+#[test]
 fn neoforge_add_listener_draws() {
     let c = run(r#"
 import net.neoforged.neoforge.common.NeoForge;
