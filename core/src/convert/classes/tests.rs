@@ -93,8 +93,6 @@ fn what_rust_does_otherwise_stays_java() {
     for (signature, java) in [
         // Whether they are the same object, or `null`.
         ("boolean f(String a, String b)", "return a == b;"),
-        ("boolean f(String a)", "return a == null;"),
-        ("String f(int a)", "return null;"),
         // `1.0E10`
         ("String f(double a)", "return \"\" + a;"),
         ("String f(double a)", "return String.format(\"%.1f\", a);"),
@@ -234,4 +232,77 @@ fn another_class_of_the_same_name_stays_java() {
         "import java.awt.Component; class Demo { static int f(Component c) { return 1 + 1; } static int zz(int a) { return a + 1; } }",
     );
     assert!(rust.contains("`f` (no rule for `Component`)"), "{rust}");
+}
+
+#[test]
+fn what_the_mod_keeps() {
+    let rust = one(
+        "class Demo { static int ticks; static String last = null; private static final List<Integer> SEEN = new ArrayList<>();
+            static final int[] SLOTS = {1, 2};
+            static void tick(int n) { ticks++; ticks += n; SEEN.add(n); SEEN.add(SEEN.size()); last = \"a\" + n; }
+            static int size() { return SEEN.size() + ticks + SLOTS[1]; }
+            static String shown() { if (last == null) return \"none\"; return last; } }",
+    );
+    for part in [
+        "pub fn ticks() -> &'static super::Kept<i32> {",
+        "super::Kept::new(|| None);",
+        "Self::ticks().set(Self::ticks().get() + 1);",
+        "Self::ticks().set(Self::ticks().get() + n);",
+        "Self::seen().change(|all| all.push(n));",
+        // `change` would wait for itself.
+        "let a = Self::seen().read().len() as i32;\n            Self::seen().change(|all| all.push(a));",
+        "Self::last().set(Some(format!(\"a{}\", n)));",
+        "pub const SLOTS: &'static [i32] = &[1, 2];",
+        "Self::seen().read().len() as i32 + Self::ticks().get() + Self::SLOTS[1]",
+    ] {
+        assert!(rust.contains(part), "{part}\n{rust}");
+    }
+}
+
+#[test]
+fn what_code_that_stays_java_changes_stays_java() {
+    let read = "static int f(int a) { return N + a; } static int zz(int a) { return a + 1; }";
+    for java in [
+        format!("class Demo {{ static int N; static void set(Minecraft c) {{ N = c.fps; }} {read} }}"),
+        format!("class Demo {{ static int N; static {{ N = 4; }} {read} }}"),
+        // The first value would need itself.
+        format!("class Demo {{ static int N = f(1); {read} }}"),
+        "class Demo { static final int[] N = {1}; static void set(Minecraft c) { N[0] = c.fps; } static int f(int a) { return N[0] + a; } static int zz(int a) { return a + 1; } }".into(),
+        "class Demo { static final List<Integer> N = new ArrayList<>(); static { N.add(1); } static int f(int a) { return N.size() + a; } static int zz(int a) { return a + 1; } }".into(),
+    ] {
+        let rust = one(&java);
+        assert!(rust.contains("pub fn zz(") && !rust.contains("pub fn f("), "{java}\n{rust}");
+    }
+    let files = classes(&[
+        ("Demo", &format!("class Demo {{ static int N; {read} }}")),
+        ("Other", "class Other { void on(Minecraft c) { Demo.N = c.fps; } }"),
+    ]);
+    assert!(!files[0].1.contains("pub fn f("), "{}", files[0].1);
+}
+
+#[test]
+fn values_that_can_be_null() {
+    for (signature, java, rust) in [
+        ("String f(int a)", "return a > 1 ? \"b\" : null;", "if a > 1 { Some(\"b\".to_string()) } else { None }"),
+        (
+            "int f(String a)",
+            "if (a == null) return 0; return a.length();",
+            "if a.is_none() {\nreturn 0;\n}\na.as_deref().unwrap().encode_utf16().count() as i32",
+        ),
+        ("boolean f(String a)", "return a != null && a.isEmpty();", "a.is_some() && a.as_deref().unwrap().is_empty()"),
+        ("int f(Map<String, Integer> a)", "return a.get(\"b\");", "a.get(\"b\").cloned().unwrap()"),
+        (
+            "String f(Map<String, String> a)",
+            "String b = a.get(\"b\"); return b != null ? b : \"\";",
+            "let b = a.get(\"b\").cloned();\n(if b.is_some() { b.as_deref().unwrap() } else { \"\" }).to_string()",
+        ),
+    ] {
+        let body = body(signature, java).lines().map(str::trim_start).collect::<Vec<_>>().join("\n");
+        assert_eq!(body, rust, "{java}");
+    }
+    // It may be `null` where `a` can't.
+    assert_eq!(
+        body("int f(String b)", "if (b == null) { zz(1); } return g(b); } static int g(String a) { return a.length();"),
+        ""
+    );
 }

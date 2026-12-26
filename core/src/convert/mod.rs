@@ -645,7 +645,9 @@ pub fn convert(library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> S
             out.key_defaults = key_defaults;
             out.variables = state.declarations().collect();
             out.settings = config.settings().collect();
-            out.classes = classes::classes(&own, &|class| config.has(class) || own.classes()[class].mixin);
+            out.classes = classes::classes(&own, &nodes, &|class| config.has(class) || own.classes()[class].mixin, &|field| {
+                state.variable(field).is_some() || config.option(field).is_some()
+            });
             return out;
         }
         rounds += 1;

@@ -3,8 +3,8 @@
 
 use super::game::Game;
 use super::{
-    All, Array, Bool, Builder, Byte, Double, Enum, Field, Float, Info, Int, Item, List, Long, Map, Res, Set, Shape, Short, Str,
-    Ty, Value, all_nodes, children, enum_field, inner, link, no, part, variable,
+    All, Array, Bool, Builder, Byte, Double, Enum, Field, Float, Info, Int, Item, List, Long, Map, Maybe, Res, Set, Shape, Short,
+    Str, Ty, Value, all_nodes, children, field_method, inner, link, no, part, variable,
 };
 use crate::convert::java::has_word;
 use crate::convert::own::simple;
@@ -24,6 +24,8 @@ pub(super) enum Form {
     Kept,
     /// Behind a reference: a parameter, a text in quotes.
     Lent,
+    /// A list in a static field, as it is now.
+    Read,
 }
 
 /// How tight an expression's outermost operator binds in Rust.
@@ -103,6 +105,19 @@ impl Ex {
         Ex { code: format!("{}{code}", self.object()), tight: ATOM, literal: false, ..self }
     }
 
+    /// What is there of one that can be `null`. Java stops too where it isn't.
+    pub fn there(&self) -> Ex {
+        let Maybe(of) = &self.ty else { return self.clone() };
+        let copied = of.is_copy() || self.form == Form::New;
+        let look = match **of {
+            _ if copied => "",
+            Str | List(_) | Array(_) => ".as_deref()",
+            _ => ".as_ref()",
+        };
+        let code = format!("{}{look}.unwrap()", self.object());
+        Ex::atom(code, (**of).clone()).form(if copied { Form::New } else { Form::Lent })
+    }
+
     /// Only to look at.
     pub fn lent(&self) -> String {
         if self.ty.is_copy() || self.form == Form::Lent { self.code.clone() } else { format!("&{}", self.at(UNARY)) }
@@ -119,6 +134,8 @@ struct Var {
     rust: String,
     ty: Ty,
     form: Form,
+    /// It can be `null`, but isn't here.
+    there: bool,
 }
 
 /// The methods of Java's lists, sets, maps and builders that change them.
@@ -150,6 +167,47 @@ const CHANGE: &[&str] = &[
     "setLength",
     "sort",
 ];
+
+/// The variables that a method's code compares with `null`, or gives it.
+pub(super) fn nullable<'s>(nodes: &[Node], src: &'s str) -> BTreeSet<&'s str> {
+    nodes.iter().filter(|n| n.kind() == "identifier" && nulls(**n, src)).map(|n| text(*n, src)).collect()
+}
+
+/// Whether `e == null`, `e != null` or `e = null` is written here.
+pub(super) fn nulls(e: Node, src: &str) -> bool {
+    let Some(up) = e.parent() else { return false };
+    let other = |name: &str| up.child_by_field_name(name).filter(|o| *o != e).is_some_and(|o| gives(inner(o)));
+    match up.kind() {
+        "binary_expression" => {
+            let op = up.child_by_field_name("operator").map_or("", |o| text(o, src));
+            matches!(op, "==" | "!=") && (other("left") || other("right"))
+        }
+        "assignment_expression" => other("right"),
+        "variable_declarator" => up.child_by_field_name("name") == Some(e) && other("value"),
+        _ => false,
+    }
+}
+
+/// Whether a value is `null`, or is where a condition doesn't hold.
+fn gives(e: Node) -> bool {
+    match e.kind() {
+        "null_literal" => true,
+        "ternary_expression" => {
+            ["consequence", "alternative"].iter().any(|side| e.child_by_field_name(side).is_some_and(|s| gives(inner(s))))
+        }
+        _ => false,
+    }
+}
+
+/// Whether a method has a `return null;`, or gives back one of the variables and fields that can be `null`.
+pub(super) fn gives_null(nodes: &[Node], src: &str, missing: &dyn Fn(&str) -> bool) -> bool {
+    let null = |e: Node| match e.kind() {
+        "identifier" => missing(text(e, src)),
+        "field_access" => text(e, src).strip_prefix("this.").is_some_and(missing),
+        _ => gives(e),
+    };
+    nodes.iter().any(|n| n.kind() == "return_statement" && children(*n).into_iter().any(|e| null(inner(e))))
+}
 
 /// What Java throws where the code was called in a wrong way: it stops there, as Rust's `panic!` does.
 const THROWN: &[&str] = &[
@@ -242,6 +300,54 @@ pub(super) fn indent(line: String) -> String {
     line.split('\n').map(|l| if l.is_empty() { String::new() } else { format!("    {l}") }).collect::<Vec<_>>().join("\n")
 }
 
+/// `all.push(x)` for the list in a static field. What it is given is worked out before, as that may look at
+/// the same field.
+fn change_kept(of: &str, change: &str) -> Option<String> {
+    let calls = |code: &str| code.contains("::") || code.contains('\u{1}') || code.contains("self.");
+    if !calls(change) {
+        return Some(format!("{of}.change(|all| {change});"));
+    }
+    let (call, args) = match change.strip_prefix("all[") {
+        Some(set) => {
+            let (at, value) = set.split_once("] = ")?;
+            ("all[a] = b".to_string(), vec![at, value])
+        }
+        None => {
+            let (name, args) = change.split_once('(')?;
+            let args = arguments(args.strip_suffix(')')?);
+            (format!("{name}({})", ["a", "b"].get(..args.len())?.join(", ")), args)
+        }
+    };
+    // What a value is only lent from would be gone.
+    if args.iter().any(|a| !a.starts_with('&') && [".trim_matches(", ".namespace()", ".path()"].iter().any(|n| a.ends_with(n))) {
+        return None;
+    }
+    let lets: String = ["a", "b"].iter().zip(args).map(|(name, arg)| format!("    let {name} = {arg};\n")).collect();
+    Some(format!("{{\n{lets}    {of}.change(|all| {call});\n}}"))
+}
+
+/// The arguments in a call's code.
+fn arguments(code: &str) -> Vec<&str> {
+    let (mut out, mut open, mut start, mut skip) = (Vec::new(), 0, 0, 0);
+    for (i, c) in code.char_indices() {
+        if i < skip {
+            continue;
+        }
+        match c {
+            '"' => skip = i + 2 + end_of_text(&code[i + 1..]).unwrap_or(code.len()),
+            '(' | '[' | '{' => open += 1,
+            ')' | ']' | '}' => open -= 1,
+            ',' if open == 0 => {
+                out.push(code[start..i].trim());
+                start = i + 1;
+            }
+            _ => {}
+        }
+    }
+    out.push(code[start..].trim());
+    out
+}
+
 /// The parts of `list[at] = x;`.
 fn placed(line: &str) -> Option<(&str, &str, &str)> {
     let (list, rest) = line.split_once('[')?;
@@ -254,6 +360,14 @@ fn placed(line: &str) -> Option<(&str, &str, &str)> {
         open == 0
     })?;
     Some((list, &rest[..end], &rest[end + 1..]))
+}
+
+/// Whether code always ends with leaving what it is in.
+fn leaves(code: Node) -> bool {
+    match code.kind() {
+        "block" => children(code).last().is_some_and(|last| leaves(*last)),
+        kind => matches!(kind, "return_statement" | "throw_statement" | "continue_statement" | "break_statement"),
+    }
 }
 
 /// `if a { b } else { c }` and `Point { x: 1 }` can't be a condition as they are.
@@ -281,6 +395,8 @@ pub(super) struct Writer<'w, 'a, 't> {
     vars: BTreeMap<&'t str, Var>,
     pub gives: Option<Ty>,
     pub constructor: bool,
+    /// Writing a `static`, where `Self` means nothing.
+    pub outside: bool,
     /// Whole numbers start again after their largest here, as a hash's do.
     pub wraps: bool,
     /// What `continue` does first, in each loop around; none in a `switch`, whose `break` is another.
@@ -294,6 +410,8 @@ pub(super) struct Writer<'w, 'a, 't> {
     /// The variables that get another value, and the ones changed inside.
     assigned: BTreeSet<&'t str>,
     changed: BTreeSet<&'t str>,
+    /// The ones that can be `null`.
+    missing: BTreeSet<&'t str>,
 }
 
 impl<'w, 'a, 't> Writer<'w, 'a, 't> {
@@ -318,6 +436,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             vars: BTreeMap::new(),
             gives: None,
             constructor: false,
+            outside: false,
             wraps,
             loops: Vec::new(),
             needs: BTreeSet::new(),
@@ -325,6 +444,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             left: MAX_LOOKS,
             assigned: changed(nodes, src, true),
             changed: changed(nodes, src, false),
+            missing: nullable(nodes, src),
         }
     }
 
@@ -340,6 +460,18 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
 
     /// As a value of its own of type `ty`.
     pub fn as_type(&self, e: &Ex, ty: &Ty) -> Res<Ex> {
+        if let Maybe(of) = ty
+            && e.ty != *ty
+        {
+            let e = if e.ty.is_number() && **of != e.ty { return no("a cast") } else { self.as_type(e, of)? };
+            return Ok(Ex::atom(format!("Some({})", e.typed().code), ty.clone()));
+        }
+        // Java stops too where a number is wanted and there is none.
+        if let Maybe(of) = &e.ty
+            && (of.is_number() || **of == Bool)
+        {
+            return self.as_type(&e.there(), ty);
+        }
         if e.ty == *ty {
             return match e.form {
                 _ if ty.is_copy() => Ok(e.clone()),
@@ -347,7 +479,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 _ if self.is_changed_text(e) => no("a shared text"),
                 // Two would have the same list.
                 _ if ty.is_shared() => no("a shared list"),
-                Form::Lent if *ty == Str => Ok(Ex::atom(format!("{}.to_string()", e.at(ATOM)), Str)),
+                Form::Lent | Form::Read if *ty == Str => Ok(Ex::atom(format!("{}.to_string()", e.at(ATOM)), Str)),
                 _ => Ok(Ex::atom(format!("{}.clone()", e.at(ATOM)), ty.clone())),
             };
         }
@@ -381,6 +513,10 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 return Ok(Ex { code, ty: ty.clone(), ..e.clone() });
             }
         }
+        // Rust would take the digits of `0x89 as i8` for an `i8`'s.
+        if e.literal && e.ty.is_whole() {
+            return Ok(Ex::new(format!("{}_{} as {}", e.code, e.ty.rust(), ty.rust()), ty.clone(), CAST));
+        }
         // `(byte) 1.5f` is `(byte) (int) 1.5f`.
         let e = if !e.ty.is_whole() && matches!(ty, Byte | Short) { self.cast(e, &Int)? } else { e.typed() };
         Ok(Ex::new(format!("{} as {}", e.at(CAST), ty.rust()), ty.clone(), CAST))
@@ -408,7 +544,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             "identifier" => self.name(self.t(e)),
             "field_access" => self.field(e),
             "array_access" => {
-                let array = self.expr(part(e, "array")?)?;
+                let array = self.expr(part(e, "array")?)?.there();
                 let Array(of) = array.ty.clone() else { return no("[]") };
                 let index = self.index(part(e, "index")?)?;
                 Ok(Ex::atom(format!("{}[{index}]", array.at(ATOM)), *of).form(Form::Kept))
@@ -417,12 +553,30 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             "binary_expression" => {
                 let op = self.t(part(e, "operator")?);
                 let (a, b) = (part(e, "left")?, part(e, "right")?);
-                let (a, b) = (self.expr(a)?, self.expr(b)?);
-                self.operate(op, a, b)
+                // `a == null`
+                let null = |e: Node| inner(e).kind() == "null_literal";
+                if matches!(op, "==" | "!=") && (null(a) || null(b)) {
+                    let of = self.expr(if null(a) { b } else { a })?;
+                    // One that is there by now.
+                    let var = self.vars.get(self.t(inner(if null(a) { b } else { a }))).filter(|v| v.there);
+                    let code = match (&of.ty, var) {
+                        (_, Some(var)) => var.rust.clone(),
+                        (Maybe(_), _) => of.object(),
+                        _ => return no("null"),
+                    };
+                    return Ok(Ex::atom(format!("{code}.{}()", if op == "==" { "is_none" } else { "is_some" }), Bool));
+                }
+                let left = self.expr(a)?;
+                let known = if matches!(op, "&&" | "||") { self.known(a, op == "&&", &[b]) } else { Vec::new() };
+                let right = self.with(&known, |w| w.expr(b))?;
+                self.operate(op, left, right)
             }
             "ternary_expression" => {
-                let condition = in_condition(self.truth(part(e, "condition")?)?);
-                let (a, b) = (self.expr(part(e, "consequence")?)?, self.expr(part(e, "alternative")?)?);
+                let test = part(e, "condition")?;
+                let condition = in_condition(self.truth(test)?);
+                let (a, b) = (part(e, "consequence")?, part(e, "alternative")?);
+                let (yes, not) = (self.known(test, true, &[a]), self.known(test, false, &[b]));
+                let (a, b) = (self.with(&yes, |w| w.expr(a))?, self.with(&not, |w| w.expr(b))?);
                 let lent = a.ty == Str && b.ty == Str && a.form == Form::Lent && b.form == Form::Lent;
                 let (a, b, ty) = if lent {
                     (a.code, b.code, Str)
@@ -485,6 +639,54 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         }
     }
 
+    /// The variables that aren't `null` where a condition holds, or doesn't, and in `code` stay what they are.
+    fn known(&self, condition: Node<'t>, holds: bool, code: &[Node<'t>]) -> Vec<&'t str> {
+        let e = inner(condition);
+        let sides = || Some((e.child_by_field_name("left")?, e.child_by_field_name("right")?));
+        match (e.kind(), sides()) {
+            ("binary_expression", Some((a, b))) => {
+                let op = e.child_by_field_name("operator").map_or("", |op| self.t(op));
+                if op == if holds { "&&" } else { "||" } {
+                    return [self.known(a, holds, code), self.known(b, holds, code)].concat();
+                }
+                let var = match (inner(a).kind(), inner(b).kind()) {
+                    ("identifier", "null_literal") => self.t(inner(a)),
+                    ("null_literal", "identifier") => self.t(inner(b)),
+                    _ => return Vec::new(),
+                };
+                let nodes: Vec<Node> = code.iter().flat_map(|n| all_nodes(*n)).collect();
+                let fits = op == if holds { "!=" } else { "==" } && !changed(&nodes, self.src, true).contains(var);
+                if fits { vec![var] } else { Vec::new() }
+            }
+            ("unary_expression", _) if self.t(e).starts_with('!') => {
+                e.child_by_field_name("operand").map_or(Vec::new(), |operand| self.known(operand, !holds, code))
+            }
+            _ => Vec::new(),
+        }
+    }
+
+    /// Writes code in which these variables aren't `null`.
+    fn with<T>(&mut self, known: &[&'t str], write: impl FnOnce(&mut Self) -> Res<T>) -> Res<T> {
+        let before = self.there(known);
+        let done = write(self);
+        for name in before {
+            self.vars.entry(name).and_modify(|var| var.there = false);
+        }
+        done
+    }
+
+    /// Notes that these variables aren't `null` from here on. Gives the ones that weren't known.
+    fn there(&mut self, known: &[&'t str]) -> Vec<&'t str> {
+        let mut new = Vec::new();
+        for name in known {
+            if let Some(var) = self.vars.get_mut(name).filter(|var| !var.there && matches!(var.ty, Maybe(_))) {
+                var.there = true;
+                new.push(*name);
+            }
+        }
+        new
+    }
+
     fn whole(&self, e: Node) -> Res<Ex> {
         let written = self.t(e).replace('_', "");
         let (digits, ty) = match written.strip_suffix(['l', 'L']) {
@@ -542,13 +744,13 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
     }
 
     fn truth(&mut self, e: Node<'t>) -> Res<String> {
-        let e = self.expr(e)?;
+        let e = self.expr(e)?.there();
         if e.ty == Bool { Ok(e.code) } else { no("a condition") }
     }
 
     /// A whole number as Rust counts with. One below zero is far too large then, and stops the code as in Java.
     fn index(&mut self, e: Node<'t>) -> Res<String> {
-        let e = self.expr(e)?;
+        let e = self.expr(e)?.there();
         self.place(&e)
     }
 
@@ -562,7 +764,8 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
 
     fn name(&mut self, name: &'t str) -> Res<Ex> {
         if let Some(var) = self.vars.get(name) {
-            return Ok(Ex::atom(var.rust.clone(), var.ty.clone()).form(var.form));
+            let value = Ex::atom(var.rust.clone(), var.ty.clone()).form(var.form);
+            return Ok(if var.there { value.there() } else { value });
         }
         // A field of this class, or of one around it.
         let mut class = Some(self.class);
@@ -590,10 +793,13 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         let field = &info.fields[i];
         let ty = field.ty.clone()?;
         if field.of_class {
-            if !field.fixed {
-                return no(field.java);
-            }
             self.needs.insert(Item::Field(class, i));
+            if !field.constant {
+                let of = format!("{}::{}()", self.path(class), field_method(self.all, class, field));
+                let shared = ty.is_shared();
+                let value = Ex::atom(format!("{of}.{}()", if shared { "read" } else { "get" }), ty);
+                return Ok(value.form(if shared { Form::Read } else { Form::New }));
+            }
             return Ok(Ex::atom(format!("{}::{}", self.path(class), field.rust), ty).form(Form::Lent));
         }
         let object = match object {
@@ -605,14 +811,14 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             Shape::Statics => no(field.java),
             Shape::Enum => {
                 self.needs.insert(Item::Field(class, i));
-                Ok(Ex::atom(format!("{object}.{}()", enum_field(self.all, class, field)), ty).form(Form::Lent))
+                Ok(Ex::atom(format!("{object}.{}()", field_method(self.all, class, field)), ty).form(Form::Lent))
             }
             _ => Ok(Ex::atom(format!("{object}.{}", field.rust), ty).form(Form::Kept)),
         }
     }
 
     fn path(&self, class: usize) -> String {
-        if class == self.class { "Self".into() } else { link(class) }
+        if class == self.class && !self.outside { "Self".into() } else { link(class) }
     }
 
     /// The mod's class that a name in front of a dot is.
@@ -661,7 +867,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             ("Double", "MAX_VALUE") => return Ok(Ex::atom("f64::MAX", Double)),
             _ => {}
         }
-        let object = self.expr(object)?;
+        let object = self.expr(object)?.there();
         match object.ty {
             Ty::Game(kind) => self.game_field(kind, &object, name),
             Array(_) if name == "length" => Ok(Ex::new(format!("{}.len() as i32", object.at(ATOM)), Int, CAST)),
@@ -695,13 +901,17 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
     }
 
     fn operate(&mut self, op: &str, a: Ex, b: Ex) -> Res<Ex> {
+        let number = |e: Ex| if matches!(&e.ty, Maybe(of) if of.is_number() || **of == Bool) { e.there() } else { e };
+        // Of a number and a text, Java writes `null`.
+        let is_text = |e: &Ex| e.ty == Str || e.ty == Maybe(Box::new(Str));
+        let (a, b) = if is_text(&a) || is_text(&b) { (a, b) } else { (number(a), number(b)) };
         let (numbers, whole) = (a.ty.is_number() && b.ty.is_number(), a.ty.is_whole() && b.ty.is_whole());
         match op {
             "&&" | "||" if a.ty == Bool && b.ty == Bool => {
                 let tight = if op == "&&" { BOTH } else { EITHER };
                 Ok(Ex::new(format!("{} {op} {}", a.at(tight), b.at(tight + 1)), Bool, tight))
             }
-            "+" if a.ty == Str || b.ty == Str => self.join(&[a, b]),
+            "+" if is_text(&a) || is_text(&b) => self.join(&[a, b]),
             "<<" | ">>" | ">>>" if whole => self.shift(op, a, b),
             "&" | "|" | "^" if a.ty == Bool && b.ty == Bool || whole => {
                 let ty = if a.ty == Bool { Bool } else { promoted(&a.ty, &b.ty)? };
@@ -802,6 +1012,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         match e.ty {
             Str | Builder | Bool | Byte | Short | Int | Long | Ty::Game(Game::Id) => Ok(e.typed().code),
             Enum(class) if !self.has_method(class, "toString") => Ok(format!("{}.name()", e.at(ATOM))),
+            Maybe(ref of) if **of == Str => Ok(format!("{}.as_deref().unwrap_or(\"null\")", e.at(ATOM))),
             // Java has its own way: `1.0E10`.
             Float | Double => no("a fraction as text"),
             _ => no("toString"),
@@ -899,8 +1110,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             (Int, _) => Ok(Some(empty)),
             (Str, Builder) => Ok(Some(Ex { ty: Builder, ..self.as_type(&from, &Str)? })),
             (a, b) if a == b && !a.has_shared() => {
-                let copy = if from.form == Form::Lent && matches!(a, List(_)) { "to_vec" } else { "clone" };
-                Ok(Some(Ex::atom(format!("{}.{copy}()", from.at(ATOM)), ty.clone())))
+                let copy = if matches!(from.form, Form::Lent | Form::Read) && matches!(a, List(_)) { "to_vec" } else { "clone" };
+                let of = if from.form == Form::Read && copy == "clone" { format!("(*{})", from.code) } else { from.at(ATOM) };
+                Ok(Some(Ex::atom(format!("{of}.{copy}()"), ty.clone())))
             }
             _ => no(name),
         }
@@ -908,6 +1120,25 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
 
     /// A value for something of a type.
     pub fn value_for(&mut self, e: Node<'t>, ty: &Ty) -> Res<Ex> {
+        if let Maybe(of) = ty {
+            let e = inner(e);
+            if e.kind() == "null_literal" {
+                return Ok(Ex::atom("None", ty.clone()));
+            }
+            // `found ? value : null`
+            if e.kind() == "ternary_expression" {
+                let test = part(e, "condition")?;
+                let condition = in_condition(self.truth(test)?);
+                let (a, b) = (part(e, "consequence")?, part(e, "alternative")?);
+                let (yes, not) = (self.known(test, true, &[a]), self.known(test, false, &[b]));
+                let a = self.with(&yes, |w| w.value_for(a, ty))?.code;
+                let b = self.with(&not, |w| w.value_for(b, ty))?.code;
+                return Ok(Ex::new(format!("if {condition} {{ {a} }} else {{ {b} }}"), ty.clone(), LOOSE));
+            }
+            if let Some(made) = self.made(e, of)? {
+                return self.as_type(&made, ty);
+            }
+        }
         if let Some(made) = self.made(e, ty)? {
             return Ok(made);
         }
@@ -947,6 +1178,10 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         self.needs.insert(Item::Method(method));
         let mut out = Vec::new();
         for (arg, (_, ty)) in args.iter().zip(params) {
+            if inner(*arg).kind() == "null_literal" {
+                out.push(self.value_for(*arg, ty)?.lent());
+                continue;
+            }
             let value = match self.made(*arg, ty)? {
                 Some(made) => made,
                 None => self.expr(*arg)?,
@@ -955,7 +1190,8 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 return no("a shared text");
             }
             out.push(if value.ty != *ty {
-                self.give(&value, ty)?
+                let given = Ex::atom(self.give(&value, ty)?, ty.clone());
+                if matches!(ty, Maybe(_)) { given.lent() } else { given.code }
             } else if of.changes && !ty.is_copy() && self.this.is_some_and(|this| value.code.contains(this)) {
                 // The call has the whole object for itself.
                 format!("&{}", self.give(&value, ty)?)
@@ -1003,7 +1239,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                     if let Some(done) = self.of_java(self.t(object), name, &args)? {
                         return Ok(Some(done));
                     }
-                    let of = self.expr(object)?;
+                    let of = self.expr(object)?.there();
                     let (Enum(class) | Value(class)) = of.ty else { return self.of_value(of, name, &args).map(Some) };
                     (class, Some(of), false)
                 }
@@ -1247,6 +1483,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             }
             (List(item) | Set(item), "contains", [b]) if **item == b.ty && b.ty.is_key() => call("contains", b.key(), Bool),
             (Map(key, _), "containsKey", [b]) if **key == b.ty => call("contains_key", b.key(), Bool),
+            (Map(key, item), "get", [b]) if **key == b.ty && !item.is_shared() && !matches!(**item, Maybe(_)) => {
+                Ok(Ex::atom(format!("{o}.get({}).cloned()", b.key()), Maybe(item.clone())))
+            }
             (Map(key, item), "getOrDefault", [b, or]) if **key == b.ty && !item.is_shared() => {
                 let or = self.give(or, item)?;
                 Ok(Ex::atom(format!("{o}.get({}).cloned().unwrap_or({or})", b.key()), (**item).clone()))
@@ -1272,7 +1511,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         if self.vars.iter().any(|(other, var)| *other != java && var.rust == rust) {
             return no(java);
         }
-        self.vars.insert(java, Var { rust: rust.clone(), ty, form });
+        self.vars.insert(java, Var { rust: rust.clone(), ty, form, there: false });
         Ok(rust)
     }
 
@@ -1313,20 +1552,30 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 Ok(())
             }
             "if_statement" => {
-                let (mut s, mut start) = (s, "if");
+                let (first, mut s, mut start) = (s, s, "if");
                 loop {
-                    let condition = self.truth(part(s, "condition")?)?;
+                    let test = part(s, "condition")?;
+                    let condition = self.truth(test)?;
                     out.push(format!("{start} {} {{", in_condition(condition)));
-                    self.nested(part(s, "consequence")?, out)?;
+                    let then = part(s, "consequence")?;
+                    let known = self.known(test, true, &[then]);
+                    self.with(&known, |w| w.nested(then, out))?;
                     let Some(other) = s.child_by_field_name("alternative") else { break };
                     if other.kind() != "if_statement" {
                         out.push("} else {".into());
-                        self.nested(other, out)?;
+                        let known = self.known(test, false, &[other]);
+                        self.with(&known, |w| w.nested(other, out))?;
                         break;
                     }
                     (s, start) = (other, "} else if");
                 }
                 out.push("}".into());
+                // After `if (a == null) return;` it is there.
+                if first.child_by_field_name("alternative").is_none() && leaves(part(first, "consequence")?) {
+                    let rest: Vec<Node> = std::iter::successors(first.next_named_sibling(), |n| n.next_named_sibling()).collect();
+                    let known = self.known(part(first, "condition")?, false, &rest);
+                    self.there(&known);
+                }
                 Ok(())
             }
             "while_statement" => {
@@ -1410,6 +1659,15 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         }
     }
 
+    /// Whether an expression is a value that can be `null`, where one of a type is wanted.
+    fn made_none(&mut self, e: Node<'t>, ty: &Ty) -> bool {
+        self.alone = Some((e.start_byte(), e.end_byte()));
+        let none = matches!(e.kind(), "method_invocation" | "identifier" | "field_access")
+            && self.expr(e).is_ok_and(|e| matches!(e.ty, Maybe(of) if *of == *ty));
+        self.alone = None;
+        none
+    }
+
     fn local(&mut self, s: Node<'t>, out: &mut Vec<String>) -> Res<()> {
         let written = part(s, "type")?;
         for own in children(s).into_iter().filter(|c| c.kind() == "variable_declarator") {
@@ -1428,9 +1686,15 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 "StringBuilder" => Builder,
                 _ => self.all.ty(self.class, written)?,
             };
+            // It may be `null` by what the code does with it, or by what it starts as.
+            let none = self.missing.contains(java) || value.is_some_and(|value| self.made_none(inner(value), &ty));
+            let ty = if none { ty.maybe() } else { ty };
             let e = value.map(|value| self.whole_value(value, &ty)).transpose()?;
             // Text that is added to later must be new here.
-            let new = |e: &Ex| e.code.starts_with("mod_api::Text::") || e.code.starts_with("{ let mut t = mod_api::Text::");
+            let new = |e: &Ex| {
+                let code = e.code.trim_start_matches('(');
+                code.strip_prefix("{ let mut t = ").unwrap_or(code).starts_with("mod_api::Text::")
+            };
             if ty == Ty::Game(Game::Text) && self.changed.contains(java) && !e.as_ref().is_some_and(new) {
                 return no("a shared text");
             }
@@ -1438,7 +1702,12 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             let rust = self.declare(java, ty.clone(), Form::Kept)?;
             // Rust sees what the others are.
             let said = match &e {
-                Some(e) => e.literal && !matches!(ty, Int | Double) || self.wraps && ty.is_whole() || e.code.ends_with("::new()"),
+                Some(e) => {
+                    e.literal && !matches!(ty, Int | Double)
+                        || self.wraps && ty.is_whole()
+                        || e.code.ends_with("::new()")
+                        || e.code.contains("None")
+                }
                 None => true,
             };
             let said = if said { format!(": {}", ty.rust()) } else { String::new() };
@@ -1456,7 +1725,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
     }
 
     fn each(&mut self, s: Node<'t>, out: &mut Vec<String>) -> Res<()> {
-        let (list, java) = (self.expr(part(s, "value")?)?, self.t(part(s, "name")?));
+        let (list, java) = (self.expr(part(s, "value")?)?.there(), self.t(part(s, "name")?));
         let (List(of) | Array(of)) = list.ty.clone() else { return no("for over a set") };
         let written = part(s, "type")?;
         let ty = if self.t(written) == "var" { (*of).clone() } else { self.all.boxed(self.class, written)? };
@@ -1472,7 +1741,8 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         let vars = self.vars.clone();
         let rust = self.declare(java, ty.clone(), Form::Kept)?;
         let how = match (own, ty.is_copy()) {
-            (true, _) => "clone()",
+            (true, _) if list.form == Form::Kept => "clone()",
+            (true, _) => "to_vec()",
             (false, true) => "iter().copied()",
             (false, false) => "iter().cloned()",
         };
@@ -1594,6 +1864,32 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         match e.kind() {
             "assignment_expression" => {
                 let (op, value) = (self.t(part(e, "operator")?), part(e, "right")?);
+                let left = inner(part(e, "left")?);
+                if let Some((of, ty)) = self.kept(left)? {
+                    if op == "=" {
+                        let value = self.whole_value(value, &ty)?;
+                        out.push(format!("{of}.set({});", value.code));
+                        return Ok(());
+                    }
+                    let (now, value) = (self.expr(left)?, self.expr(value)?);
+                    return self.combine_kept(&of, now, op.trim_end_matches('='), value, out);
+                }
+                if left.kind() == "array_access"
+                    && let Some((of, Array(item))) = self.kept(part(left, "array")?)?
+                {
+                    let at = self.index(part(left, "index")?)?;
+                    let value = if op == "=" {
+                        self.value_for(value, &item)?
+                    } else {
+                        let (now, value) = (self.expr(left)?, self.expr(value)?);
+                        self.combined(&now, op.trim_end_matches('='), value)?
+                    };
+                    out.push(format!(
+                        "{{\n    let (at, value) = ({at}, {});\n    {of}.change(|all| all[at] = value);\n}}",
+                        value.typed().code
+                    ));
+                    return Ok(());
+                }
                 let to = self.target(inner(part(e, "left")?))?;
                 if op == "=" {
                     let value = self.whole_value(value, &to.ty)?;
@@ -1604,9 +1900,15 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 self.combine(to, op.trim_end_matches('='), value, out)
             }
             "update_expression" => {
-                let to = self.target(inner(children(e).into_iter().next().ok_or("++")?))?;
-                let one = if to.ty.is_whole() { Ex::number("1", Int) } else { Ex::number("1.0", to.ty.clone()) };
+                let to = inner(children(e).into_iter().next().ok_or("++")?);
                 let op = if self.t(e).contains("++") { "+" } else { "-" };
+                let one = |ty: &Ty| if ty.is_whole() { Ex::number("1", Int) } else { Ex::number("1.0", ty.clone()) };
+                if let Some((of, ty)) = self.kept(to)? {
+                    let now = self.expr(to)?;
+                    return self.combine_kept(&of, now, op, one(&ty), out);
+                }
+                let to = self.target(to)?;
+                let one = one(&to.ty);
                 self.combine(to, op, one, out)
             }
             "method_invocation" => {
@@ -1621,6 +1923,31 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             }
             kind => no(kind.trim_end_matches("_expression").replace('_', " ")),
         }
+    }
+
+    /// The static field that an expression is, as the function that gives it, if that is no constant.
+    fn kept(&mut self, e: Node<'t>) -> Res<Option<(String, Ty)>> {
+        if !matches!(e.kind(), "identifier" | "field_access") || self.vars.contains_key(self.t(e)) {
+            return Ok(None);
+        }
+        let Ok(value) = self.expr(e) else { return Ok(None) };
+        let of = value.code.strip_suffix("().read()").or(value.code.strip_suffix("().get()"));
+        Ok(of.map(|of| (format!("{of}()"), value.ty)))
+    }
+
+    /// What `now op value` is, in `now`'s type.
+    fn combined(&mut self, now: &Ex, op: &str, value: Ex) -> Res<Ex> {
+        if now.ty == Str && op == "+" {
+            return self.join(&[now.clone(), value]);
+        }
+        let result = self.operate(op, now.clone(), value)?;
+        if result.ty == now.ty { Ok(result) } else { self.cast(&result, &now.ty) }
+    }
+
+    fn combine_kept(&mut self, of: &str, now: Ex, op: &str, value: Ex, out: &mut Vec<String>) -> Res<()> {
+        let result = self.combined(&now, op, value)?;
+        out.push(format!("{of}.set({});", result.code));
+        Ok(())
     }
 
     /// `to += value`, whose result has `to`'s type again.
@@ -1694,10 +2021,11 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         if !of.ty.is_shared() {
             return Ok(false);
         }
-        if !self.is_own(builder)? {
+        let kept = self.kept(builder)?.filter(|_| of.form == Form::Read && !matches!(of.ty, Maybe(_)));
+        if kept.is_none() && !self.is_own(builder)? {
             return no("a shared list");
         }
-        let to = &of.code;
+        let to = if kept.is_some() { "all" } else { &of.code };
         let same = |e: Ex, ty: &Ty| if e.ty == *ty { Ok(e.key()) } else { no(format!(".{name}()")) };
         out.push(match (&of.ty, name, &args[..]) {
             (Builder, "append", [x]) => format!("{to}.{};", self.appended(*x)?),
@@ -1710,7 +2038,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             (List(_), "remove", [i]) => format!("{to}.remove({});", self.index(*i)?),
             (List(item), "addAll", [from]) if !item.is_shared() => {
                 let from = self.expr(*from)?;
-                if from.ty != of.ty || from.code == *to {
+                if from.ty != of.ty || from.code == *of.code {
                     return no(".addAll()");
                 }
                 format!("{to}.extend({}.iter().cloned());", from.at(ATOM))
@@ -1722,6 +2050,11 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             (Set(key) | Map(key, _), "remove", [k]) => format!("{to}.remove({});", same(self.expr(*k)?, key)?),
             _ => return no(format!(".{name}()")),
         });
+        if let Some((of, _)) = kept
+            && let Some(line) = out.pop()
+        {
+            out.push(change_kept(&of, line.trim_end_matches(';')).ok_or(name)?);
+        }
         Ok(true)
     }
 

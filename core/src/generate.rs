@@ -50,6 +50,8 @@ pub struct Block {
 pub struct Classes {
     /// Their files in `src/classes/`, by the name of the module.
     pub files: Vec<(String, String)>,
+    /// They keep values while the game runs, which needs `Kept`.
+    pub keeps: bool,
     /// How many Java statements became Rust.
     pub statements: usize,
     /// How many methods did, and how many of the same classes stay Java.
@@ -429,7 +431,10 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
     files.push(("src/lib.rs".to_string(), code.into_bytes()));
     let classes = source.converted.map_or(&[][..], |(c, _)| &c.classes.files);
     if !classes.is_empty() {
-        let list: String = classes.iter().map(|(name, _)| format!("pub mod {name};\n")).collect();
+        let mut list: String = classes.iter().map(|(name, _)| format!("pub mod {name};\n")).collect();
+        if source.converted.is_some_and(|(c, _)| c.classes.keeps) {
+            list += &format!("\n{}", include_str!("convert/classes/kept.txt"));
+        }
         files.push(("src/classes/mod.rs".to_string(), list.into_bytes()));
         files.extend(classes.iter().map(|(name, code)| (format!("src/classes/{name}.rs"), code.clone().into_bytes())));
     }
@@ -1539,7 +1544,10 @@ mod tests {
     #[test]
     fn the_mods_own_classes_have_their_files() {
         let written = vec![("side".to_string(), "pub struct Side {}\n".to_string())];
-        let c = Converted { classes: Classes { files: written, statements: 4, methods: 2, left: 1 }, ..Converted::default() };
+        let c = Converted {
+            classes: Classes { files: written, keeps: true, statements: 4, methods: 2, left: 1 },
+            ..Converted::default()
+        };
         let (lib, readme) = files(&c, Target::Horizon);
         assert!(lib.contains("#[allow(unused)]\nmod classes;\n"), "{lib}");
         assert!(readme.contains("2 methods with 4 Java statements. 1 more"), "{readme}");

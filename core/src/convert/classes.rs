@@ -7,6 +7,7 @@
 //! too; code that counts on it, such as a hash, says so with `wrapping_add`.
 
 mod game;
+mod kept;
 mod writer;
 
 use super::java::{self, height};
@@ -45,13 +46,18 @@ enum Ty {
     Builder,
     /// One of the game's simple values.
     Game(Game),
+    /// One that can be `null`.
+    Maybe(Box<Ty>),
 }
 
-use Ty::{Array, Bool, Builder, Byte, Double, Enum, Float, Int, List, Long, Map, Set, Short, Str, Value};
+use Ty::{Array, Bool, Builder, Byte, Double, Enum, Float, Int, List, Long, Map, Maybe, Set, Short, Str, Value};
 
 impl Ty {
     fn is_copy(&self) -> bool {
-        self.is_number() || matches!(self, Bool | Enum(_)) || matches!(self, Ty::Game(kind) if kind.is_copy())
+        self.is_number()
+            || matches!(self, Bool | Enum(_))
+            || matches!(self, Ty::Game(kind) if kind.is_copy())
+            || matches!(self, Maybe(of) if of.is_copy())
     }
 
     fn is_number(&self) -> bool {
@@ -64,7 +70,7 @@ impl Ty {
 
     /// Two that share one of these see each other's changes.
     fn is_shared(&self) -> bool {
-        matches!(self, List(_) | Array(_) | Set(_) | Map(..) | Builder)
+        matches!(self, List(_) | Array(_) | Set(_) | Map(..) | Builder) || matches!(self, Maybe(of) if of.is_shared())
     }
 
     /// What Java compares by its value, and Rust can look up.
@@ -92,6 +98,7 @@ impl Ty {
             Str | Builder => "String".into(),
             Enum(class) | Value(class) => link(*class),
             Ty::Game(kind) => kind.rust().into(),
+            Maybe(of) => format!("Option<{}>", of.rust()),
             List(of) | Array(of) => format!("Vec<{}>", of.rust()),
             Set(of) => format!("std::collections::HashSet<{}>", of.rust()),
             Map(key, of) => format!("std::collections::HashMap<{}, {}>", key.rust(), of.rust()),
@@ -108,12 +115,18 @@ impl Ty {
         }
     }
 
+    /// The same, as one that can be `null`.
+    fn maybe(self) -> Ty {
+        if self.is_number() || matches!(self, Bool | Maybe(_)) { self } else { Maybe(Box::new(self)) }
+    }
+
     /// What a field has that nothing gave a value; none where that is `null`.
     fn zero(&self) -> Option<&'static str> {
         match self {
             Byte | Short | Int | Long => Some("0"),
             Float | Double => Some("0.0"),
             Bool => Some("false"),
+            Maybe(_) => Some("None"),
             _ => None,
         }
     }
@@ -154,6 +167,12 @@ struct Field<'t> {
     fixed: bool,
     of_class: bool,
     value: Option<Node<'t>>,
+    /// The code gives it `null`, or asks whether it is.
+    nullable: bool,
+    /// Of a static one that is no constant: the methods that may change it; none if other code may.
+    changes: Option<BTreeSet<usize>>,
+    /// A constant in Rust too.
+    constant: bool,
 }
 
 struct Method<'t> {
@@ -338,7 +357,9 @@ impl<'t> All<'_, 't> {
         if let Some((declaration, own)) = self.own.classes()[class].declared.get(name) {
             // `int a[]`.
             let odd = own.child_by_field_name("dimensions").is_some();
-            return if odd { no("[]") } else { self.ty(class, part(*declaration, "type")?) };
+            let ty = if odd { no("[]") } else { self.ty(class, part(*declaration, "type")?) }?;
+            let nullable = self.classes[class].fields.iter().any(|f| f.java == name && f.nullable);
+            return Ok(if nullable { ty.maybe() } else { ty });
         }
         let part = components(self.own, class).into_iter().find(|(of, _)| *of == name);
         self.ty(class, part.ok_or(name)?.1)
@@ -393,21 +414,62 @@ impl<'t> All<'_, 't> {
                     rust = format!("{}_{n}", wanted.trim_end_matches('_'));
                 }
                 let generic = children(node).iter().any(|c| c.kind() == "type_parameters");
-                let odd = generic || is(node, "synchronized") || skip(i) || node.child_by_field_name("dimensions").is_some();
+                let deep = height(body, MAX_HEIGHT) >= MAX_HEIGHT;
+                let odd =
+                    generic || deep || is(node, "synchronized") || skip(i) || node.child_by_field_name("dimensions").is_some();
                 let list = node.child_by_field_name("parameters").map(children).unwrap_or_default();
+                let nodes = if deep { Vec::new() } else { all_nodes(body) };
+                let missing = writer::nullable(&nodes, src);
                 let param = |p: Node<'t>| {
                     if p.kind() != "formal_parameter" || p.child_by_field_name("dimensions").is_some() {
                         return no("...");
                     }
-                    Ok((text(part(p, "name")?, src), self.ty(i, part(p, "type")?)?))
+                    let (name, ty) = (text(part(p, "name")?, src), self.ty(i, part(p, "type")?)?);
+                    Ok((name, if missing.contains(name) { ty.maybe() } else { ty }))
                 };
                 let params = if odd { no("synchronized, <T> or config") } else { list.into_iter().map(param).collect() };
                 let gives = match node.child_by_field_name("type").filter(|ty| ty.kind() != "void_type") {
-                    Some(ty) => self.ty(i, ty).map(Some),
+                    Some(ty) => {
+                        let own = |name: &str| {
+                            missing.contains(name) || self.classes[i].fields.iter().any(|f| f.java == name && f.nullable)
+                        };
+                        let null = writer::gives_null(&nodes, src, &own);
+                        self.ty(i, ty).map(|ty| Some(if null { ty.maybe() } else { ty }))
+                    }
                     None => Ok(None),
                 };
                 let of_class = is(node, "static");
                 found.push(Method { class: i, java, rust, node, body, of_class, constructor, params, gives, changes: false });
+            }
+        }
+        // `return find(name);`, where that gives `null`.
+        loop {
+            let none: BTreeSet<(usize, &str)> =
+                found.iter().filter(|m| matches!(m.gives, Ok(Some(Maybe(_))))).map(|m| (m.class, m.java)).collect();
+            let gives = |m: &Method| {
+                if m.params.is_err() {
+                    return false;
+                }
+                let src = self.src(m.class);
+                let own = |name: &str| none.contains(&(m.class, name));
+                all_nodes(m.body).iter().any(|n| {
+                    let call = children(*n)
+                        .into_iter()
+                        .next()
+                        .filter(|c| n.kind() == "return_statement" && c.kind() == "method_invocation");
+                    call.filter(|c| c.child_by_field_name("object").is_none_or(|o| o.kind() == "this"))
+                        .and_then(|c| c.child_by_field_name("name"))
+                        .is_some_and(|name| own(text(name, src)))
+                })
+            };
+            let more = |m: &&mut Method| matches!(&m.gives, Ok(Some(ty)) if ty.clone().maybe() != *ty) && gives(m);
+            let mut any = false;
+            for m in found.iter_mut().filter(more) {
+                m.gives = m.gives.clone().map(|ty| ty.map(Ty::maybe));
+                any = true;
+            }
+            if !any {
+                break;
             }
         }
         self.classes.iter_mut().for_each(|info| info.methods.clear());
@@ -429,9 +491,18 @@ impl<'t> All<'_, 't> {
 }
 
 /// The mod's classes in Rust. `skip` says which ones have become something else.
-pub(super) fn classes(own: &Own, skip: &dyn Fn(usize) -> bool) -> Classes {
+///
+/// `hooks` says which static fields the code of the hooks has already.
+pub(super) fn classes<'t>(
+    own: &'t Own<'t>,
+    nodes: &[Vec<Node<'t>>],
+    skip: &dyn Fn(usize) -> bool,
+    hooks: &dyn Fn(super::state::Field<'t>) -> bool,
+) -> Classes {
     let first = own.classes().iter().enumerate().map(|(i, class)| first_look(own, i, class, skip(i))).collect();
     let mut all = All { own, classes: first, methods: Vec::new() };
+    let uses = kept::uses(own, nodes);
+    kept::nullable(&mut all, &uses);
     loop {
         all.fields();
         all.methods(skip);
@@ -449,6 +520,7 @@ pub(super) fn classes(own: &Own, skip: &dyn Fn(usize) -> bool) -> Classes {
             again = true;
         }
         if !again {
+            kept::changes(&mut all, &uses, hooks);
             return write(&all);
         }
     }
@@ -494,7 +566,18 @@ fn first_look<'t>(own: &Own<'t>, i: usize, class: &Class<'t>, skip: bool) -> Inf
             shape = if node.kind() == "class_declaration" && shape != Shape::Statics { Shape::Object } else { Shape::Statics };
         }
         let rust = if of_class { shout(name) } else { variable(name) };
-        fields.push(Field { java: name, rust, ty: no(*name), fixed, of_class, value: own.child_by_field_name("value") });
+        let value = own.child_by_field_name("value");
+        fields.push(Field {
+            java: name,
+            rust,
+            ty: no(*name),
+            fixed,
+            of_class,
+            value,
+            nullable: false,
+            changes: None,
+            constant: false,
+        });
     }
     fields.sort_by_key(|f| class.declared[f.java].1.start_byte());
     let parts = components(own, i).into_iter();
@@ -505,6 +588,9 @@ fn first_look<'t>(own: &Own<'t>, i: usize, class: &Class<'t>, skip: bool) -> Inf
         fixed: true,
         of_class: false,
         value: None,
+        nullable: false,
+        changes: None,
+        constant: false,
     }));
     let names: BTreeSet<(bool, &str)> = fields.iter().map(|f| (f.of_class, f.rust.as_str())).collect();
     if names.len() < fields.len() {
@@ -530,10 +616,11 @@ fn first_look<'t>(own: &Own<'t>, i: usize, class: &Class<'t>, skip: bool) -> Inf
     Info { shape, record, whole, plain, fields, methods: Vec::new(), values }
 }
 
-/// What the function is called that gives an enum's field.
-fn enum_field(all: &All, class: usize, field: &Field) -> String {
+/// What the function is called that gives an enum's field, or a static one that is no constant.
+fn field_method(all: &All, class: usize, field: &Field) -> String {
     let taken = |name: &str| name == "name" || all.classes[class].methods.iter().any(|m| all.methods[*m].rust == name);
-    if taken(&field.rust) { format!("{}_field", field.rust.trim_end_matches('_')) } else { field.rust.clone() }
+    let name = variable(field.java);
+    if taken(&name) { format!("{}_field", name.trim_end_matches('_')) } else { name }
 }
 
 /// What was written for an item: its lines, what they need, and how many Java statements they are.
@@ -634,20 +721,6 @@ fn new(all: &All, class: usize) -> Res<Written> {
     Ok(Written { code, needs: w.needs, statements: 0, works: false })
 }
 
-/// Whether Rust can work a value out before the program runs.
-fn is_constant(value: Node) -> bool {
-    const RUNS: &[&str] = &[
-        "method_invocation",
-        "object_creation_expression",
-        "array_creation_expression",
-        "array_initializer",
-        "array_access",
-        "lambda_expression",
-        "switch_expression",
-    ];
-    !all_nodes(value).iter().any(|n| RUNS.contains(&n.kind()))
-}
-
 fn field(all: &All, class: usize, i: usize) -> Res<Written> {
     let info = &all.classes[class];
     let field = &info.fields[i];
@@ -655,32 +728,20 @@ fn field(all: &All, class: usize, i: usize) -> Res<Written> {
     if !field.of_class {
         return of_enum(all, class, field, &ty);
     }
-    let value = field.value.filter(|_| field.fixed).ok_or(field.java)?;
+    let Some(value) = field.value.filter(|_| field.constant) else {
+        return kept::write(all, class, field, &ty);
+    };
     let nodes = all_nodes(value);
     let mut w = Writer::new(all, class, &nodes);
     // Rust stops at a constant that doesn't fit.
     w.wraps = nodes.iter().any(|n| n.kind() == "binary_expression");
-    // `{1, 2}` and `new int[] {1, 2}`.
-    let list = match value.kind() {
-        "array_creation_expression" => value.child_by_field_name("value"),
-        "array_initializer" => Some(value),
-        _ => None,
-    };
-    let code = if let (Some(list), Array(of)) = (list, &ty) {
-        let mut items = Vec::new();
-        for item in children(list) {
-            if !is_constant(item) || !of.is_copy() {
-                return no(field.java);
-            }
-            items.push(w.value_for(item, of)?.code);
-        }
+    let code = if let (Some(list), Array(of)) = (kept::items(value), &ty) {
+        let items = children(list).into_iter().map(|item| Ok(w.value_for(item, of)?.code)).collect::<Res<Vec<_>>>()?;
         format!("pub const {}: &'static [{}] = &[{}];", field.rust, of.rust(), items.join(", "))
-    } else if ty == Str && value.kind() == "string_literal" {
+    } else if ty == Str {
         format!("pub const {}: &'static str = {};", field.rust, w.expr(value)?.code)
-    } else if ty.is_copy() && is_constant(value) {
-        format!("pub const {}: {} = {};", field.rust, ty.rust(), w.value_for(value, &ty)?.code)
     } else {
-        return no(field.java);
+        format!("pub const {}: {} = {};", field.rust, ty.rust(), w.value_for(value, &ty)?.code)
     };
     Ok(Written { code, needs: w.needs, statements: 0, works: false })
 }
@@ -732,7 +793,7 @@ fn of_enum(all: &All, class: usize, field: &Field, ty: &Ty) -> Res<Written> {
     }
     let rust = if *ty == Str { "&'static str".into() } else { ty.rust() };
     let arms: String = arms.into_iter().map(|(names, code)| format!("        {} => {code},\n", names.join(" | "))).collect();
-    let code = format!("pub fn {}(self) -> {rust} {{\n    match self {{\n{arms}    }}\n}}", enum_field(all, class, field));
+    let code = format!("pub fn {}(self) -> {rust} {{\n    match self {{\n{arms}    }}\n}}", field_method(all, class, field));
     Ok(Written { code, needs, statements: 0, works: false })
 }
 
@@ -740,6 +801,28 @@ fn of_enum(all: &All, class: usize, field: &Field, ty: &Ty) -> Res<Written> {
 struct Done {
     written: BTreeMap<Item, Written>,
     why: BTreeMap<Item, String>,
+}
+
+/// What needs something that stays Java stays Java.
+fn settle(all: &All, done: &mut Done) {
+    loop {
+        let missing = |w: &Written| w.needs.iter().find(|n| !done.written.contains_key(n)).copied();
+        let bad: Vec<(Item, Item)> = done.written.iter().filter_map(|(item, w)| Some((*item, missing(w)?))).collect();
+        if bad.is_empty() {
+            break;
+        }
+        for (item, needs) in bad {
+            done.written.remove(&item);
+            done.why.insert(
+                item,
+                match needs {
+                    Item::Method(m) => format!("{}()", all.methods[m].java),
+                    Item::Field(c, i) => all.classes[c].fields[i].java.to_string(),
+                    Item::New(c) => format!("new {}", all.own.classes()[c].written),
+                },
+            );
+        }
+    }
 }
 
 fn write(all: &All) -> Classes {
@@ -763,24 +846,9 @@ fn write(all: &All) -> Classes {
             Err(reason) => drop(done.why.insert(item, reason)),
         }
     }
-    // What needs something that stays Java stays Java.
-    loop {
-        let missing = |w: &Written| w.needs.iter().find(|n| !done.written.contains_key(n)).copied();
-        let bad: Vec<(Item, Item)> = done.written.iter().filter_map(|(item, w)| Some((*item, missing(w)?))).collect();
-        if bad.is_empty() {
-            break;
-        }
-        for (item, needs) in bad {
-            done.written.remove(&item);
-            done.why.insert(
-                item,
-                match needs {
-                    Item::Method(m) => format!("{}()", all.methods[m].java),
-                    Item::Field(c, i) => all.classes[c].fields[i].java.to_string(),
-                    Item::New(c) => format!("new {}", all.own.classes()[c].written),
-                },
-            );
-        }
+    settle(all, &mut done);
+    if kept::drop_circles(all, &mut done) {
+        settle(all, &mut done);
     }
     let (wanted, items) = wanted(all, &done);
     files(all, &wanted, &items, &done)
@@ -813,6 +881,9 @@ fn wanted(all: &All, done: &Done) -> (BTreeSet<usize>, BTreeSet<Item>) {
             if items.insert(item) {
                 next.extend(linked(&written.code));
                 more.extend(&written.needs);
+                next.extend(
+                    written.needs.iter().filter_map(|n| if let Item::Method(m) = n { Some(all.methods[*m].class) } else { None }),
+                );
             }
         }
     }
@@ -870,7 +941,7 @@ fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Don
         }
         modules.insert(*file, free(variable(stem), &mut taken, "_"));
     }
-    let mut out = Classes::default();
+    let mut out = Classes { keeps: items.iter().any(|item| kept::is_kept(all, *item)), ..Classes::default() };
     let mut size = 0;
     for (file, classes) in &by_file {
         let code: String = classes.iter().map(|class| one(all, *class, &names[class].1, items, done, &mut out)).collect();
@@ -931,10 +1002,12 @@ fn one(all: &All, class: usize, name: &str, items: &BTreeSet<Item>, done: &Done,
     let get = |item: Item| items.contains(&item).then(|| indent(done.written[&item].code.clone()));
     let member = |of_class: bool| (0..info.fields.len()).filter(move |i| info.fields[*i].of_class == of_class);
     let mut parts: Vec<String> = Vec::new();
-    let constants: Vec<String> = member(true).filter_map(|i| get(Item::Field(class, i))).collect();
+    let (constants, kept): (Vec<usize>, Vec<usize>) = member(true).partition(|i| info.fields[*i].constant);
+    let constants: Vec<String> = constants.into_iter().filter_map(|i| get(Item::Field(class, i))).collect();
     if !constants.is_empty() {
         parts.push(constants.join("\n"));
     }
+    parts.extend(kept.into_iter().filter_map(|i| get(Item::Field(class, i))));
     if info.shape == Shape::Enum {
         let values: Vec<String> = info.values.iter().map(|v| format!("Self::{}", v.1)).collect();
         parts.push(format!("    pub const ALL: &'static [Self] = &[{}];", values.join(", ")));

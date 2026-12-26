@@ -1,0 +1,34 @@
+/// A value that the mod keeps while the game runs: a static field in Java.
+pub struct Kept<T> {
+    first: fn() -> T,
+    now: std::sync::OnceLock<std::sync::RwLock<std::sync::Arc<T>>>,
+}
+
+impl<T: Clone> Kept<T> {
+    pub const fn new(first: fn() -> T) -> Self {
+        Self { first, now: std::sync::OnceLock::new() }
+    }
+
+    fn now(&self) -> &std::sync::RwLock<std::sync::Arc<T>> {
+        self.now.get_or_init(|| std::sync::RwLock::new(std::sync::Arc::new((self.first)())))
+    }
+
+    /// What it is now, to look at.
+    pub fn read(&self) -> std::sync::Arc<T> {
+        self.now().read().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    /// What it is now, as a value of its own.
+    pub fn get(&self) -> T {
+        T::clone(&self.read())
+    }
+
+    pub fn set(&self, value: T) {
+        *self.now().write().unwrap_or_else(|e| e.into_inner()) = std::sync::Arc::new(value);
+    }
+
+    /// Changes it in its place. Don't use the same one in `change`: it would wait for itself.
+    pub fn change<R>(&self, change: impl FnOnce(&mut T) -> R) -> R {
+        change(std::sync::Arc::make_mut(&mut self.now().write().unwrap_or_else(|e| e.into_inner())))
+    }
+}
