@@ -42,6 +42,8 @@ pub(super) struct Class<'t> {
     pub interface: bool,
     /// The game makes one of it, when it loads the mod.
     pub main: bool,
+    /// It is a part of one of Minecraft's classes.
+    pub mixin: bool,
     /// It has the methods and fields of a class it extends, too.
     extends: bool,
     /// Another class may have its own version of a method of it.
@@ -59,6 +61,15 @@ impl<'t> Class<'t> {
     /// A place in it: `index` is its own.
     pub fn place(&self, index: usize) -> Place {
         Place { file: self.place.file, class: Some(index) }
+    }
+
+    /// Its methods, with or without code.
+    pub fn all_methods(&self) -> impl Iterator<Item = Node<'t>> + '_ {
+        self.methods.values().flatten().copied()
+    }
+
+    pub fn has_method(&self, name: &str) -> bool {
+        self.methods.contains_key(name)
     }
 
     /// What it extends and implements, as it is written.
@@ -182,6 +193,7 @@ impl<'t> Own<'t> {
             node,
             interface,
             main: loaded || marked,
+            mixin,
             place: Place { file, class: outer },
             extends: interface || node.child_by_field_name("superclass").is_some(),
             open: interface || is(node, "abstract") && !mixin || extended.contains(written),

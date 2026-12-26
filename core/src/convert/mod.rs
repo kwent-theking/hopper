@@ -6,6 +6,7 @@
 //! nothing unconverted looks finished. Key mappings declared with `new KeyMapping(...)` also give
 //! their default keys to the generator.
 
+mod classes;
 mod commands;
 mod config;
 mod copies;
@@ -644,6 +645,7 @@ pub fn convert(library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> S
             out.key_defaults = key_defaults;
             out.variables = state.declarations().collect();
             out.settings = config.settings().collect();
+            out.classes = classes::classes(&own, &|class| config.has(class) || own.classes()[class].mixin);
             return out;
         }
         rounds += 1;

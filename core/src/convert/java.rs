@@ -177,7 +177,7 @@ pub fn variable(name: &str) -> String {
         "match", "mod", "move", "mut", "override", "priv", "pub", "ref", "self", "struct", "trait", "type", "typeof", "unsafe",
         "unsized", "use", "virtual", "where", "yield", "host", "event",
     ];
-    let name = snake(name);
+    let name = snake(name).replace('$', "_");
     // `invocation`: where a command's code finds its arguments.
     if name == "invocation" || TAKEN.contains(&name.as_str()) { name + "_" } else { name }
 }

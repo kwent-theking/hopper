@@ -45,9 +45,23 @@ pub struct Block {
     pub lines: Vec<String>,
 }
 
+/// The mod's own classes that need nothing of the game, in Rust.
+#[derive(Debug, Clone, Default)]
+pub struct Classes {
+    /// Their files in `src/classes/`, by the name of the module.
+    pub files: Vec<(String, String)>,
+    /// How many Java statements became Rust.
+    pub statements: usize,
+    /// How many methods did, and how many of the same classes stay Java.
+    pub methods: usize,
+    pub left: usize,
+}
+
 /// What the converter made of a mod's Java source (see `convert`).
 #[derive(Clone, Debug, Default)]
 pub struct Converted {
+    /// The mod's own classes that need nothing of the game.
+    pub classes: Classes,
     /// Hook name → the code converted for it.
     pub hooks: BTreeMap<String, Vec<Block>>,
     /// Hook name → the code a Sunrise project has there instead, where Sunrise does it another
@@ -413,6 +427,12 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
         manifest(&id, &name, &meta.description, &license.id, &credits, side, source.build).into_bytes(),
     ));
     files.push(("src/lib.rs".to_string(), code.into_bytes()));
+    let classes = source.converted.map_or(&[][..], |(c, _)| &c.classes.files);
+    if !classes.is_empty() {
+        let list: String = classes.iter().map(|(name, _)| format!("pub mod {name};\n")).collect();
+        files.push(("src/classes/mod.rs".to_string(), list.into_bytes()));
+        files.extend(classes.iter().map(|(name, code)| (format!("src/classes/{name}.rs"), code.clone().into_bytes())));
+    }
     // A private port copies nothing from the mod: its key names are read from the lang file, but
     // the file itself and the license text stay out.
     let (lang, license_text) = if private { (None, None) } else { (lang, license_text) };
@@ -768,6 +788,10 @@ fn lib_rs(
     let _ = writeln!(s, "{}", imports(&used, &extra));
     let after_imports = s.len();
     s.push('\n');
+    if converted.is_some_and(|c| !c.classes.files.is_empty()) {
+        s.push_str("/// The original's own classes that need nothing of the game, for the port's code to use.\n");
+        s.push_str("#[allow(dead_code)]\nmod classes;\n\n");
+    }
     let _ = writeln!(s, "pub const ID: &str = {};", toml_str(id));
     let after_id = s.len();
     s.push('\n');
@@ -1098,6 +1122,13 @@ fn readme(
                 s,
                 "Hopper also put {} of the Java statements in its other listeners and in its mixins in the hooks that these map to, as `// TODO (Java):` lines. Those blocks start with `// From ...`: port them by hand.\n",
                 c.kept
+            );
+        }
+        if c.classes.methods > 0 {
+            let _ = writeln!(
+                s,
+                "`src/classes/` has the mod's own classes that need nothing of the game, in Rust: {} methods with {} Java statements. {} more methods of these classes are listed there as `// TODO (Java):`. Call them from the hooks as `classes::name::Name::method(..)`.\n",
+                c.classes.methods, c.classes.statements, c.classes.left
             );
         }
         // Code converted for a hook this build doesn't have has no method to go in: say so.
@@ -1503,6 +1534,16 @@ mod tests {
         }
         let named = serde_json::from_str(r#"{"text.autoconfig.keys.option.hide":"Hide it"}"#).unwrap();
         assert!(super::setting(&c.settings[0], &named).contains("toggle(\"hide\", \"text.autoconfig.keys.option.hide\", true)"));
+    }
+
+    #[test]
+    fn the_mods_own_classes_have_their_files() {
+        let written = vec![("side".to_string(), "pub struct Side {}\n".to_string())];
+        let c = Converted { classes: Classes { files: written, statements: 4, methods: 2, left: 1 }, ..Converted::default() };
+        let (lib, readme) = files(&c, Target::Horizon);
+        assert!(lib.contains("#[allow(dead_code)]\nmod classes;\n"), "{lib}");
+        assert!(readme.contains("2 methods with 4 Java statements. 1 more"), "{readme}");
+        assert!(!files(&Converted::default(), Target::Horizon).0.contains("mod classes"));
     }
 
     #[test]

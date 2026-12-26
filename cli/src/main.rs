@@ -353,7 +353,7 @@ fn convert(library: &Library, dir: &Path, json: bool) -> Result<(), String> {
                 (h.clone(), blocks.iter().map(|b| serde_json::json!({ "file": b.file, "lines": b.lines })).collect())
             })
             .collect();
-        let out = serde_json::json!({ "statements": c.statements, "converted": c.converted, "kept": c.kept, "key_defaults": c.key_defaults, "hooks": hooks });
+        let out = serde_json::json!({ "statements": c.statements, "converted": c.converted, "kept": c.kept, "key_defaults": c.key_defaults, "hooks": hooks, "classes": c.classes.files });
         println!("{}", serde_json::to_string_pretty(&out).map_err(|e| e.to_string())?);
         return Ok(());
     }
@@ -366,7 +366,11 @@ fn convert(library: &Library, dir: &Path, json: bool) -> Result<(), String> {
             println!();
         }
     }
+    for (name, code) in &c.classes.files {
+        println!("src/classes/{name}.rs:\n{code}");
+    }
     println!("{} of {} statements converted, from {} Java files.", c.converted, c.statements, files.len());
+    println!("{} methods of the mod's own classes, with {} statements.", c.classes.methods, c.classes.statements);
     Ok(())
 }
 
