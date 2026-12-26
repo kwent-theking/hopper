@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.chat.GuiMessageTag"
+aliases = ["net.minecraft.client.multiplayer.chat.GuiMessageSource"]
+
+[to]
+host = "host.chat_line_tagged"
+
+[info]
+status = "partial"
+notes = "The coloured mark beside a chat line can't be chosen. host.chat_line(text) adds a line that only this player sees; host.chat_line_tagged gives it a tag of yours, so that host.chat_remove_tagged can take it away."
+since_api = "0.2"

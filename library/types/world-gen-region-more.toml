@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.WorldGenRegion"
 member = "<init>"
-aliases = ["net.minecraft.server.level.WorldGenRegion#registryAccess"]
+aliases = ["net.minecraft.server.level.WorldGenRegion#registryAccess", "net.minecraft.server.level.WorldGenRegion#destroyBlock", "net.minecraft.server.level.WorldGenRegion#setBlock"]
 
 [to]
 api = "mod_api::FeatureContext"

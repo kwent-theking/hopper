@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.network.ServerLoginPacketListenerImpl"
 member = "disconnect"
-aliases = ["net.minecraft.server.network.ServerLoginPacketListenerImpl#getUserName"]
+aliases = ["net.minecraft.server.network.ServerLoginPacketListenerImpl#getUserName", "net.minecraft.server.network.ServerLoginPacketListenerImpl#applyConnectionOptions", "net.minecraft.server.network.ServerLoginPacketListenerImpl#finishLoginAndWaitForClient", "net.minecraft.server.network.ServerLoginPacketListenerImpl#tick"]
 
 [to]
 hook = "player_login"

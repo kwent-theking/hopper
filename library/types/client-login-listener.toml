@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.ClientHandshakePacketListenerImpl"
+
+[to]
+hook = "client_player_logging_in"
+
+[info]
+status = "partial"
+notes = "Signing in to a server is the game's own: nothing in it can be read, answered or changed. client_player_logging_in comes once the player is in, and host.has_channel tells whether the server has your payload."
+since_api = "0.2"

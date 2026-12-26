@@ -415,6 +415,8 @@ const CANT = {
   "change how far off one kind of entity is drawn": ["mixins/render-distance-of-entities"],
   "read whether a boat is in water or on land": ["types/boat-state"],
   "read a player's signing key": ["types/profile-key"],
+  "change how packets are packed and encrypted": ["missing/connection-pipeline"],
+  "make or check the player's chat keys": ["types/profile-key-pair-manager"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.Varint21FrameDecoder"
+aliases = ["net.minecraft.network.Varint21LengthFieldPrepender", "net.minecraft.network.CompressionDecoder", "net.minecraft.network.CompressionEncoder", "net.minecraft.network.CipherDecoder", "net.minecraft.network.CipherEncoder", "net.minecraft.network.LocalFrameEncoder", "net.minecraft.network.PacketDecoder", "net.minecraft.network.Connection$1", "net.minecraft.server.network.ServerConnectionListener$1", "net.minecraft.server.network.LegacyQueryHandler", "net.minecraft.network.BandwidthDebugMonitor", "net.minecraft.network.Connection#initiateServerboundPlayConnection", "net.minecraft.network.Connection#setupCompression", "net.minecraft.network.Connection#setupInboundCompression", "net.minecraft.network.Connection#setupOutboundCompression", "net.minecraft.network.Connection#setupOutboundProtocol", "net.minecraft.network.Connection#validateListener", "net.fabricmc.fabric.impl.networking.payload.PayloadHelper#assertSize"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "How packets are framed, packed and encrypted is the game's own code, written in Rust: a mod can't change or replace a step of it, and there is no Netty. What a player's connection sends can be counted, server side, with host.count_packets(true) and player.take_packet_counts(host)."
+since_api = "0.2"
+
+[sunrise]
+notes = "How packets are framed, packed and encrypted is the game's own code, written in Rust: a mod can't change or replace a step of it, and there is no Netty."

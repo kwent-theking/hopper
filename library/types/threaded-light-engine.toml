@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ThreadedLevelLightEngine"
 member = "waitForPendingTasks"
-aliases = ["net.minecraft.server.level.ThreadedLevelLightEngine#close", "net.minecraft.server.level.ThreadedLevelLightEngine$TaskType"]
+aliases = ["net.minecraft.server.level.ThreadedLevelLightEngine#close", "net.minecraft.server.level.ThreadedLevelLightEngine$TaskType", "net.minecraft.server.level.ThreadedLevelLightEngine#runUpdate"]
 
 [to]
 api = "LevelRef::relight_chunks"

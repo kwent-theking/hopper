@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.renderer.state.MapRenderState"
-aliases = ["net.minecraft.client.renderer.state.MapRenderState$MapDecorationRenderState"]
+aliases = ["net.minecraft.client.renderer.state.MapRenderState$MapDecorationRenderState", "net.minecraft.client.resources.MapTextureManager$MapInstance", "net.minecraft.client.resources.MapTextureManager#getOrCreateMapInstance", "net.minecraft.client.resources.MapTextureManager#resetData"]
 
 [to]
 host = "host.map_data"

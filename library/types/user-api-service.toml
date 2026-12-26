@@ -1,12 +1,12 @@
 [from]
 loader = "fabric"
 class = "com.mojang.authlib.minecraft.UserApiService"
-aliases = ["com.mojang.authlib.minecraft.UserApiService$UserFlag", "com.mojang.authlib.minecraft.UserApiService$UserProperties", "com.mojang.authlib.minecraft.TelemetrySession", "com.mojang.authlib.minecraft.TelemetryEvent", "com.mojang.authlib.minecraft.BanDetails", "com.mojang.authlib.minecraft.report.AbuseReportLimits", "com.mojang.authlib.services.MinecraftServicesDiscoveryService", "com.mojang.authlib.exceptions.AuthenticationException", "com.mojang.authlib.exceptions.AuthenticationUnavailableException", "com.mojang.authlib.exceptions.InvalidCredentialsException", "com.mojang.authlib.exceptions.MinecraftClientException", "com.mojang.authlib.exceptions.MinecraftClientException$ErrorType", "com.mojang.authlib.minecraft.client.MinecraftClient"]
+aliases = ["com.mojang.authlib.minecraft.UserApiService$UserFlag", "com.mojang.authlib.minecraft.UserApiService$UserProperties", "com.mojang.authlib.minecraft.BanDetails", "com.mojang.authlib.minecraft.report.AbuseReportLimits", "com.mojang.authlib.services.MinecraftServicesDiscoveryService", "com.mojang.authlib.exceptions.AuthenticationException", "com.mojang.authlib.exceptions.AuthenticationUnavailableException", "com.mojang.authlib.exceptions.InvalidCredentialsException", "com.mojang.authlib.exceptions.MinecraftClientException", "com.mojang.authlib.exceptions.MinecraftClientException$ErrorType", "com.mojang.authlib.minecraft.client.MinecraftClient", "com.mojang.authlib.yggdrasil.YggdrasilUserApiService#canSendReports", "com.mojang.authlib.yggdrasil.YggdrasilUserApiService#fetchProperties", "com.mojang.authlib.yggdrasil.YggdrasilUserApiService#getAbuseReportLimits", "com.mojang.authlib.yggdrasil.YggdrasilUserApiService#getKeyPair", "com.mojang.authlib.yggdrasil.YggdrasilUserApiService#isBlockedPlayer", "com.mojang.authlib.yggdrasil.YggdrasilUserApiService#reportAbuse", "com.mojang.authlib.yggdrasil.response.UserAttributesResponse", "com.mojang.authlib.yggdrasil.response.UserAttributesResponse$Privileges", "com.mojang.authlib.services.response.UserAttributesResponse", "com.mojang.authlib.services.response.UserAttributesResponse$Privileges", "com.mojang.authlib.yggdrasil.ProfileResult", "com.mojang.authlib.minecraft.MinecraftSessionService"]
 
 [to]
 missing = "unrequested"
 
 [info]
 status = "missing"
-notes = "A mod can't use the player's account: no sign-in, friends, chat reports, block list or telemetry. The game does all of that by itself."
+notes = "A mod can't use the player's account: no sign-in, friends, chat reports, block list or account limits such as no chat. The game does all of that by itself."
 since_api = "0.2"

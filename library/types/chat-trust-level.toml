@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.chat.ChatTrustLevel"
+aliases = ["net.minecraft.client.multiplayer.chat.ChatListener#evaluateTrustLevel"]
+
+[to]
+hook = "client_chat_received"
+
+[info]
+status = "partial"
+notes = "No trust levels. In client_chat_received, event.player_message is a PlayerChatInfo: signed, body (what was typed) and unsigned_content (the server's own version, if any). Work the level out from those. The mark the game puts beside a line can't be changed."
+since_api = "0.2"

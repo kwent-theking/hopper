@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.ProfileKeyPairManager"
+aliases = ["net.minecraft.network.protocol.game.ServerboundChatSessionUpdatePacket", "net.minecraft.server.dedicated.DedicatedServer#enforceSecureProfile", "net.minecraft.server.players.PlayerList#verifyChatTrusted", "net.minecraft.client.multiplayer.PlayerInfo#getChatSession"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "Chat signing is the game's own: a mod can't make, hold back or check the player's keys. client_chat_received says whether a line was signed, in event.player_message."
+since_api = "0.2"

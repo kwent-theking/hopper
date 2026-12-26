@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.multiplayer.resolver.ServerAddress"
 member = "getHost"
-aliases = ["net.minecraft.client.multiplayer.resolver.ServerAddress#getPort"]
+aliases = ["net.minecraft.client.multiplayer.resolver.ServerAddress#getPort", "net.minecraft.client.multiplayer.resolver.ServerAddressResolver"]
 
 [to]
 host = "host.client_session().client_server"

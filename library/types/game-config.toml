@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.main.GameConfig"
+aliases = ["net.minecraft.client.main.GameConfig$GameData", "net.minecraft.client.main.GameConfig$FolderData", "net.minecraft.client.main.SilentInitException"]
+
+[to]
+host = "host.game_version"
+
+[info]
+status = "partial"
+notes = "The options the game was started with can't be read or changed. host.game_version() is the version and host.instance_dir() the game folder."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.network.protocol.login.ClientboundCustomQueryPacket"
 member = "<init>"
-aliases = ["net.minecraft.network.protocol.login.ClientboundCustomQueryPacket#payload", "net.minecraft.network.protocol.login.ClientboundCustomQueryPacket#transactionId", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#<init>", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#payload", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#transactionId", "net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket", "net.minecraft.network.protocol.login.ServerboundHelloPacket", "net.minecraft.network.protocol.login.custom.CustomQueryPayload", "net.minecraft.network.protocol.login.custom.CustomQueryAnswerPayload"]
+aliases = ["net.minecraft.network.protocol.login.ClientboundCustomQueryPacket#payload", "net.minecraft.network.protocol.login.ClientboundCustomQueryPacket#transactionId", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#<init>", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#payload", "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket#transactionId", "net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket", "net.minecraft.network.protocol.login.ServerboundHelloPacket", "net.minecraft.network.protocol.login.custom.CustomQueryPayload", "net.minecraft.network.protocol.login.custom.CustomQueryAnswerPayload", "net.minecraft.server.network.ServerLoginPacketListenerImpl#handleCustomQueryPacket"]
 
 [to]
 missing = "unrequested"

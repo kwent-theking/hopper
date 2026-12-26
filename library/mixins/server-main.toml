@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.Main"
+
+[to]
+hook = "server_about_to_start"
+
+[info]
+status = "partial"
+notes = "server_about_to_start is the first thing a mod hears of a server, before its worlds load; server_starting and server_started follow. What must run before that goes in register. The code that starts the program can't be changed."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerTextFilter"
+
+[to]
+hook = "server_chat"
+
+[info]
+status = "partial"
+notes = "server_chat hears each line before it is sent: change event.message or cancel it. Vanilla's own filter service can't be called or changed."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.PlayerAdvancements"
 member = "getTriggerMapForType"
-aliases = ["net.minecraft.server.PlayerAdvancements#clearTriggers", "net.minecraft.server.PlayerAdvancements#player", "net.minecraft.server.PlayerAdvancements$TriggerInstanceKey", "net.minecraft.server.ServerAdvancementManager#getAllAdvancements", "net.minecraft.server.commands.AdvancementCommands$Action", "net.minecraft.server.commands.AdvancementCommands"]
+aliases = ["net.minecraft.server.PlayerAdvancements#clearTriggers", "net.minecraft.server.PlayerAdvancements#player", "net.minecraft.server.PlayerAdvancements$TriggerInstanceKey", "net.minecraft.server.ServerAdvancementManager#getAllAdvancements", "net.minecraft.server.commands.AdvancementCommands$Action", "net.minecraft.server.commands.AdvancementCommands", "net.minecraft.server.PlayerAdvancements#addListener", "net.minecraft.server.PlayerAdvancements#registerListeners", "net.minecraft.server.PlayerAdvancements#reload", "net.minecraft.server.PlayerAdvancements#removeListener", "net.minecraft.server.PlayerAdvancements#save", "net.minecraft.server.PlayerAdvancements#setPlayer"]
 
 [to]
 api = "PlayerRef::advancement_progress"
