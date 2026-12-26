@@ -70,8 +70,9 @@ pub fn key_id(lang_key: &str) -> String {
     rest.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
 }
 
-/// A lang file without its comments: Minecraft skips them, but the games' mod tools want plain JSON. Left as
-/// it is when it is plain already, or still isn't without them.
+/// A lang file as plain JSON, which the games' mod tools want: without its comments, and with the line breaks,
+/// tabs and other control characters inside its strings written as escapes. Minecraft accepts both. Left as it
+/// is when it is plain already, or still isn't after that.
 fn plain_lang(lang: Vec<u8>) -> Vec<u8> {
     let json = |text: &str| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(text).is_ok();
     let Ok(text) = std::str::from_utf8(&lang) else { return lang };
@@ -90,7 +91,17 @@ fn plain_lang(lang: Vec<u8>) -> Vec<u8> {
                 closes
             });
             let len = end.map_or(rest.len(), |i| i + 2);
-            out.push_str(&rest[..len]);
+            escaped = false;
+            for c in rest[..len].chars() {
+                match c {
+                    // A backslash before a line break is a line break too, and is written already.
+                    '\n' if escaped => out.push('n'),
+                    '\n' => out.push_str("\\n"),
+                    c if c < ' ' && !escaped => out.push_str(&format!("\\u{:04x}", c as u32)),
+                    c => out.push(c),
+                }
+                escaped = c == '\\' && !escaped;
+            }
             len
         } else if c == '#' || rest.starts_with("//") {
             rest.find('\n').unwrap_or(rest.len())
@@ -1547,6 +1558,19 @@ mod tests {
             "{\n  \n  \"key.a.b\": \"see https://a.b # \\\" // c\",  \"c\": \"d\" \n}"
         );
         for same in ["{\"a\": \"/* b */\"}", "{ // broken\n \"a\" }", "{\"a"] {
+            assert_eq!(plain(same), same);
+        }
+    }
+
+    #[test]
+    fn lang_files_escape_control_characters() {
+        let plain = |s: &str| String::from_utf8(plain_lang(s.as_bytes().to_vec())).unwrap();
+        assert_eq!(
+            plain("{\n\t\"a\": \"one\ntwo\tthree\r\n\", // both\n\t\"b\": \"four\\\nfive \\\\\nsix\"\n}"),
+            "{\n\t\"a\": \"one\\ntwo\\u0009three\\u000d\\n\", \n\t\"b\": \"four\\nfive \\\\\\nsix\"\n}"
+        );
+        // Already plain, or still not JSON (Minecraft refuses a backslash before a tab too): they stay as they are.
+        for same in ["{\"a\": \"b\\nc\"}", "{\"a\": \"b\\\tc\"}", "{\"a\": \"b\nc\""] {
             assert_eq!(plain(same), same);
         }
     }
