@@ -70,6 +70,41 @@ pub fn key_id(lang_key: &str) -> String {
     rest.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
 }
 
+/// A lang file without its comments: Minecraft skips them, but the games' mod tools want plain JSON. Left as
+/// it is when it is plain already, or still isn't without them.
+fn plain_lang(lang: Vec<u8>) -> Vec<u8> {
+    let json = |text: &str| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(text).is_ok();
+    let Ok(text) = std::str::from_utf8(&lang) else { return lang };
+    if json(text) {
+        return lang;
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text.trim_start_matches('\u{feff}');
+    while let Some(c) = rest.chars().next() {
+        let len = if c == '"' {
+            // A string, to its closing quote: `//` inside one is text.
+            let mut escaped = false;
+            let end = rest[1..].find(|c| {
+                let closes = c == '"' && !escaped;
+                escaped = c == '\\' && !escaped;
+                closes
+            });
+            let len = end.map_or(rest.len(), |i| i + 2);
+            out.push_str(&rest[..len]);
+            len
+        } else if c == '#' || rest.starts_with("//") {
+            rest.find('\n').unwrap_or(rest.len())
+        } else if let Some(comment) = rest.strip_prefix("/*") {
+            comment.find("*/").map_or(rest.len(), |i| i + 4)
+        } else {
+            out.push(c);
+            c.len_utf8()
+        };
+        rest = &rest[len..];
+    }
+    if json(&out) { out.into_bytes() } else { lang }
+}
+
 /// The generated files: paths relative to the project folder, and their contents.
 pub struct Project {
     pub id: String,
@@ -295,7 +330,7 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
     let mut meta = crate::meta::read(&meta_files)?;
     meta.environment = scan.environment.clone();
     let mut read = |name: &str| -> Option<Vec<u8>> { limits.unpack(zip.by_name(name).ok()?, MAX_FILE).ok() };
-    let lang = read(&format!("assets/{}/lang/en_us.json", meta.id));
+    let lang = read(&format!("assets/{}/lang/en_us.json", meta.id)).map(plain_lang);
     let license_text = ["LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt"]
         .iter()
         .find_map(|n| read(n))
@@ -1464,6 +1499,18 @@ mod tests {
         let text = "Horizon saves it; Hooks (#[mod_api::horizon_mod]).";
         assert_eq!(for_target(text, builds::newest(Target::Horizon)), text);
         assert_eq!(for_target(text, builds::newest(Target::Sunrise)), "Sunrise saves it; Hooks (#[mod_api::sunrise_mod]).");
+    }
+
+    #[test]
+    fn lang_files_lose_their_comments() {
+        let plain = |s: &str| String::from_utf8(plain_lang(s.as_bytes().to_vec())).unwrap();
+        assert_eq!(
+            plain("{\n  // By me\n  \"key.a.b\": \"see https://a.b # \\\" // c\", /* x\n */ \"c\": \"d\" # e\n}"),
+            "{\n  \n  \"key.a.b\": \"see https://a.b # \\\" // c\",  \"c\": \"d\" \n}"
+        );
+        for same in ["{\"a\": \"/* b */\"}", "{ // broken\n \"a\" }", "{\"a"] {
+            assert_eq!(plain(same), same);
+        }
     }
 
     #[test]
