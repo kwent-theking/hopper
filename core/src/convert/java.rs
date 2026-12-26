@@ -4,6 +4,7 @@
 pub(super) mod kinds;
 
 use super::own::{Method, Own, Place, simple};
+use super::state::{Field, State, Written};
 use super::{HookShape, Listener, Role, text, walk};
 use crate::builds::Target;
 use kinds::Kind;
@@ -22,6 +23,7 @@ pub(super) struct Mod<'a> {
     /// Variables and fields holding a key mapping → its lang key, by the file they are in.
     pub keys: &'a BTreeMap<String, BTreeMap<usize, String>>,
     pub key_id: &'a dyn Fn(&str) -> String,
+    pub state: &'a State<'a>,
 }
 
 impl Mod<'_> {
@@ -135,6 +137,7 @@ pub struct Translator<'a> {
     /// Statements seen, and converted.
     pub seen: usize,
     pub done: usize,
+    pub(super) written: Written,
 }
 
 /// `camelCase` → `snake_case`.
@@ -317,6 +320,7 @@ impl<'a> Translator<'a> {
             level: 0,
             seen: 0,
             done: 0,
+            written: Written { listeners: vec![(listener.place.file, listener.body.start_byte())], ..Written::default() },
         }
     }
 
@@ -369,12 +373,14 @@ impl<'a> Translator<'a> {
     fn code(&mut self, body: Node<'a>, depth: usize) -> Vec<String> {
         loop {
             let before = (self.frame.clone(), self.leaves.clone(), self.skip.clone(), self.seen, self.done);
+            let written = self.written.len();
             let lines = self.code_once(body, depth);
             if self.frame.lost.len() == before.0.lost.len() {
                 return lines;
             }
             let lost = std::mem::take(&mut self.frame.lost);
             (self.frame, self.leaves, self.skip, self.seen, self.done) = before;
+            self.written.cut(written);
             lost.iter().for_each(|name| self.frame.forget(name));
             self.frame.lost = lost;
         }
@@ -453,6 +459,7 @@ impl<'a> Translator<'a> {
 
     /// Keeps `node`'s Java as TODO comments, one per line.
     fn keep_java(&mut self, node: Node, depth: usize) -> Vec<String> {
+        self.written.kept.push((self.frame.place.file, node.byte_range()));
         let mut nodes = Vec::new();
         walk(node, &mut nodes);
         let changed = reassigned(&nodes, self.frame.src).into_iter().filter(|name| self.frame.locals.contains_key(*name));
@@ -754,8 +761,9 @@ impl<'a> Translator<'a> {
         if most == 0 || self.running.contains(&method.key()) || !own.take(method.body) {
             return None;
         }
-        let before = (self.seen, self.done);
+        let (before, written) = ((self.seen, self.done), self.written.len());
         let (frame, mut lines) = self.given(method, call, most, depth + 1)?;
+        self.written.converted.push((self.frame.place.file, call.start_byte()));
         let name = self.t(call.child_by_field_name("name")?);
         let label: String = snake(name).chars().filter(|c| c.is_alphanumeric() || *c == '_').collect();
         self.enter(&format!("in_{label}"), method.body);
@@ -768,6 +776,7 @@ impl<'a> Translator<'a> {
         let label = self.leaves.pop();
         if lines.iter().all(|l| l.trim_start().starts_with("//")) {
             (self.seen, self.done) = before;
+            self.written.cut(written);
             return None;
         }
         let pad = "    ".repeat(depth);
@@ -828,6 +837,8 @@ impl<'a> Translator<'a> {
     /// written `let _ = ...;`.
     fn statement_expr(&mut self, e: Node) -> Option<String> {
         match e.kind() {
+            // Of one of the mod's own variables.
+            "assignment_expression" | "update_expression" if self.changed_field(e).is_some() => self.change(e),
             "method_invocation" => {
                 // These change a text, which isn't used here.
                 if e.child_by_field_name("name").is_some_and(|n| TEXT_CHANGES.contains(&self.t(n))) {
@@ -857,6 +868,67 @@ impl<'a> Translator<'a> {
             }
             _ => None,
         }
+    }
+
+    /// The mod's own variable that `e` changes, where the port has it.
+    fn changed_field(&self, e: Node) -> Option<Field<'a>> {
+        let to = if e.kind() == "update_expression" { named(e).into_iter().next()? } else { e.child_by_field_name("left")? };
+        let field = self.of.own.field(self.frame.place, to, &self.frame.variables)?;
+        self.of.state.variable(field).map(|_| field)
+    }
+
+    /// `ticks++;`, `enabled = !enabled;` for one of the mod's own variables.
+    fn change(&mut self, e: Node) -> Option<String> {
+        let field = self.changed_field(e)?;
+        let name = self.of.state.variable(field)?;
+        let rust = if e.kind() == "update_expression" {
+            format!("{name}.{}(1, Relaxed);", if self.t(e).contains("++") { "fetch_add" } else { "fetch_sub" })
+        } else {
+            let (op, right) = (self.t(e.child_by_field_name("operator")?), e.child_by_field_name("right")?);
+            // Java cuts a fraction down to a whole number.
+            if self.kind(right).is_some() {
+                return None;
+            }
+            let value = self.expr(right)?;
+            let value = match self.of.state.cast(field) {
+                Some(ty) if value.parse::<i64>().is_err() && (ty == "i64" || !self.args.is_empty()) => {
+                    format!("({value}) as {ty}")
+                }
+                _ => value,
+            };
+            match op {
+                "=" => format!("{name}.store({value}, Relaxed);"),
+                "+=" => format!("{name}.fetch_add({value}, Relaxed);"),
+                "-=" => format!("{name}.fetch_sub({value}, Relaxed);"),
+                _ => return None,
+            }
+        };
+        self.written.converted.push((self.frame.place.file, e.start_byte()));
+        Some(rust)
+    }
+
+    /// `++ticks` or `ticks--` as a value, where it is written once: not in a call or a variable's first value.
+    fn changed_value(&mut self, e: Node) -> Option<String> {
+        let name = self.of.state.variable(self.changed_field(e)?)?;
+        let mut up = e.parent();
+        while let Some(p) = up.filter(|p| !p.kind().ends_with("_statement")) {
+            if matches!(p.kind(), "argument_list" | "variable_declarator" | "assignment_expression" | "lambda_expression") {
+                return None;
+            }
+            up = p.parent();
+        }
+        let t = self.t(e);
+        let (call, op) = if t.contains("++") { ("fetch_add", "+") } else { ("fetch_sub", "-") };
+        self.written.converted.push((self.frame.place.file, e.start_byte()));
+        let before = format!("{name}.{call}(1, Relaxed)");
+        Some(if t.starts_with(['+', '-']) { format!("({before} {op} 1)") } else { before })
+    }
+
+    /// One of the mod's own fields: a constant's value, or a variable of the port.
+    fn field(&self, e: Node) -> Option<String> {
+        let field = self.of.own.field(self.frame.place, e, &self.frame.variables)?;
+        let constant = self.of.state.constant(field).map(|(value, _)| value.clone());
+        constant.or_else(|| self.of.state.variable(field).map(|name| format!("{name}.load(Relaxed)")))
     }
 
     /// Whether a text that a call changes is a variable that is used again: that one changes too.
@@ -1262,7 +1334,7 @@ impl<'a> Translator<'a> {
                 Some(Role::Overlay) => Some("event.overlay".into()),
                 Some(_) => None,
                 None => {
-                    let value = self.frame.locals.get(t)?;
+                    let Some(value) = self.frame.locals.get(t) else { return self.field(e) };
                     let again = self.frame.moved.contains(t) && self.frame.read_again.contains(t);
                     Some(if again { format!("{value}.clone()") } else { value.clone() })
                 }
@@ -1276,6 +1348,8 @@ impl<'a> Translator<'a> {
                 matches!(op, "!" | "-").then(|| format!("{op}{x}"))
             }
             "binary_expression" => self.binary(e),
+            "field_access" => self.field(e),
+            "update_expression" => self.changed_value(e),
             "ternary_expression" => self.either(e),
             "method_invocation" => match self.role(e) {
                 // `event.getMessage()`, `event.isOverlay()` on a NeoForge chat event.

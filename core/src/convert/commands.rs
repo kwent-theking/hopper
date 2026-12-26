@@ -6,6 +6,7 @@
 //! type has no rule is left out, and its code stays Java.
 
 use super::java::{Mod, Translator, has_word, snake, variable};
+use super::state::Written;
 use super::{Finder, HookShape, LEFT_OUT, Role, code_size, text, walk};
 use std::collections::BTreeMap;
 use tree_sitter::Node;
@@ -212,13 +213,15 @@ pub struct Commands {
     pub sunrise: Vec<String>,
     pub seen: usize,
     pub done: usize,
+    pub written: Written,
 }
 
 /// The commands a `ClientCommandRegistrationCallback` listener registers, whose code is `body`. `room` is how
 /// much more code may be written, in bytes.
 pub(super) fn commands<'a>(of: Mod<'a>, body: Node<'a>, finder: &Finder<'a>, room: &mut usize) -> Commands {
     let src = finder.src();
-    let mut out = Commands { register: Vec::new(), run: Vec::new(), sunrise: Vec::new(), seen: 0, done: 0 };
+    let mut out =
+        Commands { register: Vec::new(), run: Vec::new(), sunrise: Vec::new(), seen: 0, done: 0, written: Written::default() };
     let mut tried = Tried::default();
     let mut ordered: Vec<(Vec<usize>, Vec<String>)> = Vec::new();
     let mut found = Vec::new();
@@ -236,6 +239,7 @@ pub(super) fn commands<'a>(of: Mod<'a>, body: Node<'a>, finder: &Finder<'a>, roo
         let Some(listener) = executes.child_by_field_name("arguments").and_then(|a| named(a).into_iter().next()) else {
             continue;
         };
+        let given = (finder.file, listener.start_byte());
         let Some(listener) = finder.listener(listener, Some(1)) else { continue };
         out.done += 1;
         let line = usage_text(&parts);
@@ -319,6 +323,8 @@ pub(super) fn commands<'a>(of: Mod<'a>, body: Node<'a>, finder: &Finder<'a>, roo
             ),
         }
         out.sunrise.extend(sunrise_lines);
+        out.written.add(t.written);
+        out.written.given.push(given);
         for p in &parts {
             if let Part::Arg { name, kind, .. } = p
                 && let Some(ty) = parse(kind)

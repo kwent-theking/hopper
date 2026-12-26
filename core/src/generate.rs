@@ -57,6 +57,8 @@ pub struct Converted {
     pub key_defaults: BTreeMap<String, String>,
     /// The lang keys of the key mappings the source makes, whatever they start with.
     pub keys: BTreeSet<String>,
+    /// The mod's own variables that the code uses: their names, and their declarations.
+    pub variables: Vec<(String, String)>,
     /// Java statements seen inside listeners, and how many became Rust.
     pub statements: usize,
     pub converted: usize,
@@ -708,8 +710,10 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
     }
     s.push('\n');
     let _ = writeln!(s, "{}", imports(&used, &extra));
+    let after_imports = s.len();
     s.push('\n');
     let _ = writeln!(s, "pub const ID: &str = {};", toml_str(id));
+    let after_id = s.len();
     s.push('\n');
     let ty = pascal(id);
     let _ = writeln!(s, "#[derive(Default)]\nstruct {ty};\n");
@@ -852,7 +856,43 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
         hooks.iter().for_each(|hook| method(&mut s, hook));
         let _ = writeln!(s, "}}");
     }
+    if let Some(c) = converted {
+        let (import, variables) = variables(c, &s);
+        s.insert_str(after_id, &variables);
+        s.insert_str(after_imports, &import);
+    }
     s
+}
+
+/// The mod's own variables that the code in `lib` uses: what they import, and their declarations.
+fn variables(c: &Converted, lib: &str) -> (String, String) {
+    let real = |l: &&str| !l.starts_with("//");
+    let lines: BTreeSet<&str> = lib.lines().map(str::trim).filter(real).collect();
+    let uses = |l: &str, name: &str, how: &str| {
+        let edge = |i: usize| !l[..i].ends_with(|c: char| c.is_alphanumeric() || c == '_');
+        l.match_indices(&format!("{name}.{how}")).any(|(i, _)| edge(i))
+    };
+    let mut out = String::new();
+    let mut types = BTreeSet::new();
+    for (name, declared) in &c.variables {
+        if !lines.iter().any(|l| ["load(", "store(", "fetch_"].iter().any(|how| uses(l, name, how))) {
+            continue;
+        }
+        types.extend(["AtomicBool", "AtomicI32", "AtomicI64"].into_iter().filter(|ty| declared.contains(ty)));
+        // Code for a hook that this build doesn't have isn't there, or only as a comment.
+        let all = c.hooks.values().flatten().flat_map(|b| &b.lines).map(|l| l.trim()).filter(real);
+        let missing = all.filter(|l| uses(l, name, "store(") || uses(l, name, "fetch_")).any(|l| !lines.contains(l));
+        if missing {
+            let _ =
+                writeln!(out, "// TODO: some of the code that changes this isn't here, since this build lacks what it needs.");
+        }
+        let _ = writeln!(out, "{declared}");
+    }
+    if types.is_empty() {
+        return Default::default();
+    }
+    let types = types.into_iter().collect::<Vec<_>>().join(", ");
+    (format!("use std::sync::atomic::{{{types}, Ordering::Relaxed}};\n"), format!("\n{out}"))
 }
 
 /// What a hook returns to leave the game as it is, as the SDK's own default does; none when it returns

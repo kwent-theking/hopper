@@ -10,6 +10,7 @@ mod commands;
 mod copies;
 mod java;
 mod own;
+mod state;
 
 use crate::builds::Target;
 pub use crate::generate::{Block, Converted};
@@ -17,6 +18,7 @@ use crate::library::Library;
 pub use copies::one_of_each;
 use java::{Mod, Translator};
 use own::{Method, Own, Place, Source};
+use state::{State, Written};
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use tree_sitter::{Node, Parser};
@@ -622,25 +624,37 @@ pub fn convert(library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> S
         files.iter().filter_map(|f| Some(Source { path: &f.path, text: &f.text, tree: parser.parse(&f.text, None)? })).collect();
     let Overview { keys, key_defaults, extended } = overview(&files);
     let own = Own::new(&files, files.iter().map(|f| imports(f.tree.root_node(), f.text)).collect(), &extended);
-    let nodes: Vec<Vec<Node>> = files
-        .iter()
-        .map(|f| {
-            let mut nodes = Vec::new();
-            walk(f.tree.root_node(), &mut nodes);
-            nodes
-        })
-        .collect();
-    let mut out = listeners(library, Mod { own: &own, keys: &keys, key_id }, &nodes);
-    out.keys = keys.values().flat_map(|kept| kept.values().cloned()).collect();
-    out.key_defaults = key_defaults;
-    out
+    let nodes = state::nodes(&own);
+    let mut state = State::new(&own, &nodes);
+    // Which of the mod's variables only converted code changes shows once that code is written; without the
+    // others, less of it may be.
+    let mut rounds = 0;
+    loop {
+        own.start_again();
+        let of = Mod { own: &own, keys: &keys, key_id, state: &state };
+        let (mut out, written) = listeners(library, of, &nodes);
+        if !state.check(&own, &nodes, &written) {
+            out.keys = keys.values().flat_map(|kept| kept.values().cloned()).collect();
+            out.key_defaults = key_defaults;
+            out.variables = state.declarations().collect();
+            return out;
+        }
+        rounds += 1;
+        if rounds == MAX_ROUNDS {
+            state.give_up();
+        }
+    }
 }
 
-/// Converts all listeners.
-fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> Converted {
+/// How many times a mod's listeners are converted to find out which of its variables the port can have.
+const MAX_ROUNDS: usize = 8;
+
+/// Converts all listeners once, and what became of their code.
+fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> (Converted, Written) {
     let own = of.own;
     let files = own.files;
     let mut out = Converted::default();
+    let mut written = Written::default();
     // Each listener's code as Sunrise has it, and the hooks where that differs from Horizon's.
     let mut sunrise_hooks: BTreeMap<String, Vec<Block>> = BTreeMap::new();
     let mut sunrise_differs = std::collections::BTreeSet::new();
@@ -669,11 +683,14 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> Con
                     let Some(args) = call.child_by_field_name("arguments") else { continue };
                     let mut c = args.walk();
                     let Some(listener) = args.named_children(&mut c).next() else { continue };
+                    let given = (i, listener.start_byte());
                     let Some(listener) = finder.listener(listener, Some(2)) else { continue };
+                    written.given.push(given);
                     let path = files[listener.place.file].path;
                     let found = commands::commands(of, listener.body, &finder.of(listener.place.file), &mut room);
                     out.statements += found.seen;
                     out.converted += found.done;
+                    written.add(found.written);
                     if !found.register.is_empty() {
                         let block = Block { file: path.into(), lines: found.register };
                         out.hooks.entry("register_client_commands".into()).or_default().push(block);
@@ -725,7 +742,9 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> Con
         }
         for (shape, guard, sunrise_guard, listener) in found {
             let takes = (!shape.kept).then_some(shape.params.len());
+            let given = (i, listener.start_byte());
             let Some(listener) = finder.listener(listener, takes) else { continue };
+            written.given.push(given);
             let (path, body) = (files[listener.place.file].path, listener.body);
             if !done_bodies.insert((shape.hook, guard.clone(), listener.place.file, body.start_byte())) {
                 continue;
@@ -749,10 +768,13 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> Con
             let lines = guarded(guard, t.body(body));
             *seen += t.seen;
             out.converted += t.done;
+            written.add(t.written);
             // Code about HUD layers again, as Sunrise has them.
             let sunrise = if matches!(shape.hook, "gui_layer_pre" | "gui_layer_post") {
                 let mut t = Translator::new(of, &listener, shape).for_sunrise();
-                guarded(sunrise_guard, t.body(body))
+                let lines = guarded(sunrise_guard, t.body(body));
+                written.add(t.written);
+                lines
             } else {
                 lines.clone()
             };
@@ -771,7 +793,7 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> Con
             out.sunrise.insert(hook, blocks);
         }
     }
-    out
+    (out, written)
 }
 
 #[cfg(test)]

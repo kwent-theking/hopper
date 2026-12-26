@@ -1269,9 +1269,9 @@ class A {
     assert!(run.iter().any(|l| l.trim() == "// TODO (Java): only for a n that is IntegerArgumentType.integer(1, 9)"), "{run:?}");
 }
 
-/// What the code of a mod's class becomes. `inside` is its members, `tick` what its
+/// What the code of a mod's class becomes, with its variables' names. `inside` is its members, `tick` what its
 /// tick listener does.
-fn with_members(inside: &str, tick: &str) -> Vec<String> {
+fn with_members(inside: &str, tick: &str) -> (Vec<String>, Vec<String>) {
     let c = run(&format!(
         r#"
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -1286,12 +1286,113 @@ class Main implements ClientModInitializer {{
     }}
 }}"#
     ));
-    c.hooks["client_tick_post"][0].lines.clone()
+    let lines = c.hooks["client_tick_post"][0].lines.clone();
+    let used = c.variables.into_iter().map(|(name, _)| name).filter(|n| lines.iter().any(|l| java::has_word(l, n)));
+    (used.collect(), lines)
+}
+
+#[test]
+fn own_variables() {
+    let toggle = "while (KEY.consumeClick()) { enabled = !enabled; } if (enabled) { ticks++; } if (ticks % 20 == 0) { this.last = ticks; }";
+    let (names, lines) =
+        with_members("private static boolean enabled = true; static int ticks; private long last = -1L;", toggle);
+    assert_eq!(names, ["ENABLED", "LAST", "TICKS"]);
+    assert_eq!(
+        lines,
+        [
+            "while host.consume_click(ID, \"go\") {",
+            "    ENABLED.store(!ENABLED.load(Relaxed), Relaxed);",
+            "}",
+            "if ENABLED.load(Relaxed) {",
+            "    TICKS.fetch_add(1, Relaxed);",
+            "}",
+            "if TICKS.load(Relaxed) % 20 == 0 {",
+            "    LAST.store((TICKS.load(Relaxed)) as i64, Relaxed);",
+            "}",
+        ]
+    );
+    let counts = "if (++ticks < 5) return; if (wait-- > 0) return; ticks = 0; wait += 3; wait = wait == 1 ? 2 : 4;";
+    let (_, lines) = with_members("static int ticks = 0, wait = 2;", counts);
+    assert_eq!(lines[0], "if (TICKS.fetch_add(1, Relaxed) + 1) < 5 {");
+    assert_eq!(lines[3], "if WAIT.fetch_sub(1, Relaxed) > 0 {");
+    assert_eq!(
+        lines[6..],
+        [
+            "TICKS.store(0, Relaxed);",
+            "WAIT.fetch_add(3, Relaxed);",
+            "WAIT.store(if WAIT.load(Relaxed) == 1 { 2 } else { 4 }, Relaxed);"
+        ]
+    );
+}
+
+#[test]
+fn own_variables_that_other_code_changes_stay_java() {
+    let stays = |inside: &str, tick: &str| {
+        let (names, lines) = with_members(inside, tick);
+        assert_eq!((names.len(), lines.iter().filter(|l| !l.trim_start().starts_with("//")).count()), (0, 0), "{lines:?}");
+    };
+    // Also changed by a method that nothing converted calls, or that something else calls too.
+    stays("static int n; static void reset() { n = 0; }", "n++;");
+    stays("static int n; void more() { step(); } static void step() { n++; }", "step();");
+    stays("static int n; @Override public void tick() { n++; }", "tick();");
+    // In code that stays Java.
+    stays("static int n;", "n++; other.run(() -> { n = 5; });");
+    stays("static int n;", "if (unknown()) { n = 2; } n++;");
+    // Never changed by code that shows, set from what no rule knows, or read by its name.
+    stays("static boolean on = true;", "if (on) { client.player.sendSystemMessage(Component.literal(\"a\")); }");
+    stays("static int n = load();", "n++;");
+    stays("static int n; Object o = Main.class;", "n++;");
+    stays("@Entry public static int n;", "n++;");
+    // Written once, but the port would do it twice or never.
+    stays("static int n;", "int a = n++; foo(a);");
+    // One of these goes with the other.
+    stays("static int n, m; void more() { m = 1; }", "n = m;");
+    // A class with more than one object.
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+class Timer {
+    int n;
+    void start() { ClientTickEvents.END_CLIENT_TICK.register(client -> { n++; }); }
+    static void all() { new Timer().start(); new Timer().start(); }
+}"#);
+    assert_eq!(c.hooks["client_tick_post"][0].lines, ["// TODO (Java): n++;"]);
+    // A variable of the method has the same name.
+    let (names, lines) = with_members("static int n;", "int n = 2; n++;");
+    assert_eq!((names.len(), lines[1].as_str()), (0, "n += 1;"));
+    // Its logger doesn't look into it.
+    let (names, _) = with_members("static int n; static final Logger LOG = LoggerFactory.getLogger(Main.class);", "n++;");
+    assert_eq!(names, ["N"]);
+}
+
+#[test]
+fn own_variables_in_own_methods() {
+    let (names, lines) = with_members("static int n; private void step() { n++; }", "step();");
+    assert_eq!((names, lines[2].as_str()), (vec!["N".to_string()], "    N.fetch_add(1, Relaxed);"));
+}
+
+#[test]
+fn constants() {
+    let members = "static final int LIMIT = 20 * 60; static final float SIZE = 2; static final String NAME = \"a\"; static final int[] X = {}; final int own = 3; static final String Y = load();";
+    let (_, lines) = with_members(
+        members,
+        "client.player.sendSystemMessage(Component.literal(NAME + LIMIT)); float half = 1 / SIZE; if (half > Main.LIMIT) return; foo(own + Y);",
+    );
+    assert_eq!(
+        lines,
+        [
+            "let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"a\", (20 * 60))));",
+            "let half = 1.0 / 2.0;",
+            "if half > (((20 * 60)) as f64) {",
+            "    return;",
+            "}",
+            "// TODO (Java): foo(own + Y);",
+        ]
+    );
 }
 
 #[test]
 fn a_text_that_changes_stays_java_where_it_is_used_again() {
-    let lines = with_members(
+    let (_, lines) = with_members(
         "",
         r#"MutableComponent a = Component.literal("a"); a.append("b"); client.player.sendSystemMessage(a);
         MutableComponent b = Component.literal("b"); client.player.sendSystemMessage(b.withStyle(ChatFormatting.RED)); client.player.sendSystemMessage(b);"#,

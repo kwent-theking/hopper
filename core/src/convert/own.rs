@@ -35,14 +35,21 @@ pub(super) struct Method<'t> {
 pub(super) struct Class<'t> {
     /// In full, with the classes around it: `demo.Main.Inner`.
     name: String,
+    /// Its own name: `Inner`.
+    pub written: &'t str,
     pub place: Place,
+    pub interface: bool,
+    /// The game makes one of it, when it loads the mod.
+    pub main: bool,
     /// It has the methods and fields of a class it extends, too.
     extends: bool,
     /// Another class may have its own version of a method of it.
-    open: bool,
+    pub open: bool,
     methods: BTreeMap<&'t str, Vec<Node<'t>>>,
     /// Its fields' types, by their names.
-    fields: BTreeMap<&'t str, &'t str>,
+    pub fields: BTreeMap<&'t str, &'t str>,
+    /// The same with their declaration, and their own part of it.
+    pub declared: BTreeMap<&'t str, (Node<'t>, Node<'t>)>,
 }
 
 pub(super) struct Own<'t> {
@@ -141,14 +148,23 @@ impl<'t> Own<'t> {
         let within = outer.map_or(self.packages[file], |o| self.classes[o].name.as_str());
         let name = if within.is_empty() { written.to_string() } else { format!("{within}.{written}") };
         let interface = node.kind() == "interface_declaration";
+        let loaded = node.child_by_field_name("interfaces").is_some_and(|i| text(i, src).contains("ModInitializer"));
+        let marked = node.child(0).filter(|m| m.kind() == "modifiers").is_some_and(|m| {
+            let marks = children(m).into_iter().filter_map(|a| a.child_by_field_name("name"));
+            marks.into_iter().any(|name| simple(text(name, src)) == "Mod")
+        });
         let index = self.classes.len();
         self.classes.push(Class {
             name: name.clone(),
+            written,
+            interface,
+            main: loaded || marked,
             place: Place { file, class: outer },
             extends: interface || node.child_by_field_name("superclass").is_some(),
             open: interface || is(node, "abstract") || extended.contains(written),
             methods: BTreeMap::new(),
             fields: BTreeMap::new(),
+            declared: BTreeMap::new(),
         });
         self.members(index, children(body), src);
         self.bodies.insert((file, body.start_byte()), index);
@@ -168,6 +184,7 @@ impl<'t> Own<'t> {
                     for own in children(member) {
                         let Some(name) = own.child_by_field_name("name").map(|n| text(n, src)) else { continue };
                         self.classes[class].fields.insert(name, text(ty, src));
+                        self.classes[class].declared.insert(name, (member, own));
                     }
                 }
                 _ => {}
@@ -205,6 +222,22 @@ impl<'t> Own<'t> {
         let package = self.packages[place.file];
         let beside = if package.is_empty() { written.to_string() } else { format!("{package}.{written}") };
         inside.chain([imported, beside]).find_map(|name| self.names.get(&name).copied())?
+    }
+
+    /// Code is written from the start again.
+    pub fn start_again(&self) {
+        self.left.set(MAX_OWN);
+    }
+
+    pub fn classes(&self) -> &[Class<'t>] {
+        &self.classes
+    }
+
+    /// The field that `e` is, by its class and name.
+    pub fn field(&self, place: Place, e: Node, variables: &BTreeSet<&str>) -> Option<(usize, &'t str)> {
+        let (at, _) = self.declared(place, e, variables).filter(|_| matches!(e.kind(), "identifier" | "field_access"))?;
+        let name = if e.kind() == "field_access" { e.child_by_field_name("field")? } else { e };
+        Some((at.class?, self.text(place, name)))
     }
 
     /// The type a field, or what a call without arguments gives, is declared with, and where that is

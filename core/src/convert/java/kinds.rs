@@ -77,7 +77,10 @@ impl Translator<'_> {
             "string_literal" => Some(Kind::String),
             "decimal_floating_point_literal" => Some(Kind::Fraction),
             "identifier" if self.role(e) == Some(Role::Message) => Some(Kind::Text),
-            "identifier" => self.frame.kinds.get(self.t(e)).copied(),
+            "identifier" | "field_access" => self.frame.kinds.get(self.t(e)).copied().or_else(|| {
+                let field = self.of.own.field(self.frame.place, e, &self.frame.variables)?;
+                self.of.state.constant(field)?.1
+            }),
             "ternary_expression" => {
                 let sides = [self.kind(e.child_by_field_name("consequence")?), self.kind(e.child_by_field_name("alternative")?)];
                 if sides.contains(&Some(Kind::Fraction)) {
