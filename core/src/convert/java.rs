@@ -662,22 +662,22 @@ impl<'a> Translator<'a> {
             let [format] = args.as_slice() else { return None };
             let field = self.t(*format).rsplit('.').next()?;
             let setting = match field {
-                "BOLD" => "s.bold = Some(true)".to_string(),
-                "ITALIC" => "s.italic = Some(true)".to_string(),
-                "UNDERLINE" => "s.underlined = Some(true)".to_string(),
-                "STRIKETHROUGH" => "s.strikethrough = Some(true)".to_string(),
-                "OBFUSCATED" => "s.obfuscated = Some(true)".to_string(),
+                "BOLD" => "t.style.bold = Some(true)".to_string(),
+                "ITALIC" => "t.style.italic = Some(true)".to_string(),
+                "UNDERLINE" => "t.style.underlined = Some(true)".to_string(),
+                "STRIKETHROUGH" => "t.style.strikethrough = Some(true)".to_string(),
+                "OBFUSCATED" => "t.style.obfuscated = Some(true)".to_string(),
                 "BLACK" | "DARK_BLUE" | "DARK_GREEN" | "DARK_AQUA" | "DARK_RED" | "DARK_PURPLE" | "GOLD" | "GRAY"
                 | "DARK_GRAY" | "BLUE" | "GREEN" | "AQUA" | "RED" | "LIGHT_PURPLE" | "YELLOW" | "WHITE" => {
-                    format!("s.color = Some({:?}.into())", field.to_ascii_lowercase())
+                    format!("t.style.color = Some({:?}.into())", field.to_ascii_lowercase())
                 }
                 _ => return None,
             };
             let text = self.expr(object?)?;
-            return Some((
-                format!("{text}.with_style({{ let mut s = mod_api::text::TextStyle::default(); {setting}; s }})"),
-                false,
-            ));
+            // It keeps the style the text has: `with_style` would take that away.
+            let styled = text.strip_suffix("; t }").filter(|t| t.starts_with("{ let mut t = "));
+            let start = styled.map_or(format!("{{ let mut t = {text}"), str::to_string);
+            return Some((format!("{start}; {setting}; t }}"), false));
         }
         // `System.currentTimeMillis()`.
         if name == "currentTimeMillis" && object.map(|o| self.t(o)) == Some("System") && args.is_empty() {

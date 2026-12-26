@@ -281,7 +281,10 @@ class G {
 }"#);
     let lines = c.hooks["client_tick_post"][0].lines.join("\n");
     assert!(lines.starts_with("while host.consume_click(ID, \"menu\") {\n    if host.playing() {"), "{lines}");
-    assert!(lines.contains("host.chat_line(Text::literal(\"Menu\").with_style({ let mut s = mod_api::text::TextStyle::default(); s.color = Some(\"gold\".into()); s }))"), "{lines}");
+    assert!(
+        lines.contains("host.chat_line({ let mut t = Text::literal(\"Menu\"); t.style.color = Some(\"gold\".into()); t })"),
+        "{lines}"
+    );
     assert!(lines.contains("{\n    let now = std::time::SystemTime::now()"), "{lines}");
     assert!(lines.contains("    if now == 0 {\n        return;"), "{lines}");
     assert_eq!(c.statements, c.converted, "{lines}");
@@ -613,6 +616,17 @@ fn else_if_without_a_rule_keeps_its_block() {
             "} else {",
             "    // TODO (Java): if (foo) bar();",
             "}",
+        ]
+    );
+}
+
+#[test]
+fn styles_add_up() {
+    let c = run(&in_block(&chat("Text.literal(\"a\").formatted(Formatting.RED).formatted(Formatting.BOLD)")));
+    assert_eq!(
+        lines(&c),
+        &[
+            "let _ = host.chat_line({ let mut t = Text::literal(\"a\"); t.style.color = Some(\"red\".into()); t.style.bold = Some(true); t });"
         ]
     );
 }
