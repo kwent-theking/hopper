@@ -86,6 +86,7 @@ worse than a TODO.
   whether `setCanceled(true)` becomes `return Flow::Cancel` (only as the listener's last step).
 - `java.rs`: the statements and expressions (`Translator::call` for method calls, `expr` for the
   rest).
+- `copies.rs`: which copy of a class counts when a repository has one per Minecraft version or loader.
 - `commands.rs`: Brigadier client commands.
 - `tests.rs`: one test per rule. Add a test with a small, made-up Java snippet (not copied from a
   mod) and the exact Rust you expect.

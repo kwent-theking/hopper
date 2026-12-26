@@ -212,13 +212,17 @@ pub fn generate_for(
         _ if private => (None, Some("A private port: Hopper didn't read the mod's source code.".to_string())),
         None if p.slug.is_empty() => (None, Some("Hopper had only the mod's jar, so nothing was converted.".to_string())),
         None => (None, Some("The mod links no source code on Modrinth, so nothing was converted.".to_string())),
-        Some(src) => match modrinth::java_sources(src, crate::meta::loader_of(jar).unwrap_or_default(), MAX_SOURCE) {
-            Ok(files) => {
-                let files: Vec<JavaFile> = files.into_iter().map(|(path, text)| JavaFile { path, text }).collect();
-                (Some((convert::convert(library, &files, &generate::key_id), src.to_string())), None)
+        Some(src) => {
+            let loader = crate::meta::loader_of(jar).unwrap_or_default();
+            match modrinth::java_sources(src, loader, MAX_SOURCE) {
+                Ok(files) => {
+                    let files = files.into_iter().map(|(path, text)| JavaFile { path, text }).collect();
+                    let files = convert::one_of_each(files, &build.game, loader);
+                    (Some((convert::convert(library, &files, &generate::key_id), src.to_string())), None)
+                }
+                Err(e) => (None, Some(format!("Nothing was converted: {e}."))),
             }
-            Err(e) => (None, Some(format!("Nothing was converted: {e}."))),
-        },
+        }
     };
     let source = Source {
         title: &p.title,

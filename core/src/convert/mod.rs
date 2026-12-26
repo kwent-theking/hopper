@@ -7,10 +7,12 @@
 //! their default keys to the generator.
 
 mod commands;
+mod copies;
 mod java;
 
 pub use crate::generate::{Block, Converted};
 use crate::library::Library;
+pub use copies::one_of_each;
 use java::Translator;
 use std::collections::BTreeMap;
 use tree_sitter::{Node, Parser};
