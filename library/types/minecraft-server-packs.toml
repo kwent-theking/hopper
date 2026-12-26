@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "getPackRepository"
-aliases = ["net.minecraft.server.MinecraftServer$ReloadableResources", "net.minecraft.server.ReloadableServerResources#getRecipeManager", "net.minecraft.server.ReloadableServerResources#loadResources", "net.minecraft.server.ReloadableServerResources#updateComponentsAndStaticRegistryTags", "net.minecraft.server.ReloadableServerRegistries$Holder", "net.minecraft.server.ReloadableServerRegistries$LoadResult"]
+aliases = ["net.minecraft.server.MinecraftServer$ReloadableResources", "net.minecraft.server.ReloadableServerResources#getRecipeManager", "net.minecraft.server.ReloadableServerResources#loadResources", "net.minecraft.server.ReloadableServerResources#updateComponentsAndStaticRegistryTags", "net.minecraft.server.ReloadableServerRegistries$Holder", "net.minecraft.server.ReloadableServerRegistries$LoadResult", "net.minecraft.client.server.IntegratedServer#getPackRepository"]
 
 [to]
 host = "host.reload_resources"

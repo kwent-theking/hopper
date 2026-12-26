@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.trading.Merchant"
 member = "getOffers"
-aliases = ["net.minecraft.world.item.trading.Merchant#canRestock", "net.minecraft.world.item.trading.Merchant#getNotifyTradeSound", "net.minecraft.world.item.trading.Merchant#getVillagerXp", "net.minecraft.world.item.trading.Merchant#isClientSide", "net.minecraft.world.item.trading.Merchant#notifyTrade", "net.minecraft.world.item.trading.Merchant#overrideOffers", "net.minecraft.world.item.trading.Merchant#overrideXp", "net.minecraft.world.item.trading.Merchant#setTradingPlayer", "net.minecraft.world.item.trading.Merchant#showProgressBar"]
+aliases = ["net.minecraft.world.item.trading.Merchant#canRestock", "net.minecraft.world.item.trading.Merchant#getNotifyTradeSound", "net.minecraft.world.item.trading.Merchant#getVillagerXp", "net.minecraft.world.item.trading.Merchant#isClientSide", "net.minecraft.world.item.trading.Merchant#notifyTrade", "net.minecraft.world.item.trading.Merchant#overrideOffers", "net.minecraft.world.item.trading.Merchant#overrideXp", "net.minecraft.world.item.trading.Merchant#setTradingPlayer", "net.minecraft.world.item.trading.Merchant#showProgressBar", "net.minecraft.world.entity.npc.villager.Villager#getNotifyTradeSound", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#getOffers", "net.minecraft.world.entity.npc.villager.AbstractVillager#setTradingPlayer"]
 
 [to]
 host = "host.merchant"

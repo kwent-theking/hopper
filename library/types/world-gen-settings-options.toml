@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.WorldGenSettings"
-aliases = ["net.minecraft.world.level.levelgen.WorldGenSettings#options", "net.minecraft.world.level.levelgen.WorldOptions#generateStructures", "net.minecraft.server.MinecraftServer#getWorldGenSettings"]
+aliases = ["net.minecraft.world.level.levelgen.WorldGenSettings#options", "net.minecraft.world.level.levelgen.WorldOptions#generateStructures", "net.minecraft.server.MinecraftServer#getWorldGenSettings", "net.minecraft.client.server.IntegratedServer#getWorldGenSettings"]
 
 [to]
 api = "LevelRef::seed"

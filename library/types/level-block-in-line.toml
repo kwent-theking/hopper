@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "isBlockInLine"
-aliases = ["net.minecraft.world.level.LevelAccessor#isBlockInLine", "net.minecraft.world.level.LevelReader#isBlockInLine", "net.minecraft.world.level.BlockGetter#clipWithInteractionOverride", "net.minecraft.world.level.LevelReader#clipWithInteractionOverride", "net.minecraft.world.level.ClipBlockStateContext"]
+aliases = ["net.minecraft.world.level.LevelAccessor#isBlockInLine", "net.minecraft.world.level.LevelReader#isBlockInLine", "net.minecraft.world.level.BlockGetter#clipWithInteractionOverride", "net.minecraft.world.level.LevelReader#clipWithInteractionOverride", "net.minecraft.world.level.ClipBlockStateContext", "net.minecraft.world.level.Level#clipWithInteractionOverride", "net.minecraft.world.level.LevelAccessor#clipWithInteractionOverride"]
 
 [to]
 api = "LevelRef::clip"

@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.TamableAnimal"
-aliases = ["net.minecraft.world.entity.TamableAnimal#<init>"]
+aliases = ["net.minecraft.world.entity.TamableAnimal#<init>", "net.minecraft.world.entity.animal.feline.Cat#isInSittingPose", "net.minecraft.world.entity.animal.wolf.Wolf#isInSittingPose", "net.minecraft.world.entity.animal.wolf.Wolf#setOwnerReference", "net.minecraft.world.entity.animal.wolf.Wolf#tame"]
 
 [to]
 api = "mod_api::LivingRef"

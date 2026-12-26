@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.core.HolderGetter"
 member = "get"
+aliases = ["net.minecraft.core.registries.BootstrapRegistry#get"]
 
 [to]
 host = "host.registry_entry"

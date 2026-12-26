@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.player.ClientInput"
 member = "keyPresses"
-aliases = ["net.minecraft.world.entity.player.Input#jump", "net.minecraft.world.entity.player.Input#forward", "net.minecraft.world.entity.player.Input#backward", "net.minecraft.world.entity.player.Input#left", "net.minecraft.world.entity.player.Input#right", "net.minecraft.world.entity.player.Input#shift", "net.minecraft.world.entity.player.Input#sprint"]
+aliases = ["net.minecraft.world.entity.player.Input#jump", "net.minecraft.world.entity.player.Input#forward", "net.minecraft.world.entity.player.Input#backward", "net.minecraft.world.entity.player.Input#left", "net.minecraft.world.entity.player.Input#right", "net.minecraft.world.entity.player.Input#shift", "net.minecraft.world.entity.player.Input#sprint", "net.minecraft.client.player.KeyboardInput#keyPresses"]
 
 [to]
 host = "host.mapping"

@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.Leashable$LeashData"
-aliases = ["net.minecraft.world.entity.Leashable$LeashData#delayedLeashInfo", "net.minecraft.world.entity.Leashable$LeashData#setLeashHolder", "net.minecraft.world.entity.Leashable#getLeashHolder"]
+aliases = ["net.minecraft.world.entity.Leashable$LeashData#delayedLeashInfo", "net.minecraft.world.entity.Leashable$LeashData#setLeashHolder", "net.minecraft.world.entity.Leashable#getLeashHolder", "net.minecraft.world.entity.animal.equine.TraderLlama#getLeashHolder"]
 
 [to]
 api = "EntityRef::leash_holder"

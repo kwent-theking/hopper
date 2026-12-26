@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "isDedicatedServer"
-aliases = ["net.minecraft.server.MinecraftServer#isSingleplayer"]
+aliases = ["net.minecraft.server.MinecraftServer#isSingleplayer", "net.minecraft.client.server.IntegratedServer#isSingleplayer"]
 
 [to]
 host = "host.dist"

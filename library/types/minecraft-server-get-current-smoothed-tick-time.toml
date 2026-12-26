@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "getCurrentSmoothedTickTime"
-aliases = ["net.minecraft.server.MinecraftServer#getAverageTickTimeNanos"]
+aliases = ["net.minecraft.server.MinecraftServer#getAverageTickTimeNanos", "net.minecraft.client.server.IntegratedServer#getCurrentSmoothedTickTime"]
 
 [to]
 host = "host.tick_stats"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.ai.navigation.PathNavigation"
 member = "getNodeEvaluator"
-aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#setCanFloat", "net.minecraft.world.entity.ai.navigation.PathNavigation#setCanOpenDoors", "net.minecraft.world.entity.ai.navigation.PathNavigation#canFloat", "net.minecraft.world.entity.ai.navigation.PathNavigation#canNavigateGround", "net.minecraft.world.entity.ai.navigation.PathNavigation#setRequiredPathLength", "net.minecraft.world.entity.ai.navigation.PathNavigation#setMaxVisitedNodesMultiplier"]
+aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#setCanFloat", "net.minecraft.world.entity.ai.navigation.PathNavigation#setCanOpenDoors", "net.minecraft.world.entity.ai.navigation.PathNavigation#canFloat", "net.minecraft.world.entity.ai.navigation.PathNavigation#canNavigateGround", "net.minecraft.world.entity.ai.navigation.PathNavigation#setRequiredPathLength", "net.minecraft.world.entity.ai.navigation.PathNavigation#setMaxVisitedNodesMultiplier", "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation#getNodeEvaluator", "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation#setRequiredPathLength"]
 
 [to]
 api = "MobRef::set_can_float"

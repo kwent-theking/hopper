@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.gui.components.Button"
-aliases = ["net.minecraft.client.gui.widget.ButtonWidget", "net.minecraft.client.gui.components.AbstractButton#<init>", "net.minecraft.client.gui.components.Button$Plain#<init>"]
+aliases = ["net.minecraft.client.gui.widget.ButtonWidget", "net.minecraft.client.gui.components.AbstractButton#<init>", "net.minecraft.client.gui.components.Button$Plain#<init>", "net.minecraft.client.gui.components.Button$Plain#DEFAULT_NARRATION"]
 
 [to]
 api = "mod_api::client::widgets::Button"

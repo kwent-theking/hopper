@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "storageSource"
-aliases = ["net.minecraft.server.MinecraftServer#getFile", "net.minecraft.server.MinecraftServer#getCommandStorage", "net.minecraft.server.MinecraftServer#getFixerUpper"]
+aliases = ["net.minecraft.server.MinecraftServer#getFile", "net.minecraft.server.MinecraftServer#getCommandStorage", "net.minecraft.server.MinecraftServer#getFixerUpper", "net.minecraft.client.server.IntegratedServer#getCommandStorage", "net.minecraft.client.server.IntegratedServer#storageSource"]
 
 [to]
 host = "host.world_dir"

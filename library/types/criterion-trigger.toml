@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.advancements.triggers.CriterionTrigger"
-aliases = ["net.minecraft.advancements.CriterionTrigger$Listener", "net.minecraft.advancements.CriterionTrigger", "net.minecraft.advancements.CriterionTriggerInstance", "net.minecraft.advancements.criterion.SimpleCriterionTrigger$SimpleInstance", "net.minecraft.advancements.triggers.Criterion", "net.minecraft.advancements.Criterion", "net.minecraft.advancements.triggers.Criterion#trigger", "net.minecraft.advancements.triggers.Criterion#triggerInstance", "net.minecraft.advancements.triggers.Criterion#<init>"]
+aliases = ["net.minecraft.advancements.CriterionTrigger$Listener", "net.minecraft.advancements.CriterionTrigger", "net.minecraft.advancements.CriterionTriggerInstance", "net.minecraft.advancements.criterion.SimpleCriterionTrigger$SimpleInstance", "net.minecraft.advancements.triggers.Criterion", "net.minecraft.advancements.Criterion", "net.minecraft.advancements.triggers.Criterion#trigger", "net.minecraft.advancements.triggers.Criterion#triggerInstance", "net.minecraft.advancements.triggers.Criterion#<init>", "net.minecraft.advancements.triggers.DistanceTrigger#createCriterion"]
 
 [to]
 api = "PlayerRef::trigger_criterion"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "isDebug"
-aliases = ["net.minecraft.world.level.Level#updateSkyBrightness"]
+aliases = ["net.minecraft.world.level.Level#updateSkyBrightness", "net.minecraft.server.level.ServerLevel#updateSkyBrightness"]
 
 [to]
 api = "LevelRef::get_sky_darken"

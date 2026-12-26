@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.core.HolderSet"
+aliases = ["net.minecraft.core.HolderSet$ListBacked#stream", "net.minecraft.core.HolderSet$ListBacked#size"]
 
 [to]
 api = "mod_api::Tags"

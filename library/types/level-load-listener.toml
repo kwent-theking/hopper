@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.server.level.progress.LevelLoadListener"
-aliases = ["net.minecraft.server.level.progress.LevelLoadListener$Stage", "net.minecraft.server.level.progress.ChunkLoadStatusView"]
+aliases = ["net.minecraft.server.level.progress.LevelLoadListener$Stage", "net.minecraft.server.level.progress.ChunkLoadStatusView", "net.minecraft.client.multiplayer.LevelLoadTracker#start", "net.minecraft.client.multiplayer.LevelLoadTracker#update", "net.minecraft.client.multiplayer.LevelLoadTracker#updateFocus"]
 
 [to]
 hook = "server_started"

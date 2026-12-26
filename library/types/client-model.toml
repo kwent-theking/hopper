@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.model.Model"
+aliases = ["net.minecraft.client.model.player.PlayerModel#root", "net.minecraft.client.model.player.PlayerModel#resetPose", "net.minecraft.client.model.object.skull.SkullModel#renderToBuffer", "net.minecraft.client.model.object.skull.SkullModel#renderType", "net.minecraft.client.model.animal.parrot.ParrotModel#root"]
 
 [to]
 api = "mod_api::ModelPart"

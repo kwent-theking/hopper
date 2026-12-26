@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "getServerModName"
-aliases = ["net.minecraft.server.MinecraftServer#getServerVersion", "net.minecraft.server.MinecraftServer#name", "net.minecraft.server.MinecraftServer#isHardcore", "net.minecraft.server.MinecraftServer#isPaused", "net.minecraft.server.MinecraftServer#isReady", "net.minecraft.server.MinecraftServer#isStopped", "net.minecraft.server.MinecraftServer#getPort", "net.minecraft.server.MinecraftServer#getLocalIp", "net.minecraft.server.MinecraftServer#getPreventProxyConnections", "net.minecraft.server.MinecraftServer#getStatus"]
+aliases = ["net.minecraft.server.MinecraftServer#getServerVersion", "net.minecraft.server.MinecraftServer#name", "net.minecraft.server.MinecraftServer#isHardcore", "net.minecraft.server.MinecraftServer#isPaused", "net.minecraft.server.MinecraftServer#isReady", "net.minecraft.server.MinecraftServer#isStopped", "net.minecraft.server.MinecraftServer#getPort", "net.minecraft.server.MinecraftServer#getLocalIp", "net.minecraft.server.MinecraftServer#getPreventProxyConnections", "net.minecraft.server.MinecraftServer#getStatus", "net.minecraft.client.server.IntegratedServer#isHardcore", "net.minecraft.client.server.IntegratedServer#isReady", "net.minecraft.client.server.IntegratedServer#getServerVersion", "net.minecraft.client.server.IntegratedServer#isPaused"]
 
 [to]
 host = "host.game_version"

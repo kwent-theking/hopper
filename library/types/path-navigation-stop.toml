@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.ai.navigation.PathNavigation"
 member = "recomputePath"
-aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#stop", "net.minecraft.world.entity.ai.navigation.PathNavigation#setSpeedModifier", "net.minecraft.world.entity.ai.navigation.PathNavigation#isStuck", "net.minecraft.world.entity.ai.navigation.PathNavigation#tick"]
+aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#stop", "net.minecraft.world.entity.ai.navigation.PathNavigation#setSpeedModifier", "net.minecraft.world.entity.ai.navigation.PathNavigation#isStuck", "net.minecraft.world.entity.ai.navigation.PathNavigation#tick", "net.minecraft.world.entity.ai.navigation.WallClimberNavigation#tick"]
 
 [to]
 api = "MobRef::stop"

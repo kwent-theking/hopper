@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.core.particles.ParticleOptions"
+aliases = ["net.minecraft.core.particles.BlockParticleOption#getType", "net.minecraft.core.particles.ColorParticleOption#getType", "net.minecraft.core.particles.SimpleParticleType#getType"]
 
 [to]
 api = "mod_api::ParticleOptions"

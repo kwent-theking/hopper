@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.resources.sounds.SoundInstance"
+aliases = ["net.minecraft.client.resources.sounds.SimpleSoundInstance#getOrResolve"]
 
 [to]
 host = "host.play_local_sound"

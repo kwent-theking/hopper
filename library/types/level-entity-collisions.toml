@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "getEntityCollisions"
-aliases = ["net.minecraft.world.level.LevelAccessor#noBlockCollision", "net.minecraft.world.level.EntityGetter#getEntityCollisions", "net.minecraft.world.level.CollisionGetter#getEntityCollisions", "net.minecraft.world.level.CollisionGetter#getChunkForCollisions", "net.minecraft.world.level.BlockCollisions#<init>"]
+aliases = ["net.minecraft.world.level.LevelAccessor#noBlockCollision", "net.minecraft.world.level.EntityGetter#getEntityCollisions", "net.minecraft.world.level.CollisionGetter#getEntityCollisions", "net.minecraft.world.level.CollisionGetter#getChunkForCollisions", "net.minecraft.world.level.BlockCollisions#<init>", "net.minecraft.world.level.Level#getChunkForCollisions", "net.minecraft.world.level.LevelAccessor#getChunkForCollisions", "net.minecraft.world.level.LevelAccessor#getEntityCollisions"]
 
 [to]
 api = "LevelRef::collision_boxes"

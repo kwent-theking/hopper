@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "getChunkTrackingView"
-aliases = ["net.minecraft.server.level.ServerPlayer#setChunkTrackingView", "net.minecraft.server.level.ServerPlayer#getLastSectionPos", "net.minecraft.server.level.ChunkTrackingView", "net.minecraft.server.level.ChunkTrackingView$Positioned#viewDistance"]
+aliases = ["net.minecraft.server.level.ServerPlayer#setChunkTrackingView", "net.minecraft.server.level.ServerPlayer#getLastSectionPos", "net.minecraft.server.level.ChunkTrackingView", "net.minecraft.server.level.ChunkTrackingView$Positioned#viewDistance", "net.minecraft.server.level.ChunkTrackingView$Positioned#contains"]
 
 [to]
 api = "ChunkRef::watchers"

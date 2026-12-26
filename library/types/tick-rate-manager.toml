@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.TickRateManager"
-aliases = ["net.minecraft.world.level.Level#tickRateManager", "net.minecraft.server.level.ServerLevel#tickRateManager", "net.minecraft.server.MinecraftServer#tickRateManager"]
+aliases = ["net.minecraft.world.level.Level#tickRateManager", "net.minecraft.server.level.ServerLevel#tickRateManager", "net.minecraft.server.MinecraftServer#tickRateManager", "net.minecraft.client.server.IntegratedServer#tickRateManager"]
 
 [to]
 host = "host.tick_stats"

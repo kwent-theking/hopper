@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.player.Abilities"
 member = "instabuild"
-aliases = ["net.minecraft.world.entity.player.Player#isCreative"]
+aliases = ["net.minecraft.world.entity.player.Player#isCreative", "net.minecraft.client.player.AbstractClientPlayer#isCreative"]
 
 [to]
 api = "PlayerRef::is_creative"

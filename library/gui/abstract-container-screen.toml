@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
+aliases = ["net.minecraft.client.gui.screens.inventory.InventoryScreen#hoveredSlot", "net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#extractCarriedItem"]
 
 [to]
 hook = "screen_render_post"

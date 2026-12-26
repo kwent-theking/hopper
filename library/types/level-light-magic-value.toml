@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.LevelReader"
 member = "getLightLevelDependentMagicValue"
-aliases = ["net.minecraft.world.level.LevelReader#getPathfindingCostFromLightLevels"]
+aliases = ["net.minecraft.world.level.LevelReader#getPathfindingCostFromLightLevels", "net.minecraft.world.level.Level#getLightLevelDependentMagicValue", "net.minecraft.world.level.LevelAccessor#getLightLevelDependentMagicValue", "net.minecraft.world.level.LevelAccessor#getPathfindingCostFromLightLevels"]
 
 [to]
 rust = "arithmetic"

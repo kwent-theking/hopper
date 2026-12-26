@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.PlayerRideable"
-aliases = ["net.minecraft.world.entity.PlayerRideableJumping", "net.minecraft.world.entity.ItemSteerable", "net.minecraft.world.entity.ItemBasedSteering", "net.minecraft.world.entity.HasCustomInventoryScreen", "net.minecraft.world.entity.PlayerRideableJumping#getJumpCooldown", "net.minecraft.world.entity.PlayerRideableJumping#canJump", "net.minecraft.world.entity.PlayerRideableJumping#onPlayerJump", "net.minecraft.world.entity.PlayerRideableJumping#handleStartJump", "net.minecraft.world.entity.PlayerRideableJumping#handleStopJump"]
+aliases = ["net.minecraft.world.entity.PlayerRideableJumping", "net.minecraft.world.entity.ItemSteerable", "net.minecraft.world.entity.ItemBasedSteering", "net.minecraft.world.entity.HasCustomInventoryScreen", "net.minecraft.world.entity.PlayerRideableJumping#getJumpCooldown", "net.minecraft.world.entity.PlayerRideableJumping#canJump", "net.minecraft.world.entity.PlayerRideableJumping#onPlayerJump", "net.minecraft.world.entity.PlayerRideableJumping#handleStartJump", "net.minecraft.world.entity.PlayerRideableJumping#handleStopJump", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#openCustomInventoryScreen"]
 
 [to]
 rust = "the entity's kind"

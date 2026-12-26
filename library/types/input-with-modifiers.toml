@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.input.InputWithModifiers"
+aliases = ["net.minecraft.client.input.MouseButtonInfo#modifiers"]
 
 [to]
 host = "host.modifiers"

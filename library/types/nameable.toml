@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.Nameable"
 member = "hasCustomName"
-aliases = ["net.minecraft.world.Nameable#getDisplayName", "net.minecraft.world.Nameable#getName"]
+aliases = ["net.minecraft.world.Nameable#getDisplayName", "net.minecraft.world.Nameable#getName", "net.minecraft.world.entity.animal.squid.Squid#getName", "net.minecraft.client.player.AbstractClientPlayer#getDisplayName", "net.minecraft.world.entity.decoration.ArmorStand#getDisplayName", "net.minecraft.client.player.RemotePlayer#getDisplayName", "net.minecraft.client.player.RemotePlayer#getName", "net.minecraft.world.entity.monster.Giant#getName", "net.minecraft.world.entity.ambient.AmbientCreature#getName", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#getDisplayName", "net.minecraft.world.entity.vehicle.VehicleEntity#getDisplayName", "net.minecraft.world.entity.monster.cubemob.Slime#hasCustomName"]
 
 [to]
 api = "EntityRef::custom_name"

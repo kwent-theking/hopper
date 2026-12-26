@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.chunk.ChunkAccess$PackedTicks"
-aliases = ["net.minecraft.world.level.chunk.BulkSectionAccess", "net.minecraft.world.level.chunk.ChunkSource", "net.minecraft.world.level.chunk.CarverOutput", "net.minecraft.world.level.chunk.EmptyLevelChunk", "net.minecraft.world.level.chunk.LevelChunk$UnsavedListener", "net.minecraft.world.level.chunk.BlockColumn"]
+aliases = ["net.minecraft.world.level.chunk.BulkSectionAccess", "net.minecraft.world.level.chunk.ChunkSource", "net.minecraft.world.level.chunk.CarverOutput", "net.minecraft.world.level.chunk.EmptyLevelChunk", "net.minecraft.world.level.chunk.LevelChunk$UnsavedListener", "net.minecraft.world.level.chunk.BlockColumn", "net.minecraft.world.level.NoiseColumn#getBlock"]
 
 [to]
 api = "LevelRef::block_state"

@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.particle.Particle"
+aliases = ["net.minecraft.client.particle.TerrainParticle#setPower", "net.minecraft.client.particle.SingleQuadParticle#getBoundingBox", "net.minecraft.client.particle.SingleQuadParticle#getLightCoords", "net.minecraft.client.particle.SingleQuadParticle#move", "net.minecraft.client.particle.SingleQuadParticle#remove", "net.minecraft.client.particle.SingleQuadParticle#isAlive", "net.minecraft.client.particle.TrackingEmitter#isAlive", "net.minecraft.client.particle.TrackingEmitter#tick", "net.minecraft.client.particle.DustParticleBase#tick", "net.minecraft.client.particle.SimpleAnimatedParticle#setPos", "net.minecraft.client.particle.SimpleAnimatedParticle#getLightCoords", "net.minecraft.client.particle.SimpleAnimatedParticle#tick", "net.minecraft.client.particle.SpellParticle#tick", "net.minecraft.client.particle.RisingParticle#tick", "net.minecraft.client.particle.RisingParticle#getLightCoords", "net.minecraft.client.particle.ExplodeParticle#tick", "net.minecraft.client.particle.CampfireSmokeParticle#tick", "net.minecraft.client.particle.LargeSmokeParticle#tick", "net.minecraft.client.particle.SmokeParticle#tick"]
 
 [to]
 hook = "register_particle_providers"

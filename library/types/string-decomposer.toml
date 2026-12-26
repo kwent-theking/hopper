@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.util.StringDecomposer"
 member = "iterateFormatted"
-aliases = ["net.minecraft.util.StringDecomposer#iterate", "net.minecraft.util.StringDecomposer#iterateBackwards", "net.minecraft.util.StringDecomposer#getPlainText", "net.minecraft.util.FormattedCharSink", "net.minecraft.util.FormattedCharSink#accept"]
+aliases = ["net.minecraft.util.StringDecomposer#iterate", "net.minecraft.util.StringDecomposer#iterateBackwards", "net.minecraft.util.StringDecomposer#getPlainText", "net.minecraft.util.FormattedCharSink", "net.minecraft.util.FormattedCharSink#accept", "net.minecraft.client.StringSplitter$WidthLimitedCharSink#accept"]
 
 [to]
 rust = "a loop over text.chars()"

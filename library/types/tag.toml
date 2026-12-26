@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.nbt.Tag"
+aliases = ["net.minecraft.nbt.StringTag#asString"]
 
 [to]
 api = "mod_api::Tag"

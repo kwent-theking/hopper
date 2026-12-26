@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "publishServer"
-aliases = ["net.minecraft.server.MinecraftServer#setDefaultGameType", "net.minecraft.server.MinecraftServer#getDefaultGameType", "net.minecraft.server.MinecraftServer#getRespawnData", "net.minecraft.server.MinecraftServer$MultiplayerScope"]
+aliases = ["net.minecraft.server.MinecraftServer#setDefaultGameType", "net.minecraft.server.MinecraftServer#getDefaultGameType", "net.minecraft.server.MinecraftServer#getRespawnData", "net.minecraft.server.MinecraftServer$MultiplayerScope", "net.minecraft.client.server.IntegratedServer#getDefaultGameType", "net.minecraft.client.server.IntegratedServer#publishServer"]
 
 [to]
 host = "host.commands().run_command"

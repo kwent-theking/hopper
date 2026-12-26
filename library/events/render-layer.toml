@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.renderer.entity.layers.RenderLayer"
+aliases = ["net.minecraft.client.renderer.entity.layers.WingsLayer#getParentModel"]
 
 [to]
 hook = "register_entity_layers"

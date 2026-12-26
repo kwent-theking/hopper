@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.lighting.BlockLightEngine"
-aliases = ["net.minecraft.world.level.lighting.BlockLightSectionStorage", "net.minecraft.world.level.lighting.ChunkSkyLightSources", "net.minecraft.world.level.lighting.LayerLightEventListener$DummyLightLayerEventListener", "net.minecraft.world.level.lighting.LayerLightSectionStorage", "net.minecraft.world.level.lighting.LayerLightSectionStorage$SectionType", "net.minecraft.world.level.lighting.LevelLightEngine", "net.minecraft.world.level.lighting.LightEngine", "net.minecraft.world.level.lighting.LightEngine$QueueEntry", "net.minecraft.world.level.chunk.LightChunkGetter", "net.minecraft.world.level.chunk.LightChunk"]
+aliases = ["net.minecraft.world.level.lighting.BlockLightSectionStorage", "net.minecraft.world.level.lighting.ChunkSkyLightSources", "net.minecraft.world.level.lighting.LayerLightEventListener$DummyLightLayerEventListener", "net.minecraft.world.level.lighting.LayerLightSectionStorage", "net.minecraft.world.level.lighting.LayerLightSectionStorage$SectionType", "net.minecraft.world.level.lighting.LevelLightEngine", "net.minecraft.world.level.lighting.LightEngine", "net.minecraft.world.level.lighting.LightEngine$QueueEntry", "net.minecraft.world.level.chunk.LightChunkGetter", "net.minecraft.world.level.chunk.LightChunk", "net.minecraft.world.level.chunk.ChunkAccess#findBlockLightSources"]
 
 [to]
 missing = "unrequested"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Avatar"
 member = "isModelPartShown"
+aliases = ["net.minecraft.client.player.AbstractClientPlayer#isModelPartShown"]
 
 [to]
 missing = "unrequested"

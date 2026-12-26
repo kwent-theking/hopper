@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.renderer.entity.EntityRenderer"
-aliases = ["net.minecraft.client.renderer.entity.MobRenderer", "net.minecraft.client.renderer.entity.state.EntityRenderState", "net.minecraft.client.renderer.entity.state.LivingEntityRenderState"]
+aliases = ["net.minecraft.client.renderer.entity.MobRenderer", "net.minecraft.client.renderer.entity.state.EntityRenderState", "net.minecraft.client.renderer.entity.state.LivingEntityRenderState", "net.minecraft.client.renderer.entity.LivingEntityRenderer#getFont", "net.minecraft.client.renderer.entity.LivingEntityRenderer#createRenderState", "net.minecraft.client.renderer.entity.ItemEntityRenderer#getRenderOffset"]
 
 [to]
 hook = "register_entity_renderers"
