@@ -694,7 +694,15 @@ fn scan_within(library: &Library, jar: &[u8], limits: &Limits) -> Result<Scan, C
     // Code references: one row per entry; a class reference alone counts only when no member of it matched.
     let mut rows: BTreeMap<String, Mapped> = BTreeMap::new();
     let mut unknown: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let matched: BTreeSet<&str> = refs
+        .iter()
+        .filter(|r| r.member.is_some() && !library.find(&r.class, r.member.as_deref()).is_empty())
+        .map(|r| r.class.as_str())
+        .collect();
     for r in &refs {
+        if r.member.is_none() && matched.contains(r.class.as_str()) {
+            continue;
+        }
         let found = library.find(&r.class, r.member.as_deref());
         if found.is_empty() {
             // The mod's own class: Cloth Config, YACL and Fabric API are mods too, and theirs have the names

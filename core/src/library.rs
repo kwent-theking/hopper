@@ -249,11 +249,19 @@ impl Library {
         &self.index().known
     }
 
-    /// Every entry for `class` (and `member`): an entry with no member answers for the whole class.
+    /// Every entry for `class` (and `member`): the ones that name the member when there are any, else the
+    /// ones for the whole class. What an entry says about one member is more exact than what another says
+    /// about its class.
     pub fn find(&self, class: &str, member: Option<&str>) -> Vec<&Entry> {
         let at = self.index().by_class.get(class).map(Vec::as_slice).unwrap_or_default();
-        let entries = at.iter().map(|&at| &self.entries[at]);
-        entries.filter(|e| e.keys().any(|(c, m)| c == class && (m.is_none() || m == member))).collect()
+        let named = |member: Option<&str>| -> Vec<&Entry> {
+            let entries = at.iter().map(|&at| &self.entries[at]);
+            entries.filter(|e| e.keys().any(|(c, m)| c == class && m == member)).collect()
+        };
+        match named(member) {
+            found if found.is_empty() && member.is_some() => named(None),
+            found => found,
+        }
     }
 }
 
@@ -276,6 +284,22 @@ mod tests {
              [info]\nstatus = \"partial\"\nnotes = \"x\"\nsince_api = \"0.1\"\n"
         ))
         .unwrap()
+    }
+
+    #[test]
+    fn an_entry_for_the_member_answers_before_one_for_the_class() {
+        let lib = Library::new(vec![
+            entry("a.Channel", None, &[]),
+            entry("a.Channel", Some("stop"), &["a.Channel#play"]),
+            entry("a.Sound", Some("play"), &[]),
+        ]);
+        let targets = |class, member| lib.find(class, member).iter().map(|e| e.from.member.clone()).collect::<Vec<_>>();
+        assert_eq!(targets("a.Channel", Some("stop")), [Some("stop".to_string())]);
+        assert_eq!(targets("a.Channel", Some("play")), [Some("stop".to_string())]);
+        assert_eq!(targets("a.Channel", Some("pause")), [None]);
+        assert_eq!(targets("a.Channel", None), [None]);
+        assert!(targets("a.Sound", Some("stop")).is_empty());
+        assert!(targets("a.Sound", None).is_empty());
     }
 
     #[test]
