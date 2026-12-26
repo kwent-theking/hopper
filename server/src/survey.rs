@@ -118,6 +118,8 @@ pub fn page_data(library: &Library) -> Vec<u8> {
     let Ok(s) = serde_json::from_str::<Survey>(SURVEY) else {
         return b"{}".to_vec();
     };
+    let mut full: Vec<&Mod> = s.mods.iter().filter(|m| m.verdict == "fully_portable").collect();
+    full.sort_by_key(|m| std::cmp::Reverse(m.downloads));
     let mut easy: Vec<&Mod> = s.mods.iter().filter(|m| m.verdict == "easy").collect();
     easy.sort_by_key(|m| std::cmp::Reverse(m.downloads));
     let mut partial: Vec<&Mod> = s.mods.iter().filter(|m| m.verdict == "partial").collect();
@@ -131,6 +133,7 @@ pub fn page_data(library: &Library) -> Vec<u8> {
     let out = json!({
         "date": s.date,
         "verdicts": s.verdicts,
+        "fully_portable": full.iter().take(READY).collect::<Vec<_>>(),
         "easy": easy.iter().take(READY).collect::<Vec<_>>(),
         "partial": partial.iter().take(READY).collect::<Vec<_>>(),
         "members": wanted(&s.unknown_members),

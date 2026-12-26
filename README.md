@@ -36,7 +36,7 @@
 <table align="center">
   <tr>
     <td align="center" width="25%"><b>📚 Library</b><br><sub>More than 3,400 mappings: "this Fabric or NeoForge thing is this Horizon thing", one small file each.</sub></td>
-    <td align="center" width="25%"><b>🔎 Checker</b><br><sub>Reads a mod's jar and gives a verdict: <i>easy</i>, <i>partial</i> or <i>hard</i>. License first.</sub></td>
+    <td align="center" width="25%"><b>🔎 Checker</b><br><sub>Reads a mod's jar and gives a verdict: <i>fully portable</i>, <i>easy</i>, <i>partial</i> or <i>hard</i>. License first.</sub></td>
     <td align="center" width="25%"><b>🧰 Generator</b><br><sub>A Horizon or Sunrise project that builds, pinned to the build you play on.</sub></td>
     <td align="center" width="25%"><b>🔁 Converter</b><br><sub>Turns the code inside common events into Rust, from the mod's public source.</sub></td>
   </tr>

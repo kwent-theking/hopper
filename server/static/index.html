@@ -66,7 +66,7 @@
   @media (max-width: 560px) { .mod .games { width: 100%; } .mod .games button { flex: 1; } }
   .section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
   .section h3 { margin: 0 0 6px; }
-  .v-easy { color: var(--direct); } .v-partial { color: var(--partial); } .v-needs_a_person { color: var(--accent-text); } .v-cant_port { color: var(--missing); }
+  .v-fully_portable, .v-easy { color: var(--direct); } .v-partial { color: var(--partial); } .v-needs_a_person { color: var(--accent-text); } .v-cant_port { color: var(--missing); }
   h3 { margin: 22px 0 8px; font-size: 16px; }
   .badge { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 13px; font-weight: 600; white-space: nowrap; }
   .b-direct, .b-ok { color: var(--direct); background: var(--direct-bg); }
@@ -94,12 +94,12 @@
   .step b { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 4px; }
   .step b::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-size: 13px; }
   .step p { margin: 0; font-size: 14px; color: var(--muted); }
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
   .tile { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: inherit; text-decoration: none; }
   .tile:hover { border-color: var(--muted); }
   .tile b { display: block; font-size: 24px; line-height: 1.2; }
   .tile span { color: var(--muted); font-size: 14px; }
-  .t-easy b { color: var(--direct); } .t-partial b { color: var(--partial); } .t-needs b { color: var(--accent-text); } .t-license b { color: var(--missing); }
+  .t-full b, .t-easy b { color: var(--direct); } .t-partial b { color: var(--partial); } .t-needs b { color: var(--accent-text); } .t-license b { color: var(--missing); }
   .rows { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); }
   .row:first-child { border-top: 0; }
@@ -146,7 +146,7 @@
     <h2>How it works</h2>
     <div class="steps">
       <div class="step"><b>Paste a link</b><p>Any Fabric or NeoForge mod on Modrinth, by its link or its name.</p></div>
-      <div class="step"><b>Get a verdict</b><p>Hopper checks the license, then says how much of the mod it knows: easy, partial or hard.</p></div>
+      <div class="step"><b>Get a verdict</b><p>Hopper checks the license, then says how much of the mod it knows: fully portable, easy, partial or hard.</p></div>
       <div class="step"><b>Start the port</b><p>Download a Horizon or Sunrise project with the hooks in place and TODOs for the rest.</p></div>
     </div>
     </div>
@@ -184,10 +184,11 @@ function usedIn(links) {
   });
   return p;
 }
-const VERDICT = { easy: "Easy", partial: "Partial", needs_a_person: "Hard", cant_port: "Can't port" };
+const VERDICT = { fully_portable: "Fully portable with Hopper", easy: "Easy", partial: "Partial", needs_a_person: "Hard", cant_port: "Can't port" };
 const LICENSE = { ok: "OK", careful: "Careful", stop: "Stop" };
 // What a verdict means, in plain words.
 const MEANING = {
+  fully_portable: "This mod is only files, such as textures, recipes or translations. The starter project uses them from the mod's own jar, so nothing has to be written by hand. Test it in the game before you share it.",
   easy: "Hopper knows almost every name this mod uses. That doesn't make the port quick: what works differently usually has to be changed by hand, and a bigger mod is more work.",
   partial: "Hopper knows a good part of this mod. The starter project is a real head start, but some of it has to be written by hand.",
   needs_a_person: "Hopper knows too little of this mod to help much yet. Porting it is mostly hand-work for a modder.",
@@ -437,6 +438,8 @@ function meaning(r, on, game) {
     const what = game + " can't " + shown.join(", ").replace(/, ([^,]*)$/, " or $1") + " yet.";
     if (works / total >= 0.6) return "Hopper knows most of it, but " + what;
   }
+  // Only files, but not all are for the game itself: the summary names whose they are.
+  if (r.scan && r.scan.only_files && on.verdict === "partial") return on.summary;
   if (onlyOthers(r, on)) return "Hopper knows almost everything this mod uses itself. " + (unknownMods(r).length ? needs(unknownMods(r)) : uses(r.scan.other_code));
   return MEANING[on.verdict] || "";
 }
@@ -460,6 +463,7 @@ function knownMeter(s, mapped, game, judged) {
   const unknown = s.unknown.length + s.unknown_mixins.length;
   const total = matched + missing + unknown;
   const box = el("div", "known");
+  if (s.only_files) return box;
   if (!total) { box.append(el("div", "line small", "Hopper found nothing it reads in this mod's code.")); return box; }
   const share = el("div", "share");
   share.title = matched + " of the " + total + " names this mod uses have a match on " + game + ", the same or a different one";
@@ -701,7 +705,8 @@ fetch("/api/survey").then((r) => r.json()).then((d) => {
   $("ready").replaceChildren();
   const v = d.verdicts, total = Object.values(v).reduce((a, b) => a + b, 0);
   $("survey-lead").textContent = "On " + d.date + ", Hopper checked all " + total.toLocaleString() + " Fabric and NeoForge mods for Minecraft 26.x that run on the client. The verdicts are for Horizon." + (v.error ? " " + counted(v.error, "mod") + " couldn't be read." : "");
-  for (const [cls, n, label] of [["t-easy", v.easy, "easy"], ["t-partial", v.partial, "partial"], ["t-needs", v.needs_a_person, "hard"], ["t-license", v.cant_port, "stopped by their license"]]) {
+  for (const [cls, n, label] of [["t-full", v.fully_portable, "fully portable with Hopper"], ["t-easy", v.easy, "easy"], ["t-partial", v.partial, "partial"], ["t-needs", v.needs_a_person, "hard"], ["t-license", v.cant_port, "stopped by their license"]]) {
+    if (n === undefined) continue;
     const t = el("a", "tile " + cls);
     t.href = "/survey";
     t.append(el("b", "", (n || 0).toLocaleString()), el("span", "", label));

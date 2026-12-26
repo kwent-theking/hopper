@@ -5,7 +5,7 @@ What Hopper can do today, what comes next, and what it won't do. The order can c
 ## Done
 
 - **Library:** more than 3,400 mappings, searchable on [usehopper.dev/library](https://usehopper.dev/library), from Fabric, NeoForge and Minecraft names to Horizon and Sunrise, each checked against their SDKs and Minecraft 26.3.
-- **Checker:** reads Fabric and NeoForge mods. Paste a Modrinth link, get *easy*, *partial* or *hard*, on the command line and on [usehopper.dev](https://usehopper.dev). The license is checked first.
+- **Checker:** reads Fabric and NeoForge mods. Paste a Modrinth link, get *fully portable*, *easy*, *partial* or *hard*, on the command line and on [usehopper.dev](https://usehopper.dev). The license is checked first.
 - **Generator:** a starting Horizon project that builds, pinned to the Horizon build you pick.
 - **Converter:** turns the code inside common Fabric and NeoForge events (client tick, HUD, chat, join and leave, start and stop, and Fabric client commands) into Rust.
 - **NeoForge mods:** read, mapped and converted like Fabric ones: `@SubscribeEvent` and `addListener` listeners, HUD layers, chat, ticks, and the event's getters.

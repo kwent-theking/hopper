@@ -6,15 +6,108 @@ use crate::generate::toml_str;
 use std::collections::BTreeSet;
 use std::fmt::Write;
 
-/// The folder of such a file in a jar: `assets/demo/textures`, `data/demo/recipe`. None for other files, and for
-/// language files.
+/// The folder of such a file in a jar: `assets/demo/textures`, `data/demo/recipe`. None for other files.
 pub(crate) fn folder(name: &str) -> Option<String> {
     let mut parts = name.split('/');
     let (top, namespace, kind) = (parts.next()?, parts.next()?, parts.next()?);
     parts.next()?;
     let plain = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b"_.-".contains(&b));
-    let content = matches!(top, "assets" | "data") && plain(namespace) && plain(kind) && (top == "data" || kind != "lang");
+    let content = matches!(top, "assets" | "data") && plain(namespace) && plain(kind);
     content.then(|| format!("{top}/{namespace}/{kind}"))
+}
+
+/// The folders of a namespace that the game itself reads, in Minecraft 26.3, and the names some had before 1.21,
+/// which mods for several versions still bring along.
+const GAME_FOLDERS: &[(&str, &[&str])] = &[
+    (
+        "assets",
+        &[
+            "atlases",
+            "blockstates",
+            "equipment",
+            "font",
+            "items",
+            "lang",
+            "models",
+            "particles",
+            "post_effect",
+            "shaders",
+            "sounds",
+            "texts",
+            "textures",
+            "waypoint_style",
+        ],
+    ),
+    (
+        "data",
+        &[
+            "advancement",
+            "advancements",
+            "banner_pattern",
+            "block_transformer",
+            "cat_sound_variant",
+            "cat_variant",
+            "chat_type",
+            "chicken_sound_variant",
+            "chicken_variant",
+            "context_float_provider",
+            "context_int_provider",
+            "cow_sound_variant",
+            "cow_variant",
+            "damage_type",
+            "datapacks",
+            "decorated_pot_pattern",
+            "dialog",
+            "dimension",
+            "dimension_type",
+            "enchantment",
+            "enchantment_provider",
+            "frog_variant",
+            "function",
+            "functions",
+            "instrument",
+            "item_modifier",
+            "item_modifiers",
+            "jukebox_song",
+            "loot_table",
+            "loot_tables",
+            "painting_variant",
+            "pig_sound_variant",
+            "pig_variant",
+            "predicate",
+            "predicates",
+            "recipe",
+            "recipes",
+            "slot_source",
+            "structure",
+            "structures",
+            "sulfur_cube_archetype",
+            "tags",
+            "test_environment",
+            "test_instance",
+            "timeline",
+            "trade_set",
+            "trial_spawner",
+            "trim_material",
+            "trim_pattern",
+            "villager_trade",
+            "wolf_sound_variant",
+            "wolf_variant",
+            "world_clock",
+            "worldgen",
+            "zombie_nautilus_variant",
+        ],
+    ),
+];
+
+/// The folders in a jar that the game doesn't read, but another mod can: `data/demo/puffish_skills`.
+pub(crate) fn for_others<'n>(names: impl Iterator<Item = &'n str>) -> Vec<String> {
+    let folders: BTreeSet<String> = names.filter_map(folder).collect();
+    let read = |f: &String| {
+        let (top, kind) = (f.split('/').next().unwrap_or_default(), f.rsplit('/').next().unwrap_or_default());
+        GAME_FOLDERS.iter().any(|(t, kinds)| *t == top && kinds.contains(&kind))
+    };
+    folders.into_iter().filter(|f| !read(f)).collect()
 }
 
 /// What a port takes of the original's jar.
@@ -26,19 +119,22 @@ pub(crate) struct Original {
     left: Vec<String>,
 }
 
-/// `code`: the mod has some. Until it is ported, the blocks and items that its data names are missing. In a recipe,
-/// a loot table or an advancement that only costs that file, but a missing name in a tag makes the game drop the
-/// whole tag, vanilla's too, and one in a registry stops the game. The game also refuses some of
-/// vanilla's files that need the mod's code. None when there is nothing to take, or `build` can't take only a part.
+/// `code`: the mod has some that does something (see [`crate::Scan::only_files`]). Until it is ported, the blocks
+/// and items that its data names are missing. In a recipe, a loot table or an advancement that only costs that file,
+/// but a missing name in a tag makes the game drop the whole tag, vanilla's too, and one in a registry stops the
+/// game. The game also refuses some of vanilla's files that need the mod's code. None when there is nothing to take,
+/// or `build` can't take only a part.
 pub(crate) fn original<'n>(names: impl Iterator<Item = &'n str>, code: bool, build: &Build) -> Option<Original> {
     let folders: BTreeSet<String> = names.filter_map(folder).collect();
     // Horizon's `take` came on 2026-11-24.
     let parts = build.target == Target::Horizon && build.date.as_str() >= "2026-11-24";
-    if folders.is_empty() || code && !parts {
-        return None;
-    }
     if !code {
-        return Some(Original { take: None, left: Vec::new() });
+        return (!folders.is_empty()).then(|| Original { take: None, left: Vec::new() });
+    }
+    // The port has the English texts itself, so they alone aren't worth the jar.
+    let folders: BTreeSet<String> = folders.into_iter().filter(|f| !(f.starts_with("assets/") && f.ends_with("/lang"))).collect();
+    if folders.is_empty() || !parts {
+        return None;
     }
     let (mut take, mut left) = (BTreeSet::new(), Vec::new());
     for f in folders {
@@ -93,7 +189,9 @@ impl Original {
         let t = target.id();
         let taken = self.take.as_deref().unwrap_or_default();
         let what = match (&self.take, self.left.is_empty()) {
-            (None, _) => "The original has no code of its own, only files, so this may be the whole port: test it in game.",
+            (None, _) => {
+                "The original has no code that does anything in the game, only files, so this may be the whole port: test it in game."
+            }
             (Some(_), _) if taken.is_empty() => return None,
             (Some(_), true) => "The port uses the original's own files, such as textures or recipes.",
             (Some(_), false) => {
@@ -137,7 +235,14 @@ mod tests {
             assert_eq!(of(true, build), None);
             assert!(of(false, build).is_some());
         }
-        assert_eq!(original(names[..3].iter().copied(), false, newest), None);
+        // Texts alone: worth it only when there is nothing else, as in a translation.
+        assert_eq!(original(names[..3].iter().copied(), true, newest), None);
+        assert!(original(names[..3].iter().copied(), false, newest).is_some());
+        assert_eq!(original(names[..2].iter().copied(), false, newest), None);
+        // Folders only another mod reads.
+        assert!(for_others(names.into_iter()).is_empty());
+        let others = ["data/demo/puffish_skills/a.json", "assets/demo/optifine/cit/a.png", "assets/demo/recipe/a.json"];
+        assert_eq!(for_others(others.into_iter()), ["assets/demo/optifine", "assets/demo/recipe", "data/demo/puffish_skills"]);
         assert_eq!(original(["assets/a\"b/textures/a.png", "assets/demo/", "data/demo"].into_iter(), true, newest), None);
 
         let hash = "0a".repeat(64);

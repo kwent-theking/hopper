@@ -10,11 +10,11 @@
 <style>
   .lead { color: var(--muted); margin: 8px 0 20px; }
   h2 { margin: 36px 0 4px; font-size: 22px; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 4px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 16px 0 4px; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
   .stat b { display: block; font-size: 24px; line-height: 1.2; }
   .stat span { color: var(--muted); font-size: 14px; }
-  .s-easy b { color: var(--direct); } .s-partial b { color: var(--partial); } .s-needs b { color: var(--accent-text); } .s-license b { color: var(--missing); }
+  .s-full b, .s-easy b { color: var(--direct); } .s-partial b { color: var(--partial); } .s-needs b { color: var(--accent-text); } .s-license b { color: var(--missing); }
   @media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
   .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 10px 0 12px; }
   .seg button { font: inherit; font-size: 14px; padding: 5px 12px; border: 0; background: var(--card); color: var(--muted); cursor: pointer; }
@@ -44,7 +44,7 @@
   .lookup .note { margin: 8px auto 10px; }
   #found:empty { display: none; }
   .pill { flex: none; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; }
-  .p-easy { color: var(--direct); background: var(--direct-bg); } .p-partial { color: var(--partial); background: var(--partial-bg); }
+  .p-fully_portable, .p-easy { color: var(--direct); background: var(--direct-bg); } .p-partial { color: var(--partial); background: var(--partial-bg); }
   .p-needs_a_person { color: var(--accent-text); background: var(--soft); } .p-cant_port { color: var(--missing); background: var(--missing-bg); }
   .p-error { color: var(--muted); background: var(--soft); }
 </style>
@@ -64,11 +64,11 @@
   </div>
 
   <h2 id="ready" class="center">Ready to port</h2>
-  <p class="note center">Mods whose license allows porting and that Hopper knows best, the most downloaded first. <strong>Easy</strong>: Hopper knows almost every name they use, which doesn't make every port quick. <strong>Partial</strong>: a good part, the ones with the fewest unknown names first. Check one to get its starter project.</p>
+  <p class="note center">Mods whose license allows porting and that Hopper knows best, the most downloaded first. <strong>Fully portable</strong>: the mod is only files, and Hopper's port uses them all, so nothing is left to write. <strong>Easy</strong>: Hopper knows almost every name they use, which doesn't make every port quick. <strong>Partial</strong>: a good part, the ones with the fewest unknown names first. Check one to get its starter project.</p>
   <div class="find">
     <input id="ready-q" type="search" placeholder="Find a mod" autocomplete="off" aria-label="Find a mod in the list">
     <div class="seg" role="group" aria-label="Verdict" data-list="ready">
-      <button type="button" data-v="easy">Easy</button><button type="button" data-v="partial">Partial</button>
+      <button type="button" data-v="fully_portable" hidden>Fully portable</button><button type="button" data-v="easy">Easy</button><button type="button" data-v="partial">Partial</button>
     </div>
     <div class="seg" role="group" aria-label="Loader" data-list="loader">
       <button type="button" data-v="">All</button><button type="button" data-v="fabric">Fabric</button><button type="button" data-v="neoforge">NeoForge</button>
@@ -133,7 +133,9 @@ function stats() {
   const v = data.verdicts, total = Object.values(v).reduce((a, b) => a + b, 0);
   document.getElementById("lead").textContent = "On " + data.date + ", Hopper checked all " + total.toLocaleString() + " Fabric and NeoForge mods for Minecraft 26.x that run on the client. The verdicts are for Horizon." + (v.error ? " " + v.error.toLocaleString() + (v.error === 1 ? " mod" : " mods") + " couldn't be read." : "");
   const box = document.getElementById("stats");
-  for (const [cls, n, label] of [["s-easy", v.easy, "easy"], ["s-partial", v.partial, "partial"], ["s-needs", v.needs_a_person, "hard"], ["s-license", v.cant_port, "stopped by their license"]]) {
+  for (const [cls, n, label] of [["s-full", v.fully_portable, "fully portable with Hopper"], ["s-easy", v.easy, "easy"], ["s-partial", v.partial, "partial"], ["s-needs", v.needs_a_person, "hard"], ["s-license", v.cant_port, "stopped by their license"]]) {
+    // A survey from before this verdict has no such number.
+    if (n === undefined) continue;
     const s = el("div", "stat " + cls);
     s.append(el("b", "", (n || 0).toLocaleString()), el("span", "", label));
     box.append(s);
@@ -199,6 +201,7 @@ function drawWanted() {
 }
 
 function draw() {
+  document.querySelector('[data-v="fully_portable"]').hidden = !(data.fully_portable || []).length;
   document.querySelectorAll(".seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === state[g.dataset.list]))));
   drawReady();
   drawWanted();
@@ -212,7 +215,7 @@ document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (ev
   draw();
 }));
 // Looking up any surveyed mod: the server searches all of them (/api/survey/find).
-const VERDICT = { easy: "Easy", partial: "Partial", needs_a_person: "Hard", cant_port: "Can't port", error: "Couldn't read" };
+const VERDICT = { fully_portable: "Fully portable", easy: "Easy", partial: "Partial", needs_a_person: "Hard", cant_port: "Can't port", error: "Couldn't read" };
 let finding = 0, findTimer;
 document.getElementById("find").addEventListener("input", (ev) => {
   clearTimeout(findTimer);

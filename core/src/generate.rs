@@ -341,7 +341,7 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
     // The scan already read it, so this succeeds; its environment also knows NeoForge's `@Mod(dist)`.
     let mut meta = crate::meta::read(&meta_files)?;
     meta.environment = scan.environment.clone();
-    let own_code = !crate::mod_page::classes(jar)?.is_empty();
+    let own_code = !scan.only_files && !crate::mod_page::classes(jar)?.is_empty();
     let original = source.sha512.filter(|_| !private).and_then(|sha512| {
         let original = crate::original::original(zip.file_names(), own_code, source.build)?;
         Some((original.manifest(&meta.id, &meta.version, sha512)?, original.readme(source.build.target)))

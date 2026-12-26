@@ -495,7 +495,7 @@ def main():
     }
     write_whole(out / "survey.json", json.dumps(summary, indent=1))
 
-    names = {"easy": "easy", "partial": "partial", "needs_a_person": "hard", "cant_port": "can't port (license)", "error": "error"}
+    names = {"fully_portable": "fully portable with Hopper", "easy": "easy", "partial": "partial", "needs_a_person": "hard", "cant_port": "can't port (license)", "error": "error"}
     lines = [
         "# Library survey",
         "",
@@ -511,7 +511,7 @@ def main():
     if a.compare:
         before = json.loads(pathlib.Path(a.compare).read_text(encoding="utf-8"))
         was = {m["slug"]: m for m in before["mods"]}
-        order = ["easy", "partial", "needs_a_person", "cant_port", "error"]
+        order = ["fully_portable", "easy", "partial", "needs_a_person", "cant_port", "error"]
         lines += [
             f"## Before and after (since {before['date']})",
             "",

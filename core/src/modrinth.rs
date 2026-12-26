@@ -384,6 +384,7 @@ mod tests {
         let want = [
             "LICENSE",
             "META-INF/jars/library.jar",
+            "assets/demo/lang/",
             "assets/demo/lang/en_us.json",
             "assets/demo/sounds/",
             "assets/demo/textures/",

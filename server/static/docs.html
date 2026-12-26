@@ -88,6 +88,8 @@
 
     <h2 id="verdicts">What the verdicts mean</h2>
     <dl>
+      <dt><span class="badge b-easy">Fully portable with Hopper</span></dt>
+      <dd>The mod is only files, such as textures, recipes, tags or translations: it has no code, or code that only writes to the log, it needs no other mod that Hopper doesn't know, and every folder in it is one the game itself reads. The game reads such files as they are, so nothing has to be written by hand. The starter project takes them from the mod's own jar on Modrinth and copies none of them. Still test it in the game: a file can name something that only the original's loader has.</dd>
       <dt><span class="badge b-easy">Easy</span></dt>
       <dd>Hopper knows almost everything the mod uses (90% or more), nothing it needs is missing from Horizon, and it needs no other mod that Hopper doesn't know, unless that mod is in its own jar. It also uses no code Hopper didn't read, other than optional support for another mod. Easy is about names, not about work: what works differently still has to be changed by hand, and the number of classes next to the verdict says how big the mod is.</dd>
       <dt><span class="badge b-partial">Partial</span></dt>

@@ -206,6 +206,7 @@ fn print(title: &str, file: Option<&str>, report: &Report, game: hopper_core::bu
     }
     println!();
     let verdict = match report.verdict {
+        Overall::FullyPortable => "fully portable with Hopper",
         Overall::Easy => "easy",
         Overall::Partial => "partial",
         Overall::NeedsAPerson => "hard",

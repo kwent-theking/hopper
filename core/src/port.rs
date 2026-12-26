@@ -332,7 +332,9 @@ mod tests {
         // The launcher couldn't find a jar that isn't on Modrinth, and a private port takes nothing.
         assert!(!of(typed("MIT"), &[texture], false).0.contains("[[jar]]"));
         assert!(!of(typed("LicenseRef-Custom"), &[texture], true).0.contains("[[jar]]"));
-        assert!(!of(known("MIT"), &[], false).0.contains("[[jar]]"));
+        // Texts alone are the whole mod when there is no code, and in the port's own files when there is.
+        assert!(of(known("MIT"), &[], false).0.contains("[[jar]]"));
+        assert!(!of(known("MIT"), &[("demo/Main.class", "")], false).0.contains("[[jar]]"));
     }
 
     #[test]
