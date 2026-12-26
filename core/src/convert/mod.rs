@@ -495,10 +495,17 @@ pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> 
                 if !EVENT_PACKAGES.contains(&full) {
                     continue;
                 }
-                let Some(shape) = shape(class, text(field, src)) else { continue };
+                let field = text(field, src);
+                let Some(shape) = shape(class, field) else { continue };
                 let Some(args) = call.child_by_field_name("arguments") else { continue };
                 let mut c = args.walk();
                 let Some(listener) = args.named_children(&mut c).next() else { continue };
+                // The hook hears players' messages too, which these events don't.
+                if class.ends_with("ClientReceiveMessageEvents") && matches!(field, "GAME" | "ALLOW_GAME") {
+                    let guard = Some("event.system".to_string());
+                    found.push((shape, guard.clone(), guard, listener));
+                    continue;
+                }
                 (shape, None, listener)
             } else {
                 // `HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, id, element)`

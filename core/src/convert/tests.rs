@@ -91,7 +91,16 @@ class B {
     );
     assert_eq!(hud[1], "event.draw.text(\"Hello\", [(4) as f32, (4) as f32], 0xFFFFFFFF, true);");
     let chat = &c.hooks["client_chat_received"][0].lines;
-    assert_eq!(chat, &["if event.overlay {", "    return Flow::Cancel;", "}", "return Flow::Continue;"]);
+    // The hook hears players' messages too.
+    let only_game = [
+        "if event.system {",
+        "    if event.overlay {",
+        "        return Flow::Cancel;",
+        "    }",
+        "    return Flow::Continue;",
+        "}",
+    ];
+    assert_eq!(chat, &only_game);
 }
 
 #[test]
