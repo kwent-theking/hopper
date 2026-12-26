@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.audio.Channel"
+member = "setVolume"
+aliases = ["com.mojang.blaze3d.audio.Channel#setPitch", "com.mojang.blaze3d.audio.Channel#setSelfPosition", "com.mojang.blaze3d.audio.Channel#setRelative", "com.mojang.blaze3d.audio.Channel#setLooping", "com.mojang.blaze3d.audio.Channel#play", "com.mojang.blaze3d.audio.Channel#playing", "com.mojang.blaze3d.audio.Channel#stopped", "com.mojang.blaze3d.audio.Channel#stop", "com.mojang.blaze3d.audio.Channel#linearAttenuation", "com.mojang.blaze3d.audio.Channel#disableAttenuation"]
+
+[to]
+api = "mod_api::SoundRef"
+
+[info]
+status = "partial"
+notes = "No sound channel: host.play_local_sound gives a SoundRef back for a sound of yours. fade sets its volume, set_pitch and set_position move it, state says if it still plays, stop ends it. Looping, relative and how it fades with distance are fields of its SoundPlay. To change a sound the game plays, use the play_sound hook: it can set volume, pitch and position, also while the sound goes on."
+since_api = "0.2"
+
+[sunrise]
+notes = "No sound channel: host.play_local_sound gives a SoundRef back for a sound of yours. fade sets its volume, set_pitch and move_to move it, state says if it still plays, stop ends it. Looping, relative and how it fades with distance are fields of its SoundPlay. To change a sound the game plays, use the play_sound hook."

@@ -8,5 +8,6 @@ missing = "unrequested"
 
 [info]
 status = "missing"
+minor = true
 notes = "A setting's page shows text only: a description can't have a picture or an animation."
 since_api = "0.2"

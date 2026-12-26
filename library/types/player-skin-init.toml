@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.player.PlayerSkin"
 member = "<init>"
-aliases = ["net.minecraft.world.entity.player.PlayerSkin#secure", "net.minecraft.world.entity.player.PlayerSkin#insecure", "net.minecraft.world.entity.player.PlayerSkin#elytra"]
+aliases = ["net.minecraft.world.entity.player.PlayerSkin#hashCode", "net.minecraft.world.entity.player.PlayerSkin#secure", "net.minecraft.world.entity.player.PlayerSkin#insecure", "net.minecraft.world.entity.player.PlayerSkin#elytra"]
 
 [to]
 hook = "resolve_player_skin"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.texture.AbstractTexture"
+member = "getTextureView"
+aliases = ["net.minecraft.client.renderer.texture.AbstractTexture#getSampler", "com.mojang.blaze3d.systems.RenderSystem#getSamplerCache", "com.mojang.blaze3d.systems.SamplerCache", "com.mojang.renderpearl.api.textures.GpuTextureView", "com.mojang.blaze3d.textures.GpuTextureView", "com.mojang.renderpearl.api.textures.GpuSampler", "com.mojang.blaze3d.textures.GpuSampler", "com.mojang.renderpearl.api.textures.GpuTexture", "com.mojang.blaze3d.textures.GpuTexture", "com.mojang.renderpearl.api.device.GpuDevice#createSampler", "com.mojang.blaze3d.systems.GpuDevice#createSampler", "com.mojang.renderpearl.api.GpuFormat", "com.mojang.blaze3d.GpuFormat", "com.mojang.blaze3d.textures.AddressMode", "com.mojang.blaze3d.textures.TextureFormat"]
+
+[to]
+api = "mod_api::DynamicTextureSampler"
+
+[info]
+status = "partial"
+notes = "No views, formats or samplers to pass: draw calls take a texture by its id, as in draw.sprite(\"mymod:panel\", src, dst, None), or as your RenderPipeline's textured. For a texture you make in code, choose smooth scaling and the edges when you make it: host.create_dynamic_texture_with(&id, width, height, &rgba, DynamicTextureSampler::new(filter, address)). Its pixels are always RGBA, 8 bits each."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::Sampler"
+notes = "Draw calls take a texture by its id. A RenderPipeline names its samplers with sampler(name, Sampler::new(filter, address)), and a RenderSetup gives a texture its filter and address in with_texture."

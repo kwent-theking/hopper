@@ -8,6 +8,7 @@ missing = "unrequested"
 
 [info]
 status = "missing"
+minor = true
 notes = "A mod can't add fixes or schemas to the game's data fixer. Keep a version number in your own saved data and upgrade it when you load it. host.data_fix runs the game's own fixes on an item, a block state, a block entity or an entity."
 since_api = "0.2"
 

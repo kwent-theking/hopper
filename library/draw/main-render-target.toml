@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.GameRenderer"
+member = "mainRenderTarget"
+aliases = ["net.minecraft.client.Minecraft#getMainRenderTarget", "com.mojang.blaze3d.pipeline.RenderTarget", "com.mojang.blaze3d.pipeline.RenderTarget#getColorTexture", "com.mojang.blaze3d.pipeline.RenderTarget#getColorTextureView", "com.mojang.blaze3d.pipeline.MainTarget"]
+
+[to]
+host = "host.window_size"
+
+[info]
+status = "partial"
+notes = "No handle to the frame. host.window_size() gives its width and height in pixels. To draw into it, draw in a hook (submit_custom_geometry in the world, render_gui_post on the HUD). For an effect over the whole frame, use a post chain (mod_post_effects). For its pixels, host.request_screenshot() takes a screenshot and the screenshot hook gets the image before it is saved, and can cancel the saving."
+since_api = "0.2"
+
+[sunrise]
+notes = "host.window_size() gives the frame's width and height in pixels. A pass in frame_graph_setup reads and writes it as FrameTarget::MainColor. The screenshot hook gets the pixels of each F2 screenshot."

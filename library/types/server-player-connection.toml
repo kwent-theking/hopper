@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerPlayerConnection"
+
+[to]
+api = "mod_api::ToClient"
+
+[info]
+status = "partial"
+notes = "The players who see an entity come up as connections in Minecraft. Here, send your payload to all of them with one call: my_payload.send_tracking_entity(host, entity, &value). player_start_tracking and player_stop_tracking tell you when a player begins or stops seeing one."
+since_api = "0.2"
+
+[sunrise]
+notes = "The players who see an entity come up as connections in Minecraft. Here, send your payload to all of them with one call: my_payload.send_tracking_entity(host, entity, false, &value). player_start_tracking and player_stop_tracking tell you when a player begins or stops seeing one."

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.systems.GpuDevice"
+member = "createTexture"
+aliases = ["com.mojang.blaze3d.systems.GpuDevice#createTextureView", "com.mojang.renderpearl.api.device.GpuDevice#createTexture", "com.mojang.renderpearl.api.device.GpuDevice#createTextureView"]
+
+[to]
+host = "host.create_dynamic_texture_with"
+
+[info]
+status = "partial"
+notes = "For a picture you fill from code, host.create_dynamic_texture_with(&id, width, height, &rgba, sampler) makes the texture and gives it an id to draw with; update_dynamic_texture and update_dynamic_texture_region change its pixels. There is no view to make. A texture to draw into, or one the shader reads as numbers instead of colours, can't be made."
+since_api = "0.2"
+
+[sunrise]
+host = "host.create_dynamic_texture"
+notes = "For a picture you fill from code, host.create_dynamic_texture(&id, width, height, &rgba) makes the texture and gives it an id to draw with. To draw into a texture, make a target with host.create_render_target."

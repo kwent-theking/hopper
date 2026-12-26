@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.lighting.LightEngine"
+member = "getLightDampeningInto"
+
+[to]
+host = "host.block_states"
+
+[info]
+status = "partial"
+notes = "Not between two blocks, but for one: host.block_states().light_dampening(state) gives how many light levels it stops, 0 to 15. Whether the faces of two blocks close a gap between them you work out yourself."
+since_api = "0.2"

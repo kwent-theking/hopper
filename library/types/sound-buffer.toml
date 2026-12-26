@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.audio.SoundBuffer"
+aliases = ["com.mojang.blaze3d.audio.Channel#attachStaticBuffer", "com.mojang.blaze3d.audio.Channel#attachBufferStream"]
+
+[to]
+host = "host.open_audio_stream"
+
+[info]
+status = "partial"
+notes = "To play sound your code makes or decodes, open a stream with host.open_audio_stream(&spec) and push 16-bit samples into it; it goes through the game's mixer and can sit at a place in the world. A sound that comes as a file needs no buffer: name it in sounds.json and play it by its id."
+since_api = "0.2"
+
+[sunrise]
+notes = "To play sound your code makes or decodes, give host.open_audio_stream your own AudioStream: its read hands over 16-bit samples, and the sound goes through the game's mixer. A sound that comes as a file needs no buffer: name it in sounds.json and play it by its id."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityAttachments"
+member = "getNullable"
+aliases = ["net.minecraft.world.entity.Entity#getAttachments", "net.minecraft.world.entity.decoration.ArmorStand#getAttachments", "net.minecraft.world.entity.animal.equine.AbstractChestedHorse#getAttachments", "net.minecraft.world.entity.EntityAttachments#get", "net.minecraft.world.entity.EntityAttachments#getClamped", "net.minecraft.world.entity.EntityAttachments#getAverage", "net.minecraft.world.entity.EntityAttachment#NAME_TAG", "net.minecraft.world.entity.EntityAttachment#PASSENGER", "net.minecraft.world.entity.EntityAttachment#VEHICLE"]
+
+[to]
+host = "entity.bounding_box"
+
+[info]
+status = "partial"
+notes = "The points aren't given. Unless a type sets its own, the name tag and the rider's seat are at the top of the entity, in its middle, and where it sits on a vehicle is its feet: work them out from entity.bounding_box(host). Some kinds have points of their own, which you'd have to write down in your mod."
+since_api = "0.2"

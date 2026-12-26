@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.systems.RenderSystem"
+member = "getDevice"
+aliases = ["com.mojang.renderpearl.api.commands.CommandEncoder#submit", "com.mojang.blaze3d.systems.RenderSystem#tryGetDevice", "com.mojang.blaze3d.systems.RenderSystem#bindDefaultUniforms", "com.mojang.blaze3d.systems.RenderSystem#getDynamicUniforms", "com.mojang.blaze3d.systems.RenderSystem#getCompiledPipeline", "com.mojang.blaze3d.systems.RenderSystem#getSequentialBuffer", "com.mojang.blaze3d.systems.RenderSystem$AutoStorageIndexBuffer", "com.mojang.renderpearl.api.device.GpuDevice", "com.mojang.blaze3d.systems.GpuDevice", "com.mojang.renderpearl.api.commands.CommandEncoder", "com.mojang.blaze3d.systems.CommandEncoder", "com.mojang.renderpearl.api.commands.RenderPass", "com.mojang.blaze3d.systems.RenderPass", "com.mojang.renderpearl.api.buffers.GpuBuffer", "com.mojang.blaze3d.buffers.GpuBuffer", "com.mojang.renderpearl.api.buffers.GpuBufferSlice", "com.mojang.blaze3d.buffers.GpuBufferSlice", "com.mojang.blaze3d.buffers.GpuBuffer$MappedView", "com.mojang.blaze3d.systems.RenderPass$Draw", "com.mojang.renderpearl.api.commands.RenderPass$Draw", "com.mojang.renderpearl.api.commands.RenderPass$RenderArea", "com.mojang.renderpearl.api.commands.RenderPassDescriptor", "com.mojang.renderpearl.api.commands.RenderPassDescriptor$Attachment", "com.mojang.renderpearl.api.commands.RenderPassDescriptor$Attachment$ClearValue", "com.mojang.renderpearl.api.commands.RenderPassDescriptor$Builder"]
+
+[to]
+api = "mod_api::PipelineQuad"
+
+[info]
+status = "partial"
+notes = "No device, command encoder or render pass: the game records the draw. In submit_custom_geometry, hand your quads over with event.draw.pipeline_quads and your RenderPipeline (register_render_pipelines), or event.draw.quads for plain colours; pipeline_screen draws once over the whole view. There are no vertex, index or uniform buffers to make: data for your shader goes in a buffer of its pipeline (reads_buffer, then write_pipeline_buffer). On the HUD, draw.quad, draw.triangles and draw.sprite_quad take the place of a pass, without a shader of your own."
+since_api = "0.2"
+
+[sunrise]
+hook = "frame_graph_setup"
+notes = "No GpuDevice in the mod API, but its own way to the GPU: add render passes in the frame_graph_setup hook (event.graph.add_pass), which read and write the main target (FrameTarget::MainColor) or your own from host.create_render_target. host.create_uniform_buffer and create_storage_buffer make buffers, and a RenderPipeline names its samplers."

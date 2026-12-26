@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.DebugScreenOverlay"
+member = "getPingLogger"
+
+[to]
+api = "ClientSession::client_latency"
+
+[info]
+status = "partial"
+notes = "Only the average is given, not each ping: host.client_session().client_latency() is the player's own ping in milliseconds, as the player list shows it. For a chart, keep the values yourself."
+since_api = "0.2"

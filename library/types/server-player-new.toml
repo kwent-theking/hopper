@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "<init>"
+aliases = ["net.minecraft.server.network.CommonListenerCookie"]
+
+[to]
+host = "host.fake_player"
+
+[info]
+status = "partial"
+notes = "No player object or connection to build. On the server, host.fake_player(level, uuid, name) gives a player without a client, made once and kept: use it for what a mod does in a player's name (break, place, use an item, hit). It has no connection; player.remove_fake(host) drops it. To show a player to others, use a mob of your own that looks like one."
+since_api = "0.2"

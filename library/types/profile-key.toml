@@ -1,8 +1,8 @@
 [from]
 loader = "fabric"
-class = "net.minecraft.world.entity.player.PlayerSkin"
-member = "hashCode"
-aliases = ["net.minecraft.world.entity.player.ProfileKeyPair#privateKey", "net.minecraft.world.entity.player.ProfileKeyPair#publicKey", "net.minecraft.world.entity.player.ProfilePublicKey#data", "net.minecraft.world.entity.player.ProfilePublicKey$Data#expiresAt", "net.minecraft.world.entity.player.ProfilePublicKey$Data#hasExpired", "net.minecraft.world.entity.player.ProfilePublicKey$Data#key", "net.minecraft.world.entity.player.ProfilePublicKey$Data#keySignature", "net.minecraft.world.entity.player.PlayerEquipment#<init>"]
+class = "net.minecraft.world.entity.player.ProfileKeyPair"
+member = "privateKey"
+aliases = ["net.minecraft.world.entity.player.ProfileKeyPair#publicKey", "net.minecraft.world.entity.player.ProfilePublicKey#data", "net.minecraft.world.entity.player.ProfilePublicKey$Data#expiresAt", "net.minecraft.world.entity.player.ProfilePublicKey$Data#hasExpired", "net.minecraft.world.entity.player.ProfilePublicKey$Data#key", "net.minecraft.world.entity.player.ProfilePublicKey$Data#keySignature", "net.minecraft.world.entity.player.PlayerEquipment#<init>"]
 
 [to]
 missing = "unrequested"

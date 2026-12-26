@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.ScatteredFeaturePiece"
+
+[to]
+api = "mod_api::StructurePiece"
+
+[info]
+status = "partial"
+notes = "Implement StructurePiece for the piece and register its structure type with r.register_structure_type. bounding_box gives its box and post_process places its blocks. Settling on the ground isn't done for you: take the height from the GenerationContext in find_generation_point, and keep it in add_additional_save_data."
+since_api = "0.2"

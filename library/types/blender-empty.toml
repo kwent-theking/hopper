@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.blending.Blender"
+member = "empty"
+aliases = ["net.minecraft.world.level.levelgen.blending.Blender"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+minor = true
+notes = "Leave it out: a ChunkGenerator of your own is not given a blender. The game joins new land to land from old versions by itself, and a mod can't change how."
+since_api = "0.2"

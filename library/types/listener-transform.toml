@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.audio.ListenerTransform"
+
+[to]
+host = "host.camera"
+
+[info]
+status = "partial"
+notes = "The listener is where the camera is: host.camera() gives its place and where it looks. A mod can't move the listener by itself."
+since_api = "0.2"

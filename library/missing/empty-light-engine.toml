@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.lighting.LevelLightEngine"
+member = "EMPTY"
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+minor = true
+notes = "Leave it out: it is only there for a pretend world to draw blocks from. draw.block draws a block without one, and takes its light from where you draw it."
+since_api = "0.2"

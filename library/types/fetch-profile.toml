@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "com.mojang.authlib.minecraft.MinecraftSessionService"
+member = "fetchProfile"
+aliases = ["com.mojang.authlib.yggdrasil.ProfileResult"]
+
+[to]
+host = "host.profile_by_uuid"
+
+[info]
+status = "partial"
+notes = "On the server, host.profile_by_uuid(uuid) gives the profile of a player who is online or in the user cache, without asking Mojang; host.profiles().resolve_id(uuid) asks Mojang when needed. A client mod can't look up a profile."
+since_api = "0.2"
+
+[sunrise]
+api = "Players::profile_by_uuid"
+notes = "On the server, host.players().profile_by_uuid(uuid) gives the profile of a player who is online or in the user cache, without asking Mojang; host.profiles().resolve_id(uuid) asks Mojang when needed. A client mod can't look up a profile."

@@ -329,10 +329,10 @@ mod tests {
         let entry = |id: &str| lib.entry(id).unwrap();
 
         // Sunrise has an API Horizon lacks: another mapping and status there.
-        let device = entry("missing/render-system-get-device");
+        let device = entry("missing/gpu-commands");
         assert_eq!(device.on(Target::Horizon).status, Status::Missing);
         let on = device.on(Target::Sunrise);
-        assert_eq!((on.shown.as_str(), on.status), ("hook frame_graph_setup", Status::Partial));
+        assert_eq!((on.shown.as_str(), on.status), ("host.create_render_target", Status::Partial));
 
         // A table with only notes and status keeps the mapping.
         let offset = entry("types/block-behaviour-offset-type-xz");

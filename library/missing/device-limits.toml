@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.renderpearl.api.device.DeviceLimits"
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+minor = true
+notes = "Leave it out: these numbers are for laying out your own buffers and textures on the graphics card, and the game does that for you. host.create_dynamic_texture refuses a picture that is too big."
+since_api = "0.2"
