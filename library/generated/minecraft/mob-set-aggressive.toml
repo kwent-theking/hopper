@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "setAggressive"
-aliases = ["net.minecraft.world.entity.PathfinderMob#setAggressive", "net.minecraft.world.entity.monster.Monster#setAggressive", "net.minecraft.world.entity.animal.Animal#setAggressive", "net.minecraft.world.entity.TamableAnimal#setAggressive", "net.minecraft.world.entity.AgeableMob#setAggressive", "net.minecraft.world.entity.npc.villager.Villager#setAggressive", "net.minecraft.world.entity.npc.villager.AbstractVillager#setAggressive", "net.minecraft.world.entity.monster.zombie.Zombie#setAggressive", "net.minecraft.world.entity.animal.golem.IronGolem#setAggressive"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#setAggressive", "net.minecraft.world.entity.monster.Monster#setAggressive", "net.minecraft.world.entity.animal.Animal#setAggressive", "net.minecraft.world.entity.TamableAnimal#setAggressive", "net.minecraft.world.entity.AgeableMob#setAggressive", "net.minecraft.world.entity.npc.villager.Villager#setAggressive", "net.minecraft.world.entity.npc.villager.AbstractVillager#setAggressive", "net.minecraft.world.entity.monster.zombie.Zombie#setAggressive", "net.minecraft.world.entity.animal.golem.IronGolem#setAggressive", "net.minecraft.world.entity.animal.equine.AbstractHorse#setAggressive", "net.minecraft.world.entity.monster.Enderman#setAggressive", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#setAggressive", "net.minecraft.world.entity.monster.spider.Spider#setAggressive"]
 
 [to]
 api = "MobRef::set_aggressive"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "isRemoved"
-aliases = ["net.minecraft.world.entity.Entity#isRemoved", "net.minecraft.world.entity.Mob#isRemoved", "net.minecraft.world.entity.LivingEntity#isRemoved", "net.minecraft.world.entity.item.ItemEntity#isRemoved"]
+aliases = ["net.minecraft.world.entity.Entity#isRemoved", "net.minecraft.world.entity.Mob#isRemoved", "net.minecraft.world.entity.LivingEntity#isRemoved", "net.minecraft.world.entity.item.ItemEntity#isRemoved", "net.minecraft.world.entity.monster.Guardian#isRemoved", "net.minecraft.world.entity.decoration.ArmorStand#isRemoved", "net.minecraft.world.entity.ExperienceOrb#isRemoved", "net.minecraft.world.entity.Display#isRemoved", "net.minecraft.world.entity.monster.Creeper#isRemoved", "net.minecraft.world.entity.AgeableMob#isRemoved", "net.minecraft.world.entity.animal.Animal#isRemoved", "net.minecraft.world.entity.item.FallingBlockEntity#isRemoved", "net.minecraft.world.entity.monster.spider.Spider#isRemoved", "net.minecraft.world.entity.monster.spider.CaveSpider#isRemoved", "net.minecraft.world.entity.projectile.ShulkerBullet#isRemoved", "net.minecraft.world.entity.projectile.FishingHook#isRemoved", "net.minecraft.world.entity.decoration.HangingEntity#isRemoved"]
 
 [to]
 host = "host.entity_is_valid"

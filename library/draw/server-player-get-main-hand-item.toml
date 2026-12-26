@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "getMainHandItem"
-aliases = ["net.minecraft.world.entity.LivingEntity#getMainHandItem", "net.minecraft.world.entity.player.Player#getMainHandItem", "net.minecraft.world.entity.Mob#getMainHandItem", "net.minecraft.world.entity.PathfinderMob#getMainHandItem", "net.minecraft.client.player.AbstractClientPlayer#getMainHandItem", "net.minecraft.world.entity.Avatar#getMainHandItem", "net.minecraft.world.entity.npc.villager.Villager#getMainHandItem"]
+aliases = ["net.minecraft.world.entity.LivingEntity#getMainHandItem", "net.minecraft.world.entity.player.Player#getMainHandItem", "net.minecraft.world.entity.Mob#getMainHandItem", "net.minecraft.world.entity.PathfinderMob#getMainHandItem", "net.minecraft.client.player.AbstractClientPlayer#getMainHandItem", "net.minecraft.world.entity.Avatar#getMainHandItem", "net.minecraft.world.entity.npc.villager.Villager#getMainHandItem", "net.minecraft.world.entity.monster.Giant#getMainHandItem"]
 
 [to]
 api = "LivingRef::hand_item"

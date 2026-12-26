@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "setTarget"
-aliases = ["net.minecraft.world.entity.PathfinderMob#setTarget", "net.minecraft.world.entity.monster.Monster#setTarget", "net.minecraft.world.entity.animal.Animal#setTarget", "net.minecraft.world.entity.TamableAnimal#setTarget", "net.minecraft.world.entity.AgeableMob#setTarget", "net.minecraft.world.entity.npc.villager.Villager#setTarget", "net.minecraft.world.entity.npc.villager.AbstractVillager#setTarget", "net.minecraft.world.entity.monster.zombie.Zombie#setTarget", "net.minecraft.world.entity.animal.golem.IronGolem#setTarget"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#setTarget", "net.minecraft.world.entity.monster.Monster#setTarget", "net.minecraft.world.entity.animal.Animal#setTarget", "net.minecraft.world.entity.TamableAnimal#setTarget", "net.minecraft.world.entity.AgeableMob#setTarget", "net.minecraft.world.entity.npc.villager.Villager#setTarget", "net.minecraft.world.entity.npc.villager.AbstractVillager#setTarget", "net.minecraft.world.entity.monster.zombie.Zombie#setTarget", "net.minecraft.world.entity.animal.golem.IronGolem#setTarget", "net.minecraft.world.entity.animal.equine.AbstractHorse#setTarget", "net.minecraft.world.entity.monster.Enderman#setTarget", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#setTarget", "net.minecraft.world.entity.monster.spider.Spider#setTarget"]
 
 [to]
 api = "MobRef::set_target"

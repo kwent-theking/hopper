@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.ai.sensing.Sensing"
 member = "hasLineOfSight"
-aliases = ["net.minecraft.world.entity.PathfinderMob#getSensing", "net.minecraft.world.entity.Mob#getSensing"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#getSensing", "net.minecraft.world.entity.Mob#getSensing", "net.minecraft.world.entity.monster.Monster#getSensing", "net.minecraft.world.entity.monster.spider.Spider#getSensing"]
 
 [to]
 api = "LivingRef::has_line_of_sight"

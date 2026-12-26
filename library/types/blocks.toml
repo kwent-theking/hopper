@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.block.Blocks"
-aliases = ["net.minecraft.block.Blocks"]
+aliases = ["net.minecraft.block.Blocks", "net.minecraft.references.BlockIds"]
 
 [to]
 api = "block ids (\"minecraft:stone\")"

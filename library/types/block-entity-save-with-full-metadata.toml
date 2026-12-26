@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "saveWithFullMetadata"
+aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#saveWithFullMetadata", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#saveWithFullMetadata", "net.minecraft.world.level.block.entity.BarrelBlockEntity#saveWithFullMetadata"]
 
 [to]
 host = "host.block_entity_data"

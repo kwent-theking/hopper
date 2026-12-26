@@ -2,14 +2,14 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "getRainLevel"
-aliases = ["net.minecraft.world.level.Level#getThunderLevel"]
+aliases = ["net.minecraft.world.level.Level#getThunderLevel", "net.minecraft.server.level.ServerLevel#getRainLevel", "net.minecraft.server.level.ServerLevel#getThunderLevel"]
 
 [to]
 hook = "sky_environment"
 
 [info]
 status = "partial"
-notes = "sky_environment: the time and the rain and thunder levels this client draws. Set event.rain or event.thunder to show other weather to this player only; the level's real weather and gameplay don't change."
+notes = "level.weather(host) reads the rain and thunder levels on either side. To show this player other weather, set event.rain or event.thunder in sky_environment, the levels this client draws; the level's real weather and gameplay don't change."
 since_api = "0.2"
 
 [sunrise]

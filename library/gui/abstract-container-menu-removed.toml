@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "removed"
-aliases = ["net.minecraft.world.inventory.ChestMenu#removed"]
+aliases = ["net.minecraft.world.inventory.ChestMenu#removed", "net.minecraft.world.inventory.AbstractFurnaceMenu#removed", "net.minecraft.world.inventory.AbstractCraftingMenu#removed", "net.minecraft.world.inventory.CraftingMenu#removed"]
 
 [to]
 hook = "player_container_close"

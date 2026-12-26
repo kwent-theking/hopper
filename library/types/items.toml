@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.item.Items"
-aliases = ["net.minecraft.item.Items"]
+aliases = ["net.minecraft.item.Items", "net.minecraft.references.ItemIds"]
 
 [to]
 api = "item ids (\"minecraft:diamond\")"

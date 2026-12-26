@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "addEffect"
-aliases = ["net.minecraft.world.entity.LivingEntity#addEffect", "net.minecraft.world.entity.Mob#addEffect", "net.minecraft.world.entity.monster.Monster#addEffect", "net.minecraft.world.entity.npc.villager.Villager#addEffect", "net.minecraft.world.entity.monster.zombie.Zombie#addEffect", "net.minecraft.world.entity.animal.Animal#addEffect"]
+aliases = ["net.minecraft.world.entity.LivingEntity#addEffect", "net.minecraft.world.entity.Mob#addEffect", "net.minecraft.world.entity.monster.Monster#addEffect", "net.minecraft.world.entity.npc.villager.Villager#addEffect", "net.minecraft.world.entity.monster.zombie.Zombie#addEffect", "net.minecraft.world.entity.animal.Animal#addEffect", "net.minecraft.world.entity.monster.spider.Spider#addEffect"]
 
 [to]
 api = "LivingRef::add_effect"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.BucketItem"
 member = "use"
+aliases = ["net.minecraft.world.item.MobBucketItem#use"]
 
 [to]
 hook = "fill_bucket"

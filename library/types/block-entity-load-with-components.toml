@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "loadWithComponents"
+aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#loadWithComponents", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#loadWithComponents", "net.minecraft.world.level.block.entity.BarrelBlockEntity#loadWithComponents"]
 
 [to]
 api = "BlockEntityRef::replace_data"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "getNavigation"
-aliases = ["net.minecraft.world.entity.PathfinderMob#getNavigation", "net.minecraft.world.entity.npc.villager.Villager#getNavigation", "net.minecraft.world.entity.animal.Animal#getNavigation", "net.minecraft.world.entity.monster.zombie.Zombie#getNavigation", "net.minecraft.world.entity.TamableAnimal#getNavigation", "net.minecraft.world.entity.monster.Monster#getNavigation", "net.minecraft.world.entity.animal.wolf.Wolf#getNavigation", "net.minecraft.world.entity.animal.golem.IronGolem#getNavigation"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#getNavigation", "net.minecraft.world.entity.npc.villager.Villager#getNavigation", "net.minecraft.world.entity.animal.Animal#getNavigation", "net.minecraft.world.entity.monster.zombie.Zombie#getNavigation", "net.minecraft.world.entity.TamableAnimal#getNavigation", "net.minecraft.world.entity.monster.Monster#getNavigation", "net.minecraft.world.entity.animal.wolf.Wolf#getNavigation", "net.minecraft.world.entity.animal.golem.IronGolem#getNavigation", "net.minecraft.world.entity.animal.bee.Bee#getNavigation", "net.minecraft.world.entity.monster.spider.Spider#getNavigation"]
 
 [to]
 api = "MobRef::move_to"

@@ -3,6 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.decoration.HangingEntity"
 member = "spawnAtLocation"
+aliases = ["net.minecraft.world.entity.decoration.ItemFrame#spawnAtLocation", "net.minecraft.world.entity.decoration.painting.Painting#spawnAtLocation"]
 
 [to]
 api = "EntityRef::spawn_at_location"

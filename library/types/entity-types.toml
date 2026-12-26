@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.EntityTypes"
+aliases = ["net.minecraft.world.entity.EntityTypeIds"]
 
 [to]
 rust = "entity type ids (EntityTypes.ZOMBIE is \"minecraft:zombie\")"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "hasLineOfSight"
-aliases = ["net.minecraft.world.entity.player.Player#hasLineOfSight", "net.minecraft.world.entity.Mob#hasLineOfSight", "net.minecraft.world.entity.PathfinderMob#hasLineOfSight", "net.minecraft.world.entity.monster.Monster#hasLineOfSight", "net.minecraft.world.entity.animal.Animal#hasLineOfSight", "net.minecraft.world.entity.TamableAnimal#hasLineOfSight", "net.minecraft.world.entity.AgeableMob#hasLineOfSight", "net.minecraft.world.entity.npc.villager.Villager#hasLineOfSight", "net.minecraft.world.entity.npc.villager.AbstractVillager#hasLineOfSight", "net.minecraft.world.entity.monster.zombie.Zombie#hasLineOfSight", "net.minecraft.world.entity.animal.golem.IronGolem#hasLineOfSight"]
+aliases = ["net.minecraft.world.entity.player.Player#hasLineOfSight", "net.minecraft.world.entity.Mob#hasLineOfSight", "net.minecraft.world.entity.PathfinderMob#hasLineOfSight", "net.minecraft.world.entity.monster.Monster#hasLineOfSight", "net.minecraft.world.entity.animal.Animal#hasLineOfSight", "net.minecraft.world.entity.TamableAnimal#hasLineOfSight", "net.minecraft.world.entity.AgeableMob#hasLineOfSight", "net.minecraft.world.entity.npc.villager.Villager#hasLineOfSight", "net.minecraft.world.entity.npc.villager.AbstractVillager#hasLineOfSight", "net.minecraft.world.entity.monster.zombie.Zombie#hasLineOfSight", "net.minecraft.world.entity.animal.golem.IronGolem#hasLineOfSight", "net.minecraft.server.level.ServerPlayer#hasLineOfSight"]
 
 [to]
 api = "LivingRef::has_line_of_sight"

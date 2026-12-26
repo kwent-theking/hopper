@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.Container"
 member = "getItem"
+aliases = ["net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#getItem", "net.minecraft.world.level.block.entity.BaseContainerBlockEntity#getItem", "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity#getItem", "net.minecraft.world.level.block.entity.BrewingStandBlockEntity#getItem", "net.minecraft.world.level.block.entity.ShelfBlockEntity#getItem", "net.minecraft.world.level.block.entity.ChestBlockEntity#getItem"]
 
 [to]
 api = "BlockEntityRef::item_slot"

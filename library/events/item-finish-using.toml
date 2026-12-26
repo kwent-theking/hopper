@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.Item"
 member = "finishUsingItem"
-aliases = ["net.minecraft.world.item.BlockItem#finishUsingItem"]
+aliases = ["net.minecraft.world.item.BlockItem#finishUsingItem", "net.minecraft.world.item.BucketItem#finishUsingItem"]
 
 [to]
 hook = "living_entity_use_item_finish"

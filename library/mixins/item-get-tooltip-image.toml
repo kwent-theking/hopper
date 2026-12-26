@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.Item"
 member = "getTooltipImage"
+aliases = ["net.minecraft.world.item.BlockItem#getTooltipImage"]
 
 [to]
 hook = "tooltip_component"

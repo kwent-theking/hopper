@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.crafting.display.RecipeDisplay"
 member = "result"
+aliases = ["net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#result", "net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay#result", "net.minecraft.world.item.crafting.display.SmithingRecipeDisplay#result"]
 
 [to]
 api = "mod_api::RecipeBookDisplay"

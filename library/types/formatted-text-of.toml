@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.network.chat.FormattedText"
 member = "of"
-aliases = ["net.minecraft.network.chat.FormattedText#EMPTY"]
+aliases = ["net.minecraft.network.chat.FormattedText#EMPTY", "net.minecraft.network.chat.Component#EMPTY"]
 
 [to]
 api = "mod_api::Text::literal"

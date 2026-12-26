@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.ai.navigation.PathNavigation"
 member = "createPath"
+aliases = ["net.minecraft.world.entity.ai.navigation.GroundPathNavigation#createPath"]
 
 [to]
 api = "MobRef::move_to"

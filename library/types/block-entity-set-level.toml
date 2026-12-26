@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "setLevel"
+aliases = ["net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#setLevel"]
 
 [to]
 hook = "block_entity_on_load"

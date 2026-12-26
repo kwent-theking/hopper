@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "setPersistenceRequired"
-aliases = ["net.minecraft.world.entity.PathfinderMob#setPersistenceRequired", "net.minecraft.world.entity.monster.Monster#setPersistenceRequired", "net.minecraft.world.entity.animal.Animal#setPersistenceRequired", "net.minecraft.world.entity.TamableAnimal#setPersistenceRequired", "net.minecraft.world.entity.AgeableMob#setPersistenceRequired", "net.minecraft.world.entity.npc.villager.Villager#setPersistenceRequired", "net.minecraft.world.entity.npc.villager.AbstractVillager#setPersistenceRequired", "net.minecraft.world.entity.monster.zombie.Zombie#setPersistenceRequired", "net.minecraft.world.entity.animal.golem.IronGolem#setPersistenceRequired"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#setPersistenceRequired", "net.minecraft.world.entity.monster.Monster#setPersistenceRequired", "net.minecraft.world.entity.animal.Animal#setPersistenceRequired", "net.minecraft.world.entity.TamableAnimal#setPersistenceRequired", "net.minecraft.world.entity.AgeableMob#setPersistenceRequired", "net.minecraft.world.entity.npc.villager.Villager#setPersistenceRequired", "net.minecraft.world.entity.npc.villager.AbstractVillager#setPersistenceRequired", "net.minecraft.world.entity.monster.zombie.Zombie#setPersistenceRequired", "net.minecraft.world.entity.animal.golem.IronGolem#setPersistenceRequired", "net.minecraft.world.entity.animal.equine.AbstractHorse#setPersistenceRequired", "net.minecraft.world.entity.monster.Enderman#setPersistenceRequired", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#setPersistenceRequired", "net.minecraft.world.entity.monster.spider.Spider#setPersistenceRequired"]
 
 [to]
 api = "MobRef::set_persistence_required"

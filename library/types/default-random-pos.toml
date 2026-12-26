@@ -1,11 +1,12 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.ai.util.DefaultRandomPos"
+aliases = ["net.minecraft.world.entity.ai.util.LandRandomPos", "net.minecraft.world.entity.ai.util.AirRandomPos"]
 
 [to]
 api = "GoalContext::move_to"
 
 [info]
 status = "partial"
-notes = "No DefaultRandomPos. In your own Goal, pick a point near the mob with cx.random() and start a path with cx.move_to(at, speed), which is false if none starts; nothing picks a walkable spot for you. For plain wandering, add GoalSpec::Stroll instead."
+notes = "No DefaultRandomPos, LandRandomPos or AirRandomPos. In your own Goal, pick a point near the mob with cx.random() and start a path with cx.move_to(at, speed), which is false if none starts; nothing picks a walkable spot for you. For plain wandering, add GoalSpec::Stroll instead."
 since_api = "0.2"

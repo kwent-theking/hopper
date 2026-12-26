@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.animal.Animal"
 member = "mobInteract"
-aliases = ["net.minecraft.world.entity.TamableAnimal#mobInteract"]
+aliases = ["net.minecraft.world.entity.TamableAnimal#mobInteract", "net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity#mobInteract"]
 
 [to]
 hook = "entity_interact"

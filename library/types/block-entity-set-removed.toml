@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "setRemoved"
+aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#setRemoved", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#setRemoved", "net.minecraft.world.level.block.entity.DispenserBlockEntity#setRemoved"]
 
 [to]
 api = "LevelRef::remove_block_entity"

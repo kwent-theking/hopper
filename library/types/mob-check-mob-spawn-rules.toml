@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "checkMobSpawnRules"
+aliases = ["net.minecraft.world.entity.PathfinderMob#checkMobSpawnRules"]
 
 [to]
 api = "Registrar::declare_spawn_placement"

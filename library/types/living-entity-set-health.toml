@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "setHealth"
-aliases = ["net.minecraft.server.level.ServerPlayer#setHealth", "net.minecraft.world.entity.Mob#setHealth", "net.minecraft.world.entity.monster.zombie.Zombie#setHealth"]
+aliases = ["net.minecraft.server.level.ServerPlayer#setHealth", "net.minecraft.world.entity.Mob#setHealth", "net.minecraft.world.entity.monster.zombie.Zombie#setHealth", "net.minecraft.world.entity.monster.Ravager#setHealth", "net.minecraft.world.entity.monster.Monster#setHealth", "net.minecraft.world.entity.PathfinderMob#setHealth", "net.minecraft.world.entity.npc.villager.Villager#setHealth", "net.minecraft.world.entity.monster.spider.Spider#setHealth"]
 
 [to]
 api = "LivingRef::set_health"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BaseEntityBlock"
 member = "updateShape"
-aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#updateShape"]
+aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#updateShape", "net.minecraft.world.level.block.DispenserBlock#updateShape", "net.minecraft.world.level.block.ButtonBlock#updateShape", "net.minecraft.world.level.block.BrushableBlock#updateShape", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#updateShape", "net.minecraft.world.level.block.BedBlock#updateShape", "net.minecraft.world.level.block.FenceGateBlock#updateShape"]
 
 [to]
 hook = "update_shape"

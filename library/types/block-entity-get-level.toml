@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "getLevel"
-aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#getLevel", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#getLevel", "net.minecraft.world.level.block.entity.SignBlockEntity#getLevel"]
+aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#getLevel", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#getLevel", "net.minecraft.world.level.block.entity.SignBlockEntity#getLevel", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getLevel", "net.minecraft.world.level.block.entity.SpawnerBlockEntity#getLevel", "net.minecraft.world.level.block.entity.BrushableBlockEntity#getLevel", "net.minecraft.world.level.block.entity.LecternBlockEntity#getLevel", "net.minecraft.world.level.block.entity.BrewingStandBlockEntity#getLevel", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#getLevel", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#getLevel"]
 
 [to]
 api = "BlockEntityRef::level"

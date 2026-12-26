@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "getServerDirectory"
+aliases = ["net.minecraft.server.dedicated.DedicatedServer#getServerDirectory"]
 
 [to]
 host = "host.world_dir"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "setItemInHand"
-aliases = ["net.minecraft.server.level.ServerPlayer#setItemInHand"]
+aliases = ["net.minecraft.server.level.ServerPlayer#setItemInHand", "net.minecraft.world.entity.PathfinderMob#setItemInHand"]
 
 [to]
 api = "LivingRef::set_hand_item"

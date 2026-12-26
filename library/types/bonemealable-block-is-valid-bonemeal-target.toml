@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BonemealableBlock"
 member = "isValidBonemealTarget"
+aliases = ["net.minecraft.world.level.block.CropBlock#isValidBonemealTarget"]
 
 [to]
 hook = "is_valid_bonemeal_target"

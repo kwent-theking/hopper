@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.PathfinderMob"
 member = "defineSynchedData"
-aliases = ["net.minecraft.world.entity.Mob#defineSynchedData", "net.minecraft.world.entity.animal.Animal#defineSynchedData", "net.minecraft.world.entity.monster.Monster#defineSynchedData", "net.minecraft.world.entity.TamableAnimal#defineSynchedData"]
+aliases = ["net.minecraft.world.entity.Mob#defineSynchedData", "net.minecraft.world.entity.animal.Animal#defineSynchedData", "net.minecraft.world.entity.monster.Monster#defineSynchedData", "net.minecraft.world.entity.TamableAnimal#defineSynchedData", "net.minecraft.world.entity.AgeableMob#defineSynchedData", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#defineSynchedData", "net.minecraft.world.entity.animal.fish.AbstractFish#defineSynchedData", "net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity#defineSynchedData", "net.minecraft.world.entity.animal.equine.AbstractChestedHorse#defineSynchedData"]
 
 [to]
 api = "mod_api::AttachmentType"

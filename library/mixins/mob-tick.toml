@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "tick"
-aliases = ["net.minecraft.world.entity.monster.Monster#tick", "net.minecraft.world.entity.PathfinderMob#tick", "net.minecraft.world.entity.monster.zombie.Zombie#tick", "net.minecraft.world.entity.npc.villager.Villager#tick"]
+aliases = ["net.minecraft.world.entity.monster.Monster#tick", "net.minecraft.world.entity.PathfinderMob#tick", "net.minecraft.world.entity.monster.zombie.Zombie#tick", "net.minecraft.world.entity.npc.villager.Villager#tick", "net.minecraft.world.entity.monster.Vex#tick", "net.minecraft.world.entity.monster.cubemob.Slime#tick", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#tick", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#tick", "net.minecraft.world.entity.animal.Animal#tick", "net.minecraft.world.entity.animal.fish.AbstractFish#tick", "net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity#tick", "net.minecraft.world.entity.animal.equine.AbstractChestedHorse#tick"]
 
 [to]
 hook = "entity_tick_pre"

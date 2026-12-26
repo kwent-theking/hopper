@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.Container"
 member = "setItem"
-aliases = ["net.minecraft.world.inventory.ResultContainer#setItem"]
+aliases = ["net.minecraft.world.inventory.ResultContainer#setItem", "net.minecraft.world.level.block.entity.FurnaceBlockEntity#setItem", "net.minecraft.world.level.block.entity.ChestBlockEntity#setItem", "net.minecraft.world.level.block.entity.DispenserBlockEntity#setItem", "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity#setItem", "net.minecraft.world.level.block.entity.BrewingStandBlockEntity#setItem"]
 
 [to]
 api = "BlockEntityRef::set_item_slot"

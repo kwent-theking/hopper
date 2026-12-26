@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "aiStep"
-aliases = ["net.minecraft.world.entity.PathfinderMob#aiStep", "net.minecraft.world.entity.monster.Monster#aiStep"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#aiStep", "net.minecraft.world.entity.monster.Monster#aiStep", "net.minecraft.world.entity.monster.skeleton.Skeleton#aiStep", "net.minecraft.world.entity.monster.zombie.Zombie#aiStep", "net.minecraft.world.entity.monster.skeleton.Stray#aiStep", "net.minecraft.world.entity.monster.zombie.Husk#aiStep", "net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity#aiStep", "net.minecraft.world.entity.animal.Animal#aiStep", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#aiStep", "net.minecraft.world.entity.animal.fish.AbstractFish#aiStep"]
 
 [to]
 hook = "entity_tick_pre"

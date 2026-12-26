@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "setRemoteSlot"
+aliases = ["net.minecraft.world.inventory.InventoryMenu#setRemoteSlot"]
 
 [to]
 rust = "nothing to call"

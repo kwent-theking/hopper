@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "slots"
-aliases = ["net.minecraft.world.inventory.InventoryMenu#slots", "net.minecraft.world.inventory.ChestMenu#slots", "net.minecraft.world.inventory.MerchantMenu#slots", "net.minecraft.world.inventory.AnvilMenu#slots", "net.minecraft.world.inventory.CraftingMenu#slots", "net.minecraft.world.inventory.ShulkerBoxMenu#slots", "net.minecraft.world.inventory.StonecutterMenu#slots", "net.minecraft.world.inventory.CartographyTableMenu#slots"]
+aliases = ["net.minecraft.world.inventory.InventoryMenu#slots", "net.minecraft.world.inventory.ChestMenu#slots", "net.minecraft.world.inventory.MerchantMenu#slots", "net.minecraft.world.inventory.AnvilMenu#slots", "net.minecraft.world.inventory.CraftingMenu#slots", "net.minecraft.world.inventory.ShulkerBoxMenu#slots", "net.minecraft.world.inventory.StonecutterMenu#slots", "net.minecraft.world.inventory.CartographyTableMenu#slots", "net.minecraft.world.inventory.GrindstoneMenu#slots", "net.minecraft.world.inventory.AbstractFurnaceMenu#slots", "net.minecraft.world.inventory.AbstractCraftingMenu#slots", "net.minecraft.world.inventory.EnchantmentMenu#slots", "net.minecraft.world.inventory.LoomMenu#slots", "net.minecraft.world.inventory.CrafterMenu#slots", "net.minecraft.world.inventory.BrewingStandMenu#slots", "net.minecraft.world.inventory.SmithingMenu#slots", "net.minecraft.world.inventory.BeaconMenu#slots", "net.minecraft.world.inventory.HorseInventoryMenu#slots"]
 
 [to]
 api = "MenuRef::slot_count"

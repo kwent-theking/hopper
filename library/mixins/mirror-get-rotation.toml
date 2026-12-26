@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.Mirror"
 member = "getRotation"
-aliases = ["net.minecraft.world.level.block.state.BlockBehaviour#mirror"]
+aliases = ["net.minecraft.world.level.block.state.BlockBehaviour#mirror", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#mirror", "net.minecraft.world.level.block.MultifaceSpreadeableBlock#mirror"]
 
 [to]
 hook = "mirror"

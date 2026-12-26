@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.core.component.DataComponentGetter"
 member = "get"
+aliases = ["net.minecraft.core.component.DataComponentHolder#get"]
 
 [to]
 api = "ItemStack::get"

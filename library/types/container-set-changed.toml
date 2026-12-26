@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.Container"
 member = "setChanged"
-aliases = ["net.minecraft.world.SimpleContainer#setChanged"]
+aliases = ["net.minecraft.world.SimpleContainer#setChanged", "net.minecraft.world.level.block.entity.Hopper#setChanged"]
 
 [to]
 api = "BlockEntityRef::set_changed"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "getLookControl"
-aliases = ["net.minecraft.world.entity.PathfinderMob#getLookControl", "net.minecraft.world.entity.monster.Monster#getLookControl", "net.minecraft.world.entity.animal.Animal#getLookControl"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#getLookControl", "net.minecraft.world.entity.monster.Monster#getLookControl", "net.minecraft.world.entity.animal.Animal#getLookControl", "net.minecraft.world.entity.npc.villager.Villager#getLookControl", "net.minecraft.world.entity.animal.bee.Bee#getLookControl", "net.minecraft.world.entity.animal.wolf.Wolf#getLookControl", "net.minecraft.world.entity.monster.Vex#getLookControl", "net.minecraft.world.entity.monster.spider.Spider#getLookControl"]
 
 [to]
 api = "MobRef::look_at"

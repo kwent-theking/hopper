@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "setItemSlot"
-aliases = ["net.minecraft.world.entity.decoration.ArmorStand#setItemSlot"]
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#setItemSlot", "net.minecraft.world.entity.monster.zombie.Zombie#setItemSlot", "net.minecraft.world.entity.monster.Monster#setItemSlot", "net.minecraft.world.entity.animal.equine.SkeletonHorse#setItemSlot", "net.minecraft.world.entity.monster.skeleton.Skeleton#setItemSlot", "net.minecraft.world.entity.animal.wolf.Wolf#setItemSlot", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#setItemSlot", "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#setItemSlot", "net.minecraft.world.entity.PathfinderMob#setItemSlot", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#setItemSlot"]
 
 [to]
 api = "LivingRef::set_equipment"

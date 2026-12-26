@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "setPathfindingMalus"
-aliases = ["net.minecraft.world.entity.PathfinderMob#setPathfindingMalus", "net.minecraft.world.entity.monster.Monster#setPathfindingMalus", "net.minecraft.world.entity.animal.Animal#setPathfindingMalus", "net.minecraft.world.entity.TamableAnimal#setPathfindingMalus", "net.minecraft.world.entity.AgeableMob#setPathfindingMalus", "net.minecraft.world.entity.npc.villager.Villager#setPathfindingMalus", "net.minecraft.world.entity.npc.villager.AbstractVillager#setPathfindingMalus", "net.minecraft.world.entity.monster.zombie.Zombie#setPathfindingMalus", "net.minecraft.world.entity.animal.golem.IronGolem#setPathfindingMalus"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#setPathfindingMalus", "net.minecraft.world.entity.monster.Monster#setPathfindingMalus", "net.minecraft.world.entity.animal.Animal#setPathfindingMalus", "net.minecraft.world.entity.TamableAnimal#setPathfindingMalus", "net.minecraft.world.entity.AgeableMob#setPathfindingMalus", "net.minecraft.world.entity.npc.villager.Villager#setPathfindingMalus", "net.minecraft.world.entity.npc.villager.AbstractVillager#setPathfindingMalus", "net.minecraft.world.entity.monster.zombie.Zombie#setPathfindingMalus", "net.minecraft.world.entity.animal.golem.IronGolem#setPathfindingMalus", "net.minecraft.world.entity.animal.equine.AbstractHorse#setPathfindingMalus", "net.minecraft.world.entity.monster.Enderman#setPathfindingMalus", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#setPathfindingMalus", "net.minecraft.world.entity.monster.spider.Spider#setPathfindingMalus"]
 
 [to]
 api = "MobRef::set_pathfinding_malus"

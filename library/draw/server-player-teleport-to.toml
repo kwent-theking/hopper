@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "teleportTo"
-aliases = ["net.minecraft.world.entity.Entity#teleportTo", "net.minecraft.world.entity.Mob#teleportTo"]
+aliases = ["net.minecraft.world.entity.Entity#teleportTo", "net.minecraft.world.entity.Mob#teleportTo", "net.minecraft.world.entity.item.ItemEntity#teleportTo"]
 
 [to]
 api = "EntityRef::teleport_to"

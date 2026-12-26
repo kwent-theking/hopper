@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "doHurtTarget"
-aliases = ["net.minecraft.world.entity.PathfinderMob#doHurtTarget"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#doHurtTarget", "net.minecraft.world.entity.monster.Monster#doHurtTarget", "net.minecraft.world.entity.monster.cubemob.Slime#doHurtTarget", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#doHurtTarget", "net.minecraft.world.entity.animal.Animal#doHurtTarget", "net.minecraft.world.entity.animal.fish.AbstractFish#doHurtTarget", "net.minecraft.world.entity.monster.spider.Spider#doHurtTarget"]
 
 [to]
 hook = "living_incoming_damage"

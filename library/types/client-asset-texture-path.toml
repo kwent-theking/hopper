@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.core.ClientAsset$Texture"
 member = "texturePath"
-aliases = ["net.minecraft.core.ClientAsset#id", "net.minecraft.core.ClientAsset$ResourceTexture#<init>"]
+aliases = ["net.minecraft.core.ClientAsset#id", "net.minecraft.core.ClientAsset$ResourceTexture#<init>", "net.minecraft.core.ClientAsset$Texture#id", "net.minecraft.core.ClientAsset$ResourceTexture#id", "net.minecraft.core.ClientAsset$ResourceTexture#texturePath"]
 
 [to]
 api = "Identifier"

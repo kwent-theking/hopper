@@ -3,7 +3,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "isLeftHanded"
-aliases = ["net.minecraft.world.entity.PathfinderMob#isLeftHanded", "net.minecraft.world.entity.monster.Monster#isLeftHanded", "net.minecraft.world.entity.animal.Animal#isLeftHanded", "net.minecraft.world.entity.TamableAnimal#isLeftHanded", "net.minecraft.world.entity.AgeableMob#isLeftHanded", "net.minecraft.world.entity.npc.villager.Villager#isLeftHanded", "net.minecraft.world.entity.npc.villager.AbstractVillager#isLeftHanded", "net.minecraft.world.entity.monster.zombie.Zombie#isLeftHanded", "net.minecraft.world.entity.animal.golem.IronGolem#isLeftHanded"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#isLeftHanded", "net.minecraft.world.entity.monster.Monster#isLeftHanded", "net.minecraft.world.entity.animal.Animal#isLeftHanded", "net.minecraft.world.entity.TamableAnimal#isLeftHanded", "net.minecraft.world.entity.AgeableMob#isLeftHanded", "net.minecraft.world.entity.npc.villager.Villager#isLeftHanded", "net.minecraft.world.entity.npc.villager.AbstractVillager#isLeftHanded", "net.minecraft.world.entity.monster.zombie.Zombie#isLeftHanded", "net.minecraft.world.entity.animal.golem.IronGolem#isLeftHanded", "net.minecraft.world.entity.animal.equine.AbstractHorse#isLeftHanded", "net.minecraft.world.entity.monster.Enderman#isLeftHanded", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#isLeftHanded", "net.minecraft.world.entity.monster.spider.Spider#isLeftHanded"]
 
 [to]
 api = "MobRef::left_handed"

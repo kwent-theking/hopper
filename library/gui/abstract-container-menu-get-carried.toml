@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "getCarried"
-aliases = ["net.minecraft.world.inventory.InventoryMenu#getCarried", "net.minecraft.world.inventory.MerchantMenu#getCarried", "net.minecraft.world.inventory.ChestMenu#getCarried"]
+aliases = ["net.minecraft.world.inventory.InventoryMenu#getCarried", "net.minecraft.world.inventory.MerchantMenu#getCarried", "net.minecraft.world.inventory.ChestMenu#getCarried", "net.minecraft.world.inventory.CrafterMenu#getCarried"]
 
 [to]
 api = "MenuRef::carried"

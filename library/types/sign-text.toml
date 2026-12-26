@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.SignText"
-aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#getText"]
+aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#getText", "net.minecraft.world.level.block.entity.HangingSignBlockEntity#getText"]
 
 [to]
 host = "host.block_entity_data"

@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.core.dispenser.DefaultDispenseItemBehavior"
-aliases = ["net.minecraft.core.dispenser.DefaultDispenseItemBehavior#<init>", "net.minecraft.core.dispenser.DefaultDispenseItemBehavior#dispense", "net.minecraft.core.dispenser.DefaultDispenseItemBehavior#execute"]
+aliases = ["net.minecraft.core.dispenser.DefaultDispenseItemBehavior#<init>", "net.minecraft.core.dispenser.DefaultDispenseItemBehavior#dispense", "net.minecraft.core.dispenser.DefaultDispenseItemBehavior#execute", "net.minecraft.core.dispenser.ProjectileDispenseBehavior#dispense"]
 
 [to]
 host = "host.dispense_default"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "getAttributeValue"
-aliases = ["net.minecraft.world.entity.Mob#getAttributeValue", "net.minecraft.server.level.ServerPlayer#getAttributeValue", "net.minecraft.world.entity.animal.equine.AbstractHorse#getAttributeValue", "net.minecraft.server.level.ServerPlayer#getAttribute", "net.minecraft.world.entity.Mob#getAttribute", "net.minecraft.world.entity.monster.zombie.Zombie#getAttribute", "net.minecraft.world.entity.animal.equine.AbstractHorse#getAttribute", "net.minecraft.world.entity.PathfinderMob#getAttribute", "net.minecraft.world.entity.PathfinderMob#getAttributeValue", "net.minecraft.world.entity.monster.zombie.Zombie#getAttributeValue", "net.minecraft.world.entity.ai.attributes.AttributeMap#getInstance"]
+aliases = ["net.minecraft.world.entity.Mob#getAttributeValue", "net.minecraft.server.level.ServerPlayer#getAttributeValue", "net.minecraft.world.entity.animal.equine.AbstractHorse#getAttributeValue", "net.minecraft.server.level.ServerPlayer#getAttribute", "net.minecraft.world.entity.Mob#getAttribute", "net.minecraft.world.entity.monster.zombie.Zombie#getAttribute", "net.minecraft.world.entity.animal.equine.AbstractHorse#getAttribute", "net.minecraft.world.entity.PathfinderMob#getAttribute", "net.minecraft.world.entity.PathfinderMob#getAttributeValue", "net.minecraft.world.entity.monster.zombie.Zombie#getAttributeValue", "net.minecraft.world.entity.ai.attributes.AttributeMap#getInstance", "net.minecraft.world.entity.monster.Monster#getAttribute"]
 
 [to]
 api = "LivingRef::attribute_value"

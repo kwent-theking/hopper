@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "triggerEvent"
-aliases = ["net.minecraft.world.level.Level#blockEvent"]
+aliases = ["net.minecraft.world.level.Level#blockEvent", "net.minecraft.world.level.block.entity.ChestBlockEntity#triggerEvent", "net.minecraft.server.level.ServerLevel#blockEvent"]
 
 [to]
 api = "LevelRef::block_event"

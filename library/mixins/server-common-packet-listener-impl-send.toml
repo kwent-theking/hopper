@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.network.ServerCommonPacketListenerImpl"
 member = "send"
+aliases = ["net.minecraft.server.network.ServerConfigurationPacketListenerImpl#send"]
 
 [to]
 hook = "server_packet"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "setCarried"
+aliases = ["net.minecraft.world.inventory.InventoryMenu#setCarried"]
 
 [to]
 api = "MenuRef::cursor"

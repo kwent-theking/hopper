@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerChunkCache"
 member = "getChunkNow"
-aliases = ["net.minecraft.server.level.ServerChunkCache#hasChunk", "net.minecraft.server.level.ServerLevel#getChunkSource", "net.minecraft.world.level.Level#getChunkSource", "net.minecraft.world.level.chunk.ChunkSource#hasChunk", "net.minecraft.world.level.chunk.ChunkSource#getChunkNow", "net.minecraft.world.level.LevelAccessor#getChunkSource", "net.minecraft.server.level.ServerLevel#getChunk", "net.minecraft.world.level.Level#getChunk", "net.minecraft.server.level.ServerLevel#getChunkAt", "net.minecraft.world.level.Level#getChunkAt", "net.minecraft.server.level.ServerLevel#hasChunk", "net.minecraft.world.level.Level#hasChunk", "net.minecraft.world.level.LevelReader#hasChunk", "net.minecraft.world.level.LevelReader#getChunk", "net.minecraft.world.level.LevelAccessor#getChunk"]
+aliases = ["net.minecraft.server.level.ServerChunkCache#hasChunk", "net.minecraft.server.level.ServerLevel#getChunkSource", "net.minecraft.world.level.Level#getChunkSource", "net.minecraft.world.level.chunk.ChunkSource#hasChunk", "net.minecraft.world.level.chunk.ChunkSource#getChunkNow", "net.minecraft.world.level.LevelAccessor#getChunkSource", "net.minecraft.server.level.ServerLevel#getChunk", "net.minecraft.world.level.Level#getChunk", "net.minecraft.server.level.ServerLevel#getChunkAt", "net.minecraft.world.level.Level#getChunkAt", "net.minecraft.server.level.ServerLevel#hasChunk", "net.minecraft.world.level.Level#hasChunk", "net.minecraft.world.level.LevelReader#hasChunk", "net.minecraft.world.level.LevelReader#getChunk", "net.minecraft.world.level.LevelAccessor#getChunk", "net.minecraft.world.level.LevelAccessor#hasChunk"]
 
 [to]
 host = "host.chunk"

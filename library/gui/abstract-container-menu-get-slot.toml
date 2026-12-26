@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.AbstractContainerMenu"
 member = "getSlot"
-aliases = ["net.minecraft.world.inventory.AnvilMenu#getSlot", "net.minecraft.world.inventory.InventoryMenu#getSlot", "net.minecraft.world.inventory.MerchantMenu#getSlot", "net.minecraft.world.inventory.SmithingMenu#getSlot", "net.minecraft.world.inventory.EnchantmentMenu#getSlot", "net.minecraft.world.inventory.StonecutterMenu#getSlot", "net.minecraft.world.inventory.ChestMenu#getSlot", "net.minecraft.world.inventory.CraftingMenu#getSlot", "net.minecraft.world.inventory.GrindstoneMenu#getSlot", "net.minecraft.world.inventory.AbstractFurnaceMenu#getSlot", "net.minecraft.world.inventory.BrewingStandMenu#getSlot"]
+aliases = ["net.minecraft.world.inventory.AnvilMenu#getSlot", "net.minecraft.world.inventory.InventoryMenu#getSlot", "net.minecraft.world.inventory.MerchantMenu#getSlot", "net.minecraft.world.inventory.SmithingMenu#getSlot", "net.minecraft.world.inventory.EnchantmentMenu#getSlot", "net.minecraft.world.inventory.StonecutterMenu#getSlot", "net.minecraft.world.inventory.ChestMenu#getSlot", "net.minecraft.world.inventory.CraftingMenu#getSlot", "net.minecraft.world.inventory.GrindstoneMenu#getSlot", "net.minecraft.world.inventory.AbstractFurnaceMenu#getSlot", "net.minecraft.world.inventory.BrewingStandMenu#getSlot", "net.minecraft.world.inventory.AbstractCraftingMenu#getSlot", "net.minecraft.world.inventory.CartographyTableMenu#getSlot", "net.minecraft.world.inventory.RecipeBookMenu#getSlot"]
 
 [to]
 api = "MenuRef::slot"

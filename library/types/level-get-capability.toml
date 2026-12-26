@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "getCapability"
+aliases = ["net.minecraft.server.level.ServerLevel#getCapability"]
 
 [to]
 api = "LevelRef::capability"

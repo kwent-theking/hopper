@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.Item"
 member = "use"
-aliases = ["net.minecraft.world.item.BlockItem#use"]
+aliases = ["net.minecraft.world.item.BlockItem#use", "net.minecraft.world.item.InstrumentItem#use"]
 
 [to]
 hook = "use_item"

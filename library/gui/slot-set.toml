@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.inventory.Slot"
 member = "set"
-aliases = ["net.minecraft.world.inventory.Slot#setByPlayer"]
+aliases = ["net.minecraft.world.inventory.Slot#setByPlayer", "net.minecraft.world.inventory.ResultSlot#set"]
 
 [to]
 api = "MenuRef::slot_backing"

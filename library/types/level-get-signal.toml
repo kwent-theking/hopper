@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "getSignal"
-aliases = ["net.minecraft.server.level.ServerLevel#getSignal", "net.minecraft.world.level.SignalGetter#getSignal"]
+aliases = ["net.minecraft.server.level.ServerLevel#getSignal", "net.minecraft.world.level.SignalGetter#getSignal", "net.minecraft.world.level.LevelAccessor#getSignal"]
 
 [to]
 api = "LevelRef::signal"

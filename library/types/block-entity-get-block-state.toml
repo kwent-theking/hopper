@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.BlockEntity"
 member = "getBlockState"
-aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.ChestBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#getBlockState"]
+aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.ChestBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.LecternBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.SkullBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.BrushableBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity#getBlockState", "net.minecraft.world.level.block.entity.vault.VaultBlockEntity#getBlockState"]
 
 [to]
 api = "LevelRef::block_state"

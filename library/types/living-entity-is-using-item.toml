@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.LivingEntity"
 member = "isUsingItem"
-aliases = ["net.minecraft.world.entity.player.Player#isUsingItem", "net.minecraft.client.player.AbstractClientPlayer#isUsingItem", "net.minecraft.client.player.LocalPlayer#isUsingItem", "net.minecraft.server.level.ServerPlayer#isUsingItem", "net.minecraft.world.entity.LivingEntity#getUseItem", "net.minecraft.world.entity.player.Player#getUseItem", "net.minecraft.client.player.AbstractClientPlayer#getUseItem", "net.minecraft.client.player.LocalPlayer#getUseItem", "net.minecraft.server.level.ServerPlayer#getUseItem"]
+aliases = ["net.minecraft.world.entity.player.Player#isUsingItem", "net.minecraft.client.player.AbstractClientPlayer#isUsingItem", "net.minecraft.client.player.LocalPlayer#isUsingItem", "net.minecraft.server.level.ServerPlayer#isUsingItem", "net.minecraft.world.entity.LivingEntity#getUseItem", "net.minecraft.world.entity.player.Player#getUseItem", "net.minecraft.client.player.AbstractClientPlayer#getUseItem", "net.minecraft.client.player.LocalPlayer#getUseItem", "net.minecraft.server.level.ServerPlayer#getUseItem", "net.minecraft.world.entity.Avatar#getUseItem", "net.minecraft.world.entity.Avatar#isUsingItem", "net.minecraft.world.entity.monster.Monster#getUseItem", "net.minecraft.world.entity.monster.Monster#isUsingItem"]
 
 [to]
 host = "host.local_item_in_use"

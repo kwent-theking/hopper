@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.item.Item"
 member = "getName"
+aliases = ["net.minecraft.world.item.BlockItem#getName", "net.minecraft.world.item.ShieldItem#getName"]
 
 [to]
 host = "host.hover_name"

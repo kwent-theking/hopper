@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "getLevel"
-aliases = ["net.minecraft.server.MinecraftServer#overworld", "net.minecraft.client.server.IntegratedServer#getLevel", "net.minecraft.client.server.IntegratedServer#overworld"]
+aliases = ["net.minecraft.server.MinecraftServer#overworld", "net.minecraft.client.server.IntegratedServer#getLevel", "net.minecraft.client.server.IntegratedServer#overworld", "net.minecraft.server.dedicated.DedicatedServer#getLevel"]
 
 [to]
 host = "host.level"
