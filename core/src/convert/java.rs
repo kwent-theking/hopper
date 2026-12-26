@@ -2,6 +2,7 @@
 //! of or gives up (None): the statement around it is then kept as Java in a TODO comment.
 
 use super::{HookShape, Role, text};
+use crate::builds::Target;
 use std::collections::{BTreeMap, BTreeSet};
 use tree_sitter::Node;
 
@@ -30,6 +31,8 @@ pub struct Translator<'a> {
     skip: BTreeSet<usize>,
     /// Writing for Sunrise, whose HUD layers are NeoForge's own (armour, food and air apart).
     sunrise: bool,
+    /// The hook can only read the game: no clicks are taken there, and nothing is said.
+    read_only: bool,
     /// Statements seen, and converted.
     pub seen: usize,
     pub done: usize,
@@ -163,6 +166,7 @@ impl<'a> Translator<'a> {
             body: None,
             skip: BTreeSet::new(),
             sunrise: false,
+            read_only: Target::Horizon.hooks().iter().any(|(hook, sig)| hook == shape.hook && sig.contains("host: &dyn ")),
             seen: 0,
             done: 0,
         }
@@ -711,7 +715,7 @@ impl<'a> Translator<'a> {
         // Key mappings: `KEY.consumeClick()` / Yarn's `KEY.wasPressed()`, `isDown()` / `isPressed()`.
         if let Some(id) = object.and_then(|o| self.key_var(o)) {
             return match (name, args.len()) {
-                ("consumeClick" | "wasPressed", 0) => Some((format!("host.consume_click(ID, {id:?})"), false)),
+                ("consumeClick" | "wasPressed", 0) if !self.read_only => Some((format!("host.consume_click(ID, {id:?})"), false)),
                 ("isDown" | "isPressed", 0) => Some((format!("host.is_down(ID, {id:?})"), false)),
                 _ => None,
             };
@@ -733,12 +737,15 @@ impl<'a> Translator<'a> {
         // `displayClientMessage(text, false)` (Mojang): a line in this client's chat.
         if object.is_some_and(|o| self.is_player(o)) && name == "sendSystemMessage" {
             let [text] = args.as_slice() else { return None };
+            if self.read_only {
+                return None;
+            }
             let text = self.expr(*text)?;
             return Some((format!("host.chat_line({text})"), true));
         }
         if object.is_some_and(|o| self.is_player(o)) && matches!(name, "sendMessage" | "displayClientMessage") {
             let [text, overlay] = args.as_slice() else { return None };
-            if self.t(*overlay) != "false" {
+            if self.t(*overlay) != "false" || self.read_only {
                 return None;
             }
             let text = self.expr(*text)?;
@@ -751,6 +758,9 @@ impl<'a> Translator<'a> {
             && object.is_some_and(|o| self.is_connection(o))
         {
             let [s] = args.as_slice() else { return None };
+            if self.read_only {
+                return None;
+            }
             let s = self.expr(*s)?;
             return Some(match name {
                 "sendChatMessage" | "sendChat" => (format!("host.send_chat(&{s})"), true),

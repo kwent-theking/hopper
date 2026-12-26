@@ -186,6 +186,36 @@ class C {
 }
 
 #[test]
+fn drawing_only_reads_the_game() {
+    // `render_gui_post` has a host that changes nothing: no clicks taken, no chat lines.
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+class H {
+    static KeyMapping KEY = new KeyMapping("key.h.key", GLFW.GLFW_KEY_M, "h");
+    void init() {
+        HudRenderCallback.EVENT.register((graphics, tick) -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null) return;
+            if (KEY.isDown()) graphics.fill(0, 0, 1, 1, 0);
+            if (KEY.consumeClick()) return;
+            mc.player.sendSystemMessage(Component.literal("Hi"));
+            mc.getConnection().sendCommand("spawn");
+        });
+    }
+}"#);
+    let lines = &c.hooks["render_gui_post"][0].lines;
+    assert_eq!(lines[3], "if host.is_down(ID, \"key\") {");
+    assert_eq!(
+        lines[6..],
+        [
+            "// TODO (Java): if (KEY.consumeClick()) return;",
+            "// TODO (Java): mc.player.sendSystemMessage(Component.literal(\"Hi\"));",
+            "// TODO (Java): mc.getConnection().sendCommand(\"spawn\");",
+        ]
+    );
+}
+
+#[test]
 fn unused_variables_stay_java() {
     let c = run(r#"
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
