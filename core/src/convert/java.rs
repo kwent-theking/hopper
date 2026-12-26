@@ -1157,11 +1157,42 @@ impl<'a> Translator<'a> {
         }
         if object.is_some_and(|o| self.is_player(o)) && matches!(name, "sendMessage" | "displayClientMessage") {
             let [text, overlay] = args.as_slice() else { return None };
-            if self.t(*overlay) != "false" || self.read_only {
+            let to = match self.t(*overlay) {
+                "false" => "chat_line",
+                "true" => "show_action_bar",
+                _ => return None,
+            };
+            if self.read_only {
                 return None;
             }
             let text = self.expr(*text)?;
-            return Some((format!("host.chat_line({text})"), true));
+            return Some((format!("host.{to}({text})"), true));
+        }
+        // The line above the hotbar: `client.player.sendOverlayMessage(text)` (26.x), and the HUD's own
+        // `setOverlayMessage(text, false)`; with `true` its colour changes all the time.
+        let overlay = match (name, args.as_slice()) {
+            ("sendOverlayMessage", [text]) if object.is_some_and(|o| self.is_player(o)) => Some(*text),
+            ("setOverlayMessage", [text, colours]) if self.t(*colours) == "false" && object.is_some_and(|o| self.is_hud(o)) => {
+                Some(*text)
+            }
+            _ => None,
+        };
+        if let Some(text) = overlay.filter(|_| !self.read_only) {
+            return Some((format!("host.show_action_bar({})", self.expr(text)?), true));
+        }
+        // What the local player does.
+        if args.is_empty() && object.is_some_and(|o| self.is_player(o)) {
+            let asked = match name {
+                "isFallFlying" => "local_is_fall_flying",
+                "onGround" | "isOnGround" => "local_is_on_ground",
+                "isSwimming" => "local_is_swimming",
+                _ => return None,
+            };
+            return Some((format!("host.{asked}()"), false));
+        }
+        // `LOGGER.info("Loaded {} things", count)`.
+        if matches!(name, "info" | "warn" | "error" | "debug" | "trace") && object.is_some_and(|o| self.is_logger(o)) {
+            return self.log_line(name, &args).map(|line| (line, false));
         }
         // `text.append(other)`.
         if name == "append" && object.is_some_and(|o| self.kind(o) == Some(Kind::Text)) {
@@ -1252,6 +1283,45 @@ impl<'a> Translator<'a> {
             return self.draw_call(name, &args);
         }
         None
+    }
+
+    /// `client.gui` / `client.gui.hud` (26.x), Yarn's `client.inGameHud`.
+    fn is_hud(&self, o: Node) -> bool {
+        let (Some(of), Some(field)) = (o.child_by_field_name("object"), o.child_by_field_name("field")) else { return false };
+        match self.t(field) {
+            "gui" | "inGameHud" => self.is_client(of),
+            "hud" => self.is_hud(of) && of.child_by_field_name("field").is_some_and(|f| self.t(f) == "gui"),
+            _ => false,
+        }
+    }
+
+    /// A field with a logger of SLF4J or Log4j, which write `{}` for each value.
+    fn is_logger(&self, o: Node) -> bool {
+        let Some((place, ty)) = self.of.own.declared(self.frame.place, o, &self.frame.variables) else { return false };
+        let full = super::resolve_type(ty, &self.of.own.imports[place.file]);
+        matches!(full.as_str(), "org.slf4j.Logger" | "org.apache.logging.log4j.Logger")
+    }
+
+    fn log_line(&mut self, level: &str, args: &[Node]) -> Option<String> {
+        let (first, values) = args.split_first()?;
+        let mut parts = Vec::new();
+        for value in values {
+            // Java writes these its own way.
+            if matches!(self.kind(*value), Some(Kind::Fraction | Kind::Text)) {
+                return None;
+            }
+            parts.push(self.looked_at(*value)?);
+        }
+        if first.kind() != "string_literal" {
+            let text = self.expr(*first).filter(|_| self.kind(*first) == Some(Kind::String) && parts.is_empty())?;
+            return Some(format!("log::{level}!(\"{{}}\", {text})"));
+        }
+        let text = self.expr(*first)?;
+        let around = text.replace("{}", "");
+        if text.matches("{}").count() != parts.len() || around.contains(['{', '}']) || around.contains("\\\\") {
+            return None;
+        }
+        Some(format!("log::{level}!({})", std::iter::once(text).chain(parts).collect::<Vec<_>>().join(", ")))
     }
 
     /// `client.player.networkHandler`, `client.player.connection`, `client.getConnection()`.

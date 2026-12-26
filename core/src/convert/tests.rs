@@ -1391,6 +1391,31 @@ fn constants() {
 }
 
 #[test]
+fn action_bar_choices_and_player_state() {
+    let (_, lines) = with_members(
+        "",
+        r#"client.player.displayClientMessage(Component.literal(client.isPaused() ? "a" : "b"), true);
+        client.player.sendOverlayMessage(Component.literal("a").append(Component.literal("b")).append("c"));
+        client.gui.hud.setOverlayMessage(Component.empty(), false);
+        client.gui.hud.setOverlayMessage(Component.empty(), true);
+        if (client.player.isFallFlying() && !client.player.onGround()) return;
+        assert client.player != null;"#,
+    );
+    assert_eq!(
+        lines,
+        [
+            "let _ = host.show_action_bar(Text::literal(if host.is_paused() { \"a\" } else { \"b\" }));",
+            "let _ = host.show_action_bar(Text::literal(\"a\").append(Text::literal(\"b\")).append(Text::literal(\"c\")));",
+            "let _ = host.show_action_bar(Text::literal(\"\"));",
+            "// TODO (Java): client.gui.hud.setOverlayMessage(Component.empty(), true);",
+            "if host.local_is_fall_flying() && !host.local_is_on_ground() {",
+            "    return;",
+            "}",
+        ]
+    );
+}
+
+#[test]
 fn a_text_that_changes_stays_java_where_it_is_used_again() {
     let (_, lines) = with_members(
         "",
@@ -1399,6 +1424,17 @@ fn a_text_that_changes_stays_java_where_it_is_used_again() {
     );
     assert!(lines.contains(&"// TODO (Java): a.append(\"b\");".to_string()), "{lines:?}");
     assert!(lines.contains(&"// TODO (Java): client.player.sendSystemMessage(b.withStyle(ChatFormatting.RED));".to_string()));
+}
+
+#[test]
+fn log_lines() {
+    let logger = "static final Logger LOG = LoggerFactory.getLogger(\"a\"); static final Other OTHER = null;";
+    let (_, lines) = with_members(
+        logger,
+        r#"LOG.info("Count {}", 3); LOG.warn("a" + 1); LOG.error("{} {}", 1); LOG.info("{a}"); LOG.info("half {}", 0.5); OTHER.info("a");"#,
+    );
+    assert_eq!(lines[..2], ["log::info!(\"Count {}\", 3);", "log::warn!(\"{}\", format!(\"{}{}\", \"a\", 1));"]);
+    assert!(lines[2..].iter().all(|l| l.starts_with("// TODO (Java)")) && lines.len() == 6, "{lines:?}");
 }
 
 #[test]
