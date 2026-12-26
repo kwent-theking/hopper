@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.special.ChestSpecialRenderer"
+aliases = ["net.minecraft.client.renderer.special.ChestSpecialRenderer$Unbaked", "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer", "net.minecraft.client.renderer.special.NoDataSpecialModelRenderer$Unbaked", "net.minecraft.client.renderer.special.PlayerHeadSpecialRenderer", "net.minecraft.client.renderer.special.ShieldSpecialRenderer", "net.minecraft.client.renderer.special.ShulkerBoxSpecialRenderer", "net.minecraft.client.renderer.special.SkullSpecialRenderer", "net.minecraft.client.renderer.special.SpecialModelRenderers"]
+
+[to]
+hook = "register_special_model_renderer"
+
+[info]
+status = "partial"
+notes = "Vanilla's are named in an item definition: {\"type\": \"minecraft:special\", \"base\": .., \"model\": {\"type\": \"minecraft:chest\", \"texture\": \"minecraft:normal\"}}, and shulker_box, head, shield, trident, banner or bed. One of yours is registered in register_special_model_renderer, which draws the parts itself."
+since_api = "0.2"

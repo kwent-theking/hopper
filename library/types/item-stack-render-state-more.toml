@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.item.ItemStackRenderState"
+aliases = ["net.minecraft.client.renderer.item.TrackingItemStackRenderState"]
+
+[to]
+rust = "the ItemStack itself"
+
+[info]
+status = "partial"
+notes = "Nothing to fill, keep or compare: hold the ItemStack and pass it to draw.item in the world or draw.item_stack in a GUI. The layers, their size and their glint are worked out as it is drawn. A look of your own is a node in register_item_models or a special model renderer."
+since_api = "0.2"

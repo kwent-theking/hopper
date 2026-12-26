@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.model.sprite.Material"
+aliases = ["net.minecraft.client.resources.model.sprite.Material$Baked", "net.minecraft.client.resources.model.sprite.MaterialBaker", "net.minecraft.client.resources.model.sprite.SpriteGetter", "net.minecraft.client.renderer.SpriteMapper"]
+
+[to]
+rust = "the sprite name (\"mymod:block/casing\")"
+
+[info]
+status = "partial"
+notes = "A sprite is its name as text: \"mymod:block/casing\". In a model file, \"force_translucent\": true beside \"sprite\" is Material's flag. In a model loader, a quad names a texture key of the model, or a sprite."
+since_api = "0.2"

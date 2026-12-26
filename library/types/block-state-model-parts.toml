@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.block.dispatch.BlockModelRotation"
+aliases = ["net.minecraft.client.renderer.block.dispatch.BlockModelRotation$WithUvLock", "net.minecraft.client.renderer.block.dispatch.BlockStateModel", "net.minecraft.client.renderer.block.dispatch.BlockStateModel$Unbaked", "net.minecraft.client.renderer.block.dispatch.BlockStateModel$UnbakedRoot", "net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher", "net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher$SimpleModelSelectors", "net.minecraft.client.renderer.block.dispatch.BlockStateModelPart", "net.minecraft.client.renderer.block.dispatch.BlockStateModelPart$Unbaked", "net.minecraft.client.renderer.block.dispatch.ModelState", "net.minecraft.client.renderer.block.dispatch.SingleVariant", "net.minecraft.client.renderer.block.dispatch.SingleVariant$Unbaked", "net.minecraft.client.renderer.block.dispatch.VariantSelector", "net.minecraft.client.renderer.block.dispatch.WeightedVariants", "net.minecraft.client.renderer.block.dispatch.WeightedVariants$Unbaked", "net.minecraft.client.renderer.block.dispatch.multipart.Condition", "net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel", "net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel$Selector", "net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel$SharedBakedState", "net.minecraft.client.renderer.block.model.BlockModel", "net.minecraft.client.renderer.block.model.BlockModel$BakingContext", "net.minecraft.client.renderer.block.model.BlockModel$Unbaked", "net.minecraft.client.renderer.block.model.BlockStateModelWrapper", "net.minecraft.client.renderer.block.model.ConditionalBlockModel", "net.minecraft.client.renderer.block.model.ConditionalBlockModel$Unbaked", "net.minecraft.client.renderer.block.model.properties.conditional.IsXmas"]
+
+[to]
+rust = "a blockstate file: assets/<ns>/blockstates/<name>.json"
+
+[info]
+status = "partial"
+notes = "Which model a state shows is a file, assets/<ns>/blockstates/<name>.json: \"variants\" with model, x, y, uvlock and weight, or \"multipart\" with when and apply. host.render_assets().block_state_model(state) names the model to draw. For connected textures, register_face_sprite_pickers; for a picker of your own over the file, register_block_state_models."
+since_api = "0.2"
+
+[sunrise]
+notes = "Which model a state shows is a file, assets/<ns>/blockstates/<name>.json: \"variants\" with model, x, y, uvlock and weight, or \"multipart\" with when and apply. host.render_assets().block_state_model(state) names the model to draw. For a picker of your own over the file, register_block_state_models."

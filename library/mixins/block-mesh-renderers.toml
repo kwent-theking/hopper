@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.block.BuiltInBlockModels"
+member = "addDefaults"
+aliases = ["net.minecraft.client.renderer.block.BuiltInBlockModels#createBlockModels", "net.minecraft.client.renderer.block.FluidRenderer#addFace", "net.minecraft.client.renderer.block.FluidRenderer#getLightCoords", "net.minecraft.client.renderer.block.LoadedBlockModels#bake", "net.minecraft.client.renderer.block.ModelBlockRenderer#computeTintColor", "net.minecraft.client.renderer.block.ModelBlockRenderer#putQuadWithTint", "net.minecraft.client.renderer.block.ModelBlockRenderer#resetTintCache", "net.minecraft.client.renderer.block.ModelBlockRenderer#shouldRenderFace", "net.minecraft.client.renderer.block.ModelBlockRenderer#tesselateBlock"]
+
+[to]
+hook = "block_render_visibility"
+
+[info]
+status = "partial"
+notes = "How a block or a fluid is put in the mesh can't be changed inside. block_render_visibility leaves a block state out, and add_section_geometry puts quads of yours there in its place. A fluid of your own gets its textures in register_fluid_models."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.block.ModelBlockRenderer"
+member = "forceOpaque"
+aliases = ["net.minecraft.client.renderer.block.ModelBlockRenderer#<init>", "net.minecraft.client.renderer.block.ModelBlockRenderer#tesselateAmbientOcclusion", "net.minecraft.client.renderer.block.ModelBlockRenderer#tesselateFlat", "net.minecraft.client.renderer.block.FluidRenderer#<init>", "net.minecraft.client.renderer.block.FluidRenderer#fluidModels", "net.minecraft.client.renderer.block.FluidRenderer#calculateAverageHeight", "net.minecraft.client.renderer.block.FluidRenderer#getHeight", "net.minecraft.client.renderer.block.FluidRenderer#vertex", "net.minecraft.client.renderer.block.FluidRenderer$Output", "net.minecraft.client.renderer.block.BlockModelLighter", "net.minecraft.client.renderer.block.BlockModelLighter$Cache", "net.minecraft.client.renderer.block.BlockQuadOutput"]
+
+[to]
+hook = "add_section_geometry"
+
+[info]
+status = "partial"
+notes = "The mesher isn't yours to call. To put geometry of your own in the chunk, register a SectionGeometry in add_section_geometry; to draw a block elsewhere, draw.block(state), and draw.fluid_box for a fluid."
+since_api = "0.2"

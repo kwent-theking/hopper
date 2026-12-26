@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.PlayerSkinRenderCache"
+aliases = ["net.minecraft.client.renderer.PlayerSkinRenderCache$RenderInfo", "net.minecraft.client.resources.DefaultPlayerSkin", "net.minecraft.client.resources.SkinManager$TextureCache#root"]
+
+[to]
+host = "host.player_skin"
+
+[info]
+status = "partial"
+notes = "host.player_skin gives a player's skin as the client draws it: the texture, whether the arms are slim, and the cape. The default skins are textures of the game: minecraft:entity/player/wide/steve and alex, ari, efe, kai, makena, noor, sunny and zuri, wide or slim."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::ClientPlayerSkins"
+notes = "Sunrise lists the skins of the players in the Tab list: ClientPlayerSkins has the uuid, skin and slim of each. The default skins are textures of the game: minecraft:entity/player/wide/steve and alex, ari, efe, kai, makena, noor, sunny and zuri, wide or slim."

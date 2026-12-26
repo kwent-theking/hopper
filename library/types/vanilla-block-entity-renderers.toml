@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.blockentity.ChestRenderer"
+member = "modelTransformation"
+aliases = ["net.minecraft.client.renderer.blockentity.ChestRenderer#LAYERS", "net.minecraft.client.renderer.blockentity.ChestRenderer#xmasTextures", "net.minecraft.client.renderer.blockentity.SkullBlockRenderer#SKIN_BY_TYPE", "net.minecraft.client.renderer.blockentity.SkullBlockRenderer#TRANSFORMATIONS", "net.minecraft.client.renderer.blockentity.SkullBlockRenderer#getSkullRenderType", "net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher#renderers", "net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher#prepare", "net.minecraft.client.renderer.blockentity.BannerRenderer#DYED_PATTERN_COLOR", "net.minecraft.client.renderer.blockentity.BannerRenderer#TRANSFORMATIONS", "net.minecraft.client.renderer.blockentity.HangingSignRenderer", "net.minecraft.client.renderer.blockentity.StandingSignRenderer", "net.minecraft.client.renderer.blockentity.DecoratedPotRenderer$SideSprite", "net.minecraft.client.renderer.blockentity.WallAndGroundTransformations", "net.minecraft.client.renderer.blockentity.DecoratedPotRenderer#modelTransformation", "net.minecraft.client.renderer.blockentity.TheEndPortalRenderer", "net.minecraft.client.renderer.blockentity.BeaconRenderer#BEAM_LOCATION", "net.minecraft.client.renderer.blockentity.LecternRenderer#<init>", "net.minecraft.client.renderer.blockentity.BrushableBlockRenderer", "net.minecraft.client.renderer.blockentity.BellRenderer#BELL_TEXTURE", "net.minecraft.client.renderer.blockentity.CopperGolemStatueBlockRenderer#modelTransformation", "net.minecraft.client.renderer.blockentity.ShulkerBoxRenderer#modelTransform", "net.minecraft.client.renderer.blockentity.AbstractSignRenderer#BRIGHT_TEXT_COLORS", "net.minecraft.client.renderer.blockentity.EnchantTableRenderer#BOOK_TEXTURE", "net.minecraft.client.renderer.blockentity.PistonHeadRenderer#createMovingBlock", "net.minecraft.client.renderer.blockentity.ShelfRenderer", "net.minecraft.client.renderer.blockentity.SpawnerRenderer"]
+
+[to]
+hook = "block_entity_submit"
+
+[info]
+status = "partial"
+notes = "You can't call or extend a vanilla block entity renderer. In block_entity_submit, bake vanilla's own model with host.bake_layer(\"minecraft:chest#main\") and draw its parts with draw.model_part, or draw.item for a banner, a head or a shield."
+since_api = "0.2"

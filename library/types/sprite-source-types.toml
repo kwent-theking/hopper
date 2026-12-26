@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.texture.atlas.sources.PalettedPermutations"
+aliases = ["net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader#loadSprite", "net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader#create", "net.minecraft.client.renderer.texture.atlas.sources.LazyLoadedImage", "net.minecraft.client.renderer.texture.atlas.SpriteSource", "net.minecraft.client.renderer.texture.atlas.SpriteSource$Output", "net.minecraft.client.renderer.texture.atlas.sources.SingleFile", "net.minecraft.client.renderer.texture.atlas.SpriteSource$DiscardableLoader", "net.minecraft.client.renderer.texture.atlas.SpriteSources", "net.minecraft.client.renderer.texture.atlas.sources.DirectoryLister#<init>"]
+
+[to]
+hook = "register_sprite_sources"
+
+[info]
+status = "partial"
+notes = "Most of it is a file: assets/<ns>/atlases/<atlas>.json lists \"sources\" of type directory, single, filter, unstitch or paletted_permutations (textures, palette_key, permutations). For a type of your own, register_sprite_sources, and sprite_source gives its pictures."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_sprite_sources"
+notes = "Most of it is a file: assets/<ns>/atlases/<atlas>.json lists \"sources\" of type directory, single, filter, unstitch or paletted_permutations (textures, palette_key, permutations). For a type of your own, register_sprite_sources: event.register(id, provider)."

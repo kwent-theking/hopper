@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.model.BlockStateModelLoader"
+member = "loadBlockStates"
+aliases = ["net.minecraft.client.resources.model.ClientItemInfoLoader#scheduleLoad", "net.minecraft.client.resources.model.ModelBakery#bakeModels", "net.minecraft.client.resources.model.ModelBakery$InternerImpl#vector", "net.minecraft.client.resources.model.ModelDiscovery#createAndQueueWrapper", "net.minecraft.client.resources.model.ModelDiscovery#discoverDependencies", "net.minecraft.client.resources.model.ModelManager#apply", "net.minecraft.client.resources.model.ModelManager#discoverModelDependencies", "net.minecraft.client.resources.model.ModelManager#loadBlockModels", "net.minecraft.client.resources.model.ModelManager#loadModels", "net.minecraft.client.resources.model.ModelManager#reload", "net.minecraft.client.resources.model.SimpleModelWrapper#bake", "net.minecraft.client.resources.model.SimpleModelWrapper#findNonBlockSprites", "net.minecraft.client.resources.model.sprite.TextureSlots#isTextureReference"]
+
+[to]
+hook = "modify_baking_result"
+
+[info]
+status = "partial"
+notes = "modify_baking_result lends the models just baked, before they are used: read a block state's quads and change them (native mods). standalone_models loads models no block names, and register_model_loaders makes a shape in code. The files can't be changed as they are read: ship your own at the same path."
+since_api = "0.2"
+
+[sunrise]
+hook = "model_baking_completed"
+notes = "model_baking_completed hears that the models are baked; they can be read with host.render_assets().baked_model(key), but not changed. standalone_models loads models no block names, and register_model_loaders makes a shape in code. The files can't be changed as they are read: ship your own at the same path."

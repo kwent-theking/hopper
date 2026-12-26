@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.model.cuboid.ItemTransform"
+aliases = ["net.minecraft.client.resources.model.cuboid.ItemTransform$Deserializer", "net.minecraft.client.resources.model.cuboid.ItemTransforms"]
+
+[to]
+rust = "\"display\" in a model file"
+
+[info]
+status = "partial"
+notes = "Write it under \"display\" in the model file: \"gui\", \"ground\", \"fixed\", \"thirdperson_righthand\" and the like, each with rotation, translation (in pixels) and scale. A model's own are used by themselves as it is drawn. For one picked in code, a special model's layer takes an ItemModelTransform."
+since_api = "0.2"
+
+[sunrise]
+notes = "Write it under \"display\" in the model file: \"gui\", \"ground\", \"fixed\", \"thirdperson_righthand\" and the like, each with rotation, translation (in pixels) and scale. A model's own are used by themselves as it is drawn."

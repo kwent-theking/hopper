@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.WaypointStyleManager"
+
+[to]
+rust = "a waypoint style file"
+
+[info]
+status = "partial"
+notes = "A waypoint style is a file, assets/<ns>/waypoint_style/<name>.json, with near_distance, far_distance and sprites. It can't be looked up in code."
+since_api = "0.2"

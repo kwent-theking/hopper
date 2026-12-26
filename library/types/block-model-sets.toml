@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.block.BlockModelResolver"
+aliases = ["net.minecraft.client.renderer.block.BlockModelSet", "net.minecraft.client.renderer.block.BlockStateModelSet", "net.minecraft.client.renderer.block.BuiltInBlockModels", "net.minecraft.client.renderer.block.BuiltInBlockModels$Builder", "net.minecraft.client.renderer.block.BuiltInBlockModels$ModelFactory", "net.minecraft.client.renderer.block.BuiltInBlockModels$SpecialModelFactory", "net.minecraft.client.renderer.block.LoadedBlockModels"]
+
+[to]
+host = "host.block_sprites"
+
+[info]
+status = "partial"
+notes = "No table of models to ask. host.block_sprites(&states) tells the textures on each side of a block, its particle texture and whether it is a full cube, and draw.block(state) draws it. Chests, heads and the like are drawn from their item definitions."
+since_api = "0.2"

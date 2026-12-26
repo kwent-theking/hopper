@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.item.properties.conditional.Broken"
+aliases = ["net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties", "net.minecraft.client.renderer.item.properties.conditional.CustomModelDataProperty", "net.minecraft.client.renderer.item.properties.conditional.FishingRodCast", "net.minecraft.client.renderer.item.properties.conditional.HasComponent", "net.minecraft.client.renderer.item.properties.conditional.IsUsingItem", "net.minecraft.client.renderer.item.properties.conditional.ItemModelPropertyTest", "net.minecraft.client.renderer.item.properties.numeric.CrossbowPull", "net.minecraft.client.renderer.item.properties.numeric.CustomModelDataProperty", "net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper", "net.minecraft.client.renderer.item.properties.numeric.NeedleDirectionHelper$Wobbler", "net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties", "net.minecraft.client.renderer.item.properties.numeric.UseDuration", "net.minecraft.client.renderer.item.properties.select.Charge", "net.minecraft.client.renderer.item.properties.select.ComponentContents", "net.minecraft.client.renderer.item.properties.select.CustomModelDataProperty", "net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties", "net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty", "net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty$Type", "net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty"]
+
+[to]
+rust = "\"property\" in the item definition file"
+
+[info]
+status = "partial"
+notes = "The game's own are named under \"property\": minecraft:using_item, broken, has_component, custom_model_data, use_duration, crossbow/pull, charge_type, trim_material, component and so on. For one of yours: register_range_select_item_model_property, register_select_item_model_property, or a true or false in item_model_property."
+since_api = "0.2"

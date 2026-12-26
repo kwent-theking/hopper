@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.block.BlockAndTintGetter"
+
+[to]
+api = "mod_api::BlockAndTintGetter"
+
+[info]
+status = "partial"
+notes = "The BlockAndTintGetter lent to a SectionGeometry or a tint source has block_state, brightness, raw_brightness and model_data. There is no empty one to make: draw.block lights a block by itself. host.block_tint_color(state, index, pos) gives a tint."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::BlockAndTintGetter"
+notes = "The BlockAndTintGetter lent to a SectionGeometry or a tint source has block_state, fluid_state, brightness, raw_brightness and block_tint. There is no empty one to make: draw.block lights a block by itself."

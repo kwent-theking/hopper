@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.MapRenderer"
+member = "extractDecorationRenderState"
+aliases = ["net.minecraft.client.renderer.MapRenderer#extractRenderState", "net.minecraft.client.renderer.MapRenderer#render", "net.minecraft.client.renderer.MapRenderer#submit"]
+
+[to]
+hook = "map_decorations"
+
+[info]
+status = "partial"
+notes = "map_decorations adds icons to a map each time it is drawn, with a sprite, a place, a turn and a label. Its own icons and picture can't be changed there."
+since_api = "0.2"

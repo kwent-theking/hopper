@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.DryFoliageColorReloadListener"
+aliases = ["net.minecraft.client.resources.FoliageColorReloadListener", "net.minecraft.client.resources.GrassColorReloadListener", "net.minecraft.client.resources.LegacyStuffWrapper"]
+
+[to]
+rust = "a colour map file"
+
+[info]
+status = "partial"
+notes = "The colours come from files: assets/minecraft/textures/colormap/grass.png, foliage.png and dry_foliage.png. biome_colors changes what one biome shows."
+since_api = "0.2"

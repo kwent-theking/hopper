@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.texture.SkinTextureDownloader"
+member = "<init>"
+aliases = ["net.minecraft.client.renderer.texture.SkinTextureDownloader#downloadSkin", "net.minecraft.client.renderer.texture.SkinTextureDownloader#downloadAndRegisterSkin", "net.minecraft.client.renderer.texture.SkinTextureDownloader#processLegacySkin", "net.minecraft.client.renderer.texture.SkinTextureDownloader#registerTextureInManager", "net.minecraft.client.renderer.texture.SkinTextureDownloader#setNoAlpha"]
+
+[to]
+hook = "register_skin_processors"
+
+[info]
+status = "partial"
+notes = "The game downloads and keeps player skins itself. register_skin_processors: your SkinProcessor turns a skin of another size into the 64 by 64 picture the game takes. host.player_skin gives the skin a player has."
+since_api = "0.2"
+
+[sunrise]
+hook = "resolve_player_skin"
+notes = "The game downloads and keeps player skins itself, and a skin of another size can't be let in. resolve_player_skin gives the local player another skin: a 64 by 64 dynamic texture of yours and a model."

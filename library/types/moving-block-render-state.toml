@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.block.MovingBlockRenderState"
+aliases = ["net.minecraft.client.renderer.blockentity.PistonHeadRenderer", "net.minecraft.client.renderer.blockentity.state.PistonHeadRenderState"]
+
+[to]
+host = "draw.block"
+
+[info]
+status = "partial"
+notes = "To draw a block that moves, move the pose and call draw.block(state): in block_entity_submit for a block entity, in an EntityRenderer for an entity. It takes the light there; draw.set_light gives it another."
+since_api = "0.2"

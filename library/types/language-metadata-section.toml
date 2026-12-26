@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.metadata.language.LanguageMetadataSection"
+
+[to]
+rust = "pack.mcmeta"
+
+[info]
+status = "partial"
+notes = "A resource pack adds a language under \"language\" in its pack.mcmeta: a code with name, region and bidirectional."
+since_api = "0.2"

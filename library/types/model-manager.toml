@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.model.ModelManager"
+member = "entityModels"
+aliases = ["net.minecraft.client.resources.model.ModelManager#getBlockModelSet", "net.minecraft.client.resources.model.ModelManager#bakedItemStackModels", "net.minecraft.client.resources.model.ModelManager#getItemModel", "net.minecraft.client.resources.model.ModelManager#MODEL_LISTER", "net.minecraft.client.resources.model.ModelManager$ResolvedModels", "net.minecraft.client.resources.model.ModelManager$ReloadState"]
+
+[to]
+host = "host.block_sprites"
+
+[info]
+status = "partial"
+notes = "No model manager. An item's or block's model is drawn by name or state: draw.item_stack, draw.item_model, draw.block and draw.model. host.block_sprites(&states) tells what each side of a block looks like. A model of yours that no block names is listed in standalone_models."
+since_api = "0.2"
