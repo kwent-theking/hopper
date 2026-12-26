@@ -19,6 +19,7 @@ pub mod meta;
 pub mod mod_page;
 #[cfg(feature = "modrinth")]
 pub mod modrinth;
+mod original;
 #[cfg(all(feature = "modrinth", feature = "convert"))]
 pub mod port;
 mod reach;

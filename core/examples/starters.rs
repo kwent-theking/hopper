@@ -254,6 +254,7 @@ fn mods(library: &Library) -> Vec<Mod> {
         ("net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents", "END_CLIENT_TICK"),
         ("net.minecraft.client.KeyMapping", "consumeClick"),
     ]);
+    let file = |path: &str| vec![(path.to_string(), b"made up".to_vec())];
     // Every name of the library, so every hook it can lead to is written.
     let all: Vec<Name> =
         library.entries.iter().flat_map(|e| e.keys().map(|(c, m)| (c.to_string(), m.map(str::to_string)))).collect();
@@ -303,6 +304,20 @@ fn mods(library: &Library) -> Vec<Mod> {
             hooks: &["client_tick_post"],
         },
         Mod { id: "nothing", jar: simple("nothing", &[], None), java: None, hooks: &[] },
+        // Files of the original's: with code the port takes some of them, without it all.
+        Mod {
+            id: "files",
+            jar: [
+                simple("files", &[], None),
+                file("assets/files/textures/item/gem.png"),
+                file("assets/minecraft/textures/item/apple.png"),
+                file("data/files/recipe/gem.json"),
+            ]
+            .concat(),
+            java: None,
+            hooks: &[],
+        },
+        Mod { id: "only_files", jar: vec![fabric("only_files"), file("data/only_files/recipe/gem.json").remove(0)], java: None, hooks: &[] },
         Mod { id: "everything", jar: everything, java: None, hooks: &["client_tick_post", "render_gui_post"] },
     ]
 }
@@ -329,6 +344,8 @@ fn project(library: &Library, m: &Mod, build: &Build, out: &Path) {
         unconverted: None,
         source_code: None,
         build,
+        // Not the jar's: the check doesn't look for the jar.
+        sha512: Some(&"0a".repeat(64)),
         private: false,
     };
     let made = generate::generate(library, &source, &zip(&m.jar)).unwrap_or_else(|e| panic!("{}: {e}", m.id));

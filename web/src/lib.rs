@@ -116,7 +116,7 @@ impl Checker {
             Some(t) if build.is_empty() => &builds::newest_for(t, &v.games).commit,
             _ => build,
         };
-        make_starter(&self.library, &p, jar, target, build, private).map_err(err)
+        make_starter(&self.library, &p, (jar, v.sha512.as_deref()), target, build, private).map_err(err)
     }
 
     fn version(
@@ -140,7 +140,7 @@ impl Checker {
 fn make_starter(
     library: &Library,
     p: &mod_page::Project,
-    jar: &[u8],
+    (jar, sha512): (&[u8], Option<&str>),
     target: &str,
     build: &str,
     private: bool,
@@ -160,6 +160,7 @@ fn make_starter(
         unconverted: Some(&why),
         source_code: p.source_url.as_deref(),
         build,
+        sha512,
         private,
     };
     let generated = generate::generate(library, &source, jar)?;
@@ -242,13 +243,13 @@ mod tests {
             license: "MIT".into(),
             source_url: None,
         };
-        assert!(make_starter(&c.library, &p, &jar, "horizon", "", false).is_ok());
-        assert!(make_starter(&c.library, &p, &jar, "horizon", "0000000", false).is_err());
-        assert!(make_starter(&c.library, &p, &jar, "forge", "", false).is_err());
+        assert!(make_starter(&c.library, &p, (&jar, None), "horizon", "", false).is_ok());
+        assert!(make_starter(&c.library, &p, (&jar, None), "horizon", "0000000", false).is_err());
+        assert!(make_starter(&c.library, &p, (&jar, None), "forge", "", false).is_err());
         // So is a license that stops porting, even when a private port is asked for.
         let closed = mod_page::Project { license: "LicenseRef-All-Rights-Reserved".into(), ..p.clone() };
-        assert!(make_starter(&c.library, &closed, &jar, "horizon", "", false).is_err());
-        assert!(make_starter(&c.library, &closed, &jar, "horizon", "", true).is_err());
+        assert!(make_starter(&c.library, &closed, (&jar, None), "horizon", "", false).is_err());
+        assert!(make_starter(&c.library, &closed, (&jar, None), "horizon", "", true).is_err());
     }
 
     #[test]
@@ -271,8 +272,8 @@ mod tests {
             license: "LicenseRef-Custom".into(),
             source_url: None,
         };
-        assert!(make_starter(&c.library, &p, &jar, "horizon", "", false).is_err());
-        let starter = make_starter(&c.library, &p, &jar, "horizon", "", true).unwrap();
+        assert!(make_starter(&c.library, &p, (&jar, None), "horizon", "", false).is_err());
+        let starter = make_starter(&c.library, &p, (&jar, None), "horizon", "", true).unwrap();
         let mut zip = zip::ZipArchive::new(std::io::Cursor::new(starter.bytes)).unwrap();
         // Nothing copied from the mod.
         assert!(zip.by_name("demo/LICENSE").is_err());
