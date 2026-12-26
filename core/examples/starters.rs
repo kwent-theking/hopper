@@ -104,13 +104,19 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -138,6 +144,15 @@ public class Main implements ClientModInitializer {
             }))));
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             if (!overlay) CLIENT.player.sendSystemMessage(message);
+        });
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("demo", "panel"), (graphics, delta) -> {
+            int width = CLIENT.font.width("Panel");
+            Panel.draw(graphics, CLIENT.font, width + 4);
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(4, 40);
+            graphics.pose().scale(2, 2);
+            graphics.centeredText(CLIENT.font, Component.literal("Big"), width, 0, 0xFFFFFFFF);
+            graphics.pose().popMatrix();
         });
         // An event that only the library knows.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> server.getPlayerList().reloadResources());
@@ -188,6 +203,25 @@ public class Main implements ClientModInitializer {
         int steps(int count) { return side.step * count; }
     }
 
+    static class Panel {
+        private static final Identifier ICON = Identifier.fromNamespaceAndPath("demo", "textures/gui/icon.png");
+
+        static void draw(GuiGraphicsExtractor graphics, Font font, int width) {
+            graphics.enableScissor(0, 0, width, 32);
+            graphics.fill(0, 0, width, 32, ARGB.color(128, 0x202020));
+            graphics.fillGradient(0, 0, width, 8, 0xFF0000FF, 0x000000FF);
+            graphics.outline(0, 0, width, 32, 0xFFFF0000);
+            graphics.text(font, "Panel", 2, line(graphics, font, "Line", 2), ARGB.white(0.5f), false);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ICON, 2, 22, 0, 0, 8, 8, 8, 8);
+            graphics.disableScissor();
+        }
+
+        static int line(GuiGraphicsExtractor graphics, Font font, String text, int y) {
+            graphics.text(font, text, graphics.guiWidth() / 2 - font.width(text) / 2, y, -1);
+            return y + font.lineHeight + 1;
+        }
+    }
+
     static class Path {
         private static final List<String> KEPT = new ArrayList<>();
         private static BlockPos end;
@@ -235,7 +269,7 @@ fn mods(library: &Library) -> Vec<Mod> {
             id: "converted",
             jar: [simple("converted", &keys, None), lang("converted")].concat(),
             java: Some(KEYS_JAVA),
-            hooks: &["client_tick_post", "client_chat_received", "register_client_commands", "server_started"],
+            hooks: &["client_tick_post", "client_chat_received", "register_client_commands", "render_gui_post", "server_started"],
         },
         Mod {
             id: "hud",
@@ -310,6 +344,7 @@ fn project(library: &Library, m: &Mod, build: &Build, out: &Path) {
     if m.java.is_some() {
         assert!(lib.contains("consume_click"), "{}: nothing converted in\n{lib}", m.id);
         assert!(made.files.iter().any(|(n, _)| n == "src/classes/main.rs"), "{}: no classes", m.id);
+        assert!(lib.contains("classes::main::Panel::draw(graphics"), "{}: the listener doesn't draw with them", m.id);
         assert!(lib.contains("classes::main::Path::keep("), "{}: the listener doesn't call its classes", m.id);
     }
     println!("{}: {} hooks", out.join(m.id).display(), lib.matches("\n    fn ").count() - 1);

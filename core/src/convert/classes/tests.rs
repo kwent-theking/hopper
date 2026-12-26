@@ -306,3 +306,66 @@ fn values_that_can_be_null() {
         ""
     );
 }
+
+#[test]
+fn drawing() {
+    let rust = one(r#"
+        import net.minecraft.client.Minecraft; import net.minecraft.client.gui.Font; import net.minecraft.client.gui.GuiGraphicsExtractor; import net.minecraft.client.renderer.RenderPipelines; import net.minecraft.network.chat.Component; import net.minecraft.resources.Identifier; import org.joml.Matrix3x2fStack;
+        class Demo {
+            private static final Minecraft MC = Minecraft.getInstance();
+            static final Identifier ICON = Identifier.fromNamespaceAndPath("demo", "textures/gui/icon.png");
+            static int line(GuiGraphicsExtractor g, Font font, String text, int y) { g.text(font, text, 2, y, 0xFFFFFFFF); return y + font.lineHeight + 1; }
+            static void draw(GuiGraphicsExtractor graphics, float size, String name, Component title) {
+                Font font = MC.font;
+                int x = graphics.guiWidth() / 2 - font.width(title) / 2;
+                graphics.pose().pushMatrix();
+                graphics.pose().translate(x, 4);
+                graphics.pose().scale(size, size);
+                graphics.fill(-2, -2, font.width(name) + 2, 10, 0x80000000);
+                graphics.text(font, title, 0, 0, 0xFFFFFF55, false);
+                graphics.pose().popMatrix();
+                int y = line(graphics, font, name, font.width(name));
+                line(graphics, font, name, line(graphics, font, "b", y));
+                graphics.centeredText(font, name + y, MC.getWindow().getGuiScaledWidth() / 2, y, -1);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, ICON, x, y, 0, 0, 16, 16, 16, 16);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, ICON, x, y, 0, 0.5f, 16, 16, 8, 8, 32, 32, 0xFF00FF00);
+                Matrix3x2fStack pose = graphics.pose();
+                pose.rotate(0.5f);
+                graphics.enableScissor(0, 0, line(graphics, font, "a", 1), 5);
+                graphics.disableScissor();
+                graphics.nextStratum();
+            }
+            static void other(GuiGraphicsExtractor graphics) { graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ICON, 1, 2, 3, 4); }
+        }"#);
+    for line in [
+        "pub fn line(g: &mut super::Graphics, font: super::Font, text: &str, y: i32) -> i32 {",
+        "let x: i32 = i32::wrapping_sub(graphics.gui_width() / 2, graphics.width(title) / 2);",
+        "graphics.push();",
+        "graphics.translate(x as f32, 4.0);",
+        "graphics.fill(-2, -2, graphics.width(&mod_api::Text::literal(name)).wrapping_add(2), 10, 0x80000000_u32 as i32);",
+        "graphics.text(title.clone(), 0, 0, 0xFFFFFF55_u32 as i32, false);",
+        "graphics.pop();",
+        "{ let arg3 = Self::line(graphics, super::Font, \"b\", y); Self::line(graphics, super::Font, name, arg3) };",
+        "graphics.centered_text(mod_api::Text::literal(format!(\"{}{}\", name, y)), graphics.gui_width() / 2, y, -1);",
+        "graphics.blit(&Self::icon().get(), [x, y, 16, 16], [0.0, 0.0], [16, 16], [16, 16], -1);",
+        "graphics.blit(&Self::icon().get(), [x, y, 16, 16], [0.0, 0.5], [8, 8], [32, 32], 0xFF00FF00_u32 as i32);",
+        "graphics.rotate(0.5);",
+        "{ let arg2 = Self::line(graphics, super::Font, \"a\", 1); graphics.enable_scissor(0, 0, arg2, 5) };",
+        // A sprite's own file says how it is stretched, which Horizon doesn't tell.
+        "// TODO (Java): `other` (no rule for `.blitSprite()`)",
+    ] {
+        assert!(rust.contains(line), "{line}\n{rust}");
+    }
+}
+
+#[test]
+fn colours() {
+    for (signature, java, rust) in [
+        ("int f(int a, int c)", "return ARGB.color(a, c);", "(a << 24) | (c & 0xFFFFFF)"),
+        ("int f(float a)", "return ARGB.white(a / 2);", "((f32::floor((a / 2.0) * 255.0) as i32) << 24) | 0xFFFFFF"),
+        ("int f(int c)", "return ARGB.red(c + 1) / 2;", "(((c + 1) >> 16) & 255) / 2"),
+        ("int f(int r, int g)", "return ARGB.color(r, g, 0);", "-0x1000000 | ((r & 255) << 16) | ((g & 255) << 8) | (0 & 255)"),
+    ] {
+        assert_eq!(body(signature, java), rust, "{java}");
+    }
+}

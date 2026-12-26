@@ -1,8 +1,9 @@
 //! The game's simple values that a mod's classes use: positions, directions, ids and text. Horizon's mod API
 //! has the same ones, or an array of numbers stands for them.
 
+use super::super::java::has_word;
 use super::writer::{Ex, Form, Writer};
-use super::{Array, Bool, Double, Int, Long, Res, Str, Ty, no};
+use super::{Array, Bool, Double, Float, Int, Long, Res, Str, Ty, no};
 use std::vec::Vec as Many;
 use tree_sitter::Node;
 
@@ -19,9 +20,18 @@ pub(in crate::convert) enum Game {
     Id,
     /// `Component`.
     Text,
+    /// `GuiGraphicsExtractor`, as `classes/graphics.txt` has it.
+    Graphics,
+    /// Its `pose()`: the same one in Rust.
+    Pose,
+    Font,
+    /// `Minecraft`, of which only what drawing needs is known.
+    Client,
+    /// Its `getWindow()`.
+    Window,
 }
 
-use Game::{Chunk, Direction, Id, Pos, Text, Vec};
+use Game::{Chunk, Client, Direction, Font, Graphics, Id, Pos, Pose, Text, Vec, Window};
 
 /// Minecraft's directions, in its order.
 const DIRECTIONS: &[&str] = &["Down", "Up", "North", "South", "West", "East"];
@@ -59,16 +69,31 @@ impl Game {
             "net.minecraft.core.Direction" => Direction,
             "net.minecraft.resources.Identifier" | "net.minecraft.resources.ResourceLocation" => Id,
             "net.minecraft.network.chat.Component" | "net.minecraft.network.chat.MutableComponent" => Text,
+            "net.minecraft.client.gui.GuiGraphicsExtractor" => Graphics,
+            "org.joml.Matrix3x2fStack" => Pose,
+            "net.minecraft.client.gui.Font" => Font,
+            "net.minecraft.client.Minecraft" => Client,
+            "com.mojang.blaze3d.platform.Window" => Window,
             _ => return None,
         })
     }
 
     pub fn is_copy(self) -> bool {
-        !matches!(self, Id | Text)
+        !matches!(self, Id | Text | Graphics | Pose)
     }
 
     pub fn is_key(self) -> bool {
-        !matches!(self, Vec | Text)
+        !matches!(self, Vec | Text) && !self.is_lent() && !self.is_known()
+    }
+
+    /// One that is only ever handed on: whoever has it changes it.
+    pub fn is_lent(self) -> bool {
+        matches!(self, Graphics | Pose)
+    }
+
+    /// One that there is only one of.
+    pub fn is_known(self) -> bool {
+        matches!(self, Font | Client | Window)
     }
 
     pub fn rust(self) -> &'static str {
@@ -79,8 +104,15 @@ impl Game {
             Direction => "mod_api::Direction",
             Id => "mod_api::Identifier",
             Text => "mod_api::Text",
+            Graphics | Pose => "super::Graphics",
+            Font => "super::Font",
+            Client | Window => "super::Client",
         }
     }
+}
+
+fn is_id(e: &Ex) -> bool {
+    e.ty == Ty::Game(Id)
 }
 
 /// Code that names its values first, as each is used more than once.
@@ -161,6 +193,9 @@ impl<'t> Writer<'_, '_, 't> {
 
     /// `BlockPos.of(packed)`, `Component.literal("Hi")`.
     pub fn game_static(&mut self, kind: Game, name: &str, args: &[Node<'t>]) -> Res<Ex> {
+        if let (Client, "getInstance", []) = (kind, name, args) {
+            return Ok(Ex::atom(Client.rust(), Ty::Game(Client)));
+        }
         let given = args.iter().map(|arg| self.expr(*arg)).collect::<Res<Many<Ex>>>()?;
         let texts = given.iter().all(|e| e.ty == Str);
         let is = |e: &Ex, kind: Game| e.ty == Ty::Game(kind);
@@ -336,6 +371,19 @@ impl<'t> Writer<'_, '_, 't> {
                 let (start, first) = given.first().map_or(("", String::new()), |e| ("{}.", format!(", {}", e.code)));
                 Ok(Ex::atom(format!("format!(\"{start}{{}}.{{}}\"{first}, {o}.namespace(), {o}.path())"), Str))
             }
+            (Graphics, "pose", []) => Ok(Ex::atom(of.code.clone(), Ty::Game(Pose)).form(Form::Lent)),
+            (Graphics, "guiWidth", []) => get(".gui_width()", Int),
+            (Graphics, "guiHeight", []) => get(".gui_height()", Int),
+            (Graphics, "containsPointInScissor", [x, y]) => {
+                get(&format!(".contains_point_in_scissor({}, {})", self.give(x, &Int)?, self.give(y, &Int)?), Bool)
+            }
+            (Client, "getWindow", []) => Ok(Ex::atom(Client.rust(), Ty::Game(Window))),
+            (Window, "getGuiScaledWidth", []) => Ok(Ex::atom(format!("{}.gui_width()", self.graphics()?), Int)),
+            (Window, "getGuiScaledHeight", []) => Ok(Ex::atom(format!("{}.gui_height()", self.graphics()?), Int)),
+            (Font, "width", [text]) if text.ty == Str || is(text, Text) => {
+                let text = if text.ty == Str { format!("&{}", self.text(text)?) } else { text.lent() };
+                Ok(Ex::atom(format!("{}.width({text})", self.graphics()?), Int))
+            }
             (Text, "copy", []) => Ok(Ex::atom(format!("{o}.clone()"), Ty::Game(Text))),
             (Text, "append", [more]) if of.form == Form::New => {
                 let more = self.text(more)?;
@@ -346,8 +394,115 @@ impl<'t> Writer<'_, '_, 't> {
         }
     }
 
+    /// What draws here: Java's font and window need no one for their sizes, Rust's do.
+    pub fn graphics(&self) -> Res<String> {
+        let lent = |ty: &Ty| matches!(ty, Ty::Game(kind) if kind.is_lent());
+        let here = self.vars.values().filter(|var| lent(&var.ty)).map(|var| var.rust.clone()).min();
+        let hook = || self.hook.as_ref()?.graphics().map(str::to_string);
+        Ok(here.or_else(hook).ok_or("a size without what draws")?)
+    }
+
+    /// A drawing call that gives nothing: `graphics.fill(..)`, `graphics.pose().scale(..)`. None if there is no
+    /// such one.
+    pub fn draw(&mut self, kind: Game, of: &Ex, name: &str, args: &[Node<'t>]) -> Res<Option<String>> {
+        if name == "blitSprite" {
+            return Ok(None);
+        }
+        // `RenderPipelines.GUI_TEXTURED` says how to draw; other ones have no rule.
+        let mut args = args;
+        if let ("blit", [first, rest @ ..]) = (name, args) {
+            if !matches!(self.t(*first), "RenderPipelines.GUI_TEXTURED" | "GUI_TEXTURED") {
+                return no(".blit()");
+            }
+            args = rest;
+        }
+        let given = args.iter().map(|arg| self.expr(*arg)).collect::<Res<Many<Ex>>>()?;
+        let font = given.first().is_some_and(|e| e.ty == Ty::Game(Font));
+        let whole = |values: &[Ex]| values.iter().map(|v| self.give(v, &Int)).collect::<Res<Many<String>>>();
+        let part = |v: &Ex| self.give(v, &Float);
+        let (rust, args) = match (kind, name, &given[..]) {
+            (Pose, "pushMatrix", []) => ("push", Many::new()),
+            (Pose, "popMatrix", []) => ("pop", Many::new()),
+            (Pose, "translate", [x, y]) => ("translate", vec![part(x)?, part(y)?]),
+            (Pose, "scale", [x, y]) => ("scale", vec![part(x)?, part(y)?]),
+            (Pose, "scale", [by]) if by.literal => ("scale", vec![part(by)?, part(by)?]),
+            (Pose, "rotate", [angle]) => ("rotate", vec![part(angle)?]),
+            // What is drawn later is above what is there: Horizon and Sunrise draw in order.
+            (Graphics, "nextStratum", []) => return Ok(Some(String::new())),
+            (Graphics, "fill", [_, _, _, _, _]) => ("fill", whole(&given)?),
+            (Graphics, "fillGradient", [_, _, _, _, _, _]) => ("fill_gradient", whole(&given)?),
+            (Graphics, "horizontalLine", [_, _, _, _]) => ("horizontal_line", whole(&given)?),
+            (Graphics, "verticalLine", [_, _, _, _]) => ("vertical_line", whole(&given)?),
+            (Graphics, "outline", [_, _, _, _, _]) => ("outline", whole(&given)?),
+            (Graphics, "enableScissor", [_, _, _, _]) => ("enable_scissor", whole(&given)?),
+            (Graphics, "disableScissor", []) => ("disable_scissor", Many::new()),
+            (Graphics, "text" | "centeredText", [_, text, numbers @ .., last]) if font && matches!(given.len(), 5 | 6) => {
+                if !(text.ty == Str || text.ty == Ty::Game(Text)) {
+                    return no(format!(".{name}()"));
+                }
+                let (numbers, shadow) = match (name, given.len()) {
+                    ("text", 6) => (numbers, Some(self.give(last, &Bool)?)),
+                    (_, 5) => (&given[2..], (name == "text").then_some("true".to_string())),
+                    _ => return no(format!(".{name}()")),
+                };
+                let mut args = vec![self.text(text)?];
+                args.extend(numbers.iter().map(|v| self.give(v, &Int)).collect::<Res<Many<_>>>()?);
+                args.extend(shadow);
+                (if name == "text" { "text" } else { "centered_text" }, args)
+            }
+            // The id, where to, from where in the image, how large (there too, if that is another size), the
+            // image's size, and a colour.
+            (Graphics, "blit", [id, x, y, u, v, w, h, rest @ ..]) if is_id(id) && matches!(rest.len(), 2..=5) => {
+                let (src, rest) = if rest.len() > 3 { rest.split_at(2) } else { (&given[5..7], rest) };
+                let at = whole(&[x.clone(), y.clone(), w.clone(), h.clone()])?.join(", ");
+                let (src, tex) = (whole(src)?.join(", "), whole(&rest[..2])?.join(", "));
+                let color = rest.get(2).map_or(Ok("-1".to_string()), |color| self.give(color, &Int))?;
+                let uv = format!("[{}, {}]", part(u)?, part(v)?);
+                ("blit", vec![id.lent(), format!("[{at}]"), uv, format!("[{src}]"), format!("[{tex}]"), color])
+            }
+            _ => return Ok(None),
+        };
+        Ok(Some(self.apart(&of.code, &format!("{}.{rust}", of.code), args, true)))
+    }
+
+    /// A call whose arguments may use what draws too: Rust wants the ones that do before it, in their order.
+    /// `sizes`: they may still ask it for a size, as the call is its own.
+    pub fn apart(&self, graphics: &str, call: &str, args: Many<String>, sizes: bool) -> String {
+        let asks = |arg: &String| {
+            let sized = |arg: &str| {
+                let only = [".width(", ".gui_width()", ".gui_height()", ".contains_point_in_scissor("];
+                let mut rest = arg;
+                while let Some(i) = rest.find(graphics) {
+                    let after = &rest[i + graphics.len()..];
+                    if has_word(&rest[..i + graphics.len()], graphics) && !only.iter().any(|o| after.starts_with(o)) {
+                        return false;
+                    }
+                    rest = after;
+                }
+                true
+            };
+            arg != graphics && has_word(arg, graphics) && !(sizes && sized(arg))
+        };
+        let Some(last) = args.iter().rposition(asks) else { return format!("{call}({})", args.join(", ")) };
+        let (mut lets, mut out) = (String::new(), Many::new());
+        for (i, arg) in args.into_iter().enumerate() {
+            if i <= last && arg != graphics && arg.contains('(') {
+                lets += &format!("let arg{i} = {arg}; ");
+                out.push(format!("arg{i}"));
+            } else {
+                out.push(arg);
+            }
+        }
+        format!("{{ {lets}{call}({}) }}", out.join(", "))
+    }
+
     /// `position.x`, a field of Minecraft's class.
     pub fn game_field(&self, kind: Game, of: &Ex, name: &str) -> Res<Ex> {
+        match (kind, name) {
+            (Client, "font") => return Ok(Ex::atom(Font.rust(), Ty::Game(Font))),
+            (Font, "lineHeight") => return Ok(Ex::number("9", Int)),
+            _ => {}
+        }
         let at = match name {
             "x" => 0,
             "y" => 1,
@@ -364,7 +519,7 @@ impl<'t> Writer<'_, '_, 't> {
     /// `v.x == w.x`...: Java's `equals` says that two fractions are the same when their bits are.
     pub fn same_game(&self, kind: Game, a: &Ex, b: &Ex) -> Option<Ex> {
         let code = match kind {
-            Text => return None,
+            _ if kind == Text || kind.is_lent() || kind.is_known() => return None,
             Vec => format!("{}.map(f64::to_bits) == {}.map(f64::to_bits)", a.object(), b.object()),
             _ if kind.is_copy() => format!("{} == {}", a.at(8), b.at(8)),
             _ => format!("{} == {}", a.lent(), b.lent()),

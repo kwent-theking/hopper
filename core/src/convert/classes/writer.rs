@@ -139,6 +139,9 @@ impl Ex {
 /// What a hook has that the classes don't: the game's side of an expression.
 pub(in crate::convert) trait Hook<'t> {
     fn value(&mut self, e: Node<'t>) -> Option<Ex>;
+
+    /// The name of what draws there, if something does.
+    fn graphics(&self) -> Option<&'static str>;
 }
 
 /// Variables, by their names in Java.
@@ -401,6 +404,10 @@ fn end_of_text(code: &str) -> Option<usize> {
     })
 }
 
+/// Minecraft's own screens that have the whole window: `width` is its width there.
+const SCREENS: &[&str] =
+    &["net.minecraft.client.gui.screens.Screen", "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"];
+
 pub(in crate::convert) struct Writer<'w, 'a, 't> {
     all: &'w All<'a, 't>,
     class: usize,
@@ -483,6 +490,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
 
     /// As a value of its own of type `ty`.
     pub fn as_type(&self, e: &Ex, ty: &Ty) -> Res<Ex> {
+        if ty.is_lent() || e.ty.is_lent() {
+            return no("another name for what draws");
+        }
         if let Maybe(of) = ty
             && e.ty != *ty
         {
@@ -818,7 +828,34 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             }
             class = of.place.class;
         }
-        no(name)
+        self.inherited(name)
+    }
+
+    /// What a screen or a widget has of Minecraft's class.
+    fn inherited(&mut self, name: &str) -> Res<Ex> {
+        // Up to the first one that is no class of the mod.
+        let (own, mut at, mut above) = (self.all.own, self.class, "");
+        for _ in 0..own.classes().len() {
+            let of = &own.classes()[at];
+            let named = of.node.child_by_field_name("superclass").and_then(|s| children(s).into_iter().next());
+            let Some(named) = named.filter(|_| self.this.is_some()).map(|s| text(s, self.all.src(at))) else { break };
+            match own.class(self.all.place(at), named) {
+                Some(next) if own.classes()[next].declared.contains_key(name) => break,
+                Some(next) => at = next,
+                None => {
+                    above = own.imports[of.place.file].get(named).map_or("", String::as_str);
+                    break;
+                }
+            }
+        }
+        let screen = SCREENS.contains(&above);
+        match name {
+            "font" if screen => Ok(Ex::atom(Game::Font.rust(), Ty::Game(Game::Font))),
+            "minecraft" if screen => Ok(Ex::atom(Game::Client.rust(), Ty::Game(Game::Client))),
+            "width" if screen => Ok(Ex::atom(format!("{}.gui_width()", self.graphics()?), Int)),
+            "height" if screen => Ok(Ex::atom(format!("{}.gui_height()", self.graphics()?), Int)),
+            _ => no(name),
+        }
     }
 
     /// A field: of `object`, or of the object the code is in.
@@ -826,6 +863,9 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         let info = &self.all.classes[class];
         let field = &info.fields[i];
         let ty = field.ty.clone()?;
+        if ty.is_known() {
+            return Ok(Ex::atom(ty.rust(), ty));
+        }
         if field.of_class {
             self.needs.insert(Item::Field(class, i));
             if !field.constant {
@@ -874,7 +914,10 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
         let (object, name) = (part(e, "object")?, self.t(part(e, "field")?));
         let find = |info: &Info, of_class: bool| info.fields.iter().position(|f| f.java == name && f.of_class == of_class);
         if object.kind() == "this" {
-            return self.own_field(self.class, find(self.info(), false).ok_or(name)?, None);
+            return match find(self.info(), false) {
+                Some(i) => self.own_field(self.class, i, None),
+                None => self.inherited(name),
+            };
         }
         if let Some(class) = self.class_named(object) {
             let info = &self.all.classes[class];
@@ -1204,14 +1247,29 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
 
     /// The arguments of a call of a method of the mod.
     pub fn given(&mut self, method: usize, args: &[Node<'t>]) -> Res<String> {
+        let (args, draws) = self.given_parts(method, args)?;
+        if draws.is_some() { no("what draws") } else { Ok(args.join(", ")) }
+    }
+
+    /// The arguments, and the name of the one that draws.
+    fn given_parts(&mut self, method: usize, args: &[Node<'t>]) -> Res<(Vec<String>, Option<String>)> {
         let of = &self.all.methods[method];
         let params = of.params.as_ref().map_err(String::clone)?;
         if params.len() != args.len() {
             return no(of.java);
         }
         self.needs.insert(Item::Method(method));
-        let mut out = Vec::new();
+        let (mut out, mut draws) = (Vec::new(), None);
         for (arg, (_, ty)) in args.iter().zip(params) {
+            if ty.is_lent() {
+                let value = self.expr(*arg)?;
+                if value.ty != *ty || draws.is_some() {
+                    return no("what draws");
+                }
+                draws = Some(value.code.clone());
+                out.push(value.code);
+                continue;
+            }
             if inner(*arg).kind() == "null_literal" {
                 out.push(self.value_for(*arg, ty)?.lent());
                 continue;
@@ -1233,7 +1291,7 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 value.lent()
             });
         }
-        Ok(out.join(", "))
+        Ok((out, draws))
     }
 
     /// The class of the method that a call without an object is of: the nearest around that has one of that name.
@@ -1322,22 +1380,67 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             return no(unknown());
         }
         let gives = of.gives.clone()?;
-        let args = self.given(method, &args)?;
+        let (args, draws) = self.given_parts(method, &args)?;
         if gives.is_none() && !alone {
             return no(unknown());
         }
-        Ok(Some(Ex::atom(format!("{before}{}({args})", of.rust), gives.unwrap_or(Bool))))
+        let call = format!("{before}{}", of.rust);
+        let gives = gives.unwrap_or(Bool);
+        Ok(Some(match draws {
+            Some(graphics) => {
+                let code = self.apart(&graphics, &call, args, false);
+                let tight = if code.starts_with('{') { LOOSE } else { ATOM };
+                Ex::new(code, gives, tight)
+            }
+            None => Ex::atom(format!("{call}({})", args.join(", ")), gives),
+        }))
+    }
+
+    /// Minecraft's `ARGB`: a colour from its parts, or a part of one.
+    fn color(&self, name: &str, given: &[Ex]) -> Res<Ex> {
+        let whole = |e: &Ex| self.as_type(e, &Int).map(|e| e.at(CAST + 1));
+        // Seen, by a number from 0 to 1.
+        let alpha = |e: &Ex| match e.ty {
+            Float => Ok(format!("(f32::floor({} * 255.0) as i32)", e.typed().at(CAST + 1))),
+            _ => whole(e),
+        };
+        let part = |by: u8, e: &Ex| Ok(Ex::new(format!("({} >> {by}) & 255", whole(e)?), Int, LOOSE));
+        let code = match (name, given) {
+            ("color", [r, g, b]) => {
+                format!("-0x1000000 | (({} & 255) << 16) | (({} & 255) << 8) | ({} & 255)", whole(r)?, whole(g)?, whole(b)?)
+            }
+            ("color", [a, r, g, b]) => format!(
+                "({} << 24) | (({} & 255) << 16) | (({} & 255) << 8) | ({} & 255)",
+                whole(a)?,
+                whole(r)?,
+                whole(g)?,
+                whole(b)?
+            ),
+            ("color", [a, rgb]) => format!("({} << 24) | ({} & 0xFFFFFF)", alpha(a)?, whole(rgb)?),
+            ("white", [a]) => format!("({} << 24) | 0xFFFFFF", alpha(a)?),
+            ("black", [a]) => format!("{} << 24", alpha(a)?),
+            ("opaque", [rgb]) => format!("{} | -0x1000000", whole(rgb)?),
+            ("alpha", [c]) => return part(24, c),
+            ("red", [c]) => return part(16, c),
+            ("green", [c]) => return part(8, c),
+            ("blue", [c]) => format!("{} & 255", whole(c)?),
+            _ => return no(format!("ARGB.{name}")),
+        };
+        Ok(Ex::new(code, Int, LOOSE))
     }
 
     /// `Math.max(a, b)` and other static methods of Java, and a few of Minecraft's `Mth`.
     fn of_java(&mut self, class: &str, name: &str, args: &[Node<'t>]) -> Res<Option<Ex>> {
         const KNOWN: &[&str] =
-            &["Math", "StrictMath", "Mth", "String", "Integer", "Long", "Boolean", "Float", "Double", "Objects"];
+            &["Math", "StrictMath", "Mth", "String", "Integer", "Long", "Boolean", "Float", "Double", "Objects", "ARGB"];
         if self.vars.contains_key(class) || !KNOWN.contains(&class) {
             return Ok(None);
         }
         let unknown = || no(format!("{class}.{name}"));
         let given = args.iter().map(|arg| self.expr(*arg)).collect::<Res<Vec<Ex>>>()?;
+        if class == "ARGB" {
+            return self.color(name, &given).map(Some);
+        }
         let (math, mth) = (matches!(class, "Math" | "StrictMath"), class == "Mth");
         // `f64::sqrt(x)`: Rust knows a number's type then.
         let plain = |ty: &Ty, name: &str, args: &[&Ex]| -> Res<Ex> {
@@ -1720,6 +1823,14 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
                 "StringBuilder" => Builder,
                 _ => self.all.ty(self.class, written)?,
             };
+            if ty.is_lent() || ty.is_known() {
+                let e = self.expr(value.filter(|_| !self.assigned.contains(java)).ok_or(java)?)?;
+                if e.ty != ty {
+                    return no(java);
+                }
+                self.vars.insert(java, Var { rust: e.code, ty, form: Form::Lent, there: false });
+                continue;
+            }
             // It may be `null` by what the code does with it, or by what it starts as.
             let none = self.missing.contains(java) || value.is_some_and(|value| self.made_none(inner(value), &ty));
             let ty = if none { ty.maybe() } else { ty };
@@ -1947,6 +2058,18 @@ impl<'w, 'a, 't> Writer<'w, 'a, 't> {
             }
             "method_invocation" => {
                 if self.changes_list(e, out)? {
+                    return Ok(());
+                }
+                if let Some(of) = e.child_by_field_name("object").filter(|of| self.class_named(*of).is_none())
+                    && let Ok(Ex { ty: Ty::Game(kind), code, .. }) = self.expr(of)
+                    && kind.is_lent()
+                {
+                    let (name, args) = (self.t(part(e, "name")?), self.arguments(e));
+                    let line = self.draw(kind, &Ex::atom(code, Ty::Game(kind)), name, &args)?;
+                    let line = line.ok_or_else(|| format!(".{name}()"))?;
+                    if !line.is_empty() {
+                        out.push(format!("{line};"));
+                    }
                     return Ok(());
                 }
                 self.alone = Some((e.start_byte(), e.end_byte()));

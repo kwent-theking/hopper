@@ -95,7 +95,9 @@ worse than a TODO.
   text, lists, enums, records), for the port's `src/classes/`. A method is converted as a whole, with
   the type of every value known, or stays Java. `classes/game.rs` has the things of the game they may
   use (positions, directions, ids, chat text), `classes/kept.rs` the static fields that change. A
-  listener calls these classes where `java.rs` has no rule of its own.
+  listener calls these classes where `java.rs` has no rule of its own. What draws on the screen
+  (`GuiGraphicsExtractor`) becomes `classes::Graphics`, which a port gets when it draws:
+  `classes/graphics.txt` for both games, and one more file for each.
 - `tests.rs`: one test per rule. Add a test with a small, made-up Java snippet (not copied from a
   mod) and the exact Rust you expect.
 

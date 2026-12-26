@@ -652,9 +652,10 @@ pub fn convert(library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> S
             out.key_defaults = key_defaults;
             out.variables = state.declarations().collect();
             out.settings = config.settings().collect();
-            let (files, names) = classes.files(written.used.iter().copied());
+            let (mut files, names) = classes.files(written.used.iter().copied());
             for block in out.hooks.values_mut().chain(out.sunrise.values_mut()).flatten() {
                 block.lines.iter_mut().for_each(|line| *line = names.written(line));
+                files.draws |= block.lines.iter().any(|line| line.contains("classes::Graphics::new("));
             }
             out.classes = files;
             return out;

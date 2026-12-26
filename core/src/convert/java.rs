@@ -431,7 +431,14 @@ impl<'a> Translator<'a> {
     fn code_once(&mut self, body: Node<'a>, depth: usize) -> Vec<String> {
         let most = self.frame.most;
         let mut lines = Vec::new();
-        for s in named(body) {
+        let (list, mut at) = (named(body), 0);
+        while let Some(s) = list.get(at).copied() {
+            if let Some((together, taken)) = self.drawn_together(&list[at..], depth) {
+                lines.extend(together);
+                at += taken;
+                continue;
+            }
+            at += 1;
             if height(s, most + 1) > most {
                 self.seen += 1;
                 lines.extend(self.keep_java(s, depth));
@@ -443,7 +450,7 @@ impl<'a> Translator<'a> {
         let needed: Vec<bool> = (0..lines.len()).map(|i| lines[i].trim() != ONLY_THEN || code_follows(&lines, i)).collect();
         let mut needed = needed.into_iter();
         lines.retain(|_| needed.next().unwrap_or(true));
-        lines
+        one_graphics(lines)
     }
 
     /// A converted variable that no converted line uses goes back to Java (it would only be an
@@ -475,7 +482,8 @@ impl<'a> Translator<'a> {
         for (name, java) in lets {
             let Some(at) = lines.iter().position(|l| {
                 let t = l.trim_start();
-                t.starts_with(&format!("let {name} = ")) || t.starts_with(&format!("let mut {name} = "))
+                let t = t.strip_prefix("let mut ").or(t.strip_prefix("let ")).and_then(|t| t.strip_prefix(name.as_str()));
+                t.is_some_and(|t| t.starts_with(" = ") || t.starts_with(": "))
             }) else {
                 continue;
             };
@@ -484,7 +492,10 @@ impl<'a> Translator<'a> {
             if !rest.iter().any(|l| has_word(l, name)) {
                 let java_lines = java.iter().flat_map(|j| j.lines()).map(str::trim).filter(|l| !l.is_empty());
                 let back: Vec<String> = java_lines.map(|l| format!("{pad}// TODO (Java): {l}")).collect();
-                lines.splice(at..=at, back);
+                // `let width = {`: up to the line that closes it.
+                let ends = |l: &String| *l == format!("{pad}}};");
+                let closed = lines[at..].iter().position(ends).filter(|_| lines[at].ends_with('{'));
+                lines.splice(at..=at + closed.unwrap_or(0), back);
                 self.done -= usize::from(java.is_some());
                 continue;
             }
@@ -523,11 +534,15 @@ impl<'a> Translator<'a> {
     fn block(&mut self, block: Node<'a>, depth: usize) -> Vec<String> {
         let Frame { roles, keys, configs, locals, kinds, moved, types, .. } = self.frame.clone();
         let mut out = Vec::new();
-        for s in named(block) {
-            out.extend(self.statement(s, depth));
+        let list = named(block);
+        let mut at = 0;
+        while let Some(s) = list.get(at) {
+            let (lines, taken) = self.drawn_together(&list[at..], depth).unwrap_or_else(|| (self.statement(*s, depth), 1));
+            out.extend(lines);
+            at += taken;
         }
         self.frame = Frame { roles, keys, configs, locals, kinds, moved, types, ..self.frame.clone() };
-        out
+        one_graphics(out)
     }
 
     /// What a listener that allows gives back, as the hook's answer.
@@ -580,13 +595,13 @@ impl<'a> Translator<'a> {
     /// Lets `write` write code with the types of all its values known, and the mod's classes to call.
     fn typed<T>(
         &mut self,
-        code: Node<'a>,
+        code: &[Node<'a>],
         write: impl FnOnce(&mut classes::Writer<'_, 'a, 'a>) -> Result<T, String>,
     ) -> Option<(T, Vars<'a>)> {
         let (classes, stale) = self.of.classes.filter(|_| !self.typing)?;
         let class = self.frame.place.class?;
         let mut nodes = Vec::new();
-        walk(code, &mut nodes);
+        code.iter().for_each(|s| walk(*s, &mut nodes));
         // Only the hook itself knows what these end.
         if nodes.iter().any(|n| matches!(n.kind(), "return_statement" | "throw_statement" | "lambda_expression" | "class_body")) {
             return None;
@@ -612,23 +627,23 @@ impl<'a> Translator<'a> {
     /// A whole statement in that way.
     fn typed_statement(&mut self, s: Node<'a>, depth: usize) -> Option<Vec<String>> {
         let local = s.kind() == "local_variable_declaration";
-        let names: Vec<&'a str> =
-            named(s).into_iter().filter(|_| local).filter_map(|d| Some(self.t(d.child_by_field_name("name")?))).collect();
+        let names = if local { self.names_in(s) } else { Vec::new() };
         if names.iter().any(|name| self.frame.lost.contains(*name)) || !local && !can_be_typed(s) {
             return None;
         }
         let assigned = self.frame.reassigned.clone();
-        let (lines, vars) = self.typed(s, |w| {
+        let written = self.written.len();
+        let (lines, vars) = self.typed(&[s], |w| {
             w.changing(&assigned);
             let mut lines = Vec::new();
             w.statement(s, &mut lines)?;
             Ok(lines)
         })?;
-        let mut nodes = Vec::new();
-        walk(s, &mut nodes);
-        let count = nodes.iter().filter(|n| n.kind().ends_with("_statement") || n.kind() == "local_variable_declaration").count();
-        self.seen += count.max(1);
-        self.done += count.max(1);
+        let Some(lines) = with_graphics(lines, local) else {
+            self.written.cut(written);
+            return None;
+        };
+        self.count(s);
         for name in names {
             let Some(var) = vars.get(name).cloned() else { continue };
             self.frame.forget(name);
@@ -642,16 +657,67 @@ impl<'a> Translator<'a> {
             if let Some((kind, moved)) = kind {
                 self.frame.declare(name, var.rust.clone(), kind, moved);
             }
+            self.frame.lets.push((var.rust.clone(), Some(self.t(s).to_string())));
             self.frame.types.insert(name, var);
         }
         let pad = "    ".repeat(depth);
         Some(lines.iter().flat_map(|l| l.lines()).map(|l| format!("{pad}{l}")).collect())
     }
 
+    /// The variables that a declaration is of.
+    fn names_in(&self, s: Node<'a>) -> Vec<&'a str> {
+        named(s).into_iter().filter_map(|d| Some(self.t(d.child_by_field_name("name")?))).collect()
+    }
+
+    /// Counts a statement that became Rust, and the ones in it.
+    fn count(&mut self, s: Node<'a>) {
+        let mut nodes = Vec::new();
+        walk(s, &mut nodes);
+        let is = |n: &&Node| n.kind().ends_with("_statement") || n.kind() == "local_variable_declaration";
+        let count = nodes.iter().filter(is).count().max(1);
+        self.seen += count;
+        self.done += count;
+    }
+
+    /// The statements from `pushMatrix()` to its `popMatrix()`, or from `enableScissor` to its end: what is
+    /// drawn between them depends on them, so they become Rust together or not at all. Says how many there are.
+    fn drawn_together(&mut self, list: &[Node<'a>], depth: usize) -> Option<(Vec<String>, usize)> {
+        let mut open = 0;
+        let end = list.iter().position(|s| {
+            let java = self.t(*s);
+            let count = |calls: [&str; 2]| calls.iter().map(|call| java.matches(call).count()).sum::<usize>();
+            open += count([".pushMatrix()", ".enableScissor("]);
+            open = open.saturating_sub(count([".popMatrix()", ".disableScissor("]));
+            open == 0
+        })?;
+        let (group, rest) = (list.get(..=end).filter(|group| group.len() > 1)?, &list[end + 1..]);
+        let names: Vec<&str> =
+            group.iter().filter(|s| s.kind() == "local_variable_declaration").flat_map(|s| self.names_in(*s)).collect();
+        let most = self.frame.most;
+        let used = |name: &&str| self.frame.lost.contains(*name) || rest.iter().any(|s| has_word(self.t(*s), name));
+        if names.iter().any(used) || group.iter().any(|s| self.skip.contains(&s.id()) || height(*s, most + 1) > most) {
+            return None;
+        }
+        let (assigned, written) = (self.frame.reassigned.clone(), self.written.len());
+        let (lines, _) = self.typed(group, |w| {
+            w.changing(&assigned);
+            let mut lines = Vec::new();
+            group.iter().filter(|s| can_be_typed(**s)).try_for_each(|s| w.statement(*s, &mut lines))?;
+            Ok(lines)
+        })?;
+        let Some(lines) = with_graphics(lines, false) else {
+            self.written.cut(written);
+            return None;
+        };
+        group.iter().filter(|s| can_be_typed(**s)).for_each(|s| self.count(*s));
+        let pad = "    ".repeat(depth);
+        Some((lines.iter().flat_map(|l| l.lines()).map(|l| format!("{pad}{l}")).collect(), group.len()))
+    }
+
     /// Notes the types of variables that were declared by the rules for hooks.
     fn learn_types(&mut self, s: Node<'a>) {
         let written = self.written.len();
-        let found = self.typed(s, |w| w.statement(s, &mut Vec::new()));
+        let found = self.typed(&[s], |w| w.statement(s, &mut Vec::new()));
         self.written.cut(written);
         let Some((_, vars)) = found else { return };
         for d in named(s) {
@@ -670,7 +736,13 @@ impl<'a> Translator<'a> {
         if !kinds.contains(&e.kind()) {
             return None;
         }
-        let (value, _) = self.typed(e, |w| w.expr(e))?;
+        let written = self.written.len();
+        let (value, _) = self.typed(&[e], |w| w.expr(e))?;
+        // Only a whole statement can make one.
+        if has_word(&value.code, GRAPHICS) {
+            self.written.cut(written);
+            return None;
+        }
         let given = e.parent().is_some_and(|p| p.kind() == "argument_list");
         match value.ty {
             Ty::Bool | Ty::Int => Some(value.at(20)),
@@ -926,11 +998,16 @@ impl<'a> Translator<'a> {
         // A call of a method that is in the port's classes stays a call.
         let own = self.of.own;
         if e.kind() == "method_invocation" && own.called(self.frame.place, e, &self.frame.variables).is_some() {
-            let typed = self.typed(e, |w| {
+            let written = self.written.len();
+            let typed = self.typed(&[e], |w| {
                 let mut lines = Vec::new();
                 w.done(e, &mut lines).map(|()| lines)
             });
-            if let Some((lines, _)) = typed {
+            let typed = typed.and_then(|(lines, _)| with_graphics(lines, false));
+            if typed.is_none() {
+                self.written.cut(written);
+            }
+            if let Some(lines) = typed {
                 let pad = "    ".repeat(depth);
                 return Some(lines.iter().flat_map(|l| l.lines()).map(|l| format!("{pad}{l}")).collect());
             }
@@ -1972,6 +2049,13 @@ impl<'a> Translator<'a> {
 
 /// The game's side of code that is written with types.
 impl<'a> Hook<'a> for Translator<'a> {
+    fn graphics(&self) -> Option<&'static str> {
+        let draws = self.frame.roles.values().any(|role| *role == Role::Draw);
+        let taken =
+            self.frame.locals.values().any(|rust| rust == GRAPHICS) || self.frame.types.values().any(|v| v.rust == GRAPHICS);
+        (draws && !taken).then_some(GRAPHICS)
+    }
+
     fn value(&mut self, e: Node<'a>) -> Option<Ex> {
         let own = self.of.own.field(self.frame.place, e, &self.frame.variables).filter(|_| e.kind() != "method_invocation");
         let ty = if let Some(option) = self.read_option(e) {
@@ -1985,6 +2069,11 @@ impl<'a> Hook<'a> for Translator<'a> {
             self.of.classes?.0.field_type(field).filter(|ty| matches!(ty, Ty::Bool | Ty::Int | Ty::Long))?
         } else {
             match (self.role(e), self.kind(e)) {
+                (Some(Role::Draw), _) => {
+                    let graphics = self.graphics()?;
+                    return Some(Ex::atom(graphics, Ty::Game(Game::Graphics)).form(classes::Form::Lent));
+                }
+                _ if self.is_client(e) => return Some(Ex::atom(Game::Client.rust(), Ty::Game(Game::Client))),
                 (Some(Role::Overlay), _) => Ty::Bool,
                 (_, Some(Kind::Text)) => Ty::Game(Game::Text),
                 (_, Some(Kind::String)) if e.kind() == "method_invocation" => Ty::Str,
@@ -2008,6 +2097,68 @@ impl<'a> Hook<'a> for Translator<'a> {
         };
         Some(Ex::known(self.hook_value(e)?, ty))
     }
+}
+
+/// What draws, in a hook's code that calls the mod's classes for it.
+const GRAPHICS: &str = "graphics";
+
+const MAKE: &str = "let graphics = &mut classes::Graphics::new(event.draw, host);";
+
+/// Statements after one another that draw share what they draw with.
+fn one_graphics(lines: Vec<String>) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    // Where the last block that makes one ends, and how far it is indented.
+    let (mut inside, mut ended) = (None::<String>, None);
+    let mut lines = lines.into_iter().peekable();
+    while let Some(line) = lines.next() {
+        let pad = line.strip_suffix('{').filter(|pad| pad.trim().is_empty()).map(str::to_string);
+        if let Some(pad) = pad.filter(|_| inside.is_none() && lines.peek().is_some_and(|next| next.trim() == MAKE)) {
+            if ended == Some((out.len(), pad.clone())) {
+                out.pop();
+                lines.next();
+            } else {
+                out.push(line);
+            }
+            inside = Some(pad);
+            continue;
+        }
+        let ends = inside.as_ref().is_some_and(|pad| line == format!("{pad}}}"));
+        out.push(line);
+        if ends {
+            ended = inside.take().map(|pad| (out.len(), pad));
+        }
+    }
+    out
+}
+
+/// Makes what draws for lines that use it. None if they move or cut what other lines draw, which have one of
+/// their own.
+fn with_graphics(lines: Vec<String>, local: bool) -> Option<Vec<String>> {
+    if !lines.iter().any(|l| has_word(l, GRAPHICS)) {
+        return Some(lines);
+    }
+    let (mut pushed, mut clips) = (0, 0);
+    for call in lines.iter().flat_map(|l| l.split("graphics.").skip(1)) {
+        match call.split('(').next().unwrap_or("") {
+            "push" => pushed += 1,
+            "pop" if pushed > 0 => pushed -= 1,
+            "enable_scissor" => clips += 1,
+            "disable_scissor" if clips > 0 => clips -= 1,
+            "pop" | "disable_scissor" => return None,
+            "translate" | "scale" | "rotate" if pushed == 0 => return None,
+            _ => {}
+        }
+    }
+    if pushed + clips > 0 {
+        return None;
+    }
+    if local {
+        let [line] = &lines[..] else { return None };
+        let (name, value) = line.split_once(" = ")?;
+        return Some(vec![format!("{name} = {{\n    {MAKE}\n    {}\n}};", value.strip_suffix(';')?)]);
+    }
+    let lines = lines.iter().flat_map(|l| l.lines()).map(|l| format!("    {l}"));
+    Some(["{".to_string(), format!("    {MAKE}")].into_iter().chain(lines).chain(["}".to_string()]).collect())
 }
 
 /// Whether a statement is one that can be written with types as a whole.

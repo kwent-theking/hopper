@@ -1,0 +1,110 @@
+/// The game itself, as far as drawing needs it.
+#[derive(Debug, Clone, Copy)]
+pub struct Client;
+
+/// The game's font: `Graphics` draws and measures with it.
+#[derive(Debug, Clone, Copy)]
+pub struct Font;
+
+/// What Java draws with. A hook makes one of its own: `Graphics::new(event.draw, host)`.
+pub struct Graphics<'a> {
+    draw: &'a mut dyn mod_api::DrawContext,
+    host: &'a dyn mod_api::ClientHost,
+    /// How what is drawn is moved, scaled and turned now, and how many of these each `push` found.
+    pose: Vec<mod_api::client::hud_layout::PoseOp>,
+    pushed: Vec<usize>,
+    /// The parts of the screen that `enable_scissor` left, from left, top, right and bottom.
+    clips: Vec<[i32; 4]>,
+}
+
+impl<'a> Graphics<'a> {
+    pub fn new(draw: &'a mut dyn mod_api::DrawContext, host: &'a dyn mod_api::ClientHost) -> Self {
+        Self { draw, host, pose: Vec::new(), pushed: Vec::new(), clips: Vec::new() }
+    }
+
+    pub fn gui_width(&self) -> i32 {
+        self.draw.size()[0] as i32
+    }
+
+    pub fn gui_height(&self) -> i32 {
+        self.draw.size()[1] as i32
+    }
+
+    pub fn push(&mut self) {
+        self.pushed.push(self.pose.len());
+    }
+
+    pub fn pop(&mut self) {
+        self.pose.truncate(self.pushed.pop().unwrap_or(0));
+    }
+
+    pub fn translate(&mut self, x: f32, y: f32) {
+        self.pose.push(mod_api::client::hud_layout::PoseOp::Translate(x, y));
+    }
+
+    pub fn scale(&mut self, x: f32, y: f32) {
+        self.pose.push(mod_api::client::hud_layout::PoseOp::Scale(x, y));
+    }
+
+    pub fn rotate(&mut self, angle: f32) {
+        self.pose.push(mod_api::client::hud_layout::PoseOp::Rotate(angle));
+    }
+
+    /// Where a point is on the screen.
+    fn moved(&self, x: i32, y: i32) -> [f32; 2] {
+        use mod_api::client::hud_layout::PoseOp;
+        let mut m = [1.0_f32, 0.0, 0.0, 1.0, 0.0, 0.0];
+        for op in &self.pose {
+            match *op {
+                PoseOp::Translate(x, y) => {
+                    m[4] += m[0] * x + m[2] * y;
+                    m[5] += m[1] * x + m[3] * y;
+                }
+                PoseOp::Scale(x, y) => m = [m[0] * x, m[1] * x, m[2] * y, m[3] * y, m[4], m[5]],
+                PoseOp::Rotate(angle) => {
+                    let (sin, cos) = (f64::from(angle).sin() as f32, f64::from(angle).cos() as f32);
+                    let [a, b, c, d, x, y] = m;
+                    m = [a * cos + c * sin, b * cos + d * sin, c * cos - a * sin, d * cos - b * sin, x, y];
+                }
+            }
+        }
+        let (x, y) = (x as f32, y as f32);
+        [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]
+    }
+
+    /// The part of the screen between two corners, inside the one before it.
+    fn clip(&self, x0: i32, y0: i32, x1: i32, y1: i32) -> [i32; 4] {
+        let ([left, top], [right, bottom]) = (self.moved(x0, y0), self.moved(x1, y1));
+        let (x, y) = (left.floor() as i32, top.floor() as i32);
+        let new = [x, y, x + (right - left).floor() as i32, y + (bottom - top).floor() as i32];
+        let Some(old) = self.clips.last() else { return new };
+        let both = [new[0].max(old[0]), new[1].max(old[1]), new[2].min(old[2]), new[3].min(old[3])];
+        if both[0] < both[2] && both[1] < both[3] { both } else { [0; 4] }
+    }
+
+    pub fn contains_point_in_scissor(&self, x: i32, y: i32) -> bool {
+        self.clips.last().is_none_or(|c| x >= c[0] && x < c[2] && y >= c[1] && y < c[3])
+    }
+
+    /// A line from `x0` to `x1`, both with it.
+    pub fn horizontal_line(&mut self, x0: i32, x1: i32, y: i32, color: i32) {
+        self.fill(x0.min(x1), y, x0.max(x1) + 1, y + 1, color);
+    }
+
+    /// A line between `y0` and `y1`, both without it.
+    pub fn vertical_line(&mut self, x: i32, y0: i32, y1: i32, color: i32) {
+        self.fill(x, y0.min(y1) + 1, x + 1, y0.max(y1), color);
+    }
+
+    pub fn outline(&mut self, x: i32, y: i32, width: i32, height: i32, color: i32) {
+        self.fill(x, y, x + width, y + 1, color);
+        self.fill(x, y + height - 1, x + width, y + height, color);
+        self.fill(x, y + 1, x + 1, y + height - 1, color);
+        self.fill(x + width - 1, y + 1, x + width, y + height - 1, color);
+    }
+
+    pub fn centered_text(&mut self, text: mod_api::Text, x: i32, y: i32, color: i32) {
+        let x = x - self.width(&text) / 2;
+        self.text(text, x, y, color, true);
+    }
+}

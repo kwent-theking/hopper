@@ -1538,3 +1538,77 @@ fn calls_of_the_mods_own_classes() {
         ]
     );
 }
+
+#[test]
+fn drawing_with_the_mods_own_classes() {
+    let hook = |tick: &str| {
+        let c = run(&format!(
+            r#"
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
+class Main implements ClientModInitializer {{
+    static final Minecraft MC = Minecraft.getInstance();
+    static class Panel {{
+        static void draw(GuiGraphicsExtractor g, Font font, int x) {{ g.fill(x, 0, x + 5, 9, -1); g.text(font, "a", x, 0, -1); }}
+        static int size(Font font, String text) {{ return text.length() * 6; }}
+    }}
+    public void onInitializeClient() {{
+        HudElementRegistry.addLast(Identifier.parse("a:b"), (graphics, delta) -> {{
+            {tick}
+        }});
+    }}
+}}"#
+        ));
+        c.hooks.values().next().map(|b| b[0].lines.clone()).unwrap_or_default()
+    };
+    let made = "    let graphics = &mut classes::Graphics::new(event.draw, host);";
+    // One after another, they share it.
+    assert_eq!(
+        hook("Panel.draw(graphics, MC.font, 3); graphics.text(MC.font, Component.literal(\"x\"), 1, 2, -1);"),
+        [
+            "{",
+            made,
+            "    classes::test::Panel::draw(graphics, classes::Font, 3);",
+            "    graphics.text(mod_api::Text::literal(\"x\"), 1, 2, -1, true);",
+            "}"
+        ]
+    );
+    // A variable that only Java uses goes back to Java, with all its lines.
+    assert_eq!(
+        hook("int width = graphics.guiWidth(); int left = width / 2 - this.unknown(); Panel.draw(graphics, MC.font, 3);"),
+        [
+            "// TODO (Java): int width = graphics.guiWidth();",
+            "// TODO (Java): int left = width / 2 - this.unknown();",
+            "{",
+            made,
+            "    classes::test::Panel::draw(graphics, classes::Font, 3);",
+            "}"
+        ]
+    );
+    let scaled = |then: &str| {
+        hook(&format!("graphics.pose().pushMatrix(); graphics.pose().scale(2, 2); {then} graphics.pose().popMatrix();"))
+    };
+    assert_eq!(
+        scaled("int x = 5; graphics.centeredText(MC.font, \"a\", x, 2, -1);"),
+        [
+            "{",
+            made,
+            "    graphics.push();",
+            "    graphics.scale(2.0, 2.0);",
+            "    let x = 5;",
+            "    graphics.centered_text(mod_api::Text::literal(\"a\"), x, 2, -1);",
+            "    graphics.pop();",
+            "}",
+        ]
+    );
+    // Not one without the other.
+    let lines = scaled("other.run();");
+    assert!(lines.len() == 4 && lines.iter().all(|l| l.starts_with("// TODO (Java)")), "{lines:?}");
+    assert_eq!(
+        hook("int w = MC.font.width(\"abc\"); if (w > 5) { Panel.draw(graphics, MC.font, w); }")[..5],
+        ["let w = {", made, "    graphics.width(&mod_api::Text::literal(\"abc\"))", "};", "if w > 5 {"]
+    );
+}

@@ -18,8 +18,8 @@ pub(super) use game::Game;
 pub(super) use game::{style, styled};
 use std::collections::{BTreeMap, BTreeSet};
 use tree_sitter::Node;
-pub(super) use writer::{Ex, Hook, Var, Vars, Writer};
-use writer::{Form, indent};
+use writer::indent;
+pub(super) use writer::{Ex, Form, Hook, Var, Vars, Writer};
 
 /// The most nodes in one another that a method may have, and the most Rust written for one mod, in bytes.
 const MAX_HEIGHT: usize = 150;
@@ -112,13 +112,28 @@ impl Ty {
             Str => "&str".into(),
             List(of) | Array(of) => format!("&[{}]", of.rust()),
             ty if ty.is_copy() => ty.rust(),
+            ty if ty.is_lent() => format!("&mut {}", ty.rust()),
             ty => format!("&{}", ty.rust()),
         }
     }
 
+    /// What draws: only a parameter has one.
+    fn is_lent(&self) -> bool {
+        matches!(self, Ty::Game(kind) if kind.is_lent())
+    }
+
+    /// One that there is only one of, so that no variable needs to keep it.
+    fn is_known(&self) -> bool {
+        matches!(self, Ty::Game(kind) if kind.is_known())
+    }
+
     /// The same, as one that can be `null`.
     fn maybe(self) -> Ty {
-        if self.is_number() || matches!(self, Bool | Maybe(_)) { self } else { Maybe(Box::new(self)) }
+        if self.is_number() || self.is_lent() || self.is_known() || matches!(self, Bool | Maybe(_)) {
+            self
+        } else {
+            Maybe(Box::new(self))
+        }
     }
 
     /// What a field has that nothing gave a value; none where that is `null`.
@@ -290,6 +305,11 @@ impl<'t> All<'_, 't> {
         self.own.classes()[class].place(class)
     }
 
+    /// The type of what a field or a list has, or a method gives.
+    fn kept_ty(&self, class: usize, node: Node) -> Res<Ty> {
+        self.ty(class, node).and_then(|ty| if ty.is_lent() { no(text(node, self.src(class))) } else { Ok(ty) })
+    }
+
     /// The Rust type of a Java one, as far as the classes' shapes are known.
     fn ty(&self, class: usize, node: Node) -> Res<Ty> {
         let written = text(node, self.src(class));
@@ -306,7 +326,7 @@ impl<'t> All<'_, 't> {
                 _ => return no(written),
             },
             "array_type" => {
-                let mut ty = self.ty(class, part(node, "element")?)?;
+                let mut ty = self.kept_ty(class, part(node, "element")?)?;
                 for _ in text(part(node, "dimensions")?, self.src(class)).matches('[') {
                     ty = Array(Box::new(ty));
                 }
@@ -351,7 +371,7 @@ impl<'t> All<'_, 't> {
             "Float" => Float,
             "Double" => Double,
             "Boolean" => Bool,
-            _ => self.ty(class, node)?,
+            _ => self.kept_ty(class, node)?,
         })
     }
 
@@ -360,12 +380,12 @@ impl<'t> All<'_, 't> {
         if let Some((declaration, own)) = self.own.classes()[class].declared.get(name) {
             // `int a[]`.
             let odd = own.child_by_field_name("dimensions").is_some();
-            let ty = if odd { no("[]") } else { self.ty(class, part(*declaration, "type")?) }?;
+            let ty = if odd { no("[]") } else { self.kept_ty(class, part(*declaration, "type")?) }?;
             let nullable = self.classes[class].fields.iter().any(|f| f.java == name && f.nullable);
             return Ok(if nullable { ty.maybe() } else { ty });
         }
         let part = components(self.own, class).into_iter().find(|(of, _)| *of == name);
-        self.ty(class, part.ok_or(name)?.1)
+        self.kept_ty(class, part.ok_or(name)?.1)
     }
 
     /// Gives the fields their types. A class that has one of no known type can't be written, and then
@@ -437,7 +457,7 @@ impl<'t> All<'_, 't> {
                             missing.contains(name) || self.classes[i].fields.iter().any(|f| f.java == name && f.nullable)
                         };
                         let null = writer::gives_null(&nodes, src, &own);
-                        self.ty(i, ty).map(|ty| Some(if null { ty.maybe() } else { ty }))
+                        self.kept_ty(i, ty).map(|ty| Some(if null { ty.maybe() } else { ty }))
                     }
                     None => Ok(None),
                 };
@@ -944,7 +964,7 @@ impl Names {
             out += class.parse().ok().and_then(|class: usize| self.0.get(&class)).map_or("", String::as_str);
             out += rest;
         }
-        out
+        DRAWS.iter().fold(out, |out, name| out.replace(name, &name.replace("super", "classes")))
     }
 }
 
@@ -1012,6 +1032,9 @@ const RUST: &[&str] = &[
     "Hash",
 ];
 
+/// What `classes/graphics.txt` has.
+const DRAWS: &[&str] = &["super::Graphics", "super::Font", "super::Client"];
+
 fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Done) -> (Classes, Names) {
     let own = all.own;
     let mut by_file: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
@@ -1043,7 +1066,8 @@ fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Don
         }
         modules.insert(*file, free(variable(stem), &mut taken, "_"));
     }
-    let mut out = Classes { keeps: items.iter().any(|item| kept::is_kept(all, *item)), ..Classes::default() };
+    let keeps = items.iter().any(|item| kept::is_kept(all, *item));
+    let mut out = Classes { keeps, ..Classes::default() };
     let mut size = 0;
     for (file, classes) in &by_file {
         let code: String = classes.iter().map(|class| one(all, *class, &names[class].1, items, done, &mut out)).collect();
@@ -1076,6 +1100,7 @@ fn files(all: &All, wanted: &BTreeSet<usize>, items: &BTreeSet<Item>, done: &Don
         out.files.push((modules[file].clone(), format!("{head}{imports}{gap}{}\n", written.trim_end())));
     }
     let path = |(class, (file, name)): (usize, (usize, String))| (class, format!("classes::{}::{name}", modules[&file]));
+    out.draws = out.files.iter().any(|(_, code)| DRAWS.iter().any(|name| code.contains(name)));
     (out, Names(names.into_iter().map(path).collect()))
 }
 
