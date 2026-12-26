@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Player"
+member = "getEnderChestInventory"
+aliases = ["net.minecraft.server.level.ServerPlayer#getEnderChestInventory"]
+
+[to]
+api = "PlayerRef::ender_chest"
+
+[info]
+status = "partial"
+notes = "Server side: player.ender_chest(host) lists the filled slots as (slot, stack), slots 0 to 26. player.set_ender_chest_slot(host, slot, Some(stack)) writes one, None empties it, and player.open_ender_chest(host) opens it for them."
+since_api = "0.2"
+
+[sunrise]
+api = "PlayerRef::with_ender_chest"
+notes = "Server side: player.with_ender_chest(host, |view| ...) reads the slots, 0 to 26. player.set_ender_chest_slot(host, slot, Some(stack)) writes one, None empties it, and player.open_ender_chest(host, title) opens it for them."

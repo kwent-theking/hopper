@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "getRandom"
+aliases = ["net.minecraft.world.entity.PathfinderMob#getRandom"]
 
 [to]
 host = "host.with_random"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerPlayer"
 member = "onGround"
-aliases = ["net.minecraft.world.entity.Mob#onGround"]
+aliases = ["net.minecraft.world.entity.Mob#onGround", "net.minecraft.world.entity.item.ItemEntity#onGround"]
 
 [to]
 api = "EntityRef::on_ground"

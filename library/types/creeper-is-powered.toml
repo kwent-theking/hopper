@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Creeper"
+member = "isPowered"
+aliases = ["net.minecraft.world.entity.monster.Creeper#isIgnited"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: read it from the creeper's data, entity.nbt(host): the powered byte (1 when charged) and ignited (1 when lit by a player). creeper_power hears lightning charge one, creeper_ignite a player light one."
+since_api = "0.2"

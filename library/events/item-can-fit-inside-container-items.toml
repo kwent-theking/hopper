@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "canFitInsideContainerItems"
+
+[to]
+hook = "can_fit_inside_container_items"
+
+[info]
+status = "direct"
+notes = "can_fit_inside_container_items, in an ItemPart on your item: set event.fits to false to keep the stack out of shulker boxes, bundles and other items that hold items. It starts with vanilla's answer."
+since_api = "0.2"

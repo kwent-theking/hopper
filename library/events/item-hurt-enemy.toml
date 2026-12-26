@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "hurtEnemy"
+
+[to]
+hook = "hurt_enemy"
+
+[info]
+status = "partial"
+notes = "hurt_enemy, in an ItemPart on your item: a player's hit landed on a mob, with event.stack, event.entity (the mob's id) and event.kind. Server side. It only hears, and it isn't called for a mob's hit or for a hit on another player: use living_damage_post for those."
+since_api = "0.2"

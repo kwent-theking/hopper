@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.DamageSource"
+member = "getSourcePosition"
+
+[to]
+hook = "living_incoming_damage"
+
+[info]
+status = "partial"
+notes = "In the damage hooks, event.source.position is where the damage comes from, Some([x, y, z]) or None when it isn't known."
+since_api = "0.2"

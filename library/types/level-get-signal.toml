@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getSignal"
+aliases = ["net.minecraft.server.level.ServerLevel#getSignal", "net.minecraft.world.level.SignalGetter#getSignal"]
+
+[to]
+api = "LevelRef::signal"
+
+[info]
+status = "partial"
+notes = "Server side: level.signal(host, pos, direction) is how strongly the block at pos powers its neighbour on that side, 0 to 15, with the same pos and direction as getSignal. None where it can't be read. For the signal your own block gives, use the block_signal hook."
+since_api = "0.2"

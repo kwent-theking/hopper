@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.scores.PlayerTeam"
+member = "getPlayerPrefix"
+aliases = ["net.minecraft.world.scores.PlayerTeam#getPlayerSuffix", "net.minecraft.world.scores.PlayerTeam#setPlayerPrefix", "net.minecraft.world.scores.PlayerTeam#setPlayerSuffix"]
+
+[to]
+host = "host.commands().run_command"
+
+[info]
+status = "partial"
+notes = "No call reads or sets a team's prefix or suffix. Set them with /team modify <team> prefix <text> (or suffix) through host.commands().run_command, and keep what you set. Client side, they are in the minecraft:set_player_team packet, read in client_packet_body (vanilla's wire format)."
+since_api = "0.2"
+
+[sunrise]
+api = "TeamRef::prefix"
+notes = "Server side: team.prefix(host) and team.suffix(host) read them, team.set_prefix(host, text) and team.set_suffix(host, text) set them. Each returns a Result. Client side: host.client_scoreboard(), then visit_teams; each team has copy_prefix() and copy_suffix(), read-only."

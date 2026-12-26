@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "releaseUsing"
+
+[to]
+hook = "release_using"
+
+[info]
+status = "partial"
+notes = "release_using, in an ItemPart on your item: the stack was let go with event.time_left ticks of its use left, so it was held for its use duration minus that. Set event.used as releaseUsing returns it. It runs on both sides: change the world only on the server."
+since_api = "0.2"

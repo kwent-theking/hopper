@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "isPositionEntityTicking"
+
+[to]
+api = "LevelRef::entity_ticking"
+
+[info]
+status = "partial"
+notes = "Server side: level.entity_ticking(host, pos) is Some(true) when entities tick there, Some(false) when they don't or the chunk isn't loaded. None on a client, and for a level the game isn't ticking at that moment."
+since_api = "0.2"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractContainerMenu"
+member = "clickMenuButton"
+
+[to]
+hook = "menu_button_click"
+
+[info]
+status = "partial"
+notes = "menu_button_click, in your menu's MenuPart: a player pressed one of its buttons, on the server. event.context says which, event.entity is the menu's block entity (None for a menu without a block) and event.carried the stack on the cursor. To press a button from the client: menu.click_button(host, button)."
+since_api = "0.2"
+
+[sunrise]
+hook = "menu_button"
+notes = "menu_button, in your menu's MenuPart: a player pressed one of its buttons, on the server. event.context says which, event.subject reaches the menu's block entity (when there is one) and event.carried is the stack on the cursor. To press a button from the client: menu.click_button(host, button)."

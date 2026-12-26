@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.ItemEntity"
+member = "setThrower"
+
+[to]
+api = "ItemDrop::with_thrower"
+
+[info]
+status = "partial"
+notes = "Only for a drop that isn't in the world yet (living_drops, block_drops): drop.with_thrower(Some(uuid)). To throw a stack in someone's name, living.drop(host, stack, false, true) does it from their eyes. No call changes the thrower of an item already on the ground; ItemEntityRef::owner reads it."
+since_api = "0.2"
+
+[sunrise]
+notes = "Only for a drop that isn't in the world yet: drop.with_thrower(Some(uuid)) on an ItemDrop in living_drops, or set_thrower on a drop in block_drops. To throw a stack in someone's name, living.drop(host, stack, false, true) does it from their eyes. No call changes the thrower of an item already on the ground; ItemEntityRef::owner reads it."

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "doHurtTarget"
+aliases = ["net.minecraft.world.entity.PathfinderMob#doHurtTarget"]
 
 [to]
 hook = "living_incoming_damage"

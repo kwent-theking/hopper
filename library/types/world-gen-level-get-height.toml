@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.WorldGenLevel"
 member = "getHeight"
+aliases = ["net.minecraft.world.level.WorldGenLevel#getMaxY"]
 
 [to]
 api = "FeatureContext::height"

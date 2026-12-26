@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.DamageSource"
+member = "getWeaponItem"
+
+[to]
+hook = "living_incoming_damage"
+
+[info]
+status = "partial"
+notes = "Server side: event.weapon in living_incoming_damage is getWeaponItem, known for a player's or mob's melee hit and None when Horizon doesn't know it. living_death has event.weapon too, for the killing blow. In other hooks, make a handle of source.causing and read living.weapon_item(host), its main hand now; for an arrow that isn't the bow it was shot with. In loot_drops, weapon_item(host) on the drops has the right one for both."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: event.weapon in living_incoming_damage is getWeaponItem, for a melee hit or the weapon a projectile was shot with, and None when it isn't known. event.causing_weapon there is the attacker's main hand at that moment. living_death has event.weapon too, for the killing blow. In other hooks, make a handle of source.causing and read living.with_weapon_item(host, ...), its main hand now; for an arrow that isn't the bow it was shot with. In loot_drops, weapon_item(host) on the drops has the right one for both."

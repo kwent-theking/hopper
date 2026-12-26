@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.scores.PlayerTeam"
+member = "getPlayers"
+
+[to]
+host = "host.team_of"
+
+[info]
+status = "partial"
+notes = "Server side: no call lists a team's members. host.team_of(&holder) is the team one is on, so for the online members go through host.players().server_players() and compare. host.team_join and host.team_leave change it."
+since_api = "0.2"
+
+[sunrise]
+api = "TeamRef::visit_members"
+notes = "Server side: team.visit_members(host, visit) goes through the members' names, offline ones too. Client side: host.client_scoreboard(), then visit_teams; each team has visit_members(visit)."

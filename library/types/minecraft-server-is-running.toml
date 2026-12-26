@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "isRunning"
+
+[to]
+hook = "server_stopping"
+
+[info]
+status = "partial"
+notes = "No call for it. Server hooks run while the server does: set a flag of your own in server_started and clear it in server_stopping, which comes before the players leave and the last save. A thread of your own should end by server_stopped."
+since_api = "0.2"

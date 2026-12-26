@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ArmorStand"
+member = "isMarker"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#isSmall", "net.minecraft.world.entity.decoration.ArmorStand#showArms", "net.minecraft.world.entity.decoration.ArmorStand#showBasePlate"]
+
+[to]
+api = "EntityRef::armor_stand_flags"
+
+[info]
+status = "direct"
+notes = "entity.armor_stand_flags(host), on both sides: small, show_arms, show_base_plate and marker. None for any other entity."
+since_api = "0.2"
