@@ -417,6 +417,11 @@ const CANT = {
   "read a player's signing key": ["types/profile-key"],
   "change how packets are packed and encrypted": ["missing/connection-pipeline"],
   "make or check the player's chat keys": ["types/profile-key-pair-manager"],
+  "change the window's title, icon or pointer": ["draw/window-title-and-icon", "keys/window-cursor-shape"],
+  "read a gamepad": ["keys/window-gamepads"],
+  "move, size or control the game's window": ["missing/window-system"],
+  "change which skin an entity is drawn with": ["types/client-mannequin"],
+  "read some of the player's video options": ["types/cloud-status", "types/texture-filtering-method"],
 };
 const CANT_BY_ENTRY = Object.fromEntries(Object.entries(CANT).flatMap(([words, ids]) => ids.map((id) => [id, words])));
 // The verdict in a sentence, and what is in the way.

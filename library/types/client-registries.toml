@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.core.registries.ClientRegistries"
+
+[to]
+api = "mod_api::Registrar"
+
+[info]
+status = "partial"
+notes = "No client registries. Each has a hook where you register: register_debug_entries for F3 lines, register_particle_providers for how particles look, register_item_models and register_item_tint_sources for items, and the entity renderer hooks for the rest."
+since_api = "0.2"
+
+[sunrise]
+notes = "No client registries. What a mod can add has its own hook, such as register_debug_entries for F3 lines and register_block_tint_sources for block colours."

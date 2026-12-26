@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.DebugScreenOverlay"
 member = "toggleFpsCharts"
-aliases = ["net.minecraft.client.gui.components.DebugScreenOverlay#toggleNetworkCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#toggleProfilerChart", "net.minecraft.client.gui.components.DebugScreenOverlay#showNetworkCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#showProfilerChart", "net.minecraft.client.gui.components.DebugScreenOverlay#renderFpsCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#getPingLogger", "net.minecraft.client.gui.components.DebugScreenOverlay#clearChunkCache"]
+aliases = ["net.minecraft.client.gui.components.DebugScreenOverlay#toggleNetworkCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#toggleProfilerChart", "net.minecraft.client.gui.components.DebugScreenOverlay#showNetworkCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#showProfilerChart", "net.minecraft.client.gui.components.DebugScreenOverlay#renderFpsCharts", "net.minecraft.client.gui.components.DebugScreenOverlay#getPingLogger", "net.minecraft.client.gui.components.DebugScreenOverlay#clearChunkCache", "net.minecraft.client.gui.components.DebugScreenOverlay$1", "net.minecraft.client.gui.components.DebugScreenOverlay#logFrameDuration", "net.minecraft.client.gui.components.DebugScreenOverlay#reset"]
 
 [to]
 missing = "unrequested"

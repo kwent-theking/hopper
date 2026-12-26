@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetInputMode"
+aliases = ["org.lwjgl.glfw.GLFW#glfwRawMouseMotionSupported", "org.lwjgl.glfw.GLFW#glfwSetInputMode", "org.lwjgl.sdl.SDLVideo#SDL_GetGrabbedWindow", "org.lwjgl.sdl.SDLVideo#SDL_GetWindowKeyboardGrab", "org.lwjgl.sdl.SDLVideo#SDL_GetWindowMouseGrab", "org.lwjgl.sdl.SDLVideo#SDL_SetWindowKeyboardGrab", "org.lwjgl.sdl.SDLVideo#SDL_SetWindowMouseGrab", "org.lwjgl.sdl.SDLVideo#nSDL_GetWindowMouseRect", "org.lwjgl.sdl.SDLVideo#nSDL_SetWindowMouseRect", "org.lwjgl.sdl.SDLMouse#SDL_CaptureMouse", "org.lwjgl.sdl.SDLMouse#SDL_CursorVisible", "org.lwjgl.sdl.SDLMouse#SDL_GetWindowRelativeMouseMode", "org.lwjgl.sdl.SDLMouse#SDL_HideCursor", "org.lwjgl.sdl.SDLMouse#SDL_SetWindowRelativeMouseMode", "org.lwjgl.sdl.SDLMouse#SDL_ShowCursor", "org.lwjgl.sdl.SDLMouse#nSDL_GetRelativeMouseState", "org.lwjgl.sdl.SDLMouse#nSDL_SetRelativeMouseTransform"]
+
+[to]
+host = "host.set_mouse_grabbed"
+
+[info]
+status = "partial"
+notes = "host.set_mouse_grabbed(true) holds and hides the pointer in the world, false frees it, and host.mouse_grabbed() reads it. mouse_grab_pre hears the game about to grab it. Raw input is the player's own option."
+since_api = "0.2"
+
+[sunrise]
+notes = "host.set_mouse_grabbed(true) holds and hides the pointer in the world, false frees it, and host.is_mouse_grabbed() reads it. Raw input is the player's own option."

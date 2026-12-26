@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.resources.palette.PalettedTextureManager"
 member = "baseTextureCache"
-aliases = ["net.minecraft.client.resources.palette.PalettedTextureManager$Handle", "net.minecraft.client.resources.palette.PalettedTextureManager$BaseTexture"]
+aliases = ["net.minecraft.client.resources.palette.PalettedTextureManager$Handle", "net.minecraft.client.resources.palette.PalettedTextureManager$BaseTexture", "net.minecraft.client.resources.palette.PalettedTextureManager#close", "net.minecraft.client.resources.palette.PalettedTextureManager#getOrPrepare"]
 
 [to]
 hook = "register_sprite_sources"

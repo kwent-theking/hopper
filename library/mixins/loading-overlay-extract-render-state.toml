@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.LoadingOverlay"
 member = "extractRenderState"
+aliases = ["net.minecraft.client.gui.screens.LoadingOverlay#extractProgressBar"]
 
 [to]
 hook = "loading_overlay_style"

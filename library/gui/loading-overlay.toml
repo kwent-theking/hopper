@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.LoadingOverlay"
 member = "<init>"
-aliases = ["net.minecraft.client.gui.screens.LoadingOverlay#reload", "net.minecraft.client.gui.screens.LoadingOverlay#fadeOutStart", "net.minecraft.client.gui.screens.Overlay#<init>", "net.minecraft.client.gui.screens.Overlay#isPausing", "net.minecraft.client.gui.Gui#setOverlay"]
+aliases = ["net.minecraft.client.gui.screens.LoadingOverlay#reload", "net.minecraft.client.gui.screens.LoadingOverlay#fadeOutStart", "net.minecraft.client.gui.screens.Overlay#<init>", "net.minecraft.client.gui.screens.Overlay#isPausing", "net.minecraft.client.gui.Gui#setOverlay", "net.minecraft.client.gui.screens.LoadingOverlay#isReadyToFadeOut", "net.minecraft.client.gui.screens.LoadingOverlay#tick", "net.minecraft.client.gui.screens.LoadingOverlay#update"]
 
 [to]
 host = "host.reload_overlay_visible"

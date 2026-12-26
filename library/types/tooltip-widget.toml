@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.contextualbar.JumpableVehicleBar"
+
+[to]
+host = "host.current_contextual_bar"
+
+[info]
+status = "partial"
+notes = "The jump bar can't be drawn by a mod in its own way. host.current_contextual_bar() says which bar is up, and host.jump_riding_scale() how full a horse's jump is, for a bar of yours."
+since_api = "0.2"
+
+[sunrise]
+notes = "The jump bar can't be drawn by a mod in its own way. host.jump_riding_scale() is how full a horse's jump is, for a bar of yours."
+host = "host.jump_riding_scale"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.AttackIndicatorStatus"
+
+[to]
+host = "host.gui_options"
+
+[info]
+status = "partial"
+notes = "host.gui_options().attack_indicator is the player's choice as a number: 0 off, 1 crosshair, 2 hotbar."
+since_api = "0.2"

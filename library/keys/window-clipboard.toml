@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetClipboardString"
+aliases = ["org.lwjgl.glfw.GLFW#glfwSetClipboardString", "org.lwjgl.glfw.GLFW#nglfwGetClipboardString", "org.lwjgl.glfw.GLFW#nglfwSetClipboardString"]
+
+[to]
+host = "host.clipboard_text"
+
+[info]
+status = "partial"
+notes = "No window library to call. host.clipboard_text() reads the clipboard and host.set_clipboard_text(text) sets it, in the hooks that hear a key, a mouse button or typed text."
+since_api = "0.2"

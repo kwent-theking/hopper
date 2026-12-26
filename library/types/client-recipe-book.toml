@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.ClientRecipeBook"
+member = "<init>"
+aliases = ["net.minecraft.client.ClientRecipeBook#rebuildCollections", "net.minecraft.client.ClientRecipeBook#getCollection", "net.minecraft.client.ClientRecipeBook#getCollections", "net.minecraft.client.ClientRecipeBook#isOpen", "net.minecraft.client.ClientRecipeBook#setFiltering", "net.minecraft.client.ClientRecipeBook#setOpen"]
+
+[to]
+host = "host.known_recipes"
+
+[info]
+status = "partial"
+notes = "host.known_recipes() lists the book ids of the recipes in the player's recipe book; host.recipe_book_ids(recipe) gives the ones of a recipe you know by name. The book's groups and whether it is open can't be set."
+since_api = "0.2"

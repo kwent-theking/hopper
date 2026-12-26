@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.input.InputQuirks"
+
+[to]
+rust = "cfg!(target_os = \"macos\")"
+
+[info]
+status = "partial"
+notes = "cfg!(target_os = \"macos\") says whether the port was built for a Mac. The modifiers of a key event already say which key was held."
+since_api = "0.2"

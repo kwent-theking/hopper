@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.toasts.ToastManager"
 member = "getToast"
-aliases = ["net.minecraft.client.gui.components.toasts.ToastManager#visibleToasts", "net.minecraft.client.gui.components.toasts.ToastManager$ToastInstance#getToast", "net.minecraft.client.gui.components.toasts.SystemToast#getToken"]
+aliases = ["net.minecraft.client.gui.components.toasts.ToastManager#visibleToasts", "net.minecraft.client.gui.components.toasts.ToastManager$ToastInstance#getToast", "net.minecraft.client.gui.components.toasts.SystemToast#getToken", "net.minecraft.client.gui.components.toasts.ToastManager#extractRenderState", "net.minecraft.client.gui.components.toasts.ToastManager#freeSlotCount", "net.minecraft.client.gui.components.toasts.ToastManager$ToastInstance"]
 
 [to]
 hook = "toast_add"

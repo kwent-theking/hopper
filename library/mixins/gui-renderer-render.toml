@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.render.GuiRenderer"
 member = "render"
+aliases = ["net.minecraft.client.gui.render.GuiRenderer#addElementToMesh", "net.minecraft.client.gui.render.GuiRenderer#addElementsToMeshes", "net.minecraft.client.gui.render.GuiRenderer#draw", "net.minecraft.client.gui.render.GuiRenderer#executeDraw", "net.minecraft.client.gui.render.GuiRenderer#executeDrawRange", "net.minecraft.client.gui.render.GuiRenderer#invalidateItemAtlas", "net.minecraft.client.gui.render.GuiRenderer#prepare", "net.minecraft.client.gui.render.GuiRenderer#prepareItemAtlas", "net.minecraft.client.gui.render.GuiRenderer#prepareItemElements", "net.minecraft.client.gui.render.GuiRenderer#preparePictureInPicture", "net.minecraft.client.gui.render.GuiRenderer#preparePictureInPictureState", "net.minecraft.client.gui.render.GuiRenderer#submitBlitFromItemAtlas", "net.minecraft.client.gui.render.GuiRenderer#tryEnableScissor"]
 
 [to]
 hook = "gui_render_post"

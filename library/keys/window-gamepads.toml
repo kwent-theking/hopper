@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetGamepadName"
+aliases = ["org.lwjgl.glfw.GLFW#glfwGetGamepadState", "org.lwjgl.glfw.GLFW#glfwGetJoystickAxes", "org.lwjgl.glfw.GLFW#glfwGetJoystickButtons", "org.lwjgl.glfw.GLFW#glfwGetJoystickGUID", "org.lwjgl.glfw.GLFW#glfwGetJoystickHats", "org.lwjgl.glfw.GLFW#glfwGetJoystickName", "org.lwjgl.glfw.GLFW#glfwJoystickIsGamepad", "org.lwjgl.glfw.GLFW#glfwJoystickPresent", "org.lwjgl.glfw.GLFW#glfwUpdateGamepadMappings"]
+
+[to]
+hook = "controller_look"
+
+[info]
+status = "partial"
+notes = "The game reads gamepads itself, so buttons and names can't be read. controller_look and controller_move give you the sticks and change what they do, and host.controller_input_glyph(button) has the picture of a button."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "A mod can't read a gamepad."

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.options.controls.KeyBindsList"
 member = "resetMappingAndUpdateButtons"
-aliases = ["net.minecraft.client.gui.screens.options.controls.KeyBindsList#<init>", "net.minecraft.client.gui.screens.options.controls.KeyBindsList$Entry", "net.minecraft.client.gui.screens.options.controls.KeyBindsList$Entry#<init>"]
+aliases = ["net.minecraft.client.gui.screens.options.controls.KeyBindsList#<init>", "net.minecraft.client.gui.screens.options.controls.KeyBindsList$Entry", "net.minecraft.client.gui.screens.options.controls.KeyBindsList$Entry#<init>", "net.minecraft.client.gui.screens.options.controls.KeyBindsList#addEntry", "net.minecraft.client.gui.screens.options.controls.KeyBindsList#clearEntries", "net.minecraft.client.gui.screens.options.controls.KeyBindsList#sort", "net.minecraft.client.gui.screens.options.controls.KeyBindsList$KeyEntry#refreshEntry"]
 
 [to]
 host = "host.all_keybinds"

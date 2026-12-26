@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus"
-aliases = ["net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#IN_OVERLAY", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#NEVER", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#ALWAYS_ON", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#values", "net.minecraft.client.gui.components.debug.DebugScreenProfile", "net.minecraft.client.gui.components.debug.DebugScreenProfile#DEFAULT", "net.minecraft.client.gui.components.debug.DebugScreenProfile#PERFORMANCE", "net.minecraft.client.gui.components.debug.DebugScreenProfile#values"]
+aliases = ["net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#IN_OVERLAY", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#NEVER", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#ALWAYS_ON", "net.minecraft.client.gui.components.debug.DebugScreenEntryStatus#values", "net.minecraft.client.gui.components.debug.DebugScreenProfile", "net.minecraft.client.gui.components.debug.DebugScreenProfile#DEFAULT", "net.minecraft.client.gui.components.debug.DebugScreenProfile#PERFORMANCE", "net.minecraft.client.gui.components.debug.DebugScreenProfile#values", "net.minecraft.client.gui.screens.debug.DebugOptionsScreen$OptionEntry", "net.minecraft.client.gui.screens.debug.DebugOptionsScreen$AbstractOptionEntry"]
 
 [to]
 missing = "unrequested"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.waypoints.ClientWaypointManager"
+aliases = ["net.minecraft.world.waypoints.TrackedWaypoint", "net.minecraft.client.multiplayer.ClientPacketListener#getWaypointManager"]
+
+[to]
+api = "ClientSession::client_waypoints"
+
+[info]
+status = "partial"
+notes = "host.client_session().client_waypoints() lists what the locator bar tracks: each entry's id, target, style and color. The list is the server's, and can't be changed in the client."
+since_api = "0.2"

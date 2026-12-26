@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwSetWindowCloseCallback"
+aliases = ["org.lwjgl.glfw.GLFW#nglfwSetWindowCloseCallback"]
+
+[to]
+hook = "client_stopping"
+
+[info]
+status = "partial"
+notes = "client_stopping comes once as the game shuts down. A mod can't stop the window from closing."
+since_api = "0.2"

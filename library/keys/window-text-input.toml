@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetPreeditCandidate"
+aliases = ["org.lwjgl.glfw.GLFW#glfwGetPreeditCursorRectangle", "org.lwjgl.glfw.GLFW#glfwResetPreeditText", "org.lwjgl.glfw.GLFW#glfwSetIMEStatusCallback", "org.lwjgl.glfw.GLFW#glfwSetPreeditCallback", "org.lwjgl.glfw.GLFW#glfwSetPreeditCandidateCallback", "org.lwjgl.glfw.GLFW#glfwSetPreeditCursorRectangle", "org.lwjgl.glfw.GLFW#nglfwSetIMEStatusCallback", "org.lwjgl.glfw.GLFW#nglfwSetPreeditCallback", "org.lwjgl.glfw.GLFW#nglfwSetPreeditCandidateCallback", "org.lwjgl.sdl.SDLKeyboard#SDL_ClearComposition", "org.lwjgl.sdl.SDLKeyboard#SDL_HasScreenKeyboardSupport", "org.lwjgl.sdl.SDLKeyboard#SDL_ScreenKeyboardShown", "org.lwjgl.sdl.SDLKeyboard#SDL_StartTextInput", "org.lwjgl.sdl.SDLKeyboard#SDL_StartTextInputWithProperties", "org.lwjgl.sdl.SDLKeyboard#SDL_StopTextInput", "org.lwjgl.sdl.SDLKeyboard#SDL_TextInputActive", "org.lwjgl.sdl.SDLKeyboard#nSDL_GetTextInputArea", "org.lwjgl.sdl.SDLKeyboard#nSDL_SetTextInputArea"]
+
+[to]
+hook = "screen_preedit_pre"
+
+[info]
+status = "partial"
+notes = "The game opens and closes the input method for its own text boxes, and for those of client::widgets. screen_preedit_pre hears what is being composed on a screen. Where its window sits can't be set."
+since_api = "0.2"
+
+[sunrise]
+notes = "The game opens and closes the input method for its own text boxes. screen_preedit_pre hears what is being composed on a screen. Where its window sits can't be set."

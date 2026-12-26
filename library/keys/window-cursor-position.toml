@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetCursorPos"
+aliases = ["org.lwjgl.glfw.GLFW#glfwSetCursorEnterCallback", "org.lwjgl.glfw.GLFW#glfwSetCursorPos", "org.lwjgl.glfw.GLFW#glfwSetCursorPosCallback", "org.lwjgl.glfw.GLFW#nglfwGetCursorPos", "org.lwjgl.glfw.GLFW#nglfwSetCursorEnterCallback", "org.lwjgl.glfw.GLFW#nglfwSetCursorPosCallback", "org.lwjgl.sdl.SDLMouse#SDL_GetMouseFocus", "org.lwjgl.sdl.SDLMouse#SDL_HasMouse", "org.lwjgl.sdl.SDLMouse#SDL_WarpMouseGlobal", "org.lwjgl.sdl.SDLMouse#SDL_WarpMouseInWindow", "org.lwjgl.sdl.SDLMouse#nSDL_GetGlobalMouseState", "org.lwjgl.sdl.SDLMouse#nSDL_GetMouseState"]
+
+[to]
+host = "host.cursor"
+
+[info]
+status = "partial"
+notes = "host.cursor() is where the pointer is, in GUI pixels: times host.gui_scale() for window pixels. screen_mouse_moved_pre hears it move over a screen. A mod can't move the pointer."
+since_api = "0.2"

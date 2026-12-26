@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.OptionInstance$IntRange"
 member = "<init>"
+aliases = ["net.minecraft.client.OptionInstance$ClampingLazyMaxIntRange", "net.minecraft.client.OptionInstance$SliderableValueSet", "net.minecraft.client.OptionInstance$UnitDouble", "net.minecraft.client.OptionInstance$IntRange#codec", "net.minecraft.client.OptionInstance$IntRange#maxInclusive", "net.minecraft.client.OptionInstance$IntRange#xmap"]
 
 [to]
 host = "SettingSpec::range"

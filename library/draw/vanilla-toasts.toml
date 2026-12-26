@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.toasts.AdvancementToast"
 member = "getSoundEvent"
+aliases = ["net.minecraft.client.gui.components.toasts.RecipeToast", "net.minecraft.client.gui.components.toasts.TutorialToast", "net.minecraft.client.gui.components.toasts.AdvancementToast#<init>", "net.minecraft.client.gui.components.toasts.AdvancementToast#extractRenderState", "net.minecraft.client.gui.components.toasts.SystemToast#extractRenderState"]
 
 [to]
 hook = "toast_add"

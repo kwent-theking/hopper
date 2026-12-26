@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetFramebufferSize"
+aliases = ["org.lwjgl.glfw.GLFW#glfwGetMonitorContentScale", "org.lwjgl.glfw.GLFW#glfwGetWindowContentScale", "org.lwjgl.glfw.GLFW#glfwGetWindowSize", "org.lwjgl.glfw.GLFW#glfwSetFramebufferSizeCallback", "org.lwjgl.glfw.GLFW#glfwSetWindowContentScaleCallback", "org.lwjgl.glfw.GLFW#glfwSetWindowRefreshCallback", "org.lwjgl.glfw.GLFW#glfwSetWindowSizeCallback", "org.lwjgl.glfw.GLFW#nglfwGetFramebufferSize", "org.lwjgl.glfw.GLFW#nglfwGetMonitorContentScale", "org.lwjgl.glfw.GLFW#nglfwSetFramebufferSizeCallback", "org.lwjgl.glfw.GLFW#nglfwSetWindowContentScaleCallback", "org.lwjgl.glfw.GLFW#nglfwSetWindowRefreshCallback", "org.lwjgl.glfw.GLFW#nglfwSetWindowSizeCallback", "org.lwjgl.sdl.SDLVideo#SDL_GetDisplayContentScale", "org.lwjgl.sdl.SDLVideo#SDL_GetWindowDisplayScale", "org.lwjgl.sdl.SDLVideo#SDL_GetWindowPixelDensity", "org.lwjgl.sdl.SDLVideo#nSDL_GetWindowSafeArea", "org.lwjgl.sdl.SDLVideo#nSDL_GetWindowSize", "org.lwjgl.sdl.SDLVideo#nSDL_GetWindowSizeInPixels"]
+
+[to]
+host = "host.window_size"
+
+[info]
+status = "partial"
+notes = "host.window_size() is the window in real pixels and host.gui_scale() the GUI scale. window_resize comes after either changes. The screen's own scale can't be read."
+since_api = "0.2"

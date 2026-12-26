@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen"
 member = "<init>"
-aliases = ["net.minecraft.client.gui.screens.worldselection.OptimizeWorldScreen", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#openFresh", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#<init>", "net.minecraft.client.gui.screens.multiplayer.SafetyScreen#<init>", "net.minecraft.client.gui.screens.ManageServerScreen#<init>", "net.minecraft.client.gui.screens.AccessibilityOnboardingScreen", "net.minecraft.client.gui.screens.CreateBuffetWorldScreen", "net.minecraft.client.gui.screens.CreateFlatWorldScreen", "net.minecraft.client.gui.screens.ErrorScreen"]
+aliases = ["net.minecraft.client.gui.screens.worldselection.OptimizeWorldScreen", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#openFresh", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#<init>", "net.minecraft.client.gui.screens.multiplayer.SafetyScreen#<init>", "net.minecraft.client.gui.screens.ManageServerScreen#<init>", "net.minecraft.client.gui.screens.AccessibilityOnboardingScreen", "net.minecraft.client.gui.screens.CreateBuffetWorldScreen", "net.minecraft.client.gui.screens.CreateFlatWorldScreen", "net.minecraft.client.gui.screens.ErrorScreen", "net.minecraft.client.gui.screens.DirectJoinServerScreen#init", "net.minecraft.client.gui.screens.DirectJoinServerScreen#onSelect", "net.minecraft.client.gui.screens.ManageServerScreen#onAdd"]
 
 [to]
 api = "ScreenView::id"
