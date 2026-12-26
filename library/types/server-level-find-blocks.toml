@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "findBlocksInBoxByManhattanDistance"
+aliases = ["net.minecraft.server.level.ServerLevel#getBlockRandomPos", "net.minecraft.world.level.Level#findBlocksInBoxByManhattanDistance", "net.minecraft.world.level.LevelReader#findBlocksInBoxByManhattanDistance", "net.minecraft.world.level.ServerLevelAccessor#findBlocksInBoxByManhattanDistance", "net.minecraft.world.level.WorldGenLevel#findBlocksInBoxByManhattanDistance"]
+
+[to]
+api = "LevelRef::block"
+
+[info]
+status = "partial"
+notes = "Loop over the positions yourself and read each with level.block(host, pos). A random one is three draws from level.with_random(host, |random| ..)."
+since_api = "0.2"

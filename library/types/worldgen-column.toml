@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.Column"
+aliases = ["net.minecraft.world.level.levelgen.Column$Range"]
+
+[to]
+api = "FeatureContext::state"
+
+[info]
+status = "partial"
+notes = "No Column helper: in a feature type, walk up and down from the origin with context.state(pos) until you meet the floor and the ceiling. The Range is then two numbers of your own."
+since_api = "0.2"

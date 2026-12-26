@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.ProjectileDeflection"
+aliases = ["net.minecraft.world.entity.projectile.ProjectileDeflection#NONE", "net.minecraft.world.entity.projectile.ProjectileDeflection#REVERSE", "net.minecraft.world.entity.projectile.ProjectileDeflection#AIM_DEFLECT", "net.minecraft.world.entity.projectile.ProjectileDeflection#MOMENTUM_DEFLECT", "net.minecraft.world.entity.projectile.ProjectileDeflection#deflect"]
+
+[to]
+api = "mod_api::Deflection"
+
+[info]
+status = "partial"
+notes = "Deflection::Reverse, AimDeflect and MomentumDeflect, for projectile.deflect(host, ...) on the server. There is no None: don't call it."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin"
 member = "register"
-aliases = ["net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin", "net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context", "net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context#addModel", "net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context#registerBlockStateResolver"]
+aliases = ["net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin", "net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context", "net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context#addModel", "net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin$Context#registerBlockStateResolver", "net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin", "net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin$DataLoader", "net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey", "net.fabricmc.fabric.api.client.model.loading.v1.SimpleUnbakedExtraModel", "net.fabricmc.fabric.api.client.model.loading.v1.UnbakedExtraModel", "net.fabricmc.fabric.api.client.model.loading.v1.FabricModelManager"]
 
 [to]
 hook = "standalone_models"

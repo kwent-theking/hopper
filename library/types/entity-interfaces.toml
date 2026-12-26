@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.TraceableEntity"
+aliases = ["net.minecraft.world.entity.SlotProvider", "net.minecraft.world.entity.EntityEvent"]
+
+[to]
+rust = "plain numbers and calls"
+
+[info]
+status = "partial"
+notes = "Not types in Rust. For TraceableEntity, host.projectile(entity) and its owner. EntityEvent's constants are numbers for entity.broadcast_event(host, id): 2 hurt, 3 death, 35 totem."
+since_api = "0.2"

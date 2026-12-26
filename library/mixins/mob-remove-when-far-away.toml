@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.Animal"
+member = "removeWhenFarAway"
+aliases = ["net.minecraft.world.entity.animal.feline.Cat#removeWhenFarAway", "net.minecraft.world.entity.animal.feline.Ocelot#removeWhenFarAway", "net.minecraft.world.entity.animal.happyghast.HappyGhast#sanitizeScale"]
+
+[to]
+hook = "mob_despawn"
+
+[info]
+status = "partial"
+notes = "mob_despawn comes before a mob is checked for being too far off: set event.result to Despawn::Deny to keep it. For one mob, mob.set_persistence_required(host) keeps it for good."
+since_api = "0.2"

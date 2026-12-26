@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.geom.builders.CubeDefinition"
+member = "dimensions"
+aliases = ["net.minecraft.client.model.geom.builders.CubeDefinition#grow", "net.minecraft.client.model.geom.builders.CubeDefinition#mirror", "net.minecraft.client.model.geom.builders.CubeDefinition#origin", "net.minecraft.client.model.geom.builders.MaterialDefinition", "net.minecraft.client.model.geom.PartNames", "net.minecraft.client.model.geom.builders.MeshTransformer#scaling"]
+
+[to]
+api = "mod_api::CubeListBuilder"
+
+[info]
+status = "partial"
+notes = "The builder has the same steps: CubeListBuilder with tex_offs, add_box, mirror and a CubeDeformation, PartPose for where a part sits, and MeshDefinition and LayerDefinition around them. To change a mesh as a whole, set the root part's scale."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.storage.SerializableChunkData"
+member = "write"
+aliases = ["net.minecraft.world.level.chunk.storage.SerializableChunkData#copyOf"]
+
+[to]
+hook = "chunk_unload"
+
+[info]
+status = "partial"
+notes = "No hook on saving a chunk, and you can't add to its file. To keep data with a chunk, use an attachment on Holder::Chunk: it is saved and loaded with it."
+since_api = "0.2"

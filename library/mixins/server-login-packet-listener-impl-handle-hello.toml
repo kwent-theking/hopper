@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerLoginPacketListenerImpl"
+member = "handleHello"
+aliases = ["net.minecraft.server.network.ServerLoginPacketListenerImpl#handleKey"]
+
+[to]
+hook = "player_login_start"
+
+[info]
+status = "partial"
+notes = "player_login_start: a client says the name it wants to play under, before any check. player_login comes later, with the player accepted."
+since_api = "0.2"
+
+[sunrise]
+hook = "player_login"
+notes = "player_login: the server has accepted a player, before they are in the world. Nothing hears the first packet of a login."

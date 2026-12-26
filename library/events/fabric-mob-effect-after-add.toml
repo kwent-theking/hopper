@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents"
+member = "AFTER_ADD"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$AfterAdd"]
+
+[to]
+hook = "mob_effect_added_detail"
+
+[info]
+status = "partial"
+notes = "mob_effect_added_detail: a mob or a player was given an effect, vanilla's or a mod's, with its amplifier, duration and cause."
+since_api = "0.2"
+
+[sunrise]
+hook = "mob_effect_added"
+notes = "mob_effect_added hears every effect, but just before it is given. For an effect of your own, on_effect_added runs after."

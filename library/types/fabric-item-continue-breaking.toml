@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "allowContinuingBlockBreaking"
+
+[to]
+hook = "should_cause_block_break_reset"
+
+[info]
+status = "partial"
+notes = "Answer should_cause_block_break_reset on your item's ItemPart: does a break start again when the stack in hand changed?"
+since_api = "0.2"

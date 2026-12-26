@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "updateNeighborsAtExceptFromFacing"
+aliases = ["net.minecraft.world.level.Level#updateNeighborsAtExceptFromFacing"]
+
+[to]
+hook = "neighbor_notify"
+
+[info]
+status = "partial"
+notes = "neighbor_notify: a block is about to tell its neighbours that it changed. Return Flow::Cancel to stop it."
+since_api = "0.2"

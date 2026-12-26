@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.structure.StructurePiece"
+aliases = ["net.minecraft.world.level.levelgen.structure.TemplateStructurePiece", "net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer", "net.minecraft.world.level.levelgen.structure.StructurePieceAccessor", "net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext", "net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType", "net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType$ContextlessType", "net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType$StructureTemplateType"]
 
 [to]
 api = "mod_api::StructurePiece"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.resource.v1.DataResourceStore"
+aliases = ["net.fabricmc.fabric.api.resource.v1.DataResourceStore$Mutable", "net.fabricmc.fabric.api.resource.v1.DataResourceStore$Key", "net.fabricmc.fabric.api.resource.v1.DataResourceLoader#DATA_RESOURCE_STORE_KEY", "net.minecraft.server.MinecraftServer#getOrThrow"]
+
+[to]
+rust = "a field of your own"
+
+[info]
+status = "partial"
+notes = "No store on the server: your reload listener writes what it read into your mod's own state, such as a static RwLock, and the rest of the mod reads it there."
+since_api = "0.2"

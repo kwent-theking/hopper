@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerCommonPacketListenerImpl"
+member = "handleCustomPayload"
+
+[to]
+api = "PayloadRegistrar::play_to_server_typed"
+
+[info]
+status = "partial"
+notes = "To receive your own payload, declare it in register: r.payload_handlers().registrar(\"1\").play_to_server_typed with a handler, which runs on the server's thread."
+since_api = "0.2"

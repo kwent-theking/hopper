@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ArmorStand"
+member = "addAdditionalSaveData"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#defineSynchedData", "net.minecraft.world.entity.decoration.ArmorStand#pushEntities", "net.minecraft.world.entity.decoration.ArmorStand#readAdditionalSaveData", "net.minecraft.world.entity.decoration.ArmorStand#tickHeadTurn", "net.minecraft.world.entity.decoration.BlockAttachedEntity#move", "net.minecraft.world.entity.decoration.Cushion#setPos", "net.minecraft.world.entity.decoration.HangingEntity#survives", "net.minecraft.world.entity.decoration.ItemFrame#dropItem"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "One step of a stand, frame, painting or cushion can't be changed. entity_tick_post runs after its tick on the server (check event.kind), entity_join_level as it joins, player_item_frame_change when a player changes a frame, and entity.discard(host) removes it."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.loot.NeoForgeLootContextParams"
+
+[to]
+hook = "loot_drops"
+
+[info]
+status = "partial"
+notes = "event.context of loot_drops has what the roll was given: the tool, the position, the killer."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.gameevent.GameEvent$Context"
+aliases = ["net.minecraft.world.level.gameevent.GameEventListenerRegistry", "net.minecraft.world.level.gameevent.GameEventListenerRegistry$ListenerVisitor", "net.minecraft.world.level.gameevent.BlockPositionSource", "net.minecraft.world.level.gameevent.GameEventListener$DeliveryMode", "net.minecraft.world.level.gameevent.GameEventListener", "net.minecraft.world.level.gameevent.GameEventListener$Provider", "net.minecraft.world.level.gameevent.DynamicGameEventListener#<init>", "net.minecraft.world.level.gameevent.EntityPositionSource", "net.minecraft.world.level.gameevent.PositionSource"]
+
+[to]
+hook = "vanilla_game_event"
+
+[info]
+status = "partial"
+notes = "vanilla_game_event hears each game event, with its id, its place, and the entity and block state it comes from. No listener object to put in the world: check the distance yourself."
+since_api = "0.2"

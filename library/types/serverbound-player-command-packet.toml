@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket"
+aliases = ["net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket$Action", "net.minecraft.network.protocol.game.ServerboundClientCommandPacket", "net.minecraft.network.protocol.game.ServerboundClientCommandPacket$Action"]
+
+[to]
+hook = "client_packet_send"
+
+[info]
+status = "partial"
+notes = "No packet object. The client sends these when the player sprints, leaves a bed, opens a mount's inventory or respawns. On the server, player.respawn(host) respawns a player. The packet itself: host.send_packet sends minecraft:player_command and minecraft:client_command from the client as its id and bytes, client_packet_send can stop one there, and serverbound_packet can on the server."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. The client sends these when the player sprints, leaves a bed, opens a mount's inventory or respawns. On the server, player.respawn(host) respawns a player. The packet itself: host.send_packet sends minecraft:player_command and minecraft:client_command from the client as its id and bytes, and client_packet_send can stop one there. A server mod can't see raw packets."

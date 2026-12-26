@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "getJumpFactor"
+aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#getSpeedFactor"]
+
+[to]
+hook = "block_speed_factor"
+
+[info]
+status = "partial"
+notes = "block_speed_factor and block_jump_factor on your block's part answer how fast one walks and how high one jumps on it: 1.0 is the usual."
+since_api = "0.2"

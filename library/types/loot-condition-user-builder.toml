@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder"
+aliases = ["net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer$Builder#when", "net.minecraft.world.level.storage.loot.entries.UniformContainerBase$Builder#build"]
+
+[to]
+rust = "\"condition\" in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "when(...) is a \"condition\" in the loot table JSON, on the pool, entry or modifier it was called on. Several of them become one {\"type\": \"minecraft:all_of\", \"terms\": [...]}. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

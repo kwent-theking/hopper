@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.dedicated.DedicatedServer"
+member = "isUsingWhitelist"
+aliases = ["net.minecraft.server.dedicated.DedicatedServer#setUsingWhitelist", "net.minecraft.server.dedicated.DedicatedServer#isEnforceWhitelist", "net.minecraft.server.dedicated.DedicatedServer#setEnforceWhitelist", "net.minecraft.server.dedicated.DedicatedServer#kickUnlistedPlayers"]
+
+[to]
+host = "host.server_whitelist"
+
+[info]
+status = "partial"
+notes = "Server side: host.server_whitelist() lists it and host.server_is_whitelisted asks for one player. Turn it on or off with a command: host.commands().run_command(\"whitelist on\"). The whitelist_state_update hook hears it change."
+since_api = "0.2"
+
+[sunrise]
+hook = "whitelist_state_update"
+notes = "The whitelist_state_update hook hears the list turned on or off. To change it, run a command, server side: host.commands().run_command(\"whitelist on\")."

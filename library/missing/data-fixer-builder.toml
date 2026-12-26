@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.datafixers.DataFixerBuilder"
+aliases = ["com.mojang.datafixers.DataFixerBuilder$Result", "com.mojang.datafixers.schemas.Schema", "com.mojang.datafixers.DataFix", "com.mojang.datafixers.Typed", "com.mojang.datafixers.TypeRewriteRule", "com.mojang.datafixers.types.templates.TypeTemplate"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't build a data fixer or describe data types for one. Keep a version number in your own saved data and upgrade it step by step when you load it."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.MenuConstructor"
+member = "createMenu"
+aliases = ["net.minecraft.world.SimpleMenuProvider#menuConstructor"]
+
+[to]
+api = "PlayerRef::open_menu"
+
+[info]
+status = "partial"
+notes = "Server side: player.open_menu(host, block_entity) opens a block entity's menu, and player.open_mod_menu one of yours with no block. The menu type's file gives the slots, so no function builds it."
+since_api = "0.2"

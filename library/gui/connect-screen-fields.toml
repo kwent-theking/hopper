@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.ConnectScreen"
+member = "ABORT_CONNECTION"
+aliases = ["net.minecraft.client.gui.screens.ConnectScreen#status"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The connecting screen can't be read or stopped by a mod."
+since_api = "0.2"

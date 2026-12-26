@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.entries.LootPoolEntry"
+member = "createItemStack"
+aliases = ["net.minecraft.world.level.storage.loot.entries.LootPoolEntry#getWeight"]
+
+[to]
+api = "LevelRef::roll_loot"
+
+[info]
+status = "partial"
+notes = "No hook sees one entry of a roll. To get the stacks of a table, call level.roll_loot(host, table, origin, tool, entity) on the server; to change what a table dropped, use the loot_drops hook."
+since_api = "0.2"

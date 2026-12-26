@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "RESOURCE_KEY_CODEC"
+
+[to]
+rust = "the dimension id, a String (\"minecraft:the_nether\")"
+
+[info]
+status = "partial"
+notes = "A dimension is its id: save and send it as a String."
+since_api = "0.2"

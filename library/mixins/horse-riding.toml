@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.AbstractHorse"
+member = "canJump"
+aliases = ["net.minecraft.world.entity.animal.equine.AbstractHorse#doPlayerRide", "net.minecraft.world.entity.animal.equine.AbstractHorse#executeRidersJump", "net.minecraft.world.entity.animal.equine.AbstractHorse#getRiddenRotation", "net.minecraft.world.entity.animal.equine.AbstractHorse#isImmobile", "net.minecraft.world.entity.animal.equine.AbstractHorse#onPlayerJump", "net.minecraft.world.entity.animal.equine.AbstractHorse#tickRidden"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "How a ridden animal steers and jumps can't be changed. entity_mount says who may get on, living_speed changes how fast it goes, and living_jump_power how high it jumps."
+since_api = "0.2"

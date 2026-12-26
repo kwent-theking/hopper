@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.JukeboxBlockEntity"
+member = "getSongPlayer"
+aliases = ["net.minecraft.world.level.block.entity.JukeboxBlockEntity#getTheItem", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#setTheItem"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"RecordItem\", the disc, and \"ticks_since_song_started\" while it plays. The block's \"has_record\" says whether a disc is in. No call starts or stops the song."
+since_api = "0.2"

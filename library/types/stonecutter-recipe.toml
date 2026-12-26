@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.StonecutterRecipe"
+member = "input"
+aliases = ["net.minecraft.world.item.crafting.StonecutterRecipe#matches", "net.minecraft.world.item.crafting.StonecutterRecipe#assemble", "net.minecraft.world.item.crafting.StonecutterRecipe#SERIALIZER", "net.minecraft.world.item.crafting.StonecutterRecipe#result", "net.minecraft.world.item.crafting.StonecutterRecipe#display", "net.minecraft.world.item.crafting.StonecutterRecipe#isSpecial", "net.minecraft.world.item.crafting.StonecutterRecipe#resultDisplay"]
+
+[to]
+host = "host.recipes_of_type"
+
+[info]
+status = "partial"
+notes = "A recipe file of type minecraft:stonecutting, with ingredient and result. host.recipes_of_type(\"minecraft:stonecutting\") lists them, each with ingredients and results: keep those whose ingredient takes your stack."
+since_api = "0.2"

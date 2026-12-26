@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.common.ClientboundPingPacket"
+aliases = ["net.minecraft.network.protocol.common.ServerboundPongPacket", "net.minecraft.network.protocol.ping.ClientboundPongResponsePacket", "net.minecraft.network.protocol.ping.ServerboundPingRequestPacket", "net.minecraft.network.protocol.common.ClientboundKeepAlivePacket", "net.minecraft.network.protocol.common.ServerboundKeepAlivePacket"]
+
+[to]
+host = "host.client_session"
+
+[info]
+status = "partial"
+notes = "The game's own pings can't be sent or answered by a mod. host.client_session().client_latency() is the ping in milliseconds, and player.latency(host) on the server. On the server, player_pong hears a player's answer to a ping you sent with host.player_send_packet."
+since_api = "0.2"
+
+[sunrise]
+notes = "The game's own pings can't be sent or answered by a mod. host.client_session().client_latency() is the ping in milliseconds, and player.latency(host) on the server. For your own timing, send a payload there and back."

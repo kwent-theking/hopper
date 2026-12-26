@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Monster"
+member = "getProjectile"
+aliases = ["net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#getArrow", "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#performRangedAttack", "net.minecraft.world.entity.monster.skeleton.Stray#getArrow", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#getArrow"]
+
+[to]
+hook = "living_get_projectile"
+
+[info]
+status = "partial"
+notes = "living_get_projectile is asked when a mob or player with a bow looks for its arrow: event.entity, event.weapon, and event.projectile to change. The arrow in flight can be changed in entity_join_level."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "onRelease"
+aliases = ["net.minecraft.client.gui.components.AbstractSliderButton#onRelease", "net.minecraft.client.gui.components.AbstractStringWidget#onRelease"]
+
+[to]
+hook = "screen_mouse_button_released_pre"
+
+[info]
+status = "partial"
+notes = "screen_mouse_button_released_pre: a button released, for every screen. Remember in the press hook that the drag began on your widget, and finish it here."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::mouse_released"
+notes = "mouse_released in your ScreenWidget: a mouse button released after a press on it. The built-in Slider has no release callback, only its value change."

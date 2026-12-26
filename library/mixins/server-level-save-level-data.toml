@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "saveLevelData"
+
+[to]
+hook = "level_save"
+
+[info]
+status = "partial"
+notes = "level_save: a level was saved, by the autosave, /save-all or the server stopping."
+since_api = "0.2"

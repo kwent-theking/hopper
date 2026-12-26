@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.MoverType"
+aliases = ["net.minecraft.world.entity.MoverType#PLAYER", "net.minecraft.world.entity.MoverType#PISTON", "net.minecraft.world.entity.MoverType#SHULKER_BOX", "net.minecraft.world.entity.MoverType#SHULKER"]
+
+[to]
+api = "mod_api::MoveCause"
+
+[info]
+status = "partial"
+notes = "MoveCause::SelfMovement (SELF), Player, Piston, ShulkerBox and Shulker, as the entity_move hook gives it."
+since_api = "0.2"

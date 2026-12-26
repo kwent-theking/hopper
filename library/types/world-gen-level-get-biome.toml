@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "getBiome"
+aliases = ["net.minecraft.world.level.ServerLevelAccessor#getBiome"]
+
+[to]
+api = "FeatureContext::biome"
+
+[info]
+status = "partial"
+notes = "In a feature, context.biome(pos). Outside world generation, level.biome_at(host, pos), server side."
+since_api = "0.2"

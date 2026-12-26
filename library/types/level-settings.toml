@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.LevelSettings"
+member = "<init>"
+aliases = ["net.minecraft.world.level.LevelSettings#dataConfiguration", "net.minecraft.world.level.LevelSettings#allowCommands", "net.minecraft.world.level.LevelSettings#difficultySettings", "net.minecraft.world.level.LevelSettings#levelName", "net.minecraft.world.level.LevelSettings#gameType", "net.minecraft.world.level.LevelSettings#withDifficultyLock", "net.minecraft.world.level.WorldDataConfiguration", "net.minecraft.world.level.LevelSettings$DifficultySettings", "net.minecraft.world.level.DataPackConfig#<init>", "net.minecraft.world.level.DataPackConfig#DEFAULT", "net.minecraft.world.level.DataPackConfig#getDisabled", "net.minecraft.world.level.DataPackConfig#getEnabled", "net.minecraft.world.level.storage.PrimaryLevelData#<init>", "net.minecraft.world.level.storage.PrimaryLevelData#settings", "net.minecraft.world.level.storage.PrimaryLevelData#specialWorldProperty", "net.minecraft.world.level.storage.LevelDataAndDimensions$WorldDataAndGenSettings", "net.minecraft.world.level.storage.PrimaryLevelData$SpecialWorldProperty", "net.minecraft.world.level.storage.LevelDataAndDimensions", "net.minecraft.world.level.storage.DerivedLevelData"]
+
+[to]
+api = "ClientSession::client_server"
+
+[info]
+status = "partial"
+notes = "The settings a world is made with can't be read or set by a mod. For the world that runs: level.difficulty(host), level.game_rule(host, id) and host.client_session().client_server() with its name. Data packs are switched with host.commands().run_command(\"datapack ...\")."
+since_api = "0.2"

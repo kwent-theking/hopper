@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "setBlockState"
+aliases = ["net.minecraft.world.level.chunk.ProtoChunk#setBlockState"]
+
+[to]
+api = "ChunkAccess::set_block"
+
+[info]
+status = "partial"
+notes = "In a chunk generator, chunk.set_block writes a block of the chunk being made. For a loaded chunk use level.set_block: there is no write that skips the level."
+since_api = "0.2"

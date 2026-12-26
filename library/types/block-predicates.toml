@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.blockpredicates.MatchingBlockTagPredicate"
+aliases = ["net.minecraft.world.level.levelgen.blockpredicates.MatchingBlocksPredicate", "net.minecraft.world.level.levelgen.blockpredicates.StateTestingPredicate", "net.minecraft.world.level.levelgen.blockpredicates.AnyOfPredicate", "net.minecraft.world.level.levelgen.blockpredicates.MatchingBiomesPredicate", "net.minecraft.world.level.levelgen.blockpredicates.BlockPredicateType", "net.minecraft.world.level.levelgen.blockpredicates.AllOfPredicate"]
+
+[to]
+rust = "a predicate inside a feature file"
+
+[info]
+status = "partial"
+notes = "Written in placed feature and feature files, by the name in snake case: {\"type\": \"minecraft:matching_blocks\", \"blocks\": \"minecraft:stone\"}, matching_block_tag, matching_fluids, would_survive, replaceable, solid, all_of, any_of and not. No predicate type of your own: in a FeatureType, look with context.state and context.block_in_tag."
+since_api = "0.2"

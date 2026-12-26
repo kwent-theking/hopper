@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.message.v1.ServerMessageEvents"
+member = "GAME_MESSAGE"
+aliases = ["net.fabricmc.fabric.api.message.v1.ServerMessageEvents#ALLOW_GAME_MESSAGE", "net.fabricmc.fabric.api.message.v1.ServerMessageEvents$GameMessage", "net.fabricmc.fabric.api.message.v1.ServerMessageEvents$AllowGameMessage"]
+
+[to]
+hook = "broadcast_message"
+
+[info]
+status = "partial"
+notes = "broadcast_message: a server line (a death, a join, an advancement) is about to go to everyone. Change event.line, or return Flow::Cancel to drop it."
+since_api = "0.2"

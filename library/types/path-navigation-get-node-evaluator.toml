@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.navigation.PathNavigation"
+member = "getNodeEvaluator"
+aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#setCanFloat", "net.minecraft.world.entity.ai.navigation.PathNavigation#setCanOpenDoors", "net.minecraft.world.entity.ai.navigation.PathNavigation#canFloat", "net.minecraft.world.entity.ai.navigation.PathNavigation#canNavigateGround", "net.minecraft.world.entity.ai.navigation.PathNavigation#setRequiredPathLength", "net.minecraft.world.entity.ai.navigation.PathNavigation#setMaxVisitedNodesMultiplier", "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation#getNodeEvaluator", "net.minecraft.world.entity.ai.navigation.FlyingPathNavigation#setRequiredPathLength"]
+
+[to]
+api = "MobRef::set_can_float"
+
+[info]
+status = "partial"
+notes = "Server side: mob.set_can_float(host, true), set_can_open_doors and set_can_pass_doors, with can_float and the like to read them. The rest of the node evaluator isn't open."
+since_api = "0.2"

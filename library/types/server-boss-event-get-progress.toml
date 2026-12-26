@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerBossEvent"
+member = "getProgress"
+aliases = ["net.minecraft.server.level.ServerBossEvent#getColor", "net.minecraft.server.level.ServerBossEvent#getName", "net.minecraft.server.level.ServerBossEvent#getOverlay", "net.minecraft.server.level.ServerBossEvent#getId", "net.minecraft.server.level.ServerBossEvent#shouldCreateWorldFog", "net.minecraft.server.level.ServerBossEvent#shouldDarkenScreen", "net.minecraft.server.level.ServerBossEvent#shouldPlayBossMusic"]
+
+[to]
+api = "BossBarRef::value"
+
+[info]
+status = "partial"
+notes = "Server side, on the BossBarRef host.create_boss_bar gave you: bar.name(host), bar.color(host), bar.overlay(host) and bar.id(host) (a text id, not a UUID), and the progress is bar.value(host) over bar.max(host). The three switches are create_world_fog, darken_screen and play_boss_music."
+since_api = "0.2"

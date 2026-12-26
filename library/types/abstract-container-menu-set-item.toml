@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractContainerMenu"
+member = "setData"
+aliases = ["net.minecraft.world.inventory.AbstractContainerMenu#setItem", "net.minecraft.world.inventory.AbstractContainerMenu#dataSlots", "net.minecraft.world.inventory.InventoryMenu#setItem", "net.minecraft.world.inventory.ChestMenu#setItem", "net.minecraft.world.inventory.AnvilMenu#setItem", "net.minecraft.world.inventory.AbstractCraftingMenu#setItem"]
+
+[to]
+api = "MenuRef::slot_backing"
+
+[info]
+status = "partial"
+notes = "On the server, write to what the slot shows: menu.slot_backing(host, index) says which storage that is, and the client is told by itself. A block entity's data slots are set with set_data_slot. A client can't change a menu on its own."
+since_api = "0.2"

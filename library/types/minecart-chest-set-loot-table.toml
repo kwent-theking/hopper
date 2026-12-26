@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer"
+member = "setLootTable"
+aliases = ["net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#setContainerLootTable", "net.minecraft.world.entity.vehicle.minecart.MinecartChest#setLootTable", "net.minecraft.world.entity.vehicle.minecart.MinecartChest"]
+
+[to]
+host = "host.summon"
+
+[info]
+status = "partial"
+notes = "A chest minecart is an entity of kind minecraft:chest_minecart. Give the loot table when you make it: host.summon it with LootTable and LootTableSeed in its data."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::merge_nbt"
+notes = "A chest minecart is an entity of kind minecraft:chest_minecart. Server side, entity.merge_nbt(host, compound) with LootTable and LootTableSeed gives it a loot table, or level.summon it with them."

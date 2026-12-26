@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.DispenserBlock"
+member = "registerProjectileBehavior"
+aliases = ["net.minecraft.world.level.block.DispenserBlock#getDispenseMethod"]
+
+[to]
+hook = "dispense_item"
+
+[info]
+status = "partial"
+notes = "Nothing to register: dispense_item is asked when a dispenser fires an item. For yours, spawn the projectile there and answer what is left of the stack."
+since_api = "0.2"

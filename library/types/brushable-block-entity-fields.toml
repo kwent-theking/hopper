@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BrushableBlockEntity"
+member = "getItem"
+aliases = ["net.minecraft.world.level.block.entity.BrushableBlockEntity#getHitDirection", "net.minecraft.world.level.block.entity.BrushableBlockEntity#checkReset"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"item\" once a brush has touched it, and \"hit_direction\"; before that, \"LootTable\". The game puts the sand back by itself when the brushing stops."
+since_api = "0.2"

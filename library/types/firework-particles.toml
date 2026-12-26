@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.particle.FireworkParticles"
+aliases = ["net.minecraft.client.particle.FireworkParticles$Starter", "net.minecraft.client.particle.FireworkParticles$SparkParticle"]
+
+[to]
+host = "host.create_fireworks"
+
+[info]
+status = "partial"
+notes = "host.create_fireworks(&request) draws a firework's burst as a rocket does, for this player only. The sparks can't be changed one by one."
+since_api = "0.2"

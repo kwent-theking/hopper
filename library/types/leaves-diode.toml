@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.DiodeBlock"
+member = "isDiode"
+
+[to]
+rust = "the block's id"
+
+[info]
+status = "partial"
+notes = "Compare the id: minecraft:repeater and minecraft:comparator are the two diodes."
+since_api = "0.2"

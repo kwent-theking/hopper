@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings"
+member = "setLiquidSettings"
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#setKnownShape", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#getKnownShape", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#setFinalizeEntities", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#shouldFinalizeEntities"]
+
+[to]
+host = "host.structure_template"
+
+[info]
+status = "partial"
+notes = "No such switches: you place the template's blocks yourself, so set or clear \"waterlogged\" on each state as you want it. A jigsaw structure's file has \"liquid_settings\", \"apply_waterlogging\" or \"ignore_waterlogging\"."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::place_template"
+notes = "No switches: level.place_template places as /place template does. For full control, go through the blocks with level.visit_structure_template and place them yourself. A jigsaw structure's file has \"liquid_settings\", \"apply_waterlogging\" or \"ignore_waterlogging\"."

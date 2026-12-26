@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "hashCode"
+aliases = ["net.minecraft.world.entity.Entity#equals", "net.minecraft.world.entity.decoration.ArmorStand#hashCode", "net.minecraft.world.entity.item.ItemEntity#hashCode", "net.minecraft.client.player.RemotePlayer#hashCode", "net.minecraft.world.entity.monster.zombie.Zombie#hashCode", "net.minecraft.world.entity.animal.feline.Cat#hashCode", "net.minecraft.server.level.ServerPlayer#equals", "net.minecraft.server.level.ServerPlayer#hashCode", "net.minecraft.world.entity.decoration.HangingEntity#equals"]
+
+[to]
+api = "EntityRef::id"
+
+[info]
+status = "partial"
+notes = "An entity's hash is its number, entity.id. Use the id as the key of a HashMap; keep the UUID (entity.uuid(host)) when it must last past a restart."
+since_api = "0.2"

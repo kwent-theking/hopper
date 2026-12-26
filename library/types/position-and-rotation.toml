@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.PositionAndRotation"
+aliases = ["net.minecraft.core.PositionAndRotation$Mutable"]
+
+[to]
+rust = "([f64; 3], f32, f32)"
+
+[info]
+status = "partial"
+notes = "No such class: keep the position, yaw and pitch as plain numbers. Server side, entity.teleport_to(host, pos, Some([yaw, pitch])) takes them."
+since_api = "0.2"

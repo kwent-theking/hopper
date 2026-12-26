@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent"
+
+[to]
+hook = "item_decorations"
+
+[info]
+status = "partial"
+notes = "item_decorations runs after an item's bar, cooldown and count are drawn, for every item: check event.stack, then draw with event.draw at event.x and event.y."
+since_api = "0.2"

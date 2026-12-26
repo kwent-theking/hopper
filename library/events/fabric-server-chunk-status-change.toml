@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents"
+member = "FULL_CHUNK_STATUS_CHANGE"
+aliases = ["net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents$FullChunkStatusChange"]
+
+[to]
+hook = "chunk_ticket_level_updated"
+
+[info]
+status = "partial"
+notes = "chunk_ticket_level_updated: how strongly a chunk is kept loaded changed, event.old and event.new. They are ticket levels, not the four full statuses: 31 and less ticks entities, 32 ticks blocks, 33 is only loaded."
+since_api = "0.2"

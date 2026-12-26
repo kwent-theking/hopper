@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.toasts.SystemToast"
+member = "onWorldDeleteFailure"
+aliases = ["net.minecraft.client.gui.components.toasts.SystemToast#onPackCopyFailure", "net.minecraft.client.gui.components.toasts.SystemToast#onWorldAccessFailure"]
+
+[to]
+host = "host.add_toast"
+
+[info]
+status = "partial"
+notes = "No ready-made failure toast: host.add_toast with a ModToast of your own title and description."
+since_api = "0.2"

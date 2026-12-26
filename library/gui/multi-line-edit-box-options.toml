@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.MultiLineEditBox"
+member = "setValueListener"
+aliases = ["net.minecraft.client.gui.components.MultiLineEditBox#setCharacterLimit", "net.minecraft.client.gui.components.MultiLineEditBox#setLineLimit", "net.minecraft.client.gui.components.MultiLineEditBox#extractBackground", "net.minecraft.client.gui.components.MultiLineEditBox#<init>", "net.minecraft.client.gui.components.MultiLineEditBox$Builder", "net.minecraft.client.gui.components.MultiLineEditBox$Builder#setPlaceholder", "net.minecraft.client.gui.components.MultiLineEditBox$Builder#setShowBackground", "net.minecraft.client.gui.components.MultiLineEditBox$Builder#setShowDecorations", "net.minecraft.client.gui.components.MultiLineEditBox$Builder#<init>", "net.minecraft.client.gui.components.MultiLineEditBox$Builder#setCursorColor", "net.minecraft.client.gui.components.MultiLineEditBox$Builder#setTextColor", "net.minecraft.client.gui.components.MultiLineEditBox$Builder#setTextShadow", "net.minecraft.client.gui.components.AbstractTextAreaWidget#<init>", "net.minecraft.client.gui.components.AbstractTextAreaWidget#extractDecorations"]
+
+[to]
+api = "mod_api::TextEdit"
+
+[info]
+status = "partial"
+notes = "No multi-line box to set up: keep a TextEdit with multiline = true. max_length is the character limit (32 unless you set it). After each key, compare its value with the old one for the listener. The placeholder, colours and frame are what you draw."
+since_api = "0.2"

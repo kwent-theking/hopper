@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "getDestroyProgress"
+aliases = ["net.minecraft.world.level.block.ChestBlock#getDestroyProgress", "net.minecraft.world.level.block.DoorBlock#getDestroyProgress", "net.minecraft.world.level.block.DispenserBlock#getDestroyProgress", "net.minecraft.world.level.block.LeverBlock#getDestroyProgress", "net.minecraft.world.level.block.ButtonBlock#getDestroyProgress", "net.minecraft.world.level.block.AbstractCauldronBlock#getDestroyProgress", "net.minecraft.world.level.block.TrapDoorBlock#getDestroyProgress", "net.minecraft.world.level.block.ChiseledBookShelfBlock#getDestroyProgress", "net.minecraft.world.level.block.ScaffoldingBlock#getDestroyProgress", "net.minecraft.world.level.block.FenceGateBlock#getDestroyProgress", "net.minecraft.world.level.block.CeilingHangingSignBlock#getDestroyProgress", "net.minecraft.world.level.block.GrassBlock#getDestroyProgress", "net.minecraft.world.level.block.LightningRodBlock#getDestroyProgress", "net.minecraft.world.level.block.SnowyBlock#getDestroyProgress", "net.minecraft.world.level.block.RailBlock#getDestroyProgress", "net.minecraft.world.level.block.piston.PistonHeadBlock#getDestroyProgress", "net.minecraft.world.level.block.piston.PistonBaseBlock#getDestroyProgress", "net.minecraft.world.level.block.PressurePlateBlock#getDestroyProgress", "net.minecraft.world.level.block.StandingSignBlock#getDestroyProgress", "net.minecraft.world.level.block.WallHangingSignBlock#getDestroyProgress", "net.minecraft.world.level.block.FenceBlock#getDestroyProgress", "net.minecraft.world.level.block.CopperBulbBlock#getDestroyProgress", "net.minecraft.world.level.block.EndRodBlock#getDestroyProgress", "net.minecraft.world.level.block.PotentSulfurBlock#getDestroyProgress", "net.minecraft.world.level.block.WallBlock#getDestroyProgress"]
+
+[to]
+hook = "destroy_progress"
+
+[info]
+status = "partial"
+notes = "destroy_progress on your block's part: the share of the block one tick of mining takes away. Answer Some(share) for yours, or None to keep the usual sum. For plain hardness, set BlockProperties.hardness."
+since_api = "0.2"

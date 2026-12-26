@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getBlockCollisions"
+aliases = ["net.minecraft.server.level.ServerLevel#getBlockCollisions", "net.minecraft.world.level.CollisionGetter#getBlockCollisions", "net.minecraft.world.level.LevelAccessor#getBlockCollisions"]
+
+[to]
+api = "LevelRef::collision_boxes"
+
+[info]
+status = "partial"
+notes = "level.collision_boxes(host, [min_x, min_y, min_z, max_x, max_y, max_z]) lists the blocks' collision boxes that reach a box, in world numbers. It doesn't know an entity, so what depends on one (scaffolding, powder snow) is as for none."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_block_collisions"
+notes = "level.visit_block_collisions(host, [min_x, min_y, min_z, max_x, max_y, max_z], visit) goes through the collision shapes of the blocks that reach a box. It doesn't know an entity, so what depends on one (scaffolding, powder snow) is as for none."

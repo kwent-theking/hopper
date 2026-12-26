@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.LevelChunk$EntityCreationType"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk$EntityCreationType#IMMEDIATE", "net.minecraft.world.level.chunk.LevelChunk$EntityCreationType#CHECK", "net.minecraft.world.level.chunk.LevelChunk$EntityCreationType#QUEUED"]
+
+[to]
+host = "host.block_entity"
+
+[info]
+status = "partial"
+notes = "No choice to make: host.block_entity(level, pos) gives the block entity of a loaded chunk, or None."
+since_api = "0.2"

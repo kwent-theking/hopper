@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "toFlatList"
+aliases = ["net.minecraft.network.chat.Component#contains"]
+
+[to]
+rust = "a recursive walk over text.children"
+
+[info]
+status = "partial"
+notes = "No flat list: walk text.children yourself and push each part, with the style it takes from its parent where it sets none. To look for words, search the string from host.text_string(&text)."
+since_api = "0.2"

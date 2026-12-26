@@ -8,5 +8,5 @@ api = "mod_api::Text::with_style"
 
 [info]
 status = "partial"
-notes = "text.with_style(TextStyle { color: Some(format!(\"#{rgb:06X}\")), ..Default::default() }): TextStyle's colour is a name or #RRGGBB."
+notes = "let mut style = TextStyle::default(); style.color = Some(format!(\"#{rgb:06X}\")); then text.with_style(style). The colour is a name or #RRGGBB. TextStyle can't be written out with { }."
 since_api = "0.2"

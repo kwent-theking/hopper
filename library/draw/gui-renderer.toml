@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.render.GuiRenderer"
+member = "CLEAR_COLOR"
+aliases = ["net.minecraft.client.gui.render.GuiRenderer#<init>", "net.minecraft.client.gui.render.GuiRenderer#endFrame", "net.minecraft.client.gui.render.GuiRenderer#close", "net.minecraft.client.gui.render.GuiRenderer$Draw", "net.minecraft.client.gui.render.GuiRenderer$Draw#textureSetup", "net.minecraft.client.gui.render.DynamicAtlasAllocator", "net.minecraft.client.gui.render.DynamicAtlasAllocator#usedSlotByKey", "net.minecraft.client.gui.render.DynamicAtlasAllocator$Slot", "net.minecraft.client.gui.render.DynamicAtlasAllocator$Slot#fresh", "net.minecraft.client.gui.render.DynamicAtlasAllocator$SlotState", "net.minecraft.client.gui.render.DynamicAtlasAllocator$SlotState#READY", "net.minecraft.client.gui.render.DynamicAtlasAllocator$SlotState#STALE"]
+
+[to]
+hook = "gui_render_post"
+
+[info]
+status = "partial"
+notes = "The game's GUI renderer is out of reach. Draw with event.draw in the GUI hooks; gui_render_post comes after everything, screens included."
+since_api = "0.2"
+
+[sunrise]
+hook = "screen_render_post"
+notes = "The game's GUI renderer is out of reach. Draw with event.draw in the GUI hooks: render_gui_post over the HUD, screen_render_post over a screen."

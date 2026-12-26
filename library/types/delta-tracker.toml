@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.DeltaTracker"
-aliases = ["net.minecraft.client.render.RenderTickCounter"]
+aliases = ["net.minecraft.client.render.RenderTickCounter", "net.minecraft.client.DeltaTracker$Timer#getGameTimeDeltaPartialTick", "net.minecraft.client.DeltaTracker$Timer#getGameTimeDeltaTicks", "net.minecraft.client.DeltaTracker$Timer#getRealtimeDeltaTicks"]
 
 [to]
 hook = "render_frame_pre"

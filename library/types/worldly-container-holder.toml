@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.WorldlyContainerHolder"
+member = "getContainer"
+aliases = ["net.minecraft.world.WorldlyContainerHolder"]
+
+[to]
+api = "LevelRef::capability"
+
+[info]
+status = "partial"
+notes = "A composter or other block without a block entity answers too: level.capability(host, &ITEMS, pos, side), on the server. For a block of yours, provide the ITEMS capability for it."
+since_api = "0.2"

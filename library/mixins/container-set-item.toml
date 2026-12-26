@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity"
+member = "setItem"
+aliases = ["net.minecraft.world.level.block.entity.BaseContainerBlockEntity#setItem", "net.minecraft.world.level.block.entity.ListBackedContainer#setItem", "net.minecraft.world.level.block.entity.BarrelBlockEntity#setItems", "net.minecraft.world.level.block.entity.ChestBlockEntity#setItems", "net.minecraft.world.level.block.entity.DispenserBlockEntity#setItems", "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity#removeItem", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#popOutTheItem", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#onSongChanged", "net.minecraft.world.level.block.entity.JukeboxBlockEntity#notifyItemChangedInJukebox"]
+
+[to]
+hook = "inventory_move_item"
+
+[info]
+status = "partial"
+notes = "No hook runs each time a slot changes. inventory_move_item hears hoppers, container_click a player's click, and player_container_close the end of it. For a jukebox, compare its \"has_record\" from tick to tick."
+since_api = "0.2"
+
+[sunrise]
+hook = "inventory_move_item"
+notes = "No hook runs each time a slot changes. inventory_move_item hears hoppers, and player_container_close the end of a player's visit. For a jukebox, compare its \"has_record\" from tick to tick."

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "entityMap"
+aliases = ["net.minecraft.server.level.ChunkMap#getPlayersCloseForSpawning", "net.minecraft.server.level.ChunkMap#anyPlayerCloseEnoughForSpawning", "net.minecraft.server.level.ServerEntity#<init>", "net.minecraft.server.level.ServerEntity#synchronizer", "net.minecraft.server.level.ServerEntity#entity", "net.minecraft.server.level.ServerEntity#trackedDataValues", "net.minecraft.server.level.ServerEntity#positionCodec", "net.minecraft.server.level.ServerEntity#lastSentYRot", "net.minecraft.server.level.ServerEntity#lastSentYHeadRot", "net.minecraft.server.level.ServerEntity#lastSentXRot", "net.minecraft.server.level.ServerEntity#lastSentMovement", "net.minecraft.server.level.ServerEntity#lastPassengers", "net.minecraft.server.level.ServerEntity#interpolationTracker", "net.minecraft.server.level.ServerEntity#getPositionBase", "net.minecraft.server.level.ServerEntity#getLastSentYRot", "net.minecraft.server.level.ServerEntity#getLastSentYHeadRot", "net.minecraft.server.level.ServerEntity#getLastSentXRot", "net.minecraft.server.level.ServerEntity#getLastSentMovement", "net.minecraft.server.level.ServerEntity#wasOnGround", "net.minecraft.server.level.ServerEntity$Synchronizer", "net.minecraft.server.level.ServerChunkCache#sendToTrackingPlayers", "net.minecraft.server.level.ChunkMap#move", "net.minecraft.server.level.ChunkMap#updatePlayerStatus"]
+
+[to]
+api = "EntityRef::trackers"
+
+[info]
+status = "partial"
+notes = "The game's tracking is its own. entity.trackers(host) lists the players who see an entity, on the server, and a payload token's send_tracking_entity sends your data to all of them."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::visit_trackers"
+notes = "The game's tracking is its own. entity.visit_trackers(host, callback) goes through the players who see an entity, on the server, and a payload token's send_tracking_entity sends your data to all of them."

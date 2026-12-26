@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.tutorial.Tutorial"
+
+[to]
+hook = "toast_add"
+
+[info]
+status = "partial"
+notes = "The tutorial's steps can't be read or moved on. toast_add hears its messages before they show, as ToastKind::Tutorial: return Flow::Cancel to keep one away."
+since_api = "0.2"

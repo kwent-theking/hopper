@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "visitUnbounded"
+aliases = ["net.minecraft.network.chat.Component#visitWithoutResult", "net.minecraft.network.chat.MutableComponent#visitUnbounded", "net.minecraft.network.chat.FormattedText#visit", "net.minecraft.network.chat.FormattedText#visitUnbounded", "net.minecraft.network.chat.FormattedText#visitWithoutResult", "net.minecraft.network.chat.FormattedText#STOP_ITERATION", "net.minecraft.network.chat.FormattedText$ContentConsumer", "net.minecraft.network.chat.FormattedText$ContentConsumer#accept"]
+
+[to]
+rust = "a recursive walk over text.content and text.children"
+
+[info]
+status = "partial"
+notes = "Walk the Text yourself: its content, then each of text.children, and return early to stop (STOP_ITERATION). For the shown string alone, use host.text_string(&text)."
+since_api = "0.2"

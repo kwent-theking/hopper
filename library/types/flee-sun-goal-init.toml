@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.FleeSunGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.FleeSunGoal"]
+
+[to]
+api = "MobRef::add_goal"
+
+[info]
+status = "partial"
+notes = "Vanilla's own goal, server side: mob.add_goal(host, priority, &GoalSpec::FleeSun { speed }). Goals added this way aren't saved: add them again in entity_join_level."
+since_api = "0.2"

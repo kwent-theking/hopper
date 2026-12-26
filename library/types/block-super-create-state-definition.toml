@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "createBlockStateDefinition"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#createBlockStateDefinition", "net.minecraft.world.level.block.DispenserBlock#createBlockStateDefinition", "net.minecraft.world.level.block.AbstractCandleBlock#createBlockStateDefinition", "net.minecraft.world.level.block.ButtonBlock#createBlockStateDefinition", "net.minecraft.world.level.block.MultifaceBlock#createBlockStateDefinition", "net.minecraft.world.level.block.MultifaceSpreadeableBlock#createBlockStateDefinition", "net.minecraft.world.level.block.GrowingPlantHeadBlock#createBlockStateDefinition", "net.minecraft.world.level.block.TurtleEggBlock#createBlockStateDefinition", "net.minecraft.world.level.block.SpeleothemBlock#createBlockStateDefinition", "net.minecraft.world.level.block.BedBlock#createBlockStateDefinition", "net.minecraft.world.level.block.TallFlowerBlock#createBlockStateDefinition", "net.minecraft.world.level.block.RotatedPillarBlock#createBlockStateDefinition", "net.minecraft.world.level.block.FenceBlock#createBlockStateDefinition"]
+
+[to]
+api = "mod_api::Block"
+
+[info]
+status = "partial"
+notes = "No method to extend: put each property of your own in the Block's state_properties, a BlockStateProperty by name. The ones its template has come along by themselves."
+since_api = "0.2"

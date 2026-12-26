@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.TickingBlockEntity"
+
+[to]
+hook = "block_entity_tick"
+
+[info]
+status = "partial"
+notes = "No ticker objects to hold: a mod block entity ticks through block_entity_tick, and the game keeps the list."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.registries.holdersets.OrHolderSet"
+aliases = ["net.neoforged.neoforge.registries.holdersets.AndHolderSet", "net.neoforged.neoforge.registries.holdersets.NotHolderSet"]
+
+[to]
+rust = "a tag file"
+
+[info]
+status = "partial"
+notes = "For \"any of these\", make a tag that holds them all: data/<id>/tags/<registry folder>/<name>.json. For \"both\" or \"not\", check two tags in code."
+since_api = "0.2"

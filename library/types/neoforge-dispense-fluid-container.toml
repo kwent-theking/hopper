@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.fluid.DispenseFluidContainer"
+
+[to]
+api = "block::fluid_util::dispense_container"
+
+[info]
+status = "partial"
+notes = "fluid_util::dispense_container(host, event), called from the dispense hook of your item."
+since_api = "0.2"

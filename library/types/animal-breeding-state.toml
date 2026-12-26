@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.Animal"
+member = "canFallInLove"
+aliases = ["net.minecraft.world.entity.animal.Animal#canMate", "net.minecraft.world.entity.animal.Animal#getInLoveTime", "net.minecraft.world.entity.animal.Animal#getLoveCause", "net.minecraft.world.entity.animal.Animal#spawnChildFromBreeding", "net.minecraft.world.entity.animal.panda.Panda#canFallInLove"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has InLove, the ticks of love mode left, and LoveCause, the player who fed it. Whether two animals may mate can't be asked. entity_enter_love_mode_pre can refuse love mode, baby_entity_spawn the baby, and entity_breed hears a pair that bred."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: entity.nbt(host) has InLove, the ticks of love mode left, and LoveCause, the player who fed it. Whether two animals may mate can't be asked. baby_entity_spawn can refuse or change the baby, entity_enter_love_mode hears love mode begin, and entity_breed hears a pair that bred."

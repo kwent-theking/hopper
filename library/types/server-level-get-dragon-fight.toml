@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "getDragonFight"
+
+[to]
+api = "LevelRef::dragon_fight"
+
+[info]
+status = "partial"
+notes = "Server side: level.dragon_fight(host) reads the End's fight: dragon_killed, previously_killed, respawn_stage and alive_crystals. level.dragon_fight_try_respawn(host) starts a respawn."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: level.dragon_fight(host) reads the End's fight: won, previously_won, respawn_stage and alive_crystals. level.dragon_fight_try_respawn(host) starts a respawn."

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket"
+aliases = ["net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Pos", "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$PosRot", "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Rot", "net.minecraft.network.protocol.game.ServerboundPlayerInputPacket", "net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket", "net.minecraft.network.protocol.game.ServerboundClientTickEndPacket", "net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket"]
+
+[to]
+hook = "movement_input"
+
+[info]
+status = "partial"
+notes = "No packet object. The client sends these by itself as the player moves: change the keys in movement_input. On the server, player_move hears a move and can refuse it. The packet itself: host.send_packet sends minecraft:move_player_pos, minecraft:move_player_pos_rot, minecraft:move_player_rot, minecraft:move_player_status_only, minecraft:player_input, minecraft:player_abilities, minecraft:client_tick_end and minecraft:player_loaded from the client as its id and bytes, client_packet_send can stop one there, and serverbound_packet can on the server."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. The client sends these by itself as the player moves: change the keys in movement_input_update. On the server, player_move hears a move and can refuse it. The packet itself: host.send_packet sends minecraft:move_player_pos, minecraft:move_player_pos_rot, minecraft:move_player_rot, minecraft:move_player_status_only, minecraft:player_input, minecraft:player_abilities, minecraft:client_tick_end and minecraft:player_loaded from the client as its id and bytes, and client_packet_send can stop one there. A server mod can't see raw packets."
+hook = "movement_input_update"

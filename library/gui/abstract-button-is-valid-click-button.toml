@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractButton"
+member = "isValidClickButton"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#isValidClickButton"]
+
+[to]
+rust = "event.button == 0"
+
+[info]
+status = "partial"
+notes = "Vanilla's widgets only take the left button: event.button == 0 in screen_mouse_button_pressed_pre."
+since_api = "0.2"

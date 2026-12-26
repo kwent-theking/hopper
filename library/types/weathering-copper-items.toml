@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.WeatheringCopperItems"
+member = "exposed"
+aliases = ["net.minecraft.world.item.WeatheringCopperItems#oxidized", "net.minecraft.world.item.WeatheringCopperItems#unaffected", "net.minecraft.world.item.WeatheringCopperItems#waxed", "net.minecraft.world.item.WeatheringCopperItems#waxedExposed", "net.minecraft.world.item.WeatheringCopperItems#waxedOxidized", "net.minecraft.world.item.WeatheringCopperItems#waxedWeathered", "net.minecraft.world.item.WeatheringCopperItems#weathered"]
+
+[to]
+rust = "item ids"
+
+[info]
+status = "partial"
+notes = "The eight items are ids: minecraft:copper_bars, exposed_, weathered_ and oxidized_ in front, and waxed_ before those. List the ones of your family in a constant."
+since_api = "0.2"

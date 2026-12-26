@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.WorldGenRegion"
+member = "<init>"
+aliases = ["net.minecraft.server.level.WorldGenRegion#registryAccess", "net.minecraft.server.level.WorldGenRegion#destroyBlock", "net.minecraft.server.level.WorldGenRegion#setBlock"]
+
+[to]
+api = "mod_api::FeatureContext"
+
+[info]
+status = "partial"
+notes = "A feature's place gets a FeatureContext, which reads and sets blocks around the chunk being made. A mod can't make a region itself."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.golem.CopperGolemOxidationLevel"
+aliases = ["net.minecraft.world.entity.animal.golem.CopperGolemOxidationLevels", "net.minecraft.world.entity.animal.golem.CopperGolemOxidationLevel#texture", "net.minecraft.world.entity.animal.golem.CopperGolemOxidationLevel#eyeTexture", "net.minecraft.world.entity.animal.golem.CopperGolemOxidationLevels#getOxidationLevel"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Its look for each stage is fixed by the game, textures/entity/copper_golem/ in the resource pack. A live one's stage is weather_state in entity.nbt(host), server side."
+since_api = "0.2"

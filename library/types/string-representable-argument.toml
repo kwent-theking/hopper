@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.StringRepresentableArgument"
+aliases = ["net.minecraft.commands.arguments.TeamColorArgument", "net.minecraft.commands.arguments.HexColorArgument"]
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "No enum argument kind. For a fixed set of words, r.register_command_argument(\"mode\", ChoiceArgument::new([\"low\", \"high\"])) in register, then <name:mymod:mode> in the usage. For a colour such as FF8800, register a type of your own whose parse checks the text."
+since_api = "0.2"

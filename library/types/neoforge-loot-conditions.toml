@@ -1,0 +1,16 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.loot.IGlobalLootModifier"
+aliases = ["net.neoforged.neoforge.common.loot.LootTableIdCondition", "net.neoforged.neoforge.common.loot.LootTableIdCondition$Builder", "net.neoforged.neoforge.common.loot.AddTableLootModifier"]
+
+[to]
+hook = "loot_drops"
+
+[info]
+status = "partial"
+notes = "No loot modifier files: make the change in loot_drops (block and mob drops) or container_loot_filled (chests), and check in code what the conditions checked."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::GlobalLootModifierSerializer"
+notes = "Loot modifier files work: ship them in data/<id>/loot_modifiers/. A kind of your own is a GlobalLootModifierSerializer."

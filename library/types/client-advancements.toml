@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.ClientAdvancements"
+
+[to]
+host = "host.local_advancement_progress"
+
+[info]
+status = "partial"
+notes = "host.local_advancement_progress(id) is how far this player has come in one advancement. The whole tree and its tabs can't be read in the client: send what you need from your server side."
+since_api = "0.2"
+
+[sunrise]
+notes = "What the client knows of advancements can't be read. Server side, player.advancement_progress(host, id) has it: send what you need in a payload."
+api = "PlayerRef::advancement_progress"

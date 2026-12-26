@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "getJumpBoostPower"
+aliases = ["net.minecraft.world.entity.LivingEntity#getJumpPower", "net.minecraft.world.entity.animal.equine.AbstractHorse#getJumpBoostPower", "net.minecraft.world.entity.monster.Monster#getJumpPower"]
+
+[to]
+hook = "living_jump_power"
+
+[info]
+status = "partial"
+notes = "living_jump_power: a living entity is about to jump; change its power there. The attribute minecraft:jump_strength does it for good."
+since_api = "0.2"

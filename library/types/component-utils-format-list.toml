@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ComponentUtils"
+member = "formatList"
+aliases = ["net.minecraft.network.chat.ComponentUtils#DEFAULT_SEPARATOR", "net.minecraft.network.chat.ComponentUtils#DEFAULT_NO_STYLE_SEPARATOR"]
+
+[to]
+api = "mod_api::Text::append"
+
+[info]
+status = "partial"
+notes = "No helper: start with Text::literal(\"\") and append each part, with Text::literal(\", \") in between. The game's own separator is gray."
+since_api = "0.2"

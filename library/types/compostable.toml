@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.Compostable"
+member = "<init>"
+aliases = ["net.minecraft.world.item.component.Compostable#layers"]
+
+[to]
+rust = "the minecraft:compostable component"
+
+[info]
+status = "partial"
+notes = "What a composter makes of an item is its minecraft:compostable component, with layers. Set it in the declared Item's components. host.item_compost_chance(item) reads the chance, and compost_item hears a composter being filled."
+since_api = "0.2"

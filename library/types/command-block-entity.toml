@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.CommandBlockEntity"
+member = "getCommandBlock"
+aliases = ["net.minecraft.world.level.BaseCommandBlock#getCommand", "net.minecraft.world.level.BaseCommandBlock#<init>", "net.minecraft.world.level.BaseCommandBlock#getLastOutput", "net.minecraft.world.level.BaseCommandBlock#performCommand", "net.minecraft.world.level.BaseCommandBlock#setTrackOutput"]
+
+[to]
+api = "BlockEntityRef::merge_data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"Command\", \"LastOutput\", \"TrackOutput\", \"SuccessCount\", \"auto\" and \"powered\". Server side, be.merge_data(host, compound) changes the command, and host.commands().run_command(line) runs one."
+since_api = "0.2"

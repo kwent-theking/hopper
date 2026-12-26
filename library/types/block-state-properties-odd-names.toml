@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.VaultBlock"
+member = "STATE"
+aliases = ["net.minecraft.world.level.block.RespawnAnchorBlock#CHARGE", "net.minecraft.world.level.block.BubbleColumnBlock#DRAG_DOWN", "net.minecraft.world.level.block.FlowerBedBlock#AMOUNT", "net.minecraft.world.level.block.EndPortalFrameBlock#HAS_EYE", "net.minecraft.world.level.block.LeafLitterBlock#AMOUNT"]
+
+[to]
+rust = "state property names"
+
+[info]
+status = "partial"
+notes = "These constants have another name in the block's state: HAS_EYE is \"eye\", CHARGE \"charges\", DRAG_DOWN \"drag\", FlowerBedBlock.AMOUNT \"flower_amount\", VaultBlock.STATE \"vault_state\". Read one with level.block_property(host, pos, \"eye\"), server side, and set it with state.with."
+since_api = "0.2"

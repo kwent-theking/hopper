@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "isHovered"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#isHighlighted", "net.minecraft.client.gui.components.AbstractWidget#onStopHovering", "net.minecraft.client.gui.components.AbstractSliderButton#isHovered", "net.minecraft.client.gui.components.AbstractButton#isHovered", "net.minecraft.client.gui.components.ImageButton#isHighlighted", "net.minecraft.client.gui.components.MultiLineTextWidget#isHovered", "net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton#isHovered"]
+
+[to]
+api = "ScreenView::mouse"
+
+[info]
+status = "partial"
+notes = "No hovered flag: compare event.screen.mouse with the widget's rect, x <= mouse[0] && mouse[0] < x + width, and the same for y. isHighlighted is hovered or focused: also check widgets.focused(). Widgets::draw highlights your buttons by itself."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenChild::hovered"
+notes = "host.screen_widgets()?.child(id) gives a listed widget with hovered. For your own ScreenWidget, compare the mouse render gets with your bounds, and keep the value set_focused gives: isHighlighted is hovered or focused."

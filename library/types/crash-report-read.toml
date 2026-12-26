@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.CrashReport"
+member = "getFriendlyReport"
+aliases = ["net.minecraft.CrashReport#getException", "net.minecraft.CrashReport#getTitle", "net.minecraft.CrashReport#saveToFile", "net.minecraft.ReportedException", "net.minecraft.ReportType", "net.minecraft.CrashReportUtil", "net.minecraft.DefaultUncaughtExceptionHandler", "net.minecraft.DefaultUncaughtExceptionHandlerWithName"]
+
+[to]
+rust = "a Result and a log line"
+
+[info]
+status = "partial"
+notes = "No crash report object to read or save. Return a Result from your own code and log the error; r.crash_section(label, section) in register adds lines to the game's reports."
+since_api = "0.2"

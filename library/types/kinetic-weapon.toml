@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.KineticWeapon"
+member = "damageConditions"
+aliases = ["net.minecraft.world.item.component.KineticWeapon#delayTicks", "net.minecraft.world.item.component.KineticWeapon#dismountConditions", "net.minecraft.world.item.component.KineticWeapon#knockbackConditions", "net.minecraft.world.item.component.KineticWeapon#contactCooldownTicks", "net.minecraft.world.item.component.KineticWeapon#damageMultiplier", "net.minecraft.world.item.component.KineticWeapon#forwardMovement", "net.minecraft.world.item.component.KineticWeapon#hitSound", "net.minecraft.world.item.component.KineticWeapon#sound", "net.minecraft.world.item.component.KineticWeapon$Condition#maxDurationTicks", "net.minecraft.world.item.component.KineticWeapon$Condition#minRelativeSpeed", "net.minecraft.world.item.component.KineticWeapon$Condition#minSpeed"]
+
+[to]
+rust = "the minecraft:kinetic_weapon component"
+
+[info]
+status = "partial"
+notes = "A spear's charge is the minecraft:kinetic_weapon component: contact_cooldown_ticks, delay_ticks, forward_movement, damage_multiplier, sound, hit_sound, and damage_conditions, knockback_conditions and dismount_conditions, each with max_duration_ticks, min_speed and min_relative_speed. Set it in the declared Item's components, as (\"minecraft:kinetic_weapon\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

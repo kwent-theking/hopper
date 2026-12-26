@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.BiomeManager"
+aliases = ["net.minecraft.world.level.biome.BiomeManager$NoiseBiomeSource"]
+
+[to]
+api = "LevelRef::biome_at"
+
+[info]
+status = "partial"
+notes = "level.biome_at(host, pos) is the biome at a block, server side, with the soft borders the game gives them; client side it is level.client_biome(host, pos). The seed for the borders is the game's own."
+since_api = "0.2"

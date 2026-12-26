@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents"
+member = "BEFORE_ADD"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$BeforeAdd"]
+
+[to]
+hook = "mob_effect_applicable"
+
+[info]
+status = "partial"
+notes = "mob_effect_applicable is asked before an effect is given, vanilla's or a mod's, each time the game checks. Don't answer it if you only watch: return None."
+since_api = "0.2"
+
+[sunrise]
+hook = "mob_effect_added"
+notes = "mob_effect_added: an effect was accepted and is about to be given to an entity, vanilla's or a mod's."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.model.UnbakedModel"
+aliases = ["net.minecraft.client.resources.model.UnbakedModel$GuiLight", "net.minecraft.client.resources.model.cuboid.CuboidFace", "net.minecraft.client.resources.model.cuboid.CuboidFace$UVs", "net.minecraft.client.resources.model.cuboid.CuboidModel", "net.minecraft.client.resources.model.cuboid.CuboidModel$Deserializer", "net.minecraft.client.resources.model.cuboid.CuboidModelElement", "net.minecraft.client.resources.model.cuboid.CuboidModelElement$Deserializer", "net.minecraft.client.resources.model.cuboid.CuboidRotation", "net.minecraft.client.resources.model.cuboid.CuboidRotation$EulerXYZRotation", "net.minecraft.client.resources.model.cuboid.CuboidRotation$RotationValue", "net.minecraft.client.resources.model.cuboid.CuboidRotation$SingleAxisRotation", "net.minecraft.client.resources.model.cuboid.FaceBakery", "net.minecraft.client.resources.model.cuboid.ItemModelGenerator", "net.minecraft.client.resources.model.cuboid.ItemModelGenerator$SideDirection", "net.minecraft.client.resources.model.cuboid.MissingCuboidModel", "net.minecraft.client.resources.model.cuboid.UnbakedCuboidGeometry", "net.minecraft.client.resources.model.geometry.UnbakedGeometry", "net.minecraft.client.resources.model.sprite.TextureSlots", "net.minecraft.client.resources.model.sprite.TextureSlots$Data", "net.minecraft.client.resources.model.sprite.TextureSlots$Data$Builder", "net.minecraft.client.resources.model.sprite.TextureSlots$Reference", "net.minecraft.client.resources.model.sprite.TextureSlots$Resolver", "net.minecraft.client.resources.model.sprite.TextureSlots$SlotContents", "net.minecraft.client.resources.model.sprite.TextureSlots$Value"]
+
+[to]
+rust = "a model file: assets/<ns>/models/<name>.json"
+
+[info]
+status = "partial"
+notes = "A model is a file, assets/<ns>/models/<name>.json: parent, textures, gui_light, ambientocclusion, display and elements, each with from, to, rotation and faces (uv, texture, cullface, tintindex). Your own way to make the shape is a loader: \"loader\": \"mymod:thing\" with register_model_loaders."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "goalSelector"
+aliases = ["net.minecraft.world.entity.Mob#targetSelector", "net.minecraft.world.entity.PathfinderMob#goalSelector", "net.minecraft.world.entity.PathfinderMob#targetSelector", "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#goalSelector", "net.minecraft.world.entity.animal.bee.Bee#goalSelector", "net.minecraft.world.entity.animal.equine.AbstractHorse#goalSelector"]
+
+[to]
+api = "MobRef::add_goal"
+
+[info]
+status = "partial"
+notes = "Server side: host.mob(entity) gives a MobRef. mob.add_goal(host, priority, &spec) and add_target_goal add a goal, mob.goals(host) and target_goals list them, and remove_goal takes one out. A goal written by you is added in register_goals on an entity Part."
+since_api = "0.2"

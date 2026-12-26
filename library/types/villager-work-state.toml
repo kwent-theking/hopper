@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.villager.AbstractVillager"
+member = "isTrading"
+aliases = ["net.minecraft.world.entity.npc.villager.Villager#addOffersFromTradeSet", "net.minecraft.world.entity.npc.villager.Villager#lastRestockGameTime", "net.minecraft.world.entity.npc.villager.Villager#numberOfRestocksToday", "net.minecraft.world.entity.npc.villager.Villager#setUnhappyCounter", "net.minecraft.world.entity.npc.villager.VillagerData#CODEC", "net.minecraft.world.entity.npc.villager.VillagerData#canLevelUp", "net.minecraft.world.entity.npc.villager.VillagerData#getMaxXpPerLevel", "net.minecraft.world.entity.npc.villager.VillagerData#getMinXpPerLevel", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#setDespawnDelay", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#setWanderTarget", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#updateTrades"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Xp, RestocksToday, LastRestock, FoodLevel and VillagerData for a villager, DespawnDelay and wander_target for a wandering trader; merge_nbt writes them. host.merchant(entity) has offers, level, set_level, xp, set_xp and trading_player. The xp a level needs is 0, 10, 70, 150 and 250."
+since_api = "0.2"

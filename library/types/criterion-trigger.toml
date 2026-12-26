@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.triggers.CriterionTrigger"
+aliases = ["net.minecraft.advancements.CriterionTrigger$Listener", "net.minecraft.advancements.CriterionTrigger", "net.minecraft.advancements.CriterionTriggerInstance", "net.minecraft.advancements.criterion.SimpleCriterionTrigger$SimpleInstance", "net.minecraft.advancements.triggers.Criterion", "net.minecraft.advancements.Criterion", "net.minecraft.advancements.triggers.Criterion#trigger", "net.minecraft.advancements.triggers.Criterion#triggerInstance", "net.minecraft.advancements.triggers.Criterion#<init>", "net.minecraft.advancements.triggers.DistanceTrigger#createCriterion"]
+
+[to]
+api = "PlayerRef::trigger_criterion"
+
+[info]
+status = "partial"
+notes = "No trigger or criterion classes. In the advancement file a criterion is {\"trigger\": \"mymod:pipe_connected\", \"conditions\": {...}}. For a trigger of yours, call player.trigger_criterion(host, &id, test) on the server when it happens; your CriterionTest reads the conditions and answers whether they hold."
+since_api = "0.2"

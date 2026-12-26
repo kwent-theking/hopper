@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.CommandSuggestions"
+member = "hasAllowedInput"
+aliases = ["net.minecraft.client.gui.components.CommandSuggestions#setAllowSuggestions", "net.minecraft.client.gui.components.CommandSuggestions#<init>", "net.minecraft.client.gui.components.CommandSuggestions#extractRenderState", "net.minecraft.client.gui.components.CommandSuggestions#mouseClicked", "net.minecraft.client.gui.components.CommandSuggestions#mouseScrolled", "net.minecraft.client.gui.components.CommandSuggestions#hide", "net.minecraft.client.gui.components.CommandSuggestions#isVisible", "net.minecraft.client.gui.components.CommandSuggestions#suggestions", "net.minecraft.client.gui.components.CommandSuggestions#extractUsage", "net.minecraft.client.gui.components.CommandSuggestions$SuggestionsList#cycle", "net.minecraft.client.gui.components.CommandSuggestions$SuggestionsList#useSuggestion", "net.minecraft.client.gui.components.CommandSuggestions$SuggestionsList#keyPressed", "net.minecraft.client.gui.components.CommandSuggestions$SuggestionsList#<init>"]
+
+[to]
+hook = "chat_suggestions"
+
+[info]
+status = "partial"
+notes = "The pop-up can't be made for another text box, or moved. chat_suggestions adds completions for plain chat, and your own commands suggest for their arguments. On your own screen, draw a list under the box yourself."
+since_api = "0.2"
+
+[sunrise]
+hook = "chat_suggestion_applied"
+notes = "The pop-up can't be made for another text box, or moved. chat_suggestion_applied tells you when the player takes a completion, and your own commands suggest for their arguments. On your own screen, draw a list under the box yourself."

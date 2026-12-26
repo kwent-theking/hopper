@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents"
+member = "MOB_CONVERSION"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$MobConversion"]
+
+[to]
+hook = "living_conversion_post"
+
+[info]
+status = "partial"
+notes = "living_conversion_post: a mob turned into another kind; event.converted replaces event.entity. Copy your own data to it there. living_conversion_pre comes before and can stop it."
+since_api = "0.2"

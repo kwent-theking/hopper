@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "tickCustomSpawners"
+
+[to]
+hook = "modify_custom_spawners"
+
+[info]
+status = "partial"
+notes = "modify_custom_spawners: the list of a level's special spawners (phantoms, patrols, traders), once per level. Take one out or add your own."
+since_api = "0.2"

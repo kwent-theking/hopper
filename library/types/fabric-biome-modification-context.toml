@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.biome.v1.BiomeModificationContext"
+aliases = ["net.fabricmc.fabric.api.biome.v1.BiomeModification", "net.fabricmc.fabric.api.biome.v1.BiomeModifications#create", "net.fabricmc.fabric.api.biome.v1.ModificationPhase"]
+
+[to]
+api = "Registrar::declare_biome_modifier"
+
+[info]
+status = "partial"
+notes = "No context and no phases: declare one modifier for each change in register, with r.declare_biome_modifier(path, BiomeModifier { biomes, operation }). A replacement is two modifiers, a Remove and an Add. The operation is data, not code run for each biome."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.grower.TreeGrower"
+
+[to]
+api = "LevelRef::place_feature"
+
+[info]
+status = "partial"
+notes = "Server side: level.place_feature(host, \"minecraft:oak\", pos) grows a tree at a place; take the sapling away first. For a sapling of your own, block_grow_feature sets which tree it grows."
+since_api = "0.2"

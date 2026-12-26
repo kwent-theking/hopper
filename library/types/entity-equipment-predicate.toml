@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate"
+aliases = ["net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate$Builder", "net.minecraft.advancements.criterion.EntityEquipmentPredicate$Builder", "net.minecraft.advancements.criterion.EntityEquipmentPredicate"]
+
+[to]
+rust = "\"minecraft:equipment\" in an entity predicate's JSON"
+
+[info]
+status = "partial"
+notes = "Part of an entity predicate in a data file: \"minecraft:equipment\": {\"mainhand\": {\"items\": \"#minecraft:axes\"}}, with head, chest, legs, feet, body, saddle and offhand too; each is an item predicate. Nothing in the SDK runs such a test from code: do your own check there."
+since_api = "0.2"

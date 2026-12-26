@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate"
-aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager"]
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager", "net.minecraft.server.MinecraftServer#getStructureTemplateManager", "net.minecraft.server.level.ServerLevel#getStructureTemplateManager"]
 
 [to]
 host = "host.structure_template"

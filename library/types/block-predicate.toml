@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.BlockPredicate"
+aliases = ["net.minecraft.advancements.predicates.BlockPredicate$Builder", "net.minecraft.advancements.criterion.BlockPredicate$Builder", "net.minecraft.advancements.criterion.BlockPredicate"]
+
+[to]
+rust = "a block predicate in a data file"
+
+[info]
+status = "partial"
+notes = "JSON in data files and in the can_break and can_place_on item components: {\"blocks\": \"#minecraft:logs\", \"state\": {\"axis\": \"y\"}, \"nbt\": .., \"components\": .., \"predicates\": ..}. In code, read level.block_state(host, pos) and compare its block and properties."
+since_api = "0.2"

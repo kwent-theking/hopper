@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AreaEffectCloud"
+member = "clientTick"
+aliases = ["net.minecraft.world.entity.Display#onSyncedDataUpdated", "net.minecraft.world.entity.Display#tick", "net.minecraft.world.entity.ExperienceOrb#addAdditionalSaveData", "net.minecraft.world.entity.ExperienceOrb#readAdditionalSaveData", "net.minecraft.world.entity.ExperienceOrb#tick"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "One step of it can't be changed. entity_tick_pre and entity_tick_post run around its tick on the server (check event.kind), and an AttachmentType of yours saves data with it."
+since_api = "0.2"

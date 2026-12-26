@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.entity.EntityTypePredicate"
+aliases = ["net.minecraft.advancements.criterion.EntityTypePredicate"]
+
+[to]
+rust = "\"minecraft:entity_type\" in an entity predicate's JSON"
+
+[info]
+status = "partial"
+notes = "Part of an entity predicate in a data file: \"minecraft:entity_type\": \"minecraft:zombie\", a list of ids or \"#minecraft:skeletons\". In code, compare entity.kind(host), or ask host.entity_type_in_tag(entity_type, \"minecraft:skeletons\")."
+since_api = "0.2"

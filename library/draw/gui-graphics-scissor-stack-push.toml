@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.GuiGraphicsExtractor$ScissorStack"
+member = "pop"
+aliases = ["net.minecraft.client.gui.GuiGraphicsExtractor$ScissorStack#stack", "net.minecraft.client.gui.GuiGraphicsExtractor$ScissorStack#<init>", "net.minecraft.client.gui.GuiGraphicsExtractor$ScissorStack#push", "net.minecraft.client.gui.GuiGraphicsExtractor$ScissorStack#containsPoint"]
+
+[to]
+host = "draw.push_clip"
+
+[info]
+status = "partial"
+notes = "draw.push_clip([x, y, width, height]) and draw.pop_clip(). A clip inside another keeps only what both allow. To ask if a point is inside, compare it with the rectangle you pushed."
+since_api = "0.2"
+
+[sunrise]
+host = "draw.with_scissor"
+notes = "draw.with_scissor([x, y, width, height], &mut |draw| { ... }) clips what the callback draws; one inside another keeps only what both allow. To ask if a point is inside, compare it with your rectangle."

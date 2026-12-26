@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.display.SlotDisplay$AnyFuel"
+member = "INSTANCE"
+aliases = ["net.minecraft.world.item.crafting.display.SlotDisplay$AnyFuel#TYPE", "net.minecraft.world.item.crafting.display.SlotDisplay$AnyFuel", "net.minecraft.world.item.crafting.display.SlotDisplay$WithRemainder#<init>", "net.minecraft.world.item.crafting.display.SlotDisplay$WithRemainder#TYPE", "net.minecraft.world.item.crafting.display.SlotDisplay$WithRemainder#input", "net.minecraft.world.item.crafting.display.SlotDisplay$WithRemainder#remainder", "net.minecraft.world.item.crafting.display.SlotDisplay$ItemStackContentsFactory#INSTANCE", "net.minecraft.world.item.crafting.display.SlotDisplay$WithAnyPotion#TYPE", "net.minecraft.world.item.crafting.display.SlotDisplay$SmithingTrimDemoSlotDisplay", "net.minecraft.world.item.crafting.display.DisplayContentsFactory", "net.minecraft.world.item.crafting.display.DisplayContentsFactory$ForStacks#forStack"]
+
+[to]
+api = "mod_api::RecipeSlotDisplay"
+
+[info]
+status = "partial"
+notes = "RecipeSlotDisplay::AnyFuel, WithRemainder { input, remainder }, WithAnyPotion, SmithingTrim, Item, ItemStack and Tag. The game turns them into stacks when it draws the book."
+since_api = "0.2"

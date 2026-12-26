@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetWindowTitle"
+aliases = ["org.lwjgl.glfw.GLFW#glfwSetWindowIcon", "org.lwjgl.glfw.GLFW#glfwSetWindowTitle", "org.lwjgl.sdl.SDLVideo#nSDL_GetWindowTitle", "org.lwjgl.sdl.SDLVideo#nSDL_SetWindowIcon", "org.lwjgl.sdl.SDLVideo#nSDL_SetWindowTitle"]
+
+[to]
+host = "host.set_window_title"
+
+[info]
+status = "partial"
+notes = "host.set_window_title(Some(\"name\")) names the window, None gives the game's own name back, and host.set_window_icon(png) takes a PNG file's bytes. The title can't be read."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "A mod can't change the window's title or icon."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ComponentUtils"
+member = "fromMessage"
+
+[to]
+api = "mod_api::Text::literal"
+
+[info]
+status = "partial"
+notes = "No Brigadier Message to turn into a text: an error or a tooltip of yours is a Text from the start, or Text::literal(string)."
+since_api = "0.2"

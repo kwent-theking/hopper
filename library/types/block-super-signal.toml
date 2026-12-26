@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "getSignal"
+aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#getDirectSignal", "net.minecraft.world.level.block.LeverBlock#getSignal", "net.minecraft.world.level.block.LeverBlock#getDirectSignal"]
+
+[to]
+hook = "block_signal"
+
+[info]
+status = "partial"
+notes = "block_signal on your block's part answers the redstone signal on a side; event.direct says whether it is the direct one, passed through a full block. Set is_signal_source too, so that wire connects."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.Button$Plain"
+member = "extractContents"
+aliases = ["net.minecraft.client.gui.components.Button$Plain#extractDefaultLabel", "net.minecraft.client.gui.components.ImageButton#extractContents", "net.minecraft.client.gui.components.SpriteIconButton#extractContents", "net.minecraft.client.gui.screens.inventory.PageButton#extractContents", "net.minecraft.client.gui.components.AbstractButton#extractContents", "net.minecraft.client.gui.components.AbstractButton#extractDefaultSprite", "net.minecraft.client.gui.components.AbstractButton#extractDefaultLabel", "net.minecraft.client.gui.screens.inventory.BeaconScreen$BeaconPowerButton#extractIcon", "net.minecraft.client.gui.components.AbstractSliderButton#extractWidgetRenderState", "net.minecraft.client.gui.components.AbstractWidget#extractWidgetRenderState", "net.minecraft.client.gui.components.MultiLineEditBox#extractWidgetRenderState", "net.minecraft.client.gui.components.MultiLineTextWidget#extractWidgetRenderState", "net.minecraft.client.gui.components.AbstractStringWidget#extractWidgetRenderState", "net.minecraft.client.gui.components.tabs.MenuTabBar#extractWidgetRenderState"]
+
+[to]
+api = "DrawContext::widget_button"
+
+[info]
+status = "partial"
+notes = "There is no draw method to override. For a look of your own, leave the button out of Widgets and draw it in screen_render_post: draw.widget_button draws vanilla's button, draw.sprite and draw.text what goes on it."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::render"
+notes = "render in your own ScreenWidget draws it. To change only the pictures of a Button, give it .sprites(ButtonSprites::new(name))."

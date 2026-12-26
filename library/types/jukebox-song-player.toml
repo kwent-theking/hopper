@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.JukeboxSongPlayer"
+member = "isPlaying"
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "A jukebox with a disc has has_record true in its block state. Whether the song is still going: ticks_since_song_started in its block entity's data(host), on the server, there only while it plays."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "neoforge"
 class = "net.neoforged.fml.ModList"
 member = "getModContainerById"
-aliases = ["net.neoforged.fml.ModList#getMods", "net.neoforged.fml.ModContainer#getModInfo", "net.neoforged.fml.ModContainer#getModId", "net.neoforged.neoforgespi.language.IModInfo#getVersion", "net.neoforged.neoforgespi.language.IModInfo#getDisplayName", "net.neoforged.neoforgespi.language.IModInfo#getDescription", "net.neoforged.neoforgespi.language.IModInfo#getModId"]
+aliases = ["net.neoforged.fml.ModList#getMods", "net.neoforged.fml.ModContainer#getModInfo", "net.neoforged.fml.ModContainer#getModId", "net.neoforged.neoforgespi.language.IModInfo#getVersion", "net.neoforged.neoforgespi.language.IModInfo#getDisplayName", "net.neoforged.neoforgespi.language.IModInfo#getDescription", "net.neoforged.neoforgespi.language.IModInfo#getModId", "net.neoforged.fml.ModList#size", "net.neoforged.fml.ModList#forEachModInOrder", "net.neoforged.fml.ModList#forEachModContainer", "net.neoforged.fml.ModList#getModFiles", "net.neoforged.fml.ModList#getSortedMods", "net.neoforged.fml.loading.LoadingModList#getMods"]
 
 [to]
 api = "RegistrationContext::mods"

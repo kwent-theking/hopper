@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase$Cache"
+aliases = ["net.minecraft.world.level.block.Block$ShapePairKey", "net.minecraft.world.level.material.FlowingFluid$BlockStatePairKey"]
+
+[to]
+api = "LevelRef::block_face_sturdy"
+
+[info]
+status = "partial"
+notes = "The caches the game keeps of its own answers aren't there to read or fill: leave the code out. Ask the level instead: level.block_face_sturdy(host, pos, face, support), or level.is_redstone_conductor(host, pos) on the server."
+since_api = "0.2"

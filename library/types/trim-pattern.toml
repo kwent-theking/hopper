@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.equipment.trim.TrimPattern"
+member = "assetId"
+aliases = ["net.minecraft.world.item.equipment.trim.TrimPattern#<init>", "net.minecraft.world.item.equipment.trim.TrimPattern#description", "net.minecraft.world.item.equipment.trim.TrimPattern#decal", "net.minecraft.world.item.equipment.trim.TrimPattern#copyWithStyle", "net.minecraft.world.item.equipment.trim.TrimPattern", "net.minecraft.world.item.equipment.trim.TrimPattern#CODEC", "net.minecraft.world.item.equipment.trim.TrimPattern#STREAM_CODEC", "net.minecraft.world.item.equipment.trim.TrimMaterial#<init>", "net.minecraft.world.item.equipment.trim.TrimMaterial#description", "net.minecraft.world.item.equipment.trim.TrimMaterial#paletteId", "net.minecraft.world.item.equipment.trim.TrimMaterial", "net.minecraft.world.item.equipment.trim.MaterialAssetGroup#EMERALD"]
+
+[to]
+rust = "data/<id>/trim_pattern/<name>.json"
+
+[info]
+status = "partial"
+notes = "Files: data/<id>/trim_pattern/<name>.json has asset_id, description and decal, data/<id>/trim_material/<name>.json description (its colour is the text's) and palette_id. The pictures go in assets/<id>/textures/trims/."
+since_api = "0.2"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.toasts.ToastManager"
+member = "getToast"
+aliases = ["net.minecraft.client.gui.components.toasts.ToastManager#visibleToasts", "net.minecraft.client.gui.components.toasts.ToastManager$ToastInstance#getToast", "net.minecraft.client.gui.components.toasts.SystemToast#getToken", "net.minecraft.client.gui.components.toasts.ToastManager#extractRenderState", "net.minecraft.client.gui.components.toasts.ToastManager#freeSlotCount", "net.minecraft.client.gui.components.toasts.ToastManager$ToastInstance"]
+
+[to]
+hook = "toast_add"
+
+[info]
+status = "partial"
+notes = "The toasts on the screen can't be read. toast_add hears each new one with its kind and texts, and can cancel it. To replace your own, give it the same token in ModToast."
+since_api = "0.2"
+
+[sunrise]
+notes = "host.visible_toasts() gives only the rectangles of the toasts on the screen. toast_add hears each new one with its kind and texts, and can cancel it. To replace your own, give it the same kind in ModToast."

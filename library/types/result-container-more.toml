@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.ResultContainer"
+member = "getItem"
+aliases = ["net.minecraft.world.inventory.ResultContainer#setRecipeUsed", "net.minecraft.world.inventory.ResultContainer#clearContent", "net.minecraft.world.inventory.ResultContainer#awardUsedRecipes", "net.minecraft.world.inventory.ResultContainer#itemStacks", "net.minecraft.world.inventory.ResultContainer#removeItemNoUpdate", "net.minecraft.world.inventory.ResultSlot#<init>", "net.minecraft.world.inventory.FurnaceResultSlot#<init>", "net.minecraft.world.inventory.NonInteractiveResultSlot#<init>", "net.minecraft.world.inventory.CrafterSlot", "net.minecraft.world.inventory.ShulkerBoxSlot#<init>"]
+
+[to]
+hook = "item_crafted"
+
+[info]
+status = "partial"
+notes = "No result container or slot classes. item_crafted hears a player take a crafting result, with the recipe's id, and item_smelted a furnace's. In a menu of yours, menu_slot_rules makes a slot give only."
+since_api = "0.2"

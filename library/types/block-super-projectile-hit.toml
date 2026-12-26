@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "onProjectileHit"
+
+[to]
+hook = "projectile_impact"
+
+[info]
+status = "partial"
+notes = "projectile_impact hears every projectile hit, with the block it struck: check that the block is yours. There is no part of a block for it."
+since_api = "0.2"

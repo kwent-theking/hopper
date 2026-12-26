@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ServerboundChatPacket"
+member = "lastSeenMessages"
+aliases = ["net.minecraft.network.protocol.game.ServerboundChatPacket#message", "net.minecraft.network.protocol.game.ServerboundChatPacket#salt", "net.minecraft.network.protocol.game.ServerboundChatPacket#timeStamp", "net.minecraft.network.protocol.game.ServerboundChatCommandPacket", "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket#<init>", "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket#argumentSignatures", "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket#command", "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket#lastSeenMessages", "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket#salt", "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket#timeStamp", "net.minecraft.network.protocol.game.ServerboundChatPacket#handle", "net.minecraft.network.protocol.game.ServerboundChatCommandSignedPacket#handle"]
+
+[to]
+host = "host.send_chat"
+
+[info]
+status = "partial"
+notes = "No packet object. In the client, host.send_chat(text) sends a line or, starting with /, a command, and client_chat hears what the player sends. On the server, server_chat and player_command hear them and can stop them. The packet itself: host.send_packet sends minecraft:chat, minecraft:chat_command and minecraft:chat_command_signed from the client as its id and bytes, client_packet_send can stop one there, and serverbound_packet can on the server."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. In the client, host.send_chat(text) sends a line or, starting with /, a command, and client_chat hears what the player sends. On the server, server_chat and player_command hear them and can stop them. The packet itself: host.send_packet sends minecraft:chat, minecraft:chat_command and minecraft:chat_command_signed from the client as its id and bytes, and client_packet_send can stop one there. A server mod can't see raw packets."

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.TheEndBiomeSource"
+aliases = ["net.minecraft.world.level.biome.TheEndBiomeSource#create", "net.minecraft.world.level.biome.TheEndBiomeSource#createResolver", "net.minecraft.world.level.biome.TheEndBiomeSource#collectPossibleBiomes"]
+
+[to]
+api = "mod_api::BiomeSource"
+
+[info]
+status = "partial"
+notes = "The End's biomes come from this source, which takes no new ones. For an End with your own, make a BiomeSource and name its type as the biome_source of data/minecraft/dimension/the_end.json. It counts for new worlds, and clashes with any other mod that replaces that file."
+since_api = "0.2"

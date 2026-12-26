@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CopperGolemStatueBlock"
+member = "getWeatheringState"
+aliases = ["net.minecraft.world.level.block.WeatheringCopperBlocks", "net.minecraft.world.level.block.WeatheringCopperCollection", "net.minecraft.world.level.block.WeatheringCopperCollection$ByState", "net.minecraft.world.level.block.ChangeOverTimeBlock#getNext"]
+
+[to]
+rust = "the four stages' block ids"
+
+[info]
+status = "partial"
+notes = "No collection object: list the ids. The stages are the plain name, exposed_, weathered_ and oxidized_, and each has a waxed_ form: minecraft:waxed_exposed_copper_bars. Loop over an array of your own for forEach and zipMap."
+since_api = "0.2"
+
+[sunrise]
+api = "BlockStates::weathering_age"
+notes = "No collection object: list the ids, plain, exposed_, weathered_ and oxidized_, each with a waxed_ form. host.block_states() has weathering_age(state), next_weathering_stage(state), previous_weathering_stage(state), waxed(state) and unwaxed(state)."

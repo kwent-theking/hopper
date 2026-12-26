@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry"
-aliases = ["net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry#register"]
+aliases = ["net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry#register", "net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler", "net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering", "net.fabricmc.fabric.api.client.render.fluid.v1.FluidRendering$DefaultRenderer"]
 
 [to]
 hook = "register_fluid_models"

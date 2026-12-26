@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "publishServer"
+aliases = ["net.minecraft.server.MinecraftServer#setDefaultGameType", "net.minecraft.server.MinecraftServer#getDefaultGameType", "net.minecraft.server.MinecraftServer#getRespawnData", "net.minecraft.server.MinecraftServer$MultiplayerScope", "net.minecraft.client.server.IntegratedServer#getDefaultGameType", "net.minecraft.client.server.IntegratedServer#publishServer"]
+
+[to]
+host = "host.commands().run_command"
+
+[info]
+status = "partial"
+notes = "Run vanilla's commands on the server: host.commands().run_command(\"publish\") opens a single player world, \"defaultgamemode creative\" sets the default mode. level.respawn_data(host) is the world's spawn."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwSetCharCallback"
+aliases = ["org.lwjgl.glfw.GLFW#glfwSetCharModsCallback", "org.lwjgl.glfw.GLFW#glfwSetDropCallback", "org.lwjgl.glfw.GLFW#glfwSetKeyCallback", "org.lwjgl.glfw.GLFW#glfwSetMouseButtonCallback", "org.lwjgl.glfw.GLFW#glfwSetScrollCallback", "org.lwjgl.glfw.GLFW#nglfwSetCharCallback", "org.lwjgl.glfw.GLFW#nglfwSetCharModsCallback", "org.lwjgl.glfw.GLFW#nglfwSetDropCallback", "org.lwjgl.glfw.GLFW#nglfwSetKeyCallback", "org.lwjgl.glfw.GLFW#nglfwSetMouseButtonCallback", "org.lwjgl.glfw.GLFW#nglfwSetScrollCallback"]
+
+[to]
+hook = "mouse_button_pre"
+
+[info]
+status = "partial"
+notes = "No callbacks to set: the hooks hear the input. input_key and mouse_button_pre come first; screen_key_pressed_pre, screen_char_typed_pre, screen_mouse_scrolled_pre and screen_files_dropped are for an open screen, and mouse_scrolling for the world."
+since_api = "0.2"

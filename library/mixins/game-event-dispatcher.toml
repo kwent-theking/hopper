@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.gameevent.GameEventDispatcher"
+aliases = ["net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Listener#scheduleVibration"]
+
+[to]
+hook = "vanilla_game_event"
+
+[info]
+status = "partial"
+notes = "vanilla_game_event comes before a game event reaches its listeners, with its place and cause: Flow::Cancel or event.cancelled keeps it from them."
+since_api = "0.2"

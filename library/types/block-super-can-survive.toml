@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CropBlock"
+member = "canSurvive"
+aliases = ["net.minecraft.world.level.block.MultifaceBlock#canAttachTo", "net.minecraft.world.level.block.FarmlandBlock#canSurvive", "net.minecraft.world.level.block.JigsawBlock#canAttach", "net.minecraft.world.level.block.SpreadingSnowyBlock#canStayAlive"]
+
+[to]
+hook = "can_survive"
+
+[info]
+status = "partial"
+notes = "can_survive on your block's part answers whether the block may stand at a place: Some(false) breaks it, None leaves it to the template. To ask about any state, level.can_survive(host, pos, state)."
+since_api = "0.2"

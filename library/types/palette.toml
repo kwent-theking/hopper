@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.Palette"
+aliases = ["net.minecraft.world.level.chunk.Palette$Factory", "net.minecraft.world.level.chunk.LinearPalette", "net.minecraft.world.level.chunk.SingleValuePalette", "net.minecraft.world.level.chunk.HashMapPalette", "net.minecraft.world.level.chunk.GlobalPalette", "net.minecraft.world.level.chunk.Strategy", "net.minecraft.world.level.chunk.Configuration", "net.minecraft.world.level.chunk.Configuration$Simple", "net.minecraft.world.level.chunk.PaletteResize", "net.minecraft.world.level.chunk.PalettedContainerFactory", "net.minecraft.world.level.chunk.PalettedContainerRO", "net.minecraft.world.level.chunk.PalettedContainerRO$PackedData", "net.minecraft.world.level.chunk.PalettedContainer$CountConsumer", "net.minecraft.world.level.chunk.Palette#valueFor", "net.minecraft.world.level.chunk.Palette#idFor", "net.minecraft.world.level.chunk.Palette#getSize", "net.minecraft.world.level.chunk.LinearPalette#<init>", "net.minecraft.world.level.chunk.LinearPalette#create", "net.minecraft.world.level.chunk.SingleValuePalette#<init>", "net.minecraft.world.level.chunk.SingleValuePalette#create", "net.minecraft.world.level.chunk.Strategy#createForBlockStates", "net.minecraft.world.level.chunk.Strategy#createForBiomes", "net.minecraft.world.level.chunk.Strategy#entryCount", "net.minecraft.world.level.chunk.Strategy#getIndex", "net.minecraft.world.level.chunk.PalettedContainerRO#get", "net.minecraft.world.level.chunk.PalettedContainerRO#getAll", "net.minecraft.world.level.chunk.PalettedContainerRO#maybeHas", "net.minecraft.world.level.chunk.PalettedContainerFactory#create"]
+
+[to]
+api = "ChunkRef::sections"
+
+[info]
+status = "partial"
+notes = "The game's packed storage can't be touched. chunk.sections(host) copies a loaded chunk's sections: block_palette has the states as text and blocks an index for each block, at (y << 8) | (z << 4) | x. chunk.sections_with_block(host, block) is maybeHas for a whole chunk."
+since_api = "0.2"
+
+[sunrise]
+api = "ChunkRef::snapshot"
+notes = "The game's packed storage can't be touched. chunk.snapshot(host) copies a loaded chunk: section(i) answers block_state(x, y, z), uniform_block() and biome_quart(x, y, z). chunk.sections_with_block(host, block) is maybeHas for a whole chunk."

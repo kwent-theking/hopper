@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.particle.FireflyParticle"
+aliases = ["net.minecraft.client.particle.SonicBoomParticle", "net.minecraft.client.particle.HugeExplosionParticle"]
+
+[to]
+host = "host.add_particle"
+
+[info]
+status = "partial"
+notes = "Vanilla's particles can't be extended or changed. Show one with host.add_particle and its id, such as minecraft:firefly, or register a particle of yours with its own pictures."
+since_api = "0.2"

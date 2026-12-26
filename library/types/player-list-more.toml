@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.players.PlayerList"
+member = "broadcast"
+aliases = ["net.minecraft.server.players.PlayerList#sendPlayerPermissionLevel", "net.minecraft.server.players.PlayerList#sendLevelInfo", "net.minecraft.server.players.PlayerList#sendAllPlayerInfo", "net.minecraft.server.players.PlayerList#op", "net.minecraft.server.players.PlayerList#getOps", "net.minecraft.server.players.PlayerList#getWhiteList", "net.minecraft.server.players.PlayerList#getBans", "net.minecraft.server.players.PlayerList#isUsingWhitelist", "net.minecraft.server.players.PlayerList#removeAllForShutdown", "net.minecraft.server.players.PlayerList#addWorldborderListener", "net.minecraft.server.players.PlayerList#<init>", "net.minecraft.server.players.ServerOpList#get", "net.minecraft.server.players.ServerOpListEntry", "net.minecraft.server.players.UserWhiteList#add", "net.minecraft.server.players.UserWhiteList#remove", "net.minecraft.server.players.UserWhiteListEntry", "net.minecraft.server.players.UserBanList", "net.minecraft.server.players.UserBanListEntry"]
+
+[to]
+host = "host.players"
+
+[info]
+status = "partial"
+notes = "Server side: host.players() has server_whitelist, whitelist_add, whitelist_remove, bans, ban_player and unban_player. Op a player with a command, host.commands().run_command(\"op Name\"), and read the level with player.permission_level(host)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: run vanilla's commands, host.commands().run_command(\"op Name\"), \"whitelist add Name\" or \"ban Name\". player.permission_level(host) reads a player's level."

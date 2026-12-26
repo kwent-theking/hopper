@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.core.Holder"
-aliases = ["net.minecraft.core.Holder$Reference", "net.minecraft.registry.entry.RegistryEntry", "net.minecraft.registry.entry.RegistryEntry$Reference"]
+aliases = ["net.minecraft.core.Holder$Reference", "net.minecraft.registry.entry.RegistryEntry", "net.minecraft.registry.entry.RegistryEntry$Reference", "net.minecraft.core.Holder$Direct#value"]
 
 [to]
 api = "ids and keys (BlockKey, ItemKey)"

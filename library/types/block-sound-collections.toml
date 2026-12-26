@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.sounds.BlockSoundSet"
+aliases = ["net.minecraft.world.level.block.sounds.BlockSoundCollection"]
+
+[to]
+api = "BlockStates::sound"
+
+[info]
+status = "partial"
+notes = "host.block_states().sound(state) is a block's set: its break, step, place, hit and fall sounds, with volume and pitch. For your own block, BlockProperties.sounds names a vanilla block, or sound_type on its part gives a set of your own."
+since_api = "0.2"

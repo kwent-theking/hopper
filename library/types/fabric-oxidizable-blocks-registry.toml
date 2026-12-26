@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry"
+
+[to]
+hook = "block_tool_modification"
+
+[info]
+status = "partial"
+notes = "No list to add to. In random_tick on your block's part, now and then change it to its next stage. For scraping, answer tool_modified_state on the part; for honeycomb, set the waxed block in right_click_block."
+since_api = "0.2"
+
+[sunrise]
+notes = "Ship the data maps data/neoforge/data_maps/block/oxidizables.json and waxables.json: each block with the one it becomes. host.block_states() reads the next stage from them. Your own block still ages in random_tick on its part."

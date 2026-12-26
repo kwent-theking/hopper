@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SculkSensorBlockEntity"
+member = "getVibrationData"
+aliases = ["net.minecraft.world.level.block.entity.SculkShriekerBlockEntity#getVibrationData", "net.minecraft.world.level.block.entity.CalibratedSculkSensorBlockEntity#getVibrationData", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Data", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Listener#<init>", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$Ticker#tick", "net.minecraft.world.level.gameevent.vibrations.VibrationSelector", "net.minecraft.world.level.gameevent.vibrations.VibrationSystem$User", "net.fabricmc.fabric.api.registry.VibrationFrequencyRegistry"]
+
+[to]
+hook = "vanilla_game_event"
+
+[info]
+status = "partial"
+notes = "No vibration listener of your own. vanilla_game_event hears each game event with its place and cause: check the distance, and wool in between, yourself. A sensor's strength is its \"power\" property."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings"
+member = "addProcessor"
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#clearProcessors", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#popProcessor", "net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings#getProcessors"]
+
+[to]
+host = "host.structure_template"
+
+[info]
+status = "partial"
+notes = "No processors here. host.structure_template(id, at, rotation, mirror) gives the template's blocks as saved: change or leave out what your processor would, then place the rest. In a jigsaw structure, a pool element's \"processors\" names a file, data/<ns>/worldgen/processor_list/<name>.json, which the game applies."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_structure_template"
+notes = "level.place_template takes no processors. Go through the blocks with level.visit_structure_template(host, id, at, rotation, mirror, visit), change them, and place them yourself. In a jigsaw structure, a pool element's \"processors\" names a file, data/<ns>/worldgen/processor_list/<name>.json, which can use a processor type of yours (r.register_structure_processor_type)."

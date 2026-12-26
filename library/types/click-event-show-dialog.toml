@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ClickEvent$ShowDialog"
+
+[to]
+api = "mod_api::text::TextClick"
+
+[info]
+status = "partial"
+notes = "TextClick::ShowDialog(tag): the dialog as NBT, or a string tag with the id of one from a data pack."
+since_api = "0.2"

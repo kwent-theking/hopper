@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.EyeOfEnder"
+member = "spawnParticles"
+aliases = ["net.minecraft.world.entity.projectile.FishingHook#onClientRemoval", "net.minecraft.world.entity.projectile.FishingHook#onSyncedDataUpdated", "net.minecraft.world.entity.projectile.FishingHook#pullEntity", "net.minecraft.world.entity.projectile.FishingHook#recreateFromPacket", "net.minecraft.world.entity.projectile.FishingHook#setHookedEntity", "net.minecraft.world.entity.projectile.LlamaSpit#tick", "net.minecraft.world.entity.projectile.ShulkerBullet#tick", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#move", "net.minecraft.world.entity.projectile.arrow.Arrow#makeParticle", "net.minecraft.world.entity.projectile.arrow.SpectralArrow#tick", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#addAdditionalSaveData", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#readAdditionalSaveData", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#tickDespawn", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#tryPickup", "net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile#createParticleTrail", "net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile#getTrailParticle", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl#playSound", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl#teleport", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl#tick"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "The steps of a projectile's flight, its trail and its sounds can't be changed one by one. entity_tick_post runs after its tick on the server (check event.kind), and host.projectile(entity) changes its owner, damage, pierce level and pickup. ender_pearl_teleport is asked before a pearl moves its thrower."
+since_api = "0.2"

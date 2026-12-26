@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.ParseBox"
+aliases = ["net.minecraft.commands.ParseBox#parse", "net.minecraft.commands.ParseBox$Result", "net.minecraft.commands.SuggestionBox#parse", "net.minecraft.commands.SuggestionBox#EMPTY", "net.minecraft.commands.SuggestionBox$Result", "net.minecraft.commands.Commands#suggestionBox", "net.minecraft.commands.Commands#parseBox", "net.minecraft.commands.Commands$ParseFunction"]
+
+[to]
+host = "host.commands().run_command"
+
+[info]
+status = "partial"
+notes = "A command line can't be parsed without running it. Server side, host.commands().run_command(line) runs it; command_info(name) tells whether a command exists."
+since_api = "0.2"
+
+[sunrise]
+notes = "A command line can't be parsed without running it. Server side, host.commands().run_command(line) runs it."

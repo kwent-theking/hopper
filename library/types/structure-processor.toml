@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor"
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor#processBlock"]
+
+[to]
+rust = "a processor list file"
+
+[info]
+status = "partial"
+notes = "No processor of your own. Vanilla's are entries of data/<ns>/worldgen/processor_list/<name>.json, and a rule processor swaps blocks by chance. For a template you place yourself, change the blocks from host.structure_template before placing them; in a structure type, write them in your piece."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::StructureProcessor"
+notes = "Implement StructureProcessor: process_block(context, original, current) gives the block to place, or None to leave it out, and finalize_processing runs once at the end. Register its type with r.register_structure_processor_type(name, ty), and name it as processor_type in data/<ns>/worldgen/processor_list/<name>.json."

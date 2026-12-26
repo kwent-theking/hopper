@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "getAttachments"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#getAttachments", "net.minecraft.world.entity.animal.equine.AbstractChestedHorse#getAttachments"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't read the points where riders sit or the name tag hangs. Work them out from the entity's position and dimensions."
+since_api = "0.2"

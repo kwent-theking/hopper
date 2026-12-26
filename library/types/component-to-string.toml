@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.Component"
+member = "toString"
+aliases = ["net.minecraft.network.chat.MutableComponent#toString"]
+
+[to]
+rust = "format!(\"{text:?}\")"
+
+[info]
+status = "direct"
+notes = "For a log line, format!(\"{text:?}\") shows how the text is built. For the words a player reads, use host.text_string(&text)."
+since_api = "0.2"

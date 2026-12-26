@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.Commands"
+member = "sendCommands"
+
+[to]
+host = "host.commands"
+
+[info]
+status = "partial"
+notes = "host.commands().refresh_commands() builds the command tree again and sends it to every player. PlayersServerHost::player_resend_command_tree sends it to one."
+since_api = "0.2"
+
+[sunrise]
+notes = "host.commands().refresh_commands() builds the command tree again and sends it to every player."

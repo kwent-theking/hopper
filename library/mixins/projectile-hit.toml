@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.FireworkRocketEntity"
+member = "dealExplosionDamage"
+aliases = ["net.minecraft.world.entity.projectile.FishingHook#checkCollision", "net.minecraft.world.entity.projectile.ProjectileUtil#getHitResult", "net.minecraft.world.entity.projectile.ShulkerBullet#onHitEntity", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#findHitEntities", "net.minecraft.world.entity.projectile.hurtingprojectile.DragonFireball#onHit", "net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball#onHit", "net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball#onHitBlock", "net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball#onHitEntity", "net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull#onHit", "net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion#onHit", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEgg#onHit"]
+
+[to]
+hook = "projectile_impact"
+
+[info]
+status = "partial"
+notes = "projectile_impact comes when a projectile hits something, before the hit acts: check event.kind, and what it hit. Cancel it, and do your own part there."
+since_api = "0.2"

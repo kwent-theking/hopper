@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.biome.Climate$Parameter"
 member = "span"
-aliases = ["net.minecraft.world.level.biome.Climate$Parameter#point"]
+aliases = ["net.minecraft.world.level.biome.Climate$Parameter#point", "net.minecraft.world.level.biome.Climate$Parameter#min", "net.minecraft.world.level.biome.Climate$Parameter#max", "net.minecraft.world.level.biome.Climate$Parameter#<init>"]
 
 [to]
 api = "mod_api::BiomePoint"

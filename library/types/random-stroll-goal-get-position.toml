@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.RandomStrollGoal"
+member = "getPosition"
+aliases = ["net.minecraft.world.entity.ai.goal.RandomStrollGoal#setInterval", "net.minecraft.world.entity.ai.goal.RandomStrollGoal#trigger", "net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal#getPosition", "net.minecraft.world.entity.ai.goal.RandomSwimmingGoal#getPosition", "net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal#getPosition"]
+
+[to]
+api = "GoalSpec::Stroll"
+
+[info]
+status = "partial"
+notes = "Where a stroll goes can't be changed, only its speed, how often (interval), and whether it swims, flies or keeps off water: GoalSpec::Stroll's fields. To choose the place, write your own Goal: pick it with cx.random() and go with cx.move_to."
+since_api = "0.2"

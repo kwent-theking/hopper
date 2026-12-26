@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.Rotation"
 member = "values"
+aliases = ["net.minecraft.world.level.block.Rotation#getRandom", "net.minecraft.world.level.block.Rotation#getShuffled"]
 
 [to]
 api = "mod_api::StructureRotation"

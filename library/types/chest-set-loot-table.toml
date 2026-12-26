@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
 member = "setLootTable"
-aliases = ["net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#setLootTable", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getLootTable", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getLootTableSeed", "net.minecraft.world.level.block.entity.BrushableBlockEntity#setLootTable"]
+aliases = ["net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#setLootTable", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getLootTable", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getLootTableSeed", "net.minecraft.world.level.block.entity.BrushableBlockEntity#setLootTable", "net.minecraft.world.level.block.entity.BarrelBlockEntity#setLootTable"]
 
 [to]
 api = "BlockEntityRef::merge_data"

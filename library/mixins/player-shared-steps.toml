@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Avatar"
+member = "tick"
+aliases = ["net.minecraft.world.entity.ElytraAnimationState#tick"]
+
+[to]
+hook = "player_tick_post"
+
+[info]
+status = "partial"
+notes = "No hook in a step of its own here. player_tick_pre and player_tick_post run around a player's tick on both sides, on_entity_swing on an item part hears a swing begin, and living_model_posed changes the pose that is drawn."
+since_api = "0.2"

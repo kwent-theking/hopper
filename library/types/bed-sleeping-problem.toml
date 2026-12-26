@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Player$BedSleepingProblem"
+aliases = ["net.minecraft.world.entity.player.Player$BedSleepingProblem#OTHER_PROBLEM", "net.minecraft.world.entity.player.Player$BedSleepingProblem#message", "net.minecraft.world.entity.player.Player$BedSleepingProblem#TOO_FAR_AWAY", "net.minecraft.world.entity.player.Player$BedSleepingProblem#OBSTRUCTED", "net.minecraft.world.entity.player.Player$BedSleepingProblem#NOT_SAFE", "net.minecraft.world.entity.player.Player$BedSleepingProblem#<init>"]
+
+[to]
+hook = "can_player_sleep"
+
+[info]
+status = "partial"
+notes = "can_player_sleep: a player is about to lie down in a bed; answer there whether they may, with the reason for refusing. can_continue_sleeping asks again while they lie in it."
+since_api = "0.2"

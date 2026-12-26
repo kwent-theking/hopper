@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "getForceLoadedChunks"
+
+[to]
+api = "LevelRef::forced_chunks"
+
+[info]
+status = "partial"
+notes = "Server side: level.forced_chunks(host) lists the chunks /forceload keeps, and chunk.forced(host) asks for one."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_forced_chunks"
+notes = "Server side: level.visit_forced_chunks(host, visit) goes through the chunks /forceload keeps, and chunk.forced(host) asks for one."

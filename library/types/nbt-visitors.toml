@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.nbt.StreamTagVisitor"
+aliases = ["net.minecraft.nbt.TagVisitor", "net.minecraft.nbt.TagType", "net.minecraft.nbt.visitors.CollectFields", "net.minecraft.nbt.visitors.FieldSelector", "net.minecraft.nbt.CompoundTag$1"]
+
+[to]
+api = "mod_api::Tag"
+
+[info]
+status = "partial"
+notes = "No visitors: Tag is an enum, so match on it, and walk a Compound's entries. A tag is always read whole."
+since_api = "0.2"

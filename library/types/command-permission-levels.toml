@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.CommandPermissionLevels"
+member = "LEVEL_ALL"
+aliases = ["net.minecraft.commands.CommandPermissionLevels#LEVEL_MODERATORS", "net.minecraft.commands.CommandPermissionLevels#LEVEL_ADMINS", "net.minecraft.commands.CommandPermissionLevels#LEVEL_OWNERS", "net.minecraft.commands.Commands#LEVEL_ALL", "net.minecraft.commands.Commands#LEVEL_ADMINS", "net.minecraft.commands.Commands#LEVEL_OWNERS", "net.minecraft.commands.Commands#LEVEL_MODERATORS"]
+
+[to]
+api = "mod_api::Command::op"
+
+[info]
+status = "direct"
+notes = "Command::op(usage, level) with a number: 1 moderators, 2 gamemasters, 3 admins, 4 owners. Command::new(usage) is for everyone, level 0."
+since_api = "0.2"

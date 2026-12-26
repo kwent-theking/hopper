@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Shulker"
+member = "getProgressAabb"
+aliases = ["net.minecraft.world.entity.monster.Shulker#getProgressDeltaAabb"]
+
+[to]
+rust = "a box of your own"
+
+[info]
+status = "partial"
+notes = "No call: it is a one-block box, stretched towards the side it opens to by half the opened part (0 to 0.5 of a block). Build it from two corners."
+since_api = "0.2"

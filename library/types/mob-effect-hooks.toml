@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.effect.MobEffect"
+member = "onEffectAdded"
+aliases = ["net.minecraft.world.effect.MobEffect#onEffectStarted", "net.minecraft.world.effect.MobEffect#applyInstantenousEffect", "net.minecraft.world.effect.MobEffect#applyInstantaneousEffect", "net.minecraft.world.effect.MobEffect#isInstantaneous"]
+
+[to]
+hook = "on_effect_added"
+
+[info]
+status = "partial"
+notes = "on_effect_added: an effect of yours is given to an entity. mob_effect_added, mob_effect_remove and mob_effect_expired hear every effect, vanilla's too. An instant effect acts in apply_effect_tick, once."
+since_api = "0.2"

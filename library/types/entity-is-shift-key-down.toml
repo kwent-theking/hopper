@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Entity"
 member = "isShiftKeyDown"
-aliases = ["net.minecraft.server.level.ServerPlayer#isShiftKeyDown"]
+aliases = ["net.minecraft.server.level.ServerPlayer#isShiftKeyDown", "net.minecraft.client.player.AbstractClientPlayer#isShiftKeyDown"]
 
 [to]
 api = "EntityRef::is_shift_key_down"

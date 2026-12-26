@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.ServerTickRateManager"
+member = "isFrozen"
+aliases = ["net.minecraft.server.ServerTickRateManager#tickrate", "net.minecraft.server.ServerTickRateManager#isSprinting", "net.minecraft.server.ServerTickRateManager#setFrozen", "net.minecraft.server.ServerTickRateManager#millisecondsPerTick", "net.minecraft.server.ServerTickRateManager#nanosecondsPerTick", "net.minecraft.server.ServerTickRateManager#isSteppingForward"]
+
+[to]
+host = "host.set_tick_rate"
+
+[info]
+status = "partial"
+notes = "Server side: level.tick_rate(host) reads the rate, host.set_tick_rate(rate) sets it and host.tick_rate_is_frozen() asks for /tick freeze. To freeze or sprint, run the command: host.commands().run_command(\"tick freeze\"). A tick lasts 1000.0 / rate milliseconds."
+since_api = "0.2"

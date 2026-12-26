@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.Camera"
+member = "createCullFrustum"
+aliases = ["net.minecraft.client.Camera#getCapturedFrustum", "net.minecraft.client.Camera#getCullFrustum"]
+
+[to]
+host = "host.camera"
+
+[info]
+status = "partial"
+notes = "No frustum object: host.camera() has the view and projection matrices to work one out. What you draw outside the view costs little, so most mods can leave the test out."
+since_api = "0.2"

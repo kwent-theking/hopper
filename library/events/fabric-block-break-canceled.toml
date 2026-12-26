@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents"
+member = "CANCELED"
+aliases = ["net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents$Canceled"]
+
+[to]
+hook = "break_block"
+
+[info]
+status = "partial"
+notes = "No hook after a break was stopped. If your own mod stops it in break_block, do the work there; a method marked #[listener(receive_cancelled)] hears it when another mod did."
+since_api = "0.2"

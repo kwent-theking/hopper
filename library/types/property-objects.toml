@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.properties.EnumProperty"
+aliases = ["net.minecraft.world.level.block.state.properties.IntegerProperty", "net.minecraft.world.level.block.state.properties.BooleanProperty", "net.minecraft.world.level.block.state.StateDefinition$Builder"]
+
+[to]
+api = "BlockStates::definition"
+
+[info]
+status = "partial"
+notes = "No property objects: a property is its name and its values are text. host.block_states().definition(block) lists both for a block, state.property reads one and state.with sets it. Your own go in the Block's state_properties."
+since_api = "0.2"

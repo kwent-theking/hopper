@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.CloudRenderer"
+member = "markForRebuild"
+aliases = ["net.minecraft.client.renderer.CloudRenderer#TEXTURE_LOCATION", "net.minecraft.client.renderer.CloudRenderer#isCellEmpty", "net.minecraft.client.renderer.CloudRenderer#isEastEmpty", "net.minecraft.client.renderer.CloudRenderer#isNorthEmpty", "net.minecraft.client.renderer.CloudRenderer#isSouthEmpty", "net.minecraft.client.renderer.CloudRenderer#isWestEmpty", "net.minecraft.client.renderer.CloudRenderer#packCellData", "net.minecraft.client.renderer.CloudRenderer$TextureData", "net.minecraft.client.renderer.CloudRenderer$RelativeCameraPos"]
+
+[to]
+rust = "assets/minecraft/textures/environment/clouds.png"
+
+[info]
+status = "partial"
+notes = "The clouds are the picture assets/minecraft/textures/environment/clouds.png: each pixel that isn't clear is a cloud. The game reads and draws it by itself."
+since_api = "0.2"

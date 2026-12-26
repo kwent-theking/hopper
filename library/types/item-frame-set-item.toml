@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ItemFrame"
+member = "setItem"
+aliases = ["net.minecraft.world.entity.decoration.ItemFrame#setInvisible"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.merge_nbt(host, compound) with Item, the stack as saved data ({id: \"minecraft:clock\", count: 1}), as /data merge does. entity.set_invisible(host, true) hides the frame."
+since_api = "0.2"

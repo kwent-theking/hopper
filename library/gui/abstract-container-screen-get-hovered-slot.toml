@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "getHoveredSlot"
+aliases = ["net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#getHoveredSlot"]
 
 [to]
 api = "MenuRef::hovered_slot"

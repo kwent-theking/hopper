@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.BannerItem"
+member = "getColor"
+
+[to]
+rust = "the item's id"
+
+[info]
+status = "partial"
+notes = "The colour is in the id: minecraft:red_banner is red. Take off _banner and look the rest up among the sixteen dye names."
+since_api = "0.2"

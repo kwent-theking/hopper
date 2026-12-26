@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "setInitialSpawn"
+
+[to]
+hook = "create_spawn_position"
+
+[info]
+status = "partial"
+notes = "create_spawn_position: a new world is about to pick its spawn. Set your own with level.set_respawn_data and return Flow::Cancel."
+since_api = "0.2"

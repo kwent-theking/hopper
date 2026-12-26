@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.display.RecipeDisplayEntry"
+member = "display"
+aliases = ["net.minecraft.world.item.crafting.display.RecipeDisplayEntry#id", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry#resultItems", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry#craftingRequirements", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry#category", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry#<init>", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry#STREAM_CODEC", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry#group", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry", "net.minecraft.world.item.crafting.display.RecipeDisplayEntry#canCraft", "net.minecraft.world.item.crafting.display.RecipeDisplayId#index", "net.minecraft.world.item.crafting.display.RecipeDisplayId#<init>", "net.minecraft.world.item.crafting.display.RecipeDisplayId#equals", "net.minecraft.world.item.crafting.display.RecipeDisplayId#STREAM_CODEC"]
+
+[to]
+host = "host.recipe_book_ids"
+
+[info]
+status = "partial"
+notes = "Client side: a recipe in the book is a number. host.recipe_book_ids(recipe_id) gives the numbers of a recipe, host.known_recipes() those the player has, and host.place_recipe(number, all) lays one in the open grid. Ingredients and results are in host.recipes_of_type."
+since_api = "0.2"

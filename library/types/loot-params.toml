@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.LootParams"
+member = "<init>"
+aliases = ["net.minecraft.world.level.storage.loot.LootParams#contextMap", "net.minecraft.world.level.storage.loot.LootParams#getLevel", "net.minecraft.world.level.storage.loot.LootParams#getLuck"]
+
+[to]
+api = "LevelRef::roll_loot"
+
+[info]
+status = "partial"
+notes = "No LootParams object: level.roll_loot(host, table, origin, tool, entity) takes the place, tool and entity as its arguments, server side. In the loot_drops hook, event.context has them for a real drop. getLuck has no match there."
+since_api = "0.2"

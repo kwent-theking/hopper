@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.boss.wither.WitherBoss"
+member = "isPowered"
+
+[to]
+api = "LivingRef::health"
+
+[info]
+status = "partial"
+notes = "living.health(host) is at or below half of living.max_health(host): that is when its shield is on."
+since_api = "0.2"

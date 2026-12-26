@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "canBeAffected"
+aliases = ["net.minecraft.world.entity.PathfinderMob#canBeAffected", "net.minecraft.world.entity.monster.Monster#canBeAffected"]
+
+[to]
+hook = "mob_effect_applicable"
+
+[info]
+status = "partial"
+notes = "mob_effect_applicable: asked before an effect goes on a living entity. Answer there whether it may."
+since_api = "0.2"

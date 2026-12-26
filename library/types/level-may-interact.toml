@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "mayInteract"
-aliases = ["net.minecraft.server.level.ServerLevel#mayInteract"]
+aliases = ["net.minecraft.server.level.ServerLevel#mayInteract", "net.minecraft.server.MinecraftServer#isUnderSpawnProtection", "net.minecraft.server.dedicated.DedicatedServer#isUnderSpawnProtection"]
 
 [to]
 api = "PlayerRef::may_interact"

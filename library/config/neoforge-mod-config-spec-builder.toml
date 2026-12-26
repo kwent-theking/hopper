@@ -1,6 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.common.ModConfigSpec$Builder"
+aliases = ["net.neoforged.neoforge.common.ModConfigSpec$RestartType", "net.neoforged.neoforge.common.ModConfigSpec$ListValueSpec", "net.neoforged.neoforge.common.ModConfigSpec$Range", "net.neoforged.neoforge.common.TranslatableEnum"]
 
 [to]
 host = "Registrar.register_setting"

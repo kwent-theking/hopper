@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.fabricmc.fabric.api.attachment.v1.AttachmentTarget"
+aliases = ["net.minecraft.world.entity.item.ItemEntity#getAttachedOrElse", "net.minecraft.world.entity.item.ItemEntity#setAttached", "net.minecraft.world.entity.monster.Enderman#getAttachedOrElse", "net.minecraft.world.entity.monster.Enderman#getAttached", "net.minecraft.world.entity.monster.Enderman#hasAttached", "net.minecraft.world.entity.monster.Enderman#removeAttached", "net.minecraft.world.entity.monster.Enderman#modifyAttached", "net.minecraft.server.level.ServerPlayer#getAttached", "net.minecraft.server.level.ServerPlayer#hasAttached", "net.minecraft.server.level.ServerPlayer#removeAttached", "net.minecraft.server.level.ServerPlayer#getAttachedOrCreate"]
 
 [to]
 api = "mod_api::AttachmentType"

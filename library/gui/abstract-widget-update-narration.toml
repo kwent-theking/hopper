@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "updateNarration"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#narrationPriority", "net.minecraft.client.gui.components.AbstractWidget#createNarrationMessage", "net.minecraft.client.gui.components.AbstractWidget#wrapDefaultNarrationMessage", "net.minecraft.client.gui.components.AbstractWidget#updateWidgetNarration", "net.minecraft.client.gui.components.Button$Plain#createNarration", "net.minecraft.client.gui.components.AbstractSliderButton#createNarrationMessage", "net.minecraft.client.gui.narration.NarrationThunk", "net.minecraft.client.gui.narration.NarrationThunk#EMPTY", "net.minecraft.client.gui.narration.NarrationThunk#from", "net.minecraft.client.gui.narration.NarrationThunk#getText", "net.minecraft.client.gui.narration.NarrationSupplier", "net.minecraft.client.gui.narration.NarrationSupplier#updateNarration", "net.minecraft.client.gui.narration.GroupNarration", "net.minecraft.client.gui.narration.GroupNarration#list", "net.minecraft.client.gui.narration.NarrationTrigger", "net.minecraft.client.gui.narration.NarrationTrigger#KEYBOARD", "net.minecraft.client.gui.narration.NarrationTrigger#MOUSE", "net.minecraft.client.gui.narration.NarrationTrigger#SYSTEM", "net.minecraft.client.gui.screens.Screen$NarratableSearchResult", "net.minecraft.client.gui.screens.Screen$NarratableSearchResult#entry", "net.minecraft.client.gui.screens.Screen$NarratableSearchResult#index", "net.minecraft.client.gui.screens.Screen$NarratableSearchResult#priority"]
+
+[to]
+host = "host.narrate"
+
+[info]
+status = "partial"
+notes = "No narration to build: Button and TextField narrate themselves from their label. For something you draw yourself, call host.narrate(&text, Narration::Now) when the mouse or your focus comes to it."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::narration"
+notes = "Your own ScreenWidget returns what is read from narration(mouse) while it is hovered or focused. Button takes .narration(text) to replace the default."

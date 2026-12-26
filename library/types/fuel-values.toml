@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.FuelValues"
+aliases = ["net.minecraft.world.level.block.entity.FuelValues$Builder", "net.minecraft.world.level.Level#fuelValues"]
+
+[to]
+api = "ItemsHost::item_burn_time"
+
+[info]
+status = "partial"
+notes = "host.item_burn_time(item) gives how many ticks an item burns, None when it is no fuel. For your own fuels, ship a neoforge:furnace_fuels data map file, data/neoforge/data_maps/item/furnace_fuels.json."
+since_api = "0.2"

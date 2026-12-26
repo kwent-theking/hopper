@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.BossHealthOverlay"
 member = "extractRenderState"
-aliases = ["net.minecraft.client.gui.components.BossHealthOverlay#render", "net.minecraft.client.gui.hud.BossBarHud#render"]
+aliases = ["net.minecraft.client.gui.components.BossHealthOverlay#render", "net.minecraft.client.gui.hud.BossBarHud#render", "net.minecraft.client.gui.components.BossHealthOverlay#extractBar"]
 
 [to]
 hook = "gui_layer_pre"

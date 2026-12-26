@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.sounds.JOrbisAudioStream"
+
+[to]
+host = "host.play_local_sound"
+
+[info]
+status = "partial"
+notes = "Put the .ogg file in the mod's assets with a sounds.json entry and play it with host.play_local_sound. For samples you make yourself, see the client's audio streams (host.open_audio_stream)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Put the .ogg file in the mod's assets with a sounds.json entry and play it with host.play_local_sound."

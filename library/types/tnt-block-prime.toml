@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.TntBlock"
+member = "prime"
+
+[to]
+api = "LevelRef::spawn_entity"
+
+[info]
+status = "partial"
+notes = "Server side: take the block away and spawn a lit one, level.spawn_entity(host, \"minecraft:tnt\", pos). tnt_primed hears a TNT block about to be lit, and says by what."
+since_api = "0.2"

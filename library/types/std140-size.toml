@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.buffers.Std140SizeCalculator"
+
+[to]
+api = "mod_api::RenderPipeline::reads_buffer"
+
+[info]
+status = "partial"
+notes = "Count it yourself for reads_buffer(name, size): a float or int takes 4 bytes, a vec2 8, a vec3 12, a vec4 16 and a mat4 64, each at a multiple of its own size (16 for a vec3 and a mat4), and the whole rounded up to 16."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::RenderPipeline::uniform_buffer"
+notes = "Count it yourself for the buffer's size: a float or int takes 4 bytes, a vec2 8, a vec3 12, a vec4 16 and a mat4 64, each at a multiple of its own size (16 for a vec3 and a mat4), and the whole rounded up to 16."

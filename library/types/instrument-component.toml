@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.InstrumentComponent"
+member = "instrument"
+
+[to]
+rust = "the minecraft:instrument component"
+
+[info]
+status = "partial"
+notes = "The sound of a goat horn is the minecraft:instrument component: the instrument's id. Set it in the declared Item's components, as (\"minecraft:instrument\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

@@ -1,6 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.event.RegisterCauldronInteractionEvent$Interaction"
+aliases = ["net.neoforged.neoforge.event.RegisterCauldronInteractionEvent$Dispatcher"]
 
 [to]
 hook = "register_cauldron_interaction"

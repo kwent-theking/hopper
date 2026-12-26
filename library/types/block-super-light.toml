@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "getLightDampening"
+
+[to]
+rust = "mod_api::BlockProperties occludes"
+
+[info]
+status = "partial"
+notes = "How much light a block stops isn't a number you set: a full block stops all of it, and BlockProperties.occludes: Some(false) lets it through. host.block_states().light_dampening(state) reads it for any state."
+since_api = "0.2"

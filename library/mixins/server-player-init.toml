@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "updatePlayerAttributes"
+aliases = ["net.minecraft.server.level.ServerPlayer#synchronizeSpecialItemUpdates", "net.minecraft.server.level.ServerPlayer#checkMovementStatistics"]
+
+[to]
+hook = "player_tick_post"
+
+[info]
+status = "partial"
+notes = "player_tick_post: after each tick of a player, on the server. Do your own work for the player there."
+since_api = "0.2"

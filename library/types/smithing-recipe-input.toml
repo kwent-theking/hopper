@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.SmithingRecipeInput"
+member = "base"
+aliases = ["net.minecraft.world.item.crafting.SmithingRecipeInput#<init>", "net.minecraft.world.item.crafting.SmithingRecipeInput#template", "net.minecraft.world.item.crafting.SmithingRecipeInput#getItem", "net.minecraft.world.item.crafting.SmithingRecipeInput", "net.minecraft.world.item.crafting.SmithingRecipeInput#addition"]
+
+[to]
+api = "RecipeInput::Smithing"
+
+[info]
+status = "partial"
+notes = "RecipeInput::Smithing { template, base, addition }, each an Option of a stack, for level.recipe_for on the server."
+since_api = "0.2"

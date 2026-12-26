@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.ChickenRenderer"
+member = "<init>"
+aliases = ["net.minecraft.client.renderer.entity.DragonFireballRenderer#<init>", "net.minecraft.client.renderer.entity.EndermanRenderer#<init>", "net.minecraft.client.renderer.entity.EndermiteRenderer#<init>", "net.minecraft.client.renderer.entity.FireworkEntityRenderer#<init>", "net.minecraft.client.renderer.entity.MagmaCubeRenderer#<init>", "net.minecraft.client.renderer.entity.PigRenderer#<init>", "net.minecraft.client.renderer.entity.layers.Deadmau5EarsLayer#<init>", "net.minecraft.client.renderer.entity.layers.ItemInHandLayer#<init>", "net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer#<init>", "net.minecraft.client.renderer.entity.layers.WolfCollarLayer#<init>"]
+
+[to]
+hook = "register_entity_layers"
+
+[info]
+status = "partial"
+notes = "Where a mixin adds a layer or swaps a model as a renderer is made: add a layer in register_entity_layers, hide one of vanilla's there with hide, or replace the whole renderer in register_entity_renderers."
+since_api = "0.2"

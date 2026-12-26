@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest"
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.PosRuleTest", "net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType", "net.minecraft.world.level.levelgen.structure.templatesystem.AlwaysTrueTest", "net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest", "net.minecraft.world.level.levelgen.structure.templatesystem.RandomBlockMatchTest", "net.minecraft.world.level.levelgen.structure.templatesystem.RandomBlockStateMatchTest", "net.minecraft.world.level.levelgen.structure.templatesystem.PosAlwaysTrueTest"]
+
+[to]
+rust = "a rule test inside a processor list or ore file"
+
+[info]
+status = "partial"
+notes = "Written in files: {\"predicate_type\": \"minecraft:block_match\", \"block\": \"minecraft:stone\"}, tag_match with a tag, random_block_match with a probability, and always_true. They are used in processor rules and in an ore's targets. No rule test of your own."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::RuleTestType"
+notes = "Written in files: {\"predicate_type\": \"minecraft:block_match\", \"block\": \"minecraft:stone\"}, tag_match, random_block_match and always_true. For one of your own, r.register_rule_test_type(name, ty)."

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.MatchTool"
+
+[to]
+rust = "minecraft:match_tool in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"condition\" of a pool, entry or modifier in the loot table JSON: {\"type\": \"minecraft:match_tool\", \"predicate\": {\"items\": \"#minecraft:axes\"}}. For silk touch or shears, name the ready ones: \"condition\": \"minecraft:tool/can_silk_touch\" or \"minecraft:tool/can_shear\". Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

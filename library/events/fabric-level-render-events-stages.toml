@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents"
 member = "START_MAIN"
-aliases = ["net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents#AFTER_OPAQUE_TERRAIN", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents#AFTER_TRANSLUCENT_TERRAIN", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$StartMain", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$AfterOpaqueTerrain", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$AfterTranslucentTerrain"]
+aliases = ["net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents#AFTER_OPAQUE_TERRAIN", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents#AFTER_TRANSLUCENT_TERRAIN", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$StartMain", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$AfterOpaqueTerrain", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents$AfterTranslucentTerrain", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents#AFTER_RENDER_PASS", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents#BEFORE_RENDER_PASS", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelTerrainRenderContext", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelTranslucentRenderContext", "net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderPassRenderContext"]
 
 [to]
 hook = "render_level_stage"

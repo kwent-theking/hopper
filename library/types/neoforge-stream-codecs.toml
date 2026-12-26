@@ -1,0 +1,16 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs"
+aliases = ["net.neoforged.neoforge.common.util.FriendlyByteBufUtil", "net.neoforged.neoforge.common.util.NeoForgeExtraCodecs"]
+
+[to]
+api = "PayloadCodec"
+
+[info]
+status = "partial"
+notes = "#[derive(PayloadCodec)] on your struct reads and writes its fields. enumCodec is a derive on a Rust enum, or its number as a field."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::Wire"
+notes = "#[derive(Wire)] on your struct or enum reads and writes its fields."

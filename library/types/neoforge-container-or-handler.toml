@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.item.ContainerOrHandler"
+aliases = ["net.neoforged.neoforge.transfer.item.VanillaInventoryCodeHooks"]
+
+[to]
+api = "mod_api::ITEMS"
+
+[info]
+status = "partial"
+notes = "Containers and handlers are one thing here: level.capability(host, &ITEMS, pos, side) answers for vanilla containers and mod blocks alike."
+since_api = "0.2"

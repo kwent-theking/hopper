@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "getUncachedBiome"
+aliases = ["net.minecraft.server.level.ServerLevel#getNoiseBiome", "net.minecraft.server.level.ServerLevel#getBiomeManager", "net.minecraft.server.level.ServerLevel#uncachedBiomeResolver", "net.minecraft.world.level.Level#getUncachedBiome", "net.minecraft.world.level.Level#getBiomeManager", "net.minecraft.world.level.LevelAccessor#getUncachedBiome", "net.minecraft.world.level.LevelReader#getBiomeManager"]
+
+[to]
+api = "LevelRef::biome_at"
+
+[info]
+status = "partial"
+notes = "level.biome_at(host, pos) is the biome's id at a block position, on both sides, for a loaded chunk."
+since_api = "0.2"

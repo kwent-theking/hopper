@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.FireBlock"
+member = "setFlammable"
+aliases = ["net.minecraft.world.level.block.FireBlock#getBurnOdds"]
+
+[to]
+hook = "fire_odds"
+
+[info]
+status = "partial"
+notes = "fire_odds on the block's part: set how easily it catches fire (ignite) and how fast it burns away (burn). It works on a vanilla block as well; r.block_part attaches it."
+since_api = "0.2"

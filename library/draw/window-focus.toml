@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetWindowAttrib"
+aliases = ["org.lwjgl.glfw.GLFW#glfwSetWindowFocusCallback", "org.lwjgl.glfw.GLFW#nglfwSetWindowFocusCallback", "org.lwjgl.sdl.SDLVideo#SDL_GetWindowFlags"]
+
+[to]
+host = "host.window_focused"
+
+[info]
+status = "partial"
+notes = "host.window_focused() says whether the window has the focus: compare it with the last tick to hear it change. Nothing else about the window's state can be read."
+since_api = "0.2"

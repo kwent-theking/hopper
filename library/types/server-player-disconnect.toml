@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "disconnect"
+
+[to]
+api = "PlayerRef::disconnect"
+
+[info]
+status = "partial"
+notes = "Server side: player.disconnect(host, reason) sends the player away. player_logged_out hears every player who leaves."
+since_api = "0.2"

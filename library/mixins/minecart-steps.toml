@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart"
+member = "applyNaturalSlowdown"
+aliases = ["net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#getRedstoneDirection", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#createMenu", "net.minecraft.world.entity.vehicle.minecart.MinecartCommandBlock#addAdditionalSaveData", "net.minecraft.world.entity.vehicle.minecart.MinecartCommandBlock#readAdditionalSaveData", "net.minecraft.world.entity.vehicle.minecart.MinecartFurnace#getMaxSpeed", "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior#adjustToRails", "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior#calculateBoostTrackSpeed", "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior#calculateHaltTrackSpeed", "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior#moveAlongTrack", "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior#stepAlongTrack", "net.minecraft.world.entity.vehicle.minecart.NewMinecartBehavior#tick", "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior#getMaxSpeed", "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior#getPos", "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior#getPosOffs", "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior#pushAndPickupEntities", "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior#tick", "net.minecraft.world.entity.vehicle.VehicleEntity#destroy"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "How a cart follows its rail can't be changed step by step. host.minecart(entity) gives a MinecartRef: set_push, set_fuel, max_speed. entity_tick_post runs after its tick, minecart_pass on a rail's block part when a cart goes over it, and vehicle_destroy before one breaks."
+since_api = "0.2"

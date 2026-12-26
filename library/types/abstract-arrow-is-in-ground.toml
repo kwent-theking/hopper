@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.arrow.AbstractArrow"
+member = "isInGround"
+aliases = ["net.minecraft.world.entity.projectile.arrow.AbstractArrow#tickDespawn"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has inGround (1 when stuck in a block) and life, the ticks it has been there; at 1200 it goes away."
+since_api = "0.2"

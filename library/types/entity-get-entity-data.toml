@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "getEntityData"
+aliases = ["net.minecraft.server.level.ServerPlayer#getEntityData", "net.minecraft.world.entity.animal.fox.Fox#getEntityData", "net.minecraft.world.entity.Display#getEntityData", "net.minecraft.world.entity.Display$ItemDisplay#getEntityData", "net.minecraft.world.entity.Display$BlockDisplay#getEntityData", "net.minecraft.world.entity.monster.spider.Spider#getEntityData", "net.minecraft.world.entity.monster.spider.CaveSpider#getEntityData"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "An entity's synced fields aren't open. Vanilla's own values have calls (glowing, pose, custom_name, a display's text) or are in entity.nbt(host) on the server. For a value of your own, use an AttachmentType<T> with sync turned on."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "An entity's synced fields aren't open. Vanilla's own values have calls (glowing, pose, custom_name, a display's text) or are in entity.nbt(host) on the server and entity.client_nbt(host) on a client. For a value of your own, register an AttachmentDescriptor with .sync(codec)."

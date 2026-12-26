@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwCreateCursor"
+aliases = ["org.lwjgl.glfw.GLFW#glfwCreateStandardCursor", "org.lwjgl.glfw.GLFW#glfwDestroyCursor", "org.lwjgl.glfw.GLFW#glfwSetCursor", "org.lwjgl.sdl.SDLMouse#SDL_CreateAnimatedCursor", "org.lwjgl.sdl.SDLMouse#SDL_CreateColorCursor", "org.lwjgl.sdl.SDLMouse#SDL_CreateSystemCursor", "org.lwjgl.sdl.SDLMouse#SDL_DestroyCursor", "org.lwjgl.sdl.SDLMouse#SDL_GetCursor", "org.lwjgl.sdl.SDLMouse#SDL_GetDefaultCursor", "org.lwjgl.sdl.SDLMouse#SDL_SetCursor", "org.lwjgl.sdl.SDLMouse#nSDL_CreateAnimatedCursor", "org.lwjgl.sdl.SDLMouse#nSDL_CreateColorCursor", "org.lwjgl.sdl.SDLMouse#nSDL_CreateCursor"]
+
+[to]
+api = "DrawContext::request_cursor"
+
+[info]
+status = "partial"
+notes = "event.draw.request_cursor(CursorShape::..) in a drawing hook gives the pointer one of the game's shapes for that frame: ask each frame. A picture of your own can't be the pointer."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "A mod can't choose the pointer's shape or picture. host.set_os_cursor_hidden(true) hides it, so that you can draw your own at host.cursor()."

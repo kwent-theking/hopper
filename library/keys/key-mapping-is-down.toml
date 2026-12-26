@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.KeyMapping"
 member = "isDown"
-aliases = ["net.minecraft.client.option.KeyBinding#isPressed"]
+aliases = ["net.minecraft.client.option.KeyBinding#isPressed", "net.minecraft.client.ToggleKeyMapping#isDown"]
 
 [to]
 host = "host.is_down"

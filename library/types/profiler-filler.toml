@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.profiling.ProfilerFiller"
+member = "startTick"
+aliases = ["net.minecraft.util.profiling.ProfilerFiller#endTick", "net.minecraft.util.profiling.ProfilerFiller#incrementCounter", "net.minecraft.util.profiling.InactiveProfiler", "net.minecraft.util.profiling.ActiveProfiler"]
+
+[to]
+rust = "leave it out"
+
+[info]
+status = "partial"
+notes = "No profiler sections or counters to feed: leave the calls out."
+since_api = "0.2"

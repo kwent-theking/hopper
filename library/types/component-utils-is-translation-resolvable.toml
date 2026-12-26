@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ComponentUtils"
+member = "isTranslationResolvable"
+
+[to]
+host = "host.translate"
+
+[info]
+status = "partial"
+notes = "Client side: match TextContent::Translatable { key, fallback, .. } and ask host.translate(key).is_some() || fallback.is_some(). Any other text is resolvable."
+since_api = "0.2"

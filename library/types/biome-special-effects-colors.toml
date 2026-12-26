@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.BiomeSpecialEffects"
+aliases = ["net.minecraft.world.level.biome.BiomeSpecialEffects#waterColor", "net.minecraft.world.level.biome.BiomeSpecialEffects#foliageColorOverride", "net.minecraft.world.level.biome.BiomeSpecialEffects#grassColorOverride", "net.minecraft.world.level.biome.BiomeSpecialEffects#dryFoliageColorOverride", "net.minecraft.world.level.biome.BiomeSpecialEffects#grassColorModifier", "net.minecraft.world.level.biome.BiomeSpecialEffects#<init>", "net.minecraft.world.level.biome.BiomeSpecialEffects$GrassColorModifier", "net.minecraft.world.level.biome.BiomeSpecialEffects$GrassColorModifier#NONE", "net.minecraft.world.level.biome.BiomeSpecialEffects$GrassColorModifier#DARK_FOREST", "net.minecraft.world.level.biome.BiomeSpecialEffects$GrassColorModifier#SWAMP", "net.minecraft.world.level.biome.BiomeSpecialEffects$GrassColorModifier#modifyColor"]
+
+[to]
+api = "LevelRef::biome_effects"
+
+[info]
+status = "partial"
+notes = "level.biome_effects(host, biome) has the water colour, but not the grass and foliage ones. Those are \"effects\" in a biome's file: water_color, grass_color, foliage_color, dry_foliage_color and grass_color_modifier (\"none\", \"dark_forest\" or \"swamp\"). To change a colour from code, use the biome_colors hook on the client."
+since_api = "0.2"

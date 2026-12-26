@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents"
+member = "CHUNK_UNLOAD"
+aliases = ["net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents$Unload"]
+
+[to]
+hook = "chunk_unload"
+
+[info]
+status = "partial"
+notes = "chunk_unload: a chunk left a server level, with event.dimension and event.chunk ([x, z]). Its blocks can't be read any more."
+since_api = "0.2"

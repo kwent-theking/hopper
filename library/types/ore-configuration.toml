@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration"
+member = "CODEC"
+aliases = ["net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration#size", "net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration#targetStates", "net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration#target", "net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration$TargetBlockState"]
+
+[to]
+rust = "a feature file of type minecraft:ore"
+
+[info]
+status = "partial"
+notes = "In a feature file, data/<ns>/worldgen/feature/<name>.json: {\"type\": \"minecraft:ore\", \"size\": 9, \"discard_chance_on_air_exposure\": 0.0, \"targets\": [{\"target\": {\"predicate_type\": \"minecraft:tag_match\", \"tag\": \"minecraft:stone_ore_replaceables\"}, \"state\": \"mymod:ruby_ore\"}]}. Each target is one TargetBlockState."
+since_api = "0.2"

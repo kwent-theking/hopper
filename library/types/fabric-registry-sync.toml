@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.impl.registry.sync.RegistrySyncManager"
+aliases = ["net.fabricmc.fabric.impl.client.registry.sync.ClientRegistrySyncHandler"]
+
+[to]
+rust = "nothing to port"
+
+[info]
+status = "partial"
+notes = "The game matches a server's things with the client's by their ids, so there are no numbers to remap or check: leave the code out."
+since_api = "0.2"

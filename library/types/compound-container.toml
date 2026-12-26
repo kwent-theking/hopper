@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.CompoundContainer"
+member = "<init>"
+aliases = ["net.minecraft.world.CompoundContainer#getContainerSize", "net.minecraft.world.CompoundContainer#getItem", "net.minecraft.world.CompoundContainer#getMaxStackSize", "net.minecraft.world.CompoundContainer#contains", "net.minecraft.world.CompoundContainer#container1", "net.minecraft.world.CompoundContainer#container2"]
+
+[to]
+api = "LevelRef::capability"
+
+[info]
+status = "partial"
+notes = "A double chest answers as one: level.capability(host, &ITEMS, pos, None) on either half gives all 54 places. To join two of your own, ask the first for the low numbers and the second for the rest."
+since_api = "0.2"

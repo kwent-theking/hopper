@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "onEffectsRemoved"
+
+[to]
+hook = "mob_effect_remove"
+
+[info]
+status = "partial"
+notes = "mob_effect_remove: an effect is taken from a mob or a player before it runs out; mob_effect_expired: it ran out."
+since_api = "0.2"

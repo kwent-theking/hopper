@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "skipAttackInteraction"
+aliases = ["net.minecraft.world.entity.Entity#isAttackable", "net.minecraft.world.entity.vehicle.VehicleEntity#skipAttackInteraction", "net.minecraft.world.entity.decoration.HangingEntity#skipAttackInteraction"]
+
+[to]
+hook = "attack_entity"
+
+[info]
+status = "partial"
+notes = "attack_entity: a player left-clicks an entity, before the hit. Check the entity's kind and return Flow::Cancel to swallow the click."
+since_api = "0.2"

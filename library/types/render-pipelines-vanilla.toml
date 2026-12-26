@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.RenderPassLayouts"
+aliases = ["net.minecraft.client.renderer.ShaderDefines", "net.minecraft.client.renderer.ShaderDefines$Builder", "net.minecraft.client.renderer.pipeline.RenderPipelines$AdditiveVisualEffectParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$BeaconBeamParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$BlockParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$CloudParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$DebugPrimitiveParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$EndPortalParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$GuiParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$ItemParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$LinesParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$ParticleParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters", "net.minecraft.client.renderer.pipeline.RenderPipelines$TextParameters", "net.minecraft.client.renderer.pipeline.variant.BlockRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.DebugPrimitiveRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant$Lighting", "net.minecraft.client.renderer.pipeline.variant.GuiRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.ItemRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.LineRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.TextRenderPipelineVariant", "net.minecraft.client.renderer.pipeline.variant.VariantValuesList"]
+
+[to]
+hook = "register_render_pipelines"
+
+[info]
+status = "partial"
+notes = "Vanilla's pipelines can't be passed, copied or changed. Yours is RenderPipeline::new(id, shader) in register_render_pipelines, with a PipelineBlend, a WorldDepth, define and define_value for the shader's switches, and textured for a texture."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_render_pipelines"
+notes = "Vanilla's pipelines can't be passed or copied. Yours is a RenderPipeline in register_render_pipelines, with blend, depth, cull, topology, vertex bindings, and define for the shader's switches. register_pipeline_modifiers changes a few of these for one draw."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.FishingHook"
+member = "biting"
+aliases = ["net.minecraft.world.entity.projectile.ProjectileUtil#rotateTowardsMovement", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#getPickupItemStackOrigin", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#tryPickup", "net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull#setDangerous"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has an arrow's item, pickup, weapon, inGround and life, and dangerous for a blue wither skull; merge_nbt writes them. Whether a fish bites isn't given: player_fish hears it."
+since_api = "0.2"

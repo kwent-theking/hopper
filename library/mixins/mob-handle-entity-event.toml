@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.wolf.Wolf"
+member = "handleEntityEvent"
+aliases = ["net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableBallProjectile#handleEntityEvent", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEgg#handleEntityEvent"]
+
+[to]
+hook = "entity_event_received"
+
+[info]
+status = "partial"
+notes = "entity_event_received hears entity event event.event for event.entity on this client, before vanilla does its part. A server sends one with entity.broadcast_event(host, id). What vanilla then does can't be changed."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::broadcast_event"
+notes = "No hook hears an entity event on the client. A server sends one with entity.broadcast_event(host, id); for an effect of your own, send a message of your mod instead."

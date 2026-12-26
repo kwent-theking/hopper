@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.MobEffectsPredicate"
+aliases = ["net.minecraft.advancements.predicates.MobEffectsPredicate$Builder", "net.minecraft.advancements.predicates.MobEffectsPredicate$MobEffectInstancePredicate", "net.minecraft.advancements.criterion.MobEffectsPredicate$Builder", "net.minecraft.advancements.criterion.MobEffectsPredicate$MobEffectInstancePredicate", "net.minecraft.advancements.criterion.MobEffectsPredicate", "net.minecraft.advancements.predicates.entity.EntityEffectsPredicate"]
+
+[to]
+rust = "an effects predicate in a data file"
+
+[info]
+status = "partial"
+notes = "JSON in advancement and predicate files: {\"minecraft:speed\": {\"amplifier\": {\"min\": 1}, \"duration\": .., \"ambient\": .., \"visible\": ..}}; an entity predicate has it under \"minecraft:effects\". In code, living.effect(host, key) gives the entity's effect with its amplifier and ticks left."
+since_api = "0.2"

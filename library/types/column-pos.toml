@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ColumnPos"
+aliases = ["net.minecraft.server.level.ColumnPos#x", "net.minecraft.server.level.ColumnPos#z", "net.minecraft.server.level.ColumnPos#<init>"]
+
+[to]
+rust = "[i32; 2]"
+
+[info]
+status = "partial"
+notes = "The x and z of a column of blocks: a [i32; 2]."
+since_api = "0.2"

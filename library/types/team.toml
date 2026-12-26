@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.scores.Team"
-aliases = ["net.minecraft.world.scores.Team$Visibility", "net.minecraft.world.scores.Team$Visibility#NEVER", "net.minecraft.world.scores.Team$Visibility#ALWAYS", "net.minecraft.world.scores.Team$Visibility#HIDE_FOR_OTHER_TEAMS", "net.minecraft.world.scores.Team$Visibility#HIDE_FOR_OWN_TEAM", "net.minecraft.world.scores.Team$CollisionRule"]
+aliases = ["net.minecraft.world.scores.Team$Visibility", "net.minecraft.world.scores.Team$Visibility#NEVER", "net.minecraft.world.scores.Team$Visibility#ALWAYS", "net.minecraft.world.scores.Team$Visibility#HIDE_FOR_OTHER_TEAMS", "net.minecraft.world.scores.Team$Visibility#HIDE_FOR_OWN_TEAM", "net.minecraft.world.scores.Team$CollisionRule", "net.minecraft.world.scores.PlayerTeam#getFormattedName"]
 
 [to]
 api = "mod_api::TeamRef"

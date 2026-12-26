@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.projectile.Projectile"
-aliases = ["net.minecraft.world.entity.projectile.Projectile$ProjectileFactory"]
+aliases = ["net.minecraft.world.entity.projectile.Projectile$ProjectileFactory", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#setOwner", "net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull#setOwner"]
 
 [to]
 host = "host.projectile"

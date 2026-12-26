@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.UpdateInterval"
+aliases = ["net.minecraft.world.entity.UpdateInterval#periodic", "net.minecraft.world.entity.UpdateInterval#nextInterval", "net.minecraft.world.entity.UpdateInterval#NEVER", "net.minecraft.world.entity.UpdateInterval#test"]
+
+[to]
+api = "Registrar::declare_general_entity"
+
+[info]
+status = "partial"
+notes = "How often a type's movement is sent is part of the type: for one of yours, r.declare_general_entity takes it."
+since_api = "0.2"

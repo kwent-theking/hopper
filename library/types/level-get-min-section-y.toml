@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getMinSectionY"
+aliases = ["net.minecraft.world.level.Level#getMaxSectionY", "net.minecraft.world.level.Level#getSectionsCount", "net.minecraft.server.level.ServerLevel#getMinSectionY", "net.minecraft.server.level.ServerLevel#getMaxSectionY", "net.minecraft.server.level.ServerLevel#getSectionsCount", "net.minecraft.world.level.LevelHeightAccessor#getMinSectionY", "net.minecraft.world.level.LevelHeightAccessor#getMaxSectionY", "net.minecraft.world.level.LevelHeightAccessor#getSectionsCount", "net.minecraft.world.level.LevelReader#getMinSectionY", "net.minecraft.world.level.LevelReader#getMaxSectionY", "net.minecraft.world.level.LevelReader#getSectionsCount", "net.minecraft.world.level.LevelAccessor#getMinSectionY", "net.minecraft.world.level.LevelAccessor#getMaxSectionY", "net.minecraft.world.level.LevelAccessor#getSectionsCount", "net.minecraft.server.level.WorldGenRegion#getMinSectionY", "net.minecraft.server.level.WorldGenRegion#getMaxSectionY", "net.minecraft.server.level.WorldGenRegion#getSectionsCount", "net.minecraft.world.level.chunk.LevelChunk#getMinSectionY", "net.minecraft.world.level.chunk.LevelChunk#getMaxSectionY", "net.minecraft.world.level.chunk.LevelChunk#getSectionsCount", "net.minecraft.world.level.chunk.ChunkAccess#getMinSectionY", "net.minecraft.world.level.chunk.ChunkAccess#getMaxSectionY", "net.minecraft.world.level.chunk.ChunkAccess#getSectionsCount", "net.minecraft.world.level.WorldGenLevel#getSectionsCount"]
+
+[to]
+api = "LevelRef::height"
+
+[info]
+status = "partial"
+notes = "Read the level's height, let (min_y, height) = level.height(host)?, then divide by 16: the lowest section is min_y >> 4, the highest (min_y + height - 1) >> 4, and there are height / 16 of them. A chunk's level is chunk.level(); a chunk being generated has min_y() and height() itself."
+since_api = "0.2"

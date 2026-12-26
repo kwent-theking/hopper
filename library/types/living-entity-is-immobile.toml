@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "isImmobile"
+aliases = ["net.minecraft.world.entity.monster.Monster#isImmobile", "net.minecraft.world.entity.PathfinderMob#isImmobile"]
+
+[to]
+api = "LivingRef::alive"
+
+[info]
+status = "partial"
+notes = "It is true for a dying entity, and for a sleeping player: living.alive(host) is false, or living.is_sleeping(host) true. To hold a mob still, server side, mob.set_ai_paused(host, true) or set_no_ai."
+since_api = "0.2"

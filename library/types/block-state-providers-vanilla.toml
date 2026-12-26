@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider"
+aliases = ["net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider$Builder", "net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesProvider", "net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider", "net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider$Rule", "net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider"]
+
+[to]
+rust = "a provider inside a feature file"
+
+[info]
+status = "partial"
+notes = "Written inside a feature file, data/<ns>/worldgen/feature/<name>.json, where a block is asked for. A block id or state alone is SimpleStateProvider; the others are {\"type\": \"minecraft:weighted\", \"entries\": [{\"data\": .., \"weight\": 3}]} and \"minecraft:rule_based\". Code of your own picks the state itself, with context.random()."
+since_api = "0.2"

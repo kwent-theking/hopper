@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.lighting.LevelLightEngine"
+member = "<init>"
+aliases = ["net.minecraft.world.level.lighting.LevelLightEngine#runLightUpdates", "net.minecraft.world.level.lighting.LevelLightEngine#hasLightWork", "net.minecraft.world.level.lighting.LevelLightEngine#updateSectionStatus", "net.minecraft.world.level.lighting.LevelLightEngine#propagateLightSources", "net.minecraft.world.level.lighting.LevelLightEngine#setLightEnabled", "net.minecraft.world.level.lighting.LevelLightEngine#queueSectionData", "net.minecraft.world.level.lighting.LevelLightEngine#retainData", "net.minecraft.server.level.ThreadedLevelLightEngine#<init>", "net.minecraft.server.level.ThreadedLevelLightEngine#runLightUpdates", "net.minecraft.server.level.ThreadedLevelLightEngine#hasLightWork", "net.minecraft.server.level.ThreadedLevelLightEngine#updateSectionStatus", "net.minecraft.server.level.ThreadedLevelLightEngine#propagateLightSources", "net.minecraft.server.level.ThreadedLevelLightEngine#setLightEnabled", "net.minecraft.server.level.ThreadedLevelLightEngine#queueSectionData", "net.minecraft.server.level.ThreadedLevelLightEngine#retainData", "net.minecraft.server.level.ThreadedLevelLightEngine#lightChunk", "net.minecraft.server.level.ThreadedLevelLightEngine#initializeLight", "net.minecraft.server.level.ThreadedLevelLightEngine#tryScheduleUpdate", "net.minecraft.world.level.chunk.LevelChunk#replaceWithPacketData"]
+
+[to]
+api = "LevelRef::relight_chunks"
+
+[info]
+status = "partial"
+notes = "The game runs its light engine itself, and light can't be written. After an edit, level.check_light(host, pos) or level.relight_chunks(host, &[[x, z]]), server side, makes it look again."
+since_api = "0.2"

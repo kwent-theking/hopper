@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.LocationPredicate"
+aliases = ["net.minecraft.advancements.predicates.LocationPredicate$Builder", "net.minecraft.advancements.predicates.LocationPredicate$PositionPredicate", "net.minecraft.advancements.criterion.LocationPredicate$Builder", "net.minecraft.advancements.criterion.LocationPredicate$PositionPredicate", "net.minecraft.advancements.criterion.LocationPredicate", "net.minecraft.advancements.predicates.LightPredicate$Builder", "net.minecraft.advancements.predicates.LightPredicate", "net.minecraft.advancements.criterion.LightPredicate$Builder", "net.minecraft.advancements.criterion.LightPredicate", "net.minecraft.advancements.predicates.FluidPredicate$Builder", "net.minecraft.advancements.predicates.FluidPredicate", "net.minecraft.advancements.criterion.FluidPredicate$Builder", "net.minecraft.advancements.criterion.FluidPredicate"]
+
+[to]
+rust = "a location predicate in a data file"
+
+[info]
+status = "partial"
+notes = "JSON in advancement, loot and predicate files: {\"biomes\": \"minecraft:sulfur_caves\", \"dimension\": \"minecraft:overworld\", \"position\": {\"y\": {\"min\": 60}}, \"structures\": .., \"block\": {..}, \"fluid\": {..}, \"light\": {\"light\": {\"min\": 8}}, \"can_see_sky\": true, \"smokey\": true}; an entity predicate has it under \"minecraft:location\". In code, level.biome_at(host, pos), level.dimension(host) and level.block_state(host, pos) read the same things."
+since_api = "0.2"

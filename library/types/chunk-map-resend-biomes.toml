@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "resendBiomesForChunks"
+
+[to]
+api = "ChunkRef::resend"
+
+[info]
+status = "partial"
+notes = "Server side: chunk.resend(host) sends a loaded chunk again, biomes included. Call it for each chunk you changed."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "iterator"
+aliases = ["net.minecraft.world.entity.player.Inventory#equipment"]
+
+[to]
+api = "PlayerRef::inventory_slots"
+
+[info]
+status = "partial"
+notes = "player.inventory_slots(host) lists the slots that hold something, as (number, stack): 0 to 35 the inventory (0 to 8 the hotbar), 36 to 39 feet to head, 40 the off hand. Server side."
+since_api = "0.2"
+
+[sunrise]
+api = "PlayerRef::with_inventory"
+notes = "player.with_inventory(host, ...) lends the inventory; its iter() goes through the slots that hold something: 0 to 35 the inventory (0 to 8 the hotbar), 36 to 39 feet to head, 40 the off hand."

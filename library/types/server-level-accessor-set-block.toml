@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.ServerLevelAccessor"
+member = "setBlock"
+
+[to]
+api = "FeatureContext::set_block"
+
+[info]
+status = "partial"
+notes = "In a feature, context.set_block(pos, state, flags); in a structure piece, context.set_block. Outside world generation, level.set_block, server side."
+since_api = "0.2"

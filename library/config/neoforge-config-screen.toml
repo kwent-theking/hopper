@@ -1,7 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.client.gui.IConfigScreenFactory"
-aliases = ["net.neoforged.fml.ModContainer#registerExtensionPoint", "net.neoforged.neoforge.client.gui.ConfigurationScreen", "net.neoforged.fml.ModLoadingContext#registerExtensionPoint", "net.neoforged.fml.ModLoadingContext#get", "fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry", "fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry", "fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen"]
+aliases = ["net.neoforged.fml.ModContainer#registerExtensionPoint", "net.neoforged.neoforge.client.gui.ConfigurationScreen", "net.neoforged.fml.ModLoadingContext#registerExtensionPoint", "net.neoforged.fml.ModLoadingContext#get", "fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry", "fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry", "fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen", "net.neoforged.fml.ModLoadingContext#getActiveContainer", "net.neoforged.fml.ModLoadingContext#setActiveContainer", "net.neoforged.fml.ModLoadingContext#getActiveNamespace", "net.neoforged.fml.IExtensionPoint", "net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen", "net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Context", "net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element"]
 
 [to]
 host = "Registrar.register_setting"

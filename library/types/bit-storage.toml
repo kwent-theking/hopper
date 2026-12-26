@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.BitStorage"
+aliases = ["net.minecraft.util.SimpleBitStorage#<init>", "net.minecraft.util.SimpleBitStorage#getRaw", "net.minecraft.util.SimpleBitStorage$InitializationException", "net.minecraft.util.ZeroBitStorage#<init>", "net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap", "net.minecraft.util.SimpleBitStorage#set", "net.minecraft.util.ZeroBitStorage", "net.minecraft.util.SimpleBitStorage#get", "net.minecraft.util.SimpleBitStorage#getAndSet"]
+
+[to]
+rust = "a Vec"
+
+[info]
+status = "partial"
+notes = "A chunk's packed storage isn't given to a mod. For your own data a Vec<u16>, or a Vec of values with a HashMap to look them up, is enough. Blocks are read with level.block(host, pos)."
+since_api = "0.2"

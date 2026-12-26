@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.ConsumableListener"
+member = "onConsume"
+
+[to]
+hook = "living_entity_use_item_finish"
+
+[info]
+status = "partial"
+notes = "No component of yours hears it. living_entity_use_item_finish, for an item that has been eaten or drunk: read your component from the stack and act."
+since_api = "0.2"

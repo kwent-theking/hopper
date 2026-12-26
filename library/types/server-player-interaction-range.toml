@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "isWithinBlockInteractionRange"
+aliases = ["net.minecraft.server.level.ServerPlayer#blockInteractionRange", "net.minecraft.server.level.ServerPlayer#entityInteractionRange"]
+
+[to]
+api = "PlayerRef::within_entity_reach"
+
+[info]
+status = "partial"
+notes = "Server side: player.within_entity_reach(host, entity, reach) asks for an entity. For a block, read the reach attributes with living.attribute_value(host, \"minecraft:block_interaction_range\") and compare it with the distance from the eyes."
+since_api = "0.2"

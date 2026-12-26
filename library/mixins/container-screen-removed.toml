@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "removed"
+aliases = ["net.minecraft.client.gui.screens.inventory.InventoryScreen#removed"]
 
 [to]
 hook = "screen_closing"

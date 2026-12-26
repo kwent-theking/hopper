@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.entity.MovementPredicate"
+aliases = ["net.minecraft.advancements.criterion.MovementPredicate", "net.minecraft.advancements.predicates.entity.MovementAffectedByPredicate", "net.minecraft.advancements.predicates.entity.SteppingOnPredicate", "net.minecraft.advancements.predicates.entity.EntityLocationPredicate"]
+
+[to]
+rust = "\"minecraft:movement\" in an entity predicate's JSON"
+
+[info]
+status = "partial"
+notes = "Part of an entity predicate in a data file: \"minecraft:movement\": {\"speed\": {\"min\": 10}, \"horizontal_speed\": .., \"vertical_speed\": .., \"fall_distance\": ..}, in blocks a second. minecraft:location, minecraft:stepping_on and minecraft:movement_affected_by each hold a location predicate. Nothing in the SDK runs such a test from code: do your own check there."
+since_api = "0.2"

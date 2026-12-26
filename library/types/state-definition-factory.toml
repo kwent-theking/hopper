@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.block.state.StateDefinition$Factory"
-aliases = ["net.minecraft.world.level.block.state.StateHolder#<init>"]
+aliases = ["net.minecraft.world.level.block.state.StateHolder#<init>", "net.minecraft.world.level.block.state.StateDefinition#createMultiPropertyStates", "net.minecraft.world.level.block.state.StateDefinition#createSinglePropertyStates"]
 
 [to]
 api = "mod_api::Block"

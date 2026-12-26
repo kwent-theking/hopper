@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.toasts.ToastManager"
+member = "getNotificationDisplayTimeMultiplier"
+
+[to]
+host = "host.gui_options"
+
+[info]
+status = "direct"
+notes = "host.gui_options().notification_display_time is the player's Notification Time. The game applies it to your toasts by itself."
+since_api = "0.2"

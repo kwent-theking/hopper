@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer$FoliageAttachment"
+aliases = ["net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator$Context", "net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator", "net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer$FoliageSetter", "net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType", "net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer", "net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer", "net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType", "net.minecraft.world.level.levelgen.feature.rootplacers.RootPlacerType", "net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType"]
+
+[to]
+api = "mod_api::FeatureType"
+
+[info]
+status = "partial"
+notes = "No trunk placer, foliage placer, root placer or tree decorator of your own. Use vanilla's in a tree's feature file, or write the whole tree as a FeatureType: its place sets each log and leaf with context.set_block."
+since_api = "0.2"

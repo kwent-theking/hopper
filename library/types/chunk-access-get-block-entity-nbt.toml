@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "getBlockEntityNbtForSaving"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#getBlockEntityNbtForSaving", "net.minecraft.world.level.chunk.ProtoChunk#getBlockEntityNbtForSaving", "net.minecraft.world.level.chunk.ProtoChunk#getBlockEntityNbts"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) gives a loaded block entity's saved data, without its id and position."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "startFallFlying"
+aliases = ["net.minecraft.server.level.ServerPlayer#tryToStartFallFlying"]
+
+[to]
+api = "LivingRef::start_gliding"
+
+[info]
+status = "partial"
+notes = "Server side: living.start_gliding(host), with living from host.living(player.entity()), starts it, and stop_gliding ends it."
+since_api = "0.2"

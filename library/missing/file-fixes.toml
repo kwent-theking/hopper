@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.filefix.FileFix"
+aliases = ["net.minecraft.util.filefix.FileFixerUpper", "net.minecraft.util.filefix.FileFixerUpper$Builder", "net.minecraft.util.filefix.operations.FileFixOperations", "net.minecraft.util.filefix.access.FileRelation", "net.minecraft.util.filefix.fixes.DimensionStorageFileFix#addFileFixOperation"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't add a step to the game's upgrade of an old world's files. Move your own files when the server starts, in server_about_to_start."
+since_api = "0.2"

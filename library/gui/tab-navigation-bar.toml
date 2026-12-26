@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.tabs.TabNavigationBar"
+member = "arrangeElements"
+aliases = ["net.minecraft.client.gui.components.tabs.TabNavigationBar#children", "net.minecraft.client.gui.components.tabs.TabNavigationBar#getTabs", "net.minecraft.client.gui.components.tabs.TabNavigationBar#setTabActiveState", "net.minecraft.client.gui.components.tabs.TabNavigationBar#setTabTooltip", "net.minecraft.client.gui.components.tabs.TabNavigationBar#selectTab", "net.minecraft.client.gui.components.tabs.TabNavigationBar#currentTabButton", "net.minecraft.client.gui.components.tabs.TabNavigationBar#<init>", "net.minecraft.client.gui.components.tabs.TabNavigationBar#isVisible", "net.minecraft.client.gui.components.tabs.TabNavigationBar#getHeight", "net.minecraft.client.gui.components.tabs.TabNavigationBar#getWidth", "net.minecraft.client.gui.components.tabs.MenuTabBar#builder", "net.minecraft.client.gui.components.tabs.MenuTabBar#<init>", "net.minecraft.client.gui.components.tabs.MenuTabBar#arrangeElements", "net.minecraft.client.gui.components.tabs.MenuTabBar#selectTab", "net.minecraft.client.gui.components.tabs.MenuTabBar#setFocused", "net.minecraft.client.gui.components.tabs.MenuTabBar#getTabs", "net.minecraft.client.gui.components.tabs.MenuTabBar$Builder", "net.minecraft.client.gui.components.tabs.MenuTabBar$Builder#build", "net.minecraft.client.gui.components.tabs.MenuTabBar$Builder#addTab", "net.minecraft.client.gui.components.tabs.MenuTabBar$Builder#addTabs", "net.minecraft.client.gui.components.tabs.TabNavigationBar$Builder", "net.minecraft.client.gui.components.tabs.TabNavigationBar$Builder#<init>", "net.minecraft.client.gui.components.tabs.TabNavigationBar$Align", "net.minecraft.client.gui.components.tabs.TabNavigationBar$TabGroup", "net.minecraft.client.gui.components.tabs.TabManager#setTabArea", "net.minecraft.client.gui.components.tabs.TabManager#getCurrentTab", "net.minecraft.client.gui.components.tabs.TabManager#setCurrentTab", "net.minecraft.client.gui.components.tabs.TabManager#currentTab", "net.minecraft.client.gui.components.tabs.GridLayoutTab", "net.minecraft.client.gui.components.tabs.GridLayoutTab#<init>", "net.minecraft.client.gui.components.tabs.GridLayoutTab#doLayout", "net.minecraft.client.gui.components.tabs.LoadingTab", "net.minecraft.client.gui.components.tabs.LoadingTab#<init>", "net.minecraft.client.gui.components.TabButton", "net.minecraft.client.gui.components.TabButton#<init>", "net.minecraft.client.gui.components.TabButton#tab", "net.minecraft.client.gui.components.TabButton#isSelected", "net.minecraft.client.gui.components.tabs.MenuTabBar$MenuTabButton#<init>", "net.minecraft.client.gui.components.tabs.MenuTabBar$MenuTabButton#isSelected"]
+
+[to]
+api = "mod_api::client::widgets::Widgets"
+
+[info]
+status = "partial"
+notes = "No tab bar. Keep which tab is open in your own enum, put a row of Buttons at the top, one for each tab, and keep a Widgets for each tab's contents. Draw and feed input only to the open one. Ctrl+Tab and Ctrl+number are yours to check in screen_key_pressed_pre."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidgets::set_visible"
+notes = "No tab bar. Mount a row of buttons, one for each tab, and when one is pressed call host.screen_widgets()?.set_visible(id, open) for the widgets of every tab. Ctrl+Tab and Ctrl+number are yours to check in screen_key_pressed_pre."

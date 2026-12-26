@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.suggestions.SuggestionContext"
+member = "suggestResource"
+aliases = ["net.minecraft.commands.suggestions.SuggestionContext#customTabSuggestions", "net.minecraft.commands.suggestions.SuggestionContext#entity", "net.minecraft.commands.suggestions.SuggestionContext#customSuggestion", "net.minecraft.commands.suggestions.SuggestionContext#suggestRegistryElements", "net.minecraft.commands.suggestions.SuggestionContext#server", "net.minecraft.commands.suggestions.SuggestionContext#matchesSubStr", "net.minecraft.commands.suggestions.SuggestionContext$ElementSuggestionType", "net.minecraft.commands.ServerPlayerSuggestionContext", "net.minecraft.commands.SharedSuggestionProvider#matchesSubStr", "net.minecraft.commands.SharedSuggestionProvider#getRelevantCoordinates", "net.minecraft.commands.SharedSuggestionProvider#suggestCoordinates", "net.minecraft.commands.SharedSuggestionProvider#levels", "net.minecraft.commands.SharedSuggestionProvider#listSuggestions", "net.minecraft.commands.SharedSuggestionProvider$ElementSuggestionType", "net.minecraft.commands.SharedSuggestionProvider$TextCoordinates"]
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "Your argument type's suggest(sender, prefix) gets the player typing and what is typed so far, and returns the CommandSuggestions: filter them by the prefix yourself. For ids of a registry, <name:resource:minecraft:item> completes by itself."
+since_api = "0.2"
+
+[sunrise]
+notes = "Your argument type's suggest(request) gets the player typing in request.sender and what is typed so far in request.prefix, and returns the Suggestions: filter them by the prefix yourself. For ids of a registry, <name:resource:minecraft:item> completes by itself."

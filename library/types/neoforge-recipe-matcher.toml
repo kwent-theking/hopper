@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.util.RecipeMatcher"
+
+[to]
+rust = "a loop over the slots"
+
+[info]
+status = "partial"
+notes = "Match them yourself: for each ingredient, take the first unused stack that passes ingredient.test(host, &stack). When stacks fit several ingredients, try the pickiest one first."
+since_api = "0.2"

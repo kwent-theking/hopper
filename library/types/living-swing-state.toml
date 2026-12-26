@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity$SwingState"
+member = "ticks"
+aliases = ["net.minecraft.world.entity.LivingEntity$SwingState#<init>", "net.minecraft.world.entity.LivingEntity$SwingDescription", "net.minecraft.world.entity.LivingEntity$SwingDescription#durationTicks"]
+
+[to]
+api = "LivingRef::swing"
+
+[info]
+status = "partial"
+notes = "living.swing(host, Hand::Main, true) starts a swing, server side. player_arm_swing hears a player's. How long one takes comes from haste, mining fatigue and the item's minecraft:attack_animation component."
+since_api = "0.2"

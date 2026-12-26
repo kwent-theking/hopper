@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.saveddata.WeatherData"
+aliases = ["net.minecraft.world.level.saveddata.WeatherData#setRaining", "net.minecraft.world.level.saveddata.WeatherData#setThundering", "net.minecraft.world.level.saveddata.WeatherData#setRainTime", "net.minecraft.world.level.saveddata.WeatherData#setThunderTime", "net.minecraft.world.level.saveddata.WeatherData#setClearWeatherTime", "net.minecraft.server.level.ServerLevel#setThunderLevel", "net.minecraft.server.level.ServerLevel#resetWeatherCycle"]
+
+[to]
+api = "LevelRef::set_weather"
+
+[info]
+status = "partial"
+notes = "Server side, one call sets all of it: level.set_weather(host, clear_ticks, weather_ticks, raining, thundering). For clear skies, give clear_ticks and false, false. Rain and thunder share one length. level.set_weather_levels sets how strong they look."
+since_api = "0.2"

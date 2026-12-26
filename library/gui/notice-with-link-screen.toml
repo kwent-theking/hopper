@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.NoticeWithLinkScreen"
+aliases = ["net.minecraft.client.gui.screens.NoticeWithLinkScreen#createPackSymlinkWarningScreen", "net.minecraft.client.gui.screens.NoticeWithLinkScreen#createWorldSymlinkWarningScreen"]
+
+[to]
+host = "host.open_url"
+
+[info]
+status = "partial"
+notes = "No ready-made notice: draw the text on your own screen with a Button that calls host.open_url(url)."
+since_api = "0.2"
+
+[sunrise]
+host = "host.confirm_link"
+notes = "No ready-made notice: draw the text on your own screen with a Button that calls host.confirm_link(url, true)."

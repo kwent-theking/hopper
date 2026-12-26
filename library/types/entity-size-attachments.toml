@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.EntityAttachments$Builder"
+member = "attach"
+aliases = ["net.minecraft.world.entity.EntityDimensions#attachments", "net.minecraft.world.entity.EntityDimensions#withAttachments", "net.minecraft.world.entity.EntityDimensions#<init>"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The points on an entity where riders sit or the name hangs can't be read or set. Its size is changed in entity_size, and a type of your own takes width and height in declare_general_entity."
+since_api = "0.2"

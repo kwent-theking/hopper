@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractSelectionList"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.components.AbstractSelectionList#extractListItems", "net.minecraft.client.gui.components.AbstractSelectionList#extractListSeparators", "net.minecraft.client.gui.components.AbstractSelectionList#extractWidgetRenderState", "net.minecraft.client.gui.components.AbstractSelectionList#getChildAt", "net.minecraft.client.gui.components.AbstractSelectionList#setFocused", "net.minecraft.client.gui.components.AbstractSelectionList#getRowWidth", "net.minecraft.client.gui.components.AbstractSelectionList#scrollBarX", "net.minecraft.client.gui.components.AbstractSelectionList#updateSizeAndPosition", "net.minecraft.client.gui.components.AbstractSelectionList#children", "net.minecraft.client.gui.components.AbstractSelectionList#setSelected", "net.minecraft.client.gui.components.AbstractSelectionList#extractListBackground", "net.minecraft.client.gui.components.OptionsList#findOption", "net.minecraft.client.gui.components.OptionsList#scrollAmount", "net.minecraft.client.gui.components.OptionsList#setScrollAmount", "net.minecraft.client.gui.components.OptionsList#getRowLeft", "net.minecraft.client.gui.components.OptionsList#clearEntries"]
+
+[to]
+api = "mod_api::DrawContext::push_clip"
+
+[info]
+status = "partial"
+notes = "No list widget. Keep the rows in a Vec with a scroll offset: draw them in screen_render_post between draw.push_clip(rect) and draw.pop_clip(), change the offset in screen_mouse_scrolled_pre, and find the clicked row from the mouse's y."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::client::widgets::ContainerObjectSelectionList"
+notes = "SelectionList is a list of text rows, and ContainerObjectSelectionList one of rows with widgets: scroll and set_scroll are the scroll amount, clear_entries and push_entry change the rows. Both draw and scroll themselves."

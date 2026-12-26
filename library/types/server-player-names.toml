@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "getPlainTextName"
+aliases = ["net.minecraft.server.level.ServerPlayer#setCustomName", "net.minecraft.server.level.ServerPlayer#setCustomNameVisible", "net.minecraft.server.level.ServerPlayer#getProfile"]
+
+[to]
+api = "EntityRef::name"
+
+[info]
+status = "partial"
+notes = "player.entity().name(host) is the player's name as text, player.profile(host) their profile. player.entity().set_custom_name(host, Some(text)) and set_custom_name_visible change what shows above them."
+since_api = "0.2"

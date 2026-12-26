@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.configurations.EndGatewayConfiguration"
+member = "isExitExact"
+aliases = ["net.minecraft.world.level.levelgen.feature.configurations.EndGatewayConfiguration#knownExit"]
+
+[to]
+api = "LevelRef::place_feature"
+
+[info]
+status = "partial"
+notes = "Server side: level.place_feature(host, \"minecraft:end_platform\", pos) builds the obsidian platform. A gateway is the feature minecraft:end_gateway; its exit is a key of the feature file."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.stats.RecipeBookSettings"
+member = "isFiltering"
+aliases = ["net.minecraft.stats.RecipeBookSettings#isOpen", "net.minecraft.stats.RecipeBookSettings#<init>", "net.minecraft.stats.RecipeBookSettings#MAP_CODEC", "net.minecraft.stats.RecipeBookSettings#copy", "net.minecraft.stats.RecipeBookSettings$TypeSettings#DEFAULT"]
+
+[to]
+api = "PlayerRef::recipe_book_settings"
+
+[info]
+status = "partial"
+notes = "Whether a recipe book is open and filtered: for a book of your own, player.recipe_book_settings(host, &key) and set_recipe_book_settings, on the server. Vanilla's own books can't be read; player_recipe_book_settings_change hears a player change one."
+since_api = "0.2"

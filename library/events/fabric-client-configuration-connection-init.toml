@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents"
+member = "INIT"
+aliases = ["net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents#START", "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Init", "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Start", "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents#COMPLETE", "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Complete"]
+
+[to]
+hook = "client_connection_init"
+
+[info]
+status = "partial"
+notes = "No hook as the configuration starts. client_connection_init is the first one, once it is over, before any level exists. Clear or prepare your state there."
+since_api = "0.2"
+
+[sunrise]
+hook = "client_player_logging_in"
+notes = "No hook as the configuration starts. client_player_logging_in is the first one, when the player has joined. Clear or prepare your state there."

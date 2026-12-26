@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper"
+aliases = ["net.neoforged.neoforge.transfer.item.CarriedSlotWrapper"]
+
+[to]
+api = "mod_api::ItemPlace"
+
+[info]
+status = "partial"
+notes = "ItemPlace::PlayerSlot { player, slot } is one slot of a player's inventory, PlayerHand { player, hand } a hand, and PlayerCursor the stack on the cursor. player.give_stack(host, stack) is placeItemBackInInventory."
+since_api = "0.2"

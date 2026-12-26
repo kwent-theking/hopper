@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.language.ClientLanguage"
+member = "appendFrom"
+aliases = ["net.minecraft.client.resources.language.ClientLanguage#getOrDefault", "net.minecraft.client.resources.language.ClientLanguage#getVisualOrder", "net.minecraft.client.resources.language.ClientLanguage#has", "net.minecraft.client.resources.language.FormattedBidiReorder#reorder"]
+
+[to]
+host = "host.set_translations"
+
+[info]
+status = "partial"
+notes = "host.set_translations changes texts of your own mod while the game runs. A text of the game's is changed by a language file in your assets: assets/minecraft/lang/en_us.json."
+since_api = "0.2"

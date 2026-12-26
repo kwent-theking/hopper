@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "setSize"
+aliases = ["net.minecraft.client.gui.components.AbstractContainerWidget#setSize", "net.minecraft.client.gui.components.AbstractButton#setSize", "net.minecraft.client.gui.components.MultiLineEditBox#setSize", "net.minecraft.client.gui.components.MultiLineTextWidget#setSize", "net.minecraft.client.gui.screens.inventory.BeaconScreen$BeaconPowerButton#setSize", "net.minecraft.client.gui.screens.inventory.BeaconScreen$BeaconConfirmButton#setSize"]
+
+[to]
+api = "Button::rect"
+
+[info]
+status = "partial"
+notes = "Set rect[2] and rect[3] through widgets.button_mut(id) or text_field_mut(id): rect is [x, y, width, height] in GUI pixels."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidgets::set_size"
+notes = "host.screen_widgets()?.set_size(id, width, height) for a widget already on the screen. Your own ScreenWidget returns its size from bounds()."

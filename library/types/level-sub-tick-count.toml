@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.LevelAccessor"
+member = "nextSubTickCount"
+aliases = ["net.minecraft.world.level.LevelAccessor#neighborShapeChanged", "net.minecraft.world.level.LevelAccessor#isFluidAtPosition"]
+
+[to]
+api = "LevelRef::update_neighbors"
+
+[info]
+status = "partial"
+notes = "The order of ticks is the game's own. level.update_neighbors tells the blocks around a place that it changed, and level.fluid_state(host, pos) reads a fluid there, server side."
+since_api = "0.2"

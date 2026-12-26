@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.level.Level"
+member = "markAndNotifyBlock"
+aliases = ["net.minecraft.server.level.ServerLevel#markAndNotifyBlock"]
+
+[to]
+api = "LevelRef::set_block"
+
+[info]
+status = "partial"
+notes = "level.set_block(host, pos, state, flags) writes the block and tells the clients and the neighbours: there is no second half to call."
+since_api = "0.2"

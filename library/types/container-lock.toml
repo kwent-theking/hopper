@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BaseContainerBlockEntity"
+member = "lockKey"
+aliases = ["net.minecraft.world.level.block.entity.BaseContainerBlockEntity#canOpen", "net.minecraft.world.level.block.entity.ChestBlockEntity#canOpen"]
+
+[to]
+api = "BlockEntityRef::lock"
+
+[info]
+status = "partial"
+notes = "be.lock(host) gives the lock, the rule for the key item, and be.set_lock(host, lock) changes it, server side. To keep a player out yourself, cancel container_opened."
+since_api = "0.2"

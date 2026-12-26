@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.texture.SpriteContents"
+member = "getUniqueFrames"
+aliases = ["net.minecraft.client.renderer.texture.SpriteContents#isAnimated", "net.minecraft.client.renderer.texture.SpriteContents#<init>", "net.minecraft.client.renderer.texture.SpriteContents#animatedTexture", "net.minecraft.client.renderer.texture.SpriteContents#originalImage", "net.minecraft.client.renderer.texture.SpriteContents#computeTransparency", "net.minecraft.client.renderer.texture.SpriteContents#UBO_SIZE", "net.minecraft.client.renderer.texture.SpriteContents#createAnimationState", "net.minecraft.client.renderer.texture.SpriteContents#uploadFirstFrame", "net.minecraft.client.renderer.texture.SpriteContents#getAdditionalMetadata", "net.minecraft.client.renderer.texture.SpriteContents#transparency", "net.minecraft.client.renderer.texture.SpriteContents#byMipLevel", "net.minecraft.client.renderer.texture.SpriteContents$AnimationState#close", "net.minecraft.client.renderer.texture.SpriteContents$AnimationState#drawToAtlas", "net.minecraft.client.renderer.texture.SpriteContents$AnimationState#getDrawUbo", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#frames", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#getFrameX", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#getFrameY", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#frameRowSize", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#getUniqueFrames", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#interpolateFrames", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#<init>", "net.minecraft.client.renderer.texture.TextureContents", "net.minecraft.client.renderer.texture.SpriteContents$FrameInfo", "net.minecraft.client.renderer.texture.MipmapStrategy"]
+
+[to]
+host = "host.resource"
+
+[info]
+status = "partial"
+notes = "A sprite's picture can't be taken from the atlas or changed there. Read its file with host.resource(PackType::ClientResources, &id), where id is <ns>:textures/<path>.png, and decode it with a crate such as png. On Horizon host.sprite_pixels(&refs) gives the pixels of sprites you hold."
+since_api = "0.2"
+
+[sunrise]
+api = "RenderAssets::atlas_sprite_pixels"
+notes = "A sprite's picture can't be changed on the atlas. host.render_assets().atlas_sprite_pixels reads one from the blocks atlas. The file is read with host.open_resource(PackType::ClientResources, &id), where id is <ns>:textures/<path>.png."

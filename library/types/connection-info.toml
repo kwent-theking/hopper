@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.Connection"
+member = "getPacketListener"
+aliases = ["net.minecraft.network.Connection#isConnecting", "net.minecraft.network.Connection#getLoggableAddress", "net.minecraft.network.Connection#getAverageSentPackets", "net.minecraft.network.Connection#getAverageReceivedPackets", "net.minecraft.network.Connection#channel", "net.minecraft.network.Connection#tick", "net.minecraft.network.Connection#setupInboundProtocol", "net.minecraft.network.Connection#handleDisconnection", "net.minecraft.network.Connection#<init>", "net.minecraft.network.ConnectionProtocol", "net.minecraft.network.ProtocolInfo", "net.minecraft.network.TickablePacketListener", "net.minecraft.server.network.EventLoopGroupHolder", "net.minecraft.server.network.ServerConnectionListener#getConnections", "net.minecraft.server.network.ServerConnectionListener#tick"]
+
+[to]
+host = "host.client_session"
+
+[info]
+status = "partial"
+notes = "No connection object. In the client, host.client_session() says what server you are on, its latency and its brand. On the server, a player is the connection: player.address(host), player.latency(host) and player.disconnect(host, reason)."
+since_api = "0.2"
+
+[sunrise]
+notes = "No connection object. In the client, host.client_session() says what server you are on and its latency. On the server, a player is the connection: player.address(host), player.latency(host) and player.disconnect(host, reason)."

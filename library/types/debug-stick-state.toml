@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.DebugStickState"
+member = "properties"
+
+[to]
+rust = "the minecraft:debug_stick_state component"
+
+[info]
+status = "partial"
+notes = "What a debug stick last changed is the minecraft:debug_stick_state component: block ids, each with the name of a property. Set it in the declared Item's components, as (\"minecraft:debug_stick_state\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

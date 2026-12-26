@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.ModList"
+member = "getAllScanData"
+
+[to]
+rust = "a call for each class"
+
+[info]
+status = "partial"
+notes = "No scanning for annotations. Call each class's own set-up from register, by hand."
+since_api = "0.2"

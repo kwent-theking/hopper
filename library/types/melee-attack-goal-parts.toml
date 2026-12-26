@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.MeleeAttackGoal"
+member = "checkAndPerformAttack"
+aliases = ["net.minecraft.world.entity.ai.goal.MeleeAttackGoal#resetAttackCooldown", "net.minecraft.world.entity.ai.goal.MeleeAttackGoal#isTimeToAttack", "net.minecraft.world.entity.ai.goal.MeleeAttackGoal#getTicksUntilNextAttack", "net.minecraft.world.entity.ai.goal.MeleeAttackGoal#getAttackInterval", "net.minecraft.world.entity.ai.goal.MeleeAttackGoal#canPerformAttack", "net.minecraft.world.entity.ai.goal.MeleeAttackGoal#ticksUntilNextAttack", "net.minecraft.world.entity.ai.goal.MeleeAttackGoal#mob"]
+
+[to]
+api = "MobRef::do_hurt_target"
+
+[info]
+status = "partial"
+notes = "The parts of the melee goal for a Goal of your own, server side: living.in_melee_range(host, target) is the reach check, mob.do_hurt_target(host, target) the blow, living.swing the arm, and a counter you keep the time between blows (20 ticks)."
+since_api = "0.2"

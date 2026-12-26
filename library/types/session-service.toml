@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.authlib.minecraft.SessionService"
+aliases = ["com.mojang.authlib.services.ProfileResult", "com.mojang.authlib.GameProfileRepository", "net.minecraft.server.players.ProfileResolver", "net.minecraft.server.players.UserNameToIdResolver#add"]
+
+[to]
+api = "mod_api::Profiles::resolve_id"
+
+[info]
+status = "partial"
+notes = "Server side: host.profiles().resolve_id(uuid) and resolve_name(name) ask Mojang for a profile with its signed skin property; ask again on a later tick until the answer is there. Joining a server as the player (joinServer) isn't open to mods."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.sounds.SoundEvent"
+member = "fixedRange"
+aliases = ["net.minecraft.sounds.SoundEvent#getRange", "net.minecraft.sounds.SoundEvent#hashCode", "net.minecraft.sounds.SoundEvent#DIRECT_CODEC", "net.minecraft.sounds.SoundEvent#DIRECT_STREAM_CODEC", "net.minecraft.sounds.SoundEvent#<init>"]
+
+[to]
+rust = "an entry in assets/<id>/sounds.json"
+
+[info]
+status = "partial"
+notes = "A mod's own sound is an entry in assets/<id>/sounds.json, played by its id. attenuation_distance there limits how far it is heard."
+since_api = "0.2"

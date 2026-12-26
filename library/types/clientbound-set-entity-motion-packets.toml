@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundAddEntityMotionPacket"]
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, entity.set_velocity(host, [x, y, z]) moves the entity and tells the clients. The packet itself: client_packet sees minecraft:set_entity_motion and minecraft:add_entity_motion in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, EntityRef::set_delta_movement moves the entity and the clients are told. The packet itself: client_packet sees minecraft:set_entity_motion and minecraft:add_entity_motion in the client, without its fields. A server mod can't send or see raw packets."

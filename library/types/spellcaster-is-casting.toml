@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.illager.SpellcasterIllager"
+member = "isCastingSpell"
+aliases = ["net.minecraft.world.entity.monster.illager.SpellcasterIllager#getCurrentSpell"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has SpellTicks, above 0 while it casts. Which spell isn't given."
+since_api = "0.2"

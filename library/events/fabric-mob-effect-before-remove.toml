@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents"
+member = "BEFORE_REMOVE"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents#ALLOW_EARLY_REMOVE", "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$BeforeRemove", "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$AllowEarlyRemove"]
+
+[to]
+hook = "mob_effect_remove"
+
+[info]
+status = "partial"
+notes = "mob_effect_remove: an effect is about to be taken from an entity before it runs out. Return Flow::Cancel to keep it. mob_effect_expired hears one that ran out."
+since_api = "0.2"

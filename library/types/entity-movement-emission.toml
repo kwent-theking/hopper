@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity$MovementEmission"
+aliases = ["net.minecraft.world.entity.Entity$MovementEmission#NONE", "net.minecraft.world.entity.Entity$MovementEmission#SOUNDS", "net.minecraft.world.entity.Entity$MovementEmission#EVENTS", "net.minecraft.world.entity.Entity$MovementEmission#ALL", "net.minecraft.world.entity.Entity#getMovementEmission"]
+
+[to]
+api = "EntityRef::set_silent"
+
+[info]
+status = "partial"
+notes = "A mod can't turn off an entity's step sounds and vibrations as one switch. entity.set_silent(host, true) stops its sounds, and vanilla_game_event can cancel its step events."
+since_api = "0.2"

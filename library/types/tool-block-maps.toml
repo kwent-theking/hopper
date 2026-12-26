@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.HoeItem"
+member = "TILLABLES"
+aliases = ["net.minecraft.world.item.ShovelItem#FLATTENABLES", "net.minecraft.world.item.HoneycombItem#WAXABLES", "net.minecraft.world.item.HoneycombItem#WAX_OFF_BY_BLOCK", "net.minecraft.world.item.HoneycombItem#getWaxed"]
+
+[to]
+rust = "data/minecraft/block_transformer/hoe.json"
+
+[info]
+status = "partial"
+notes = "The maps of blocks a hoe tills, a shovel flattens or a honeycomb waxes are data: data/minecraft/block_transformer/hoe.json, shovel.json and honeycomb.json. For a block of yours, answer tool_modified_state on its block Part; host.block_states().waxed(state) is a block's waxed form."
+since_api = "0.2"
+
+[sunrise]
+notes = "The blocks a hoe tills and a shovel flattens are data: data/minecraft/block_transformer/hoe.json and shovel.json. For a block of yours, answer tool_modified_state on its block Part. host.block_states().waxed(state) and unwaxed(state) are what honeycomb and an axe make."

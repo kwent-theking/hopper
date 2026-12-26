@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup"
+aliases = ["net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup$BlockApiProvider", "net.fabricmc.fabric.api.lookup.v1.block.BlockApiLookup$BlockEntityApiProvider"]
 
 [to]
 api = "mod_api::CapabilityKey"

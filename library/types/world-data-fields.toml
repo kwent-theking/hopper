@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.WorldData"
+
+[to]
+api = "LevelRef::difficulty"
+
+[info]
+status = "partial"
+notes = "No WorldData object. Server side: level.difficulty(host) reads the difficulty, level.enabled_features(host) lists the feature flags, and level.game_rule(host, id) reads a rule."
+since_api = "0.2"

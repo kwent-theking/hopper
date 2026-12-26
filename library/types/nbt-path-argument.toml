@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.NbtPathArgument"
+aliases = ["net.minecraft.commands.arguments.NbtPathArgument$NbtPath"]
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "No NBT path argument kind. Take a <path:word>, split it at the dots and walk the Compound yourself with get."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.fish.TropicalFish"
+member = "getBaseColor"
+aliases = ["net.minecraft.world.entity.animal.fish.TropicalFish#getPatternColor", "net.minecraft.world.entity.animal.fish.TropicalFish#getPattern", "net.minecraft.world.entity.animal.fish.TropicalFish#getPackedVariant"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Variant, one number: the low byte is the size, the next the pattern, then the base colour and the pattern colour, each a dye's number (0 white to 15 black)."
+since_api = "0.2"

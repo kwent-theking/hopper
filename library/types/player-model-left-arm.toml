@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.model.player.PlayerModel"
 member = "leftArm"
-aliases = ["net.minecraft.client.model.player.PlayerModel#rightArm", "net.minecraft.client.model.player.PlayerModel#leftLeg", "net.minecraft.client.model.player.PlayerModel#rightLeg", "net.minecraft.client.model.player.PlayerModel#head", "net.minecraft.client.model.player.PlayerModel#body", "net.minecraft.client.model.player.PlayerModel#hat", "net.minecraft.client.model.HumanoidModel#leftArm", "net.minecraft.client.model.HumanoidModel#rightArm", "net.minecraft.client.model.HumanoidModel#leftLeg", "net.minecraft.client.model.HumanoidModel#rightLeg", "net.minecraft.client.model.HumanoidModel#head", "net.minecraft.client.model.HumanoidModel#body", "net.minecraft.client.model.HumanoidModel#hat"]
+aliases = ["net.minecraft.client.model.player.PlayerModel#rightArm", "net.minecraft.client.model.player.PlayerModel#leftLeg", "net.minecraft.client.model.player.PlayerModel#rightLeg", "net.minecraft.client.model.player.PlayerModel#head", "net.minecraft.client.model.player.PlayerModel#body", "net.minecraft.client.model.player.PlayerModel#hat", "net.minecraft.client.model.HumanoidModel#leftArm", "net.minecraft.client.model.HumanoidModel#rightArm", "net.minecraft.client.model.HumanoidModel#leftLeg", "net.minecraft.client.model.HumanoidModel#rightLeg", "net.minecraft.client.model.HumanoidModel#head", "net.minecraft.client.model.HumanoidModel#body", "net.minecraft.client.model.HumanoidModel#hat", "net.minecraft.client.model.player.PlayerCapeModel#body"]
 
 [to]
 hook = "living_model_posed"

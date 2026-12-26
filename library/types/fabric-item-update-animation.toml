@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "allowComponentsUpdateAnimation"
+aliases = ["net.minecraft.world.item.Item#shouldCauseReequipAnimation", "net.minecraft.world.item.BlockItem#allowComponentsUpdateAnimation"]
+
+[to]
+hook = "should_cause_reequip_animation"
+
+[info]
+status = "partial"
+notes = "Answer should_cause_reequip_animation on your item's ItemPart: does the hand play its swap when the stack changes?"
+since_api = "0.2"

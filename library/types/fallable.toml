@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.Fallable"
+
+[to]
+api = "mod_api::Block"
+
+[info]
+status = "partial"
+notes = "No interface to implement. Copy a falling block, minecraft:sand or minecraft:anvil, as the Block's template and yours falls the same way; falling_tick on its part runs while it falls."
+since_api = "0.2"

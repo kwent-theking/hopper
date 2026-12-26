@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.LightCoordsUtil"
+member = "block"
+aliases = ["net.minecraft.util.LightCoordsUtil#sky", "net.minecraft.util.LightCoordsUtil#withBlock", "net.minecraft.util.LightCoordsUtil#lightCoordsWithEmission", "net.minecraft.util.LightCoordsUtil#max", "net.minecraft.util.LightCoordsUtil#smoothBlend", "net.minecraft.util.LightCoordsUtil#smoothWeightedBlend", "net.minecraft.util.LightCoordsUtil#smoothSky", "net.minecraft.util.LightCoordsUtil#smoothPack", "net.minecraft.util.LightCoordsUtil#smoothBlock", "net.minecraft.util.Brightness"]
+
+[to]
+rust = "(light >> 4) & 0xF, (light >> 20) & 0xF"
+
+[info]
+status = "partial"
+notes = "Plain arithmetic on vanilla's packed light: block is (light >> 4) & 0xF and sky is (light >> 20) & 0xF; for emission, take the larger block value. draw.set_light doesn't take that layout: give it what draw.light() returned, or 0xF0F0 for full bright."
+since_api = "0.2"

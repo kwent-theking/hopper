@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.memory.MemoryStatus"
+aliases = ["net.minecraft.world.entity.ai.memory.MemoryStatus#VALUE_PRESENT", "net.minecraft.world.entity.ai.memory.MemoryStatus#VALUE_ABSENT", "net.minecraft.world.entity.ai.memory.MemoryStatus#REGISTERED"]
+
+[to]
+api = "mod_api::MemoryStatus"
+
+[info]
+status = "direct"
+notes = "MemoryStatus::Present, Absent and Registered, in the entry conditions you give to behaviors.add."
+since_api = "0.2"

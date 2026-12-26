@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundMapItemDataPacket"
+
+[to]
+host = "host.map_data"
+
+[info]
+status = "partial"
+notes = "No packet object. The client reads a map's colours and markers with host.map_data(id). On the server, level.set_map_data(host, id, &colours) changes them and the game sends them on. The packet itself: client_packet sees minecraft:map_item_data in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. The client reads a map's colours and markers with level.visit_map_data(host, id, callback). The server sends changed maps by itself. The packet itself: client_packet sees minecraft:map_item_data in the client, without its fields. A server mod can't send or see raw packets."
+api = "LevelRef::visit_map_data"

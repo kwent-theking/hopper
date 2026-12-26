@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.equipment.ArmorMaterials"
+member = "DIAMOND"
+aliases = ["net.minecraft.world.item.equipment.ArmorMaterials#IRON", "net.minecraft.world.item.equipment.ArmorMaterials#LEATHER", "net.minecraft.world.item.equipment.ArmorMaterials#NETHERITE", "net.minecraft.world.item.equipment.ArmorMaterials#CHAINMAIL", "net.minecraft.world.item.equipment.ArmorMaterials#GOLD", "net.minecraft.world.item.equipment.ArmorMaterials#TURTLE_SCUTE"]
+
+[to]
+rust = "components of the item"
+
+[info]
+status = "partial"
+notes = "No material objects. What a material gives is on each piece: minecraft:max_damage, minecraft:attribute_modifiers (armor, armor_toughness, knockback_resistance), minecraft:enchantable, minecraft:repairable and minecraft:equippable. Read vanilla's from, for example, minecraft:diamond_chestplate with host.item_default_component(item, id)."
+since_api = "0.2"

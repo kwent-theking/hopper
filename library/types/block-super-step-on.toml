@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "stepOn"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#stepOn", "net.minecraft.world.level.block.TurtleEggBlock#stepOn"]
+
+[to]
+hook = "block_step_on"
+
+[info]
+status = "partial"
+notes = "block_step_on on your block's part, server side: an entity walks on it. fall_on hears a landing."
+since_api = "0.2"
+
+[sunrise]
+hook = "step_on"
+notes = "step_on on your block's part: an entity walks on it. fall_on hears a landing."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.AbstractFurnaceMenu"
+member = "getLitProgress"
+aliases = ["net.minecraft.world.inventory.AbstractFurnaceMenu#isLit", "net.minecraft.world.inventory.AbstractFurnaceMenu#<init>", "net.minecraft.world.inventory.AbstractFurnaceMenu#container", "net.minecraft.world.inventory.AbstractFurnaceMenu#canSmelt", "net.minecraft.world.inventory.AbstractFurnaceMenu#getBurnProgress"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "Server side, on the furnace's block entity: data(host) has lit_time_remaining, lit_total_time, cooking_time_spent and cooking_total_time. isLit is the first above 0, the arrow cooking_time_spent / cooking_total_time, the flame lit_time_remaining / lit_total_time."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ExperienceOrb"
+member = "getDefaultGravity"
+aliases = ["net.minecraft.world.entity.item.FallingBlockEntity#getDefaultGravity", "net.minecraft.world.entity.item.ItemEntity#getDefaultGravity", "net.minecraft.world.entity.item.PrimedTnt#getDefaultGravity", "net.minecraft.world.entity.projectile.LlamaSpit#getDefaultGravity", "net.minecraft.world.entity.projectile.ShulkerBullet#getDefaultGravity", "net.minecraft.world.entity.projectile.ThrowableProjectile#getDefaultGravity", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#getDefaultGravity", "net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion#getDefaultGravity", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownExperienceBottle#getDefaultGravity", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#getDefaultGravity", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#getDefaultGravity"]
+
+[to]
+api = "EntityRef::set_no_gravity"
+
+[info]
+status = "partial"
+notes = "Server side: entity.set_no_gravity(host, true) switches an entity's gravity off. Another strength has no setting for an entity of vanilla's: add to its velocity in entity_tick_post. A living one has the attribute minecraft:gravity."
+since_api = "0.2"

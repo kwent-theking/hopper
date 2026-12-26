@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.datafixers.kinds.App"
+aliases = ["com.mojang.datafixers.kinds.Applicative", "com.mojang.datafixers.kinds.Applicative$Mu", "com.mojang.datafixers.kinds.K1", "com.mojang.datafixers.Products$P2", "com.mojang.datafixers.Products$P4", "com.mojang.datafixers.Products$P5", "com.mojang.datafixers.Products$P6", "com.mojang.datafixers.util.Function3", "com.mojang.datafixers.util.Function4", "com.mojang.datafixers.util.Function6", "com.mojang.datafixers.util.Function7", "com.mojang.datafixers.util.Function8", "com.mojang.datafixers.util.Function9", "com.mojang.datafixers.util.Function13", "com.mojang.datafixers.util.Function14", "com.mojang.datafixers.util.Function15"]
+
+[to]
+rust = "a struct with #[derive(Deserialize)]"
+
+[info]
+status = "partial"
+notes = "These only hold a codec's fields together. A struct with #[derive(Deserialize)] does that by itself; a function of many arguments is a closure."
+since_api = "0.2"

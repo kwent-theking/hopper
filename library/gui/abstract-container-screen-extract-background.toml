@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "extractBackground"
-aliases = ["net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#extractBackground"]
+aliases = ["net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#extractBackground", "net.minecraft.client.gui.screens.inventory.HopperScreen#extractBackground"]
 
 [to]
 hook = "screen_draw"

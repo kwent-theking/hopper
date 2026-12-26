@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.registry.LandPathTypeRegistry"
+aliases = ["net.fabricmc.fabric.api.registry.LandPathTypeRegistry$StaticPathTypeProvider", "net.fabricmc.fabric.api.registry.LandPathTypeRegistry$DynamicPathTypeProvider"]
+
+[to]
+hook = "block_path_type"
+
+[info]
+status = "partial"
+notes = "For a block of your own, answer block_path_type on its part: how mobs see it when they look for a way. adjacent_block_path_type is for the blocks beside it. Another mod's or a vanilla block can't be given one."
+since_api = "0.2"

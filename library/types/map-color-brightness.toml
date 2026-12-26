@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.material.MapColor$Brightness"
+
+[to]
+api = "BlockStates::map_color_rgba"
+
+[info]
+status = "partial"
+notes = "A packed colour is the map colour's id times 4 plus the shade: 0 low, 1 normal, 2 high, 3 lowest. host.block_states().map_color_rgba(packed) gives its colour."
+since_api = "0.2"

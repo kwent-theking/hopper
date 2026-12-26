@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.crafting.SizedIngredient"
+
+[to]
+api = "mod_api::Ingredient"
+
+[info]
+status = "partial"
+notes = "An Ingredient and a count, kept as two fields: ingredient.test(host, &stack) && stack.count() >= count."
+since_api = "0.2"

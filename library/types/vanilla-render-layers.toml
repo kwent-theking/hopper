@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer"
+member = "<init>"
+aliases = ["net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer#layerTextureLookup", "net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer#trimTextureLookup", "net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer#<init>", "net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer#submit", "net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer#getArmorModel", "net.minecraft.client.renderer.entity.layers.CustomHeadLayer#<init>", "net.minecraft.client.renderer.entity.layers.CustomHeadLayer#translateToHead", "net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer#<init>", "net.minecraft.client.renderer.entity.layers.WingsLayer#<init>", "net.minecraft.client.renderer.entity.layers.EyesLayer#<init>", "net.minecraft.client.renderer.entity.layers.StuckInBodyLayer$PlacementStyle", "net.minecraft.client.renderer.entity.layers.EnergySwirlLayer", "net.minecraft.client.renderer.entity.layers.ArrowLayer", "net.minecraft.client.renderer.entity.layers.BeeStingerLayer", "net.minecraft.client.renderer.entity.layers.CapeLayer#<init>", "net.minecraft.client.renderer.entity.layers.SpinAttackEffectLayer", "net.minecraft.client.renderer.entity.layers.LivingEntityEmissiveLayer", "net.minecraft.client.renderer.entity.layers.LivingEntityEmissiveLayer$AlphaFunction", "net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer$LayerTextureKey", "net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer$TrimTextureKey", "net.minecraft.client.renderer.entity.layers.CustomHeadLayer$Transforms", "net.minecraft.client.renderer.entity.layers.BlockDecorationLayer"]
+
+[to]
+hook = "register_entity_layers"
+
+[info]
+status = "partial"
+notes = "You can't extend or make one of vanilla's layers. Write an EntityRenderLayer and add it in register_entity_layers; in its submit, draw a part with draw.model_part(&part, texture, colour). Eyes that glow are the same part drawn after draw.unlit(true)."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_entity_layers"
+notes = "You can't extend or make one of vanilla's layers. Write an EntityRenderLayer and add it in register_entity_layers; in its submit, draw a part with draw.model_part. Eyes that glow are the same part drawn after draw.unlit(true)."

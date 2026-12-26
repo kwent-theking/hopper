@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.texture.MipmapGenerator"
+member = "alphaTestCoverage"
+aliases = ["net.minecraft.client.renderer.texture.MipmapGenerator#darkenedAlphaBlend", "net.minecraft.client.renderer.texture.MipmapGenerator#generateMipLevels", "net.minecraft.client.renderer.texture.SpriteContents#close", "net.minecraft.client.renderer.texture.SpriteContents#increaseMipLevel", "net.minecraft.client.renderer.texture.SpriteContents#isTransparent", "net.minecraft.client.renderer.texture.SpriteContents$AnimatedTexture#createAnimationState", "net.minecraft.client.renderer.texture.SpriteContents$AnimationState#needsToDraw", "net.minecraft.client.renderer.texture.SpriteContents$AnimationState#tick", "net.minecraft.client.renderer.texture.SpriteLoader#getStitchedSprites", "net.minecraft.client.renderer.texture.SpriteLoader#loadAndStitch", "net.minecraft.client.renderer.texture.SpriteLoader#stitch", "net.minecraft.client.renderer.texture.Stitcher#gatherSprites", "net.minecraft.client.renderer.texture.Stitcher#stitch", "net.minecraft.client.renderer.texture.TextureAtlas#cycleAnimationFrames", "net.minecraft.client.renderer.texture.TextureAtlas#uploadInitialContents", "net.minecraft.client.renderer.texture.TextureAtlasSprite#createAnimationState", "net.minecraft.client.renderer.texture.atlas.SpriteSourceList#list", "net.minecraft.client.renderer.texture.atlas.SpriteSourceList#load", "net.minecraft.client.renderer.texture.atlas.sources.DirectoryLister#run", "net.minecraft.client.resources.model.sprite.AtlasManager#close", "net.minecraft.client.resources.model.sprite.AtlasManager#prepareSharedState", "net.minecraft.client.resources.model.sprite.AtlasManager#reload", "net.minecraft.client.resources.model.sprite.AtlasManager#tick", "net.minecraft.client.resources.model.sprite.AtlasManager#updateSpriteMaps"]
+
+[to]
+hook = "texture_atlas_stitched"
+
+[info]
+status = "partial"
+notes = "How textures are put on an atlas, their mipmaps and their animation can't be changed. texture_atlas_stitched hears an atlas ready. Add pictures with register_sprite_sources, or a PNG made in code with register_runtime_sprites; a texture you change while the game runs is a dynamic texture."
+since_api = "0.2"
+
+[sunrise]
+hook = "texture_atlas_stitched"
+notes = "How textures are put on an atlas, their mipmaps and their animation can't be changed. texture_atlas_stitched hears an atlas ready. Add pictures with register_sprite_sources; a texture you change while the game runs is a dynamic texture."

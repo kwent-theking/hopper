@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.Biome$BiomeBuilder"
+aliases = ["net.minecraft.world.level.biome.BiomeSpecialEffects$Builder", "net.minecraft.world.level.biome.MobSpawnSettings$Builder", "net.minecraft.world.level.biome.MobSpawnSettings$MobSpawnCost", "net.minecraft.world.level.biome.BiomeGenerationSettings$Builder", "net.minecraft.world.level.biome.BiomeGenerationSettings$PlainBuilder"]
+
+[to]
+rust = "a biome file: data/<ns>/worldgen/biome/<name>.json"
+
+[info]
+status = "partial"
+notes = "A biome is a file, data/<ns>/worldgen/biome/<name>.json: temperature, downfall, has_precipitation, effects (water_color, grass_color, foliage_color), attributes (sky, fog and the mobs that spawn), carvers and features, a list for each generation step. Data generation writes it for you; ship that."
+since_api = "0.2"

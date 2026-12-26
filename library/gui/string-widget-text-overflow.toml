@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.StringWidget$TextOverflow"
+aliases = ["net.minecraft.client.gui.components.StringWidget$TextOverflow#SCROLLING", "net.minecraft.client.gui.components.StringWidget$TextOverflow#CLAMPED", "net.minecraft.client.gui.components.StringWidget$TextOverflow#values", "net.minecraft.client.gui.components.StringWidget#setMaxWidth", "net.minecraft.client.gui.components.ComponentRenderUtils#clipText"]
+
+[to]
+host = "host.text_width"
+
+[info]
+status = "partial"
+notes = "Text isn't cut or scrolled for you. To clamp, drop characters until host.text_width(&text) fits. To scroll, draw the text shifted over time between draw.push_clip and draw.pop_clip."
+since_api = "0.2"
+
+[sunrise]
+host = "draw.scrolling_text"
+notes = "draw.scrolling_text draws a line that scrolls when it is too long, and draw.ellipsize(&text, width) cuts it with dots. StringWidget takes .scrolling(true)."

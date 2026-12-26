@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket$AttributeSnapshot"]
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, change the entity's attributes and the game tells the clients. In the client, read them from the entity in client_tick_post. The packet itself: client_packet sees minecraft:update_attributes in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, change the entity's attributes and the game tells the clients. In the client, read them from the entity in client_tick_post. The packet itself: client_packet sees minecraft:update_attributes in the client, without its fields. A server mod can't send or see raw packets."

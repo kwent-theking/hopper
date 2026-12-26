@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents"
+member = "EQUIPMENT_CHANGE"
+aliases = ["net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents$EquipmentChange"]
+
+[to]
+hook = "living_equipment_change"
+
+[info]
+status = "partial"
+notes = "living_equipment_change: a mob's, an armor stand's or a player's equipment slot took another stack, with event.slot, event.from and event.to."
+since_api = "0.2"

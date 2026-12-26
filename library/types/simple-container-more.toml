@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.SimpleContainer"
+member = "getItems"
+aliases = ["net.minecraft.world.SimpleContainer#addItem", "net.minecraft.world.SimpleContainer#removeItem", "net.minecraft.world.SimpleContainer#removeItemNoUpdate", "net.minecraft.world.SimpleContainer#canAddItem", "net.minecraft.world.SimpleContainer#items", "net.minecraft.world.SimpleContainer#canPlaceItem", "net.minecraft.world.SimpleContainer#stillValid", "net.minecraft.world.SimpleContainer#startOpen", "net.minecraft.world.SimpleContainer#fromItemList", "net.minecraft.world.SimpleContainer#storeAsItemList", "net.minecraft.world.SimpleContainer#removeAllItems"]
+
+[to]
+rust = "a Vec of stacks"
+
+[info]
+status = "partial"
+notes = "A list of stacks of your own is a Vec: adding goes to the first stack that has room, then the first empty place. A mod block's slots are kept and saved for you: r.block_container."
+since_api = "0.2"

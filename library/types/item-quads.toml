@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.model.geometry.ItemQuads"
+
+[to]
+api = "mod_api::BakedModelView"
+
+[info]
+status = "partial"
+notes = "Not split by layer: a BakedModelView's quads() goes through them all. The game sorts see-through ones as it draws an item."
+since_api = "0.2"

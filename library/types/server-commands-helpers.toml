@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.commands.SpreadPlayersCommand$Position"
+aliases = ["net.minecraft.server.commands.data.DataAccessor", "net.minecraft.server.commands.item.ItemCommands#TARGET_PROVIDERS", "net.minecraft.server.commands.item.ItemCommands#SLOT_SOURCE_CONTEXT", "net.minecraft.server.commands.item.ItemAccessor", "net.minecraft.server.commands.ArgProvider", "net.minecraft.server.commands.ArgProvider$Factory", "net.minecraft.server.commands.GiveCommand#giveItem", "net.minecraft.server.commands.ReloadCommand#reloadPacks", "net.minecraft.server.commands.FillCommand#ERROR_AREA_TOO_LARGE", "net.minecraft.server.commands.GameModeCommand#PERMISSION_CHECK", "net.minecraft.server.commands.SpawnArmorTrimsCommand", "net.minecraft.server.commands.DebugConfigCommand#register"]
+
+[to]
+host = "host.commands().run_command"
+
+[info]
+status = "partial"
+notes = "The code of vanilla's commands isn't open to mods. Run the command itself on the server: host.commands().run_command(\"give Name minecraft:stone\")."
+since_api = "0.2"

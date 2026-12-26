@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.AbstractBoatRenderer"
+member = "extractRenderState"
+aliases = ["net.minecraft.client.renderer.entity.AbstractBoatRenderer#submit", "net.minecraft.client.renderer.entity.AbstractMinecartRenderer#submit", "net.minecraft.client.renderer.entity.AbstractMinecartRenderer#submitMinecartContents", "net.minecraft.client.renderer.entity.CushionRenderer#extractRenderState", "net.minecraft.client.renderer.entity.CushionRenderer#submit", "net.minecraft.client.renderer.entity.DisplayRenderer#extractRenderState", "net.minecraft.client.renderer.entity.DisplayRenderer$BlockDisplayRenderer#extractRenderState", "net.minecraft.client.renderer.entity.DragonFireballRenderer#submit", "net.minecraft.client.renderer.entity.EvokerFangsRenderer#submit", "net.minecraft.client.renderer.entity.FireworkEntityRenderer#submit", "net.minecraft.client.renderer.entity.FishingHookRenderer#extractRenderState", "net.minecraft.client.renderer.entity.FishingHookRenderer#getHoldingArm", "net.minecraft.client.renderer.entity.FishingHookRenderer#getPlayerHandPos", "net.minecraft.client.renderer.entity.FishingHookRenderer#shouldRender", "net.minecraft.client.renderer.entity.FishingHookRenderer#submit", "net.minecraft.client.renderer.entity.ItemEntityRenderer#submitMultipleFromCount", "net.minecraft.client.renderer.entity.ItemFrameRenderer#getRenderOffset", "net.minecraft.client.renderer.entity.ItemFrameRenderer#shouldShowName", "net.minecraft.client.renderer.entity.LightningBoltRenderer#extractRenderState", "net.minecraft.client.renderer.entity.LightningBoltRenderer#submit", "net.minecraft.client.renderer.entity.PaintingRenderer#extractRenderState", "net.minecraft.client.renderer.entity.PaintingRenderer#submit", "net.minecraft.client.renderer.entity.ShulkerBulletRenderer#submit", "net.minecraft.client.renderer.entity.ThrownTridentRenderer#extractRenderState", "net.minecraft.client.renderer.entity.ThrownTridentRenderer#submit", "net.minecraft.client.renderer.entity.TntMinecartRenderer#submitMinecartContents", "net.minecraft.client.renderer.entity.TntMinecartRenderer#submitWhiteSolidBlock", "net.minecraft.client.renderer.entity.TntRenderer#submit"]
+
+[to]
+hook = "render_non_living_pre"
+
+[info]
+status = "partial"
+notes = "render_non_living_pre comes before each boat, minecart, projectile, dropped item, frame, painting or TNT is drawn, with its kind and its state: draw your own and return Flow::Cancel to leave vanilla's out. render_non_living_post draws after it. For a whole kind, register_entity_renderers puts your renderer in vanilla's place."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_entity_renderers"
+notes = "No hook runs around one boat, minecart, projectile or frame. register_entity_renderers puts a renderer of yours in place of vanilla's for a whole kind. For what a frame holds there is render_item_in_frame."

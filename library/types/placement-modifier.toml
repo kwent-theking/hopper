@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.levelgen.placement.PlacementModifier"
+aliases = ["net.minecraft.world.level.levelgen.placement.PlacementFilter", "net.minecraft.world.level.levelgen.placement.PlacementModifierType", "net.minecraft.world.level.levelgen.placement.RarityFilter#shouldPlace"]
 
 [to]
 rust = "the \"placement\" list of a placed feature file"

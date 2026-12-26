@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.XoroshiroRandomSource"
+aliases = ["net.minecraft.world.level.levelgen.PositionalRandomFactory", "net.minecraft.world.level.levelgen.XoroshiroRandomSource$XoroshiroPositionalRandomFactory", "net.minecraft.world.level.levelgen.LegacyRandomSource$LegacyPositionalRandomFactory", "net.minecraft.world.level.levelgen.MarsagliaPolarGaussian", "net.minecraft.world.level.levelgen.RandomSupport", "net.minecraft.world.level.levelgen.BitRandomSource", "net.minecraft.world.level.levelgen.ThreadSafeLegacyRandomSource"]
+
+[to]
+api = "mod_api::LegacyRandom"
+
+[info]
+status = "partial"
+notes = "No Xoroshiro source. LegacyRandom::new(seed) is a seeded source; for one per position, mix the block's x, y and z into the seed first. The numbers are not the ones vanilla's Xoroshiro gives. For one that needn't repeat, take host's or the context's random."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::LegacyRandomSource"
+notes = "No Xoroshiro source. LegacyRandomSource::new(seed) is a seeded source; for one per position, mix the block's x, y and z into the seed first. The numbers are not the ones vanilla's Xoroshiro gives."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.WorldLoader$PackConfig"
+member = "<init>"
+aliases = ["net.minecraft.server.WorldLoader$InitConfig", "net.minecraft.server.WorldLoader$DataLoadContext", "net.minecraft.server.WorldLoader$DataLoadOutput", "net.minecraft.server.WorldLoader$ResultFactory", "net.minecraft.server.WorldLoader$WorldDataSupplier", "net.minecraft.server.WorldStem"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't load a world's data by itself, or outside a running world. add_server_reload_listeners hears the data of the world that opens."
+since_api = "0.2"

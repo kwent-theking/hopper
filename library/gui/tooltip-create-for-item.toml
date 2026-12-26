@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.Tooltip"
+member = "createForItem"
+aliases = ["net.minecraft.client.gui.components.inventory.SlotWidget$TooltipProvider", "net.minecraft.client.gui.components.inventory.SlotWidget$TooltipProvider#forFilledSlot", "net.minecraft.client.gui.components.inventory.SlotWidget$TooltipProvider#forEmptySlot", "net.minecraft.client.gui.components.inventory.SlotWidget$TooltipProvider#forSlot"]
+
+[to]
+hook = "item_tooltip"
+
+[info]
+status = "partial"
+notes = "The game shows an item's tooltip over the slots of any container screen by itself. Change its lines in item_tooltip. For an empty slot of your own menu's screen, push lines in menu_screen_tooltip."
+since_api = "0.2"
+
+[sunrise]
+notes = "The game shows an item's tooltip over the slots of any container screen by itself. Change its lines in item_tooltip. For a hint over an empty slot, draw it in screen_render_post with draw.gui_tooltip."

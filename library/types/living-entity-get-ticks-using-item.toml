@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "getTicksUsingItem"
+aliases = ["net.minecraft.world.entity.Avatar#getTicksUsingItem", "net.minecraft.client.player.AbstractClientPlayer#getTicksUsingItem", "net.minecraft.world.entity.monster.Monster#getTicksUsingItem"]
+
+[to]
+api = "LivingRef::item_use_remaining"
+
+[info]
+status = "partial"
+notes = "Server side: the item's full use time less living.item_use_remaining(host). The full time comes from the item: 32 ticks for most food, 72000 for a bow or a shield."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.input.PreeditEvent"
+
+[to]
+hook = "screen_preedit_pre"
+
+[info]
+status = "partial"
+notes = "screen_preedit_pre has what the input method is composing on a screen: event.full_text, and event.caret_position in it. The text boxes of the game take it by themselves."
+since_api = "0.2"

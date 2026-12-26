@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.systems.RenderSystem"
+member = "getGlobalSettingsUniform"
+aliases = ["com.mojang.blaze3d.systems.RenderSystem#getShaderLights", "com.mojang.blaze3d.systems.RenderSystem#queueFencedTask", "com.mojang.blaze3d.systems.RenderSystem#getShaderFog", "com.mojang.blaze3d.systems.RenderSystem#setGlobalSettingsUniform", "com.mojang.blaze3d.systems.RenderSystem#tryGetDevice", "com.mojang.blaze3d.systems.RenderSystem#getProjectionMatrixBuffer", "com.mojang.blaze3d.systems.RenderSystem#getProjectionType", "com.mojang.blaze3d.systems.RenderSystem#initRenderThread", "com.mojang.blaze3d.systems.RenderSystem#getPipelineBuilder", "com.mojang.blaze3d.systems.RenderSystem#setShaderLights", "com.mojang.blaze3d.systems.RenderSystem#PROJECTION_MATRIX_UBO_SIZE", "com.mojang.blaze3d.systems.RenderSystem#disableScissorForRenderTypeDraws", "com.mojang.blaze3d.systems.RenderSystem#enableScissorForRenderTypeDraws", "com.mojang.blaze3d.systems.RenderSystem#executePendingTasks", "com.mojang.blaze3d.systems.RenderSystem#BACKEND", "com.mojang.blaze3d.systems.RenderSystem#pollEvents", "com.mojang.blaze3d.systems.RenderSystem#getModelViewMatrix", "com.mojang.blaze3d.systems.RenderSystem#outputColorTextureOverride", "com.mojang.blaze3d.systems.RenderSystem#outputDepthTextureOverride", "com.mojang.blaze3d.systems.RenderSystem#initBackendSystem", "com.mojang.blaze3d.systems.RenderSystem#getCompiledPipelineNullable", "com.mojang.blaze3d.systems.RenderSystem#setShaderFog", "com.mojang.blaze3d.systems.RenderSystem#initRenderer"]
+
+[to]
+hook = "render_level_stage"
+
+[info]
+status = "partial"
+notes = "Nothing to set up around a draw: the hooks you draw in run on the right thread, with the matrices, light, fog and cut-out area set. draw.push_clip cuts off what lies outside a box in a GUI, and render_fog changes the fog. Work to do later is kept in your mod for the next frame."
+since_api = "0.2"
+
+[sunrise]
+hook = "render_level_stage"
+notes = "Nothing to set up around a draw: the hooks you draw in run on the right thread, with the matrices, light, fog and cut-out area set. draw.with_scissor cuts off what lies outside a box in a GUI, and render_fog changes the fog. Work to do later is kept in your mod for the next frame."

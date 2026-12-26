@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo"
+member = "<init>"
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$Palette", "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$Palette#blocks"]
+
+[to]
+host = "host.structure_template"
+
+[info]
+status = "partial"
+notes = "A template's blocks come from host.structure_template(id, at, rotation, mirror), each with its place, state and block entity data. There is nothing to build one for: place your own blocks directly."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::StructureBlockInfo"
+notes = "A processor gets and returns StructureBlockInfo: a pos, a state and block entity data. Outside one, level.visit_structure_template walks a template's blocks."

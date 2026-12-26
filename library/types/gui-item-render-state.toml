@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.state.gui.GuiItemRenderState"
+
+[to]
+hook = "item_icon_draw"
+
+[info]
+status = "partial"
+notes = "item_icon_draw comes before an item's icon is drawn in a GUI: event.stack and event.at say what and where. Set event.cancelled to leave vanilla's out, and draw your own with event.draw. item_decorations draws on top of an icon. To draw an icon yourself: draw.item_stack."
+since_api = "0.2"
+
+[sunrise]
+hook = "item_decorations"
+notes = "item_decorations draws on top of an item's icon in a GUI. The icon itself can only be changed by its item definition file. To draw an icon yourself: draw.item_stack."

@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.resources.VanillaClientListeners"
+aliases = ["net.neoforged.neoforge.resource.VanillaServerListeners", "net.neoforged.neoforge.resource.ListenerKey", "net.neoforged.neoforge.resource.ResourcePackLoader", "net.minecraft.server.ReloadableServerResources#getListener"]
+
+[to]
+hook = "add_client_reload_listeners"
+
+[info]
+status = "partial"
+notes = "In add_client_reload_listeners or add_server_reload_listeners, event.listeners.add_dependency(first, then) says which of two listeners runs first, by id, and get_registry() lists the ids there are."
+since_api = "0.2"

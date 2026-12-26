@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.state.ItemFrameRenderState"
+aliases = ["net.minecraft.client.renderer.entity.state.PaintingRenderState"]
+
+[to]
+hook = "render_item_in_frame"
+
+[info]
+status = "partial"
+notes = "render_item_in_frame comes before the item or map in a frame is drawn: draw your own, and cancel to leave out the item but not the frame. The frame itself and paintings can be hidden from render_non_living_pre."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRenderState::item_frame"
+notes = "entity.item_frame has the way a frame faces, its glow, its rotation and whether it holds an item or a map, and entity.painting a painting's side and size. render_item_in_frame comes before the item is drawn and can cancel it."

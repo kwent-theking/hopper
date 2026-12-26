@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent$UsePhase"
+
+[to]
+hook = "use_item_on_block"
+
+[info]
+status = "partial"
+notes = "use_item_on_block says which phase it is: the item before the block, the block, or the item after."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.SlotsPredicate"
+aliases = ["net.minecraft.advancements.criterion.SlotsPredicate", "net.minecraft.advancements.predicates.entity.EntitySlotsPredicate"]
+
+[to]
+rust = "\"minecraft:slots\" in an entity predicate's JSON"
+
+[info]
+status = "partial"
+notes = "Part of an entity predicate in a data file: \"minecraft:slots\": {\"hotbar.*\": {\"items\": \"minecraft:emerald\"}}, slots named as /item names them. Nothing in the SDK runs such a test from code: do your own check there."
+since_api = "0.2"

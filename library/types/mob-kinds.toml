@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.ElderGuardian"
+aliases = ["net.minecraft.world.entity.animal.frog.Tadpole", "net.minecraft.world.entity.animal.equine.Donkey", "net.minecraft.world.entity.animal.equine.Mule", "net.minecraft.world.entity.animal.fish.Cod", "net.minecraft.world.entity.monster.illager.AbstractIllager"]
+
+[to]
+api = "EntityRef::kind"
+
+[info]
+status = "partial"
+notes = "An entity is told apart by its kind: entity.kind(host) is minecraft:elder_guardian, minecraft:tadpole, minecraft:donkey and so on. What it saves is in entity.nbt(host), server side."
+since_api = "0.2"

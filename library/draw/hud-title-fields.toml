@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.Hud"
+member = "title"
+aliases = ["net.minecraft.client.gui.Hud#subtitle", "net.minecraft.client.gui.Hud#titleTime", "net.minecraft.client.gui.Hud#overlayMessageString", "net.minecraft.client.gui.Hud#overlayMessageTime", "net.minecraft.client.gui.Hud#animateOverlayMessageColor", "net.minecraft.client.gui.Hud#resetTitleTimes"]
+
+[to]
+host = "host.client_session"
+
+[info]
+status = "partial"
+notes = "host.client_session().client_titles() gives the title, subtitle and action_bar on the screen now. Change them with host.set_title, host.set_subtitle and host.show_action_bar. resetTitleTimes is host.set_title_times(10, 70, 20). The time left can't be read."
+since_api = "0.2"
+
+[sunrise]
+notes = "host.client_session().client_titles() gives the title, subtitle and action_bar on the screen now. A mod can only set the action bar, with host.set_overlay_message. Draw a title of your own in a HUD hook. The time left can't be read."

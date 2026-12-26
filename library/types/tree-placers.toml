@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.featuresize.FeatureSize"
+aliases = ["net.minecraft.world.level.levelgen.feature.foliageplacers.MegaJungleFoliagePlacer", "net.minecraft.world.level.levelgen.feature.foliageplacers.MegaPineFoliagePlacer", "net.minecraft.world.level.levelgen.feature.rootplacers.MangroveRootPlacement", "net.minecraft.world.level.levelgen.feature.rootplacers.MangroveRootPlacer", "net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize", "net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer", "net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer", "net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer", "net.minecraft.world.level.levelgen.feature.trunkplacers.FancyTrunkPlacer", "net.minecraft.world.level.levelgen.feature.treedecorators.BeehiveDecorator", "net.minecraft.world.level.levelgen.feature.treedecorators.AttachedToLogsDecorator", "net.minecraft.world.level.levelgen.feature.treedecorators.PlaceOnGroundDecorator"]
+
+[to]
+rust = "a part of a tree's feature file"
+
+[info]
+status = "partial"
+notes = "A part of a tree's feature file, by the class's name in snake case: \"trunk_placer\": {\"type\": \"minecraft:straight_trunk_placer\", \"base_height\": 4, \"height_rand_a\": 2, \"height_rand_b\": 0}, \"foliage_placer\": {\"type\": \"minecraft:blob_foliage_placer\", \"radius\": 2, \"offset\": 0, \"height\": 3}. minimum_size and decorators work the same way."
+since_api = "0.2"

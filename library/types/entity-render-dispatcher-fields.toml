@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.EntityRenderDispatcher"
+member = "camera"
+aliases = ["net.minecraft.client.renderer.entity.EntityRenderDispatcher#renderers", "net.minecraft.client.renderer.entity.EntityRenderDispatcher#getPlayerRenderer", "net.minecraft.client.renderer.entity.EntityRenderDispatcher#crosshairPickEntity", "net.minecraft.client.renderer.entity.EntityRenderDispatcher#getPackedLightCoords", "net.minecraft.client.renderer.entity.EntityRenderDispatcher#textureManager", "net.minecraft.client.renderer.entity.EntityRenderDispatcher#blockModelResolver", "net.minecraft.client.renderer.entity.EntityRenderDispatcher#options"]
+
+[to]
+host = "host.camera"
+
+[info]
+status = "partial"
+notes = "No dispatcher to ask. host.camera() has the camera's position, yaw and pitch. To draw an entity in a GUI use draw.entity(&entity, view); in the world the game draws them. host.client_player's target tells what the crosshair is on."
+since_api = "0.2"

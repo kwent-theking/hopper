@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkGeneratorStructureState"
+aliases = ["net.minecraft.world.level.chunk.ChunkGeneratorStructureState#getLevelSeed", "net.minecraft.world.level.chunk.ChunkGeneratorStructureState#hasStructureChunkInRange", "net.minecraft.world.level.chunk.ChunkGeneratorStructureState#possibleStructureSets", "net.minecraft.world.level.chunk.ChunkGeneratorStructureState#getPlacementsForStructure", "net.minecraft.world.level.chunk.ChunkGeneratorStructureState#getRingPositionsFor", "net.minecraft.server.level.ServerChunkCache#getGeneratorState"]
+
+[to]
+api = "LevelRef::find_nearest_structure"
+
+[info]
+status = "partial"
+notes = "No such object. Server side, level.seed(host) is the seed and level.find_nearest_structure(host, id, search) finds the nearest start of a structure or a #tag."
+since_api = "0.2"

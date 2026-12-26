@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "isOutsideBuildHeight"
+
+[to]
+api = "FeatureContext::min_y"
+
+[info]
+status = "partial"
+notes = "In a feature, y < context.min_y() || y > context.max_y()."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.selector.options.EntitySelectorOptions"
+member = "register"
+aliases = ["net.minecraft.commands.arguments.selector.options.EntitySelectorOptions$Modifier"]
+
+[to]
+api = "Registrar::register_entity_selector"
+
+[info]
+status = "partial"
+notes = "A mod can't add an option such as [level=..]. It can add a selector of its own: r.register_entity_selector(\"allies\", type) in register gives @allies, whose matches says which entities stay."
+since_api = "0.2"

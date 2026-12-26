@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.illager.Pillager"
+member = "enchantSpawnedWeapon"
+aliases = ["net.minecraft.world.entity.monster.illager.Pillager#populateDefaultEquipmentSlots", "net.minecraft.world.entity.monster.illager.Vindicator#createAttributes", "net.minecraft.world.entity.monster.piglin.Piglin#populateDefaultEquipmentSlots", "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#populateDefaultEquipmentSlots", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#populateDefaultEquipmentSlots", "net.minecraft.world.entity.monster.zombie.Drowned#populateDefaultEquipmentSlots", "net.minecraft.world.entity.monster.zombie.Zombie#handleAttributes", "net.minecraft.world.entity.monster.zombie.Zombie#populateDefaultEquipmentSlots", "net.minecraft.world.entity.monster.zombie.Zombie#randomizeReinforcementsChance", "net.minecraft.world.entity.monster.zombie.Zombie#getSpawnAsBabyOdds"]
+
+[to]
+hook = "finalize_spawn"
+
+[info]
+status = "partial"
+notes = "finalize_spawn comes as a new mob is about to get its equipment and attributes. Give it things of your own after that, in entity_join_level: living.set_equipment(host, slot, Some(stack)), living.set_attribute_base(host, id, value) and mob.set_baby(host, true)."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.ItemCooldowns"
+member = "<init>"
+aliases = ["net.minecraft.world.item.ItemCooldowns#cooldowns", "net.minecraft.world.item.ItemCooldowns#getCooldownGroup", "net.minecraft.world.item.ItemCooldowns#tickCount", "net.minecraft.world.item.ItemCooldowns$CooldownInstance", "net.minecraft.world.item.ItemCooldowns$CooldownInstance#<init>", "net.minecraft.world.item.ItemCooldowns$CooldownInstance#endTime", "net.minecraft.world.item.ItemCooldowns$CooldownInstance#startTime"]
+
+[to]
+api = "PlayerRef::item_cooldowns"
+
+[info]
+status = "partial"
+notes = "player.item_cooldowns(host) lists the groups that are waiting, with the ticks left. set_item_cooldown and remove_item_cooldown change one, on the server. The group is the item's id, or cooldown_group in its minecraft:use_cooldown."
+since_api = "0.2"

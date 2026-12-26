@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "<init>"
+
+[to]
+rust = "a Vec of stacks"
+
+[info]
+status = "partial"
+notes = "No Inventory without a player. For a list of stacks of your own, keep a Vec of ItemStack; a real one is read through the player."
+since_api = "0.2"

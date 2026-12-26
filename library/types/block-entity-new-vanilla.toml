@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity"
+aliases = ["net.minecraft.world.level.block.entity.PotentSulfurBlockEntity#<init>", "net.minecraft.world.level.block.entity.BeehiveBlockEntity", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#<init>", "net.minecraft.world.level.block.entity.StructureBlockEntity", "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity#<init>", "net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity", "net.minecraft.world.level.block.entity.CalibratedSculkSensorBlockEntity", "net.minecraft.world.level.block.entity.TrappedChestBlockEntity", "net.minecraft.world.level.block.entity.SpawnerBlockEntity", "net.minecraft.world.level.block.entity.CreakingHeartBlockEntity", "net.minecraft.world.level.block.entity.CommandBlockEntity", "net.minecraft.world.level.block.entity.ComparatorBlockEntity", "net.minecraft.world.level.block.entity.DispenserBlockEntity#<init>", "net.minecraft.world.level.block.entity.HangingSignBlockEntity"]
+
+[to]
+api = "mod_api::Block"
+
+[info]
+status = "partial"
+notes = "You don't make a vanilla block entity or extend one: place the block, and the game makes it. For a block of your own of the same kind, copy the vanilla block as the Block's template and add yours to its type in block_entity_type_add_blocks."
+since_api = "0.2"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.renderer.Lightmap"
 member = "render"
+aliases = ["net.minecraft.client.renderer.Lightmap#getBrightness", "net.minecraft.client.renderer.Lightmap#close", "net.minecraft.client.renderer.LightmapRenderStateExtractor#calculateDarknessScale", "net.minecraft.client.renderer.LightmapRenderStateExtractor#tick"]
 
 [to]
 host = "host.set_fullbright"

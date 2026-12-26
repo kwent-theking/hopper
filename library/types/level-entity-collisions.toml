@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getEntityCollisions"
+aliases = ["net.minecraft.world.level.LevelAccessor#noBlockCollision", "net.minecraft.world.level.EntityGetter#getEntityCollisions", "net.minecraft.world.level.CollisionGetter#getEntityCollisions", "net.minecraft.world.level.CollisionGetter#getChunkForCollisions", "net.minecraft.world.level.BlockCollisions#<init>", "net.minecraft.world.level.Level#getChunkForCollisions", "net.minecraft.world.level.LevelAccessor#getChunkForCollisions", "net.minecraft.world.level.LevelAccessor#getEntityCollisions"]
+
+[to]
+api = "LevelRef::collision_boxes"
+
+[info]
+status = "partial"
+notes = "level.has_collisions(host, box) says whether blocks are in the way, and level.collision_boxes(host, box) lists their boxes, for a box as [x1, y1, z1, x2, y2, z2]. For entities, take level.entities_in(host, min, max) and compare their boxes."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::has_collisions"
+notes = "level.has_collisions(host, box) says whether blocks are in the way, and level.visit_block_collisions goes through their boxes. For entities, look at the ones in the box and compare."

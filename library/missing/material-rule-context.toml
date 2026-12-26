@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.material.MaterialRuleContext"
+aliases = ["net.minecraft.world.level.levelgen.material.rule.RuleEvaluator", "net.minecraft.world.level.levelgen.material.condition.ConditionEvaluator", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#getBiome", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#blockX", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#blockY", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#blockZ", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#surfaceDepth", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#stoneDepthAbove", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#stoneDepthBelow", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#waterHeight", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#getMinSurfaceLevel", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#getSeaLevel", "net.minecraft.world.level.levelgen.material.MaterialRuleContext#getSurfaceSecondary", "net.minecraft.world.level.levelgen.material.rule.RuleEvaluator#tryApply", "net.minecraft.world.level.levelgen.material.rule.MaterialRule#compile"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "No material rule or condition of your own. Use vanilla's in JSON, or change the surface afterwards in a feature placed early in the biome, where context has the biome and the heights."
+since_api = "0.2"

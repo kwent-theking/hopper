@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton"
+member = "createAttributes"
+aliases = ["net.minecraft.world.entity.monster.skeleton.Skeleton#createAttributes", "net.minecraft.world.entity.monster.skeleton.Stray#createAttributes", "net.minecraft.world.entity.monster.skeleton.WitherSkeleton#createAttributes", "net.minecraft.world.entity.monster.skeleton.Bogged#createAttributes", "net.minecraft.world.entity.monster.zombie.Zombie#createAttributes", "net.minecraft.world.entity.monster.zombie.Husk#createAttributes", "net.minecraft.world.entity.monster.zombie.Drowned#createAttributes", "net.minecraft.world.entity.monster.Creeper#createAttributes", "net.minecraft.world.entity.monster.breeze.Breeze#createAttributes", "net.minecraft.world.entity.animal.bee.Bee#createAttributes", "net.minecraft.world.entity.animal.golem.IronGolem#createAttributes", "net.minecraft.world.entity.monster.Silverfish#createAttributes", "net.minecraft.world.entity.monster.spider.CaveSpider#createAttributes", "net.minecraft.world.entity.monster.spider.Spider#createAttributes", "net.minecraft.world.entity.animal.goat.Goat#createAttributes", "net.minecraft.world.entity.monster.Guardian#createAttributes", "net.minecraft.world.entity.monster.hoglin.Hoglin#createAttributes", "net.minecraft.world.entity.monster.illager.Evoker#createAttributes", "net.minecraft.world.entity.monster.ElderGuardian#createAttributes", "net.minecraft.world.entity.monster.Enderman#createAttributes", "net.minecraft.world.entity.monster.Endermite#createAttributes", "net.minecraft.world.entity.monster.Shulker#createAttributes", "net.minecraft.world.entity.monster.Witch#createAttributes", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#createAttributes", "net.minecraft.world.entity.npc.villager.Villager#createAttributes", "net.minecraft.world.entity.animal.Animal#createAnimalAttributes"]
+
+[to]
+api = "Registrar::declare_entity_attributes"
+
+[info]
+status = "partial"
+notes = "r.declare_entity_attributes(path, template, ...) in register gives the attributes of a mob type of your own, starting from a vanilla mob's. For one live mob, living.set_attribute_base(host, id, value) on the server."
+since_api = "0.2"

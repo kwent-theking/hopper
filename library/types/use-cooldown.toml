@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.UseCooldown"
+member = "cooldownGroup"
+aliases = ["net.minecraft.world.item.component.UseCooldown#seconds"]
+
+[to]
+rust = "the minecraft:use_cooldown component"
+
+[info]
+status = "partial"
+notes = "The wait after each use is the minecraft:use_cooldown component: seconds and cooldown_group. Set it in the declared Item's components, as (\"minecraft:use_cooldown\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

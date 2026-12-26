@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.packs.repository.PackSource"
+member = "SERVER"
+aliases = ["net.minecraft.server.packs.repository.PackSource#DEFAULT", "net.minecraft.server.packs.repository.PackSource#FEATURE", "net.minecraft.server.packs.repository.PackSource#WORLD", "net.minecraft.server.packs.repository.PackSource#create", "net.minecraft.server.packs.repository.PackSource#decorate", "net.minecraft.server.packs.repository.PackCompatibility", "net.minecraft.server.packs.repository.KnownPack", "net.minecraft.server.packs.PackSelectionConfig#required", "net.minecraft.server.packs.PackSelectionConfig#fixedPosition", "net.minecraft.server.packs.PackSelectionConfig#defaultPosition", "net.minecraft.server.packs.repository.ServerPacksSource#createVanillaPackSource", "net.minecraft.server.packs.repository.ServerPacksSource#createVanillaTrustedRepository", "net.minecraft.server.packs.repository.ServerPacksSource#<init>", "net.minecraft.server.packs.repository.FolderRepositorySource#<init>", "net.minecraft.server.packs.repository.FolderRepositorySource#packSource", "net.minecraft.server.packs.repository.PackDetector#detectPackResources", "net.minecraft.server.packs.repository.PackDetector#<init>", "net.minecraft.server.packs.repository.FolderRepositorySource#createDiscoveredFilePackInfo", "net.minecraft.server.packs.repository.FolderRepositorySource#discoverPacks", "net.minecraft.server.packs.repository.FolderRepositorySource#loadPacks", "net.minecraft.server.packs.repository.ServerPacksSource#createBuiltInPackLocation"]
+
+[to]
+api = "mod_api::PackRegistration"
+
+[info]
+status = "partial"
+notes = "A mod only adds packs from its own package, with a PackRegistration in add_pack_finders; its source says how the pack is listed. The other packs, and whether they fit the version, aren't given."
+since_api = "0.2"

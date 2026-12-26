@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.component.DataComponentType"
+member = "codec"
+aliases = ["net.minecraft.core.component.DataComponentType#CODEC", "net.minecraft.core.component.DataComponentType#codecOrThrow", "net.minecraft.core.component.DataComponentType#STREAM_CODEC", "net.minecraft.core.component.DataComponentType#isTransient", "net.minecraft.core.component.DataComponentType#ignoreSwapAnimation"]
+
+[to]
+api = "mod_api::Component"
+
+[info]
+status = "partial"
+notes = "A component's type is its id, \"minecraft:damage\", or your own Component with its decode and encode: they do what its codec does. Compare ids for equals. The stack's own data is stack.components()."
+since_api = "0.2"

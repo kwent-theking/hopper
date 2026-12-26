@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket"
+
+[to]
+hook = "tags_updated"
+
+[info]
+status = "partial"
+notes = "The game sends and applies tags by itself. tags_updated runs when they have changed, on both sides."
+since_api = "0.2"

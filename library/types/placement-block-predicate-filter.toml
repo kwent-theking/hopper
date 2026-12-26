@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.placement.CaveSurface"
+aliases = ["net.minecraft.world.level.levelgen.placement.OffsetPlacement", "net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement", "net.minecraft.world.level.levelgen.placement.BlockPredicateFilter", "net.minecraft.world.level.levelgen.placement.EnvironmentScanPlacement"]
+
+[to]
+rust = "the \"placement\" list of a placed feature file"
+
+[info]
+status = "partial"
+notes = "Entries of the \"placement\" list in data/<ns>/worldgen/placed_feature/<name>.json. BlockPredicateFilter is {\"type\": \"minecraft:block_predicate_filter\", \"predicate\": ..}, EnvironmentScanPlacement \"minecraft:environment_scan\". CaveSurface is \"floor\" or \"ceiling\" in a file."
+since_api = "0.2"

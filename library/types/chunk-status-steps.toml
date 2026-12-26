@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.status.ChunkStatus"
+member = "EMPTY"
+aliases = ["net.minecraft.world.level.chunk.status.ChunkStatus#STRUCTURE_STARTS", "net.minecraft.world.level.chunk.status.ChunkStatus#STRUCTURE_REFERENCES", "net.minecraft.world.level.chunk.status.ChunkStatus#BIOMES", "net.minecraft.world.level.chunk.status.ChunkStatus#TERRAIN", "net.minecraft.world.level.chunk.status.ChunkStatus#FEATURES", "net.minecraft.world.level.chunk.status.ChunkStatus#INITIALIZE_LIGHT", "net.minecraft.world.level.chunk.status.ChunkStatus#LIGHT", "net.minecraft.world.level.chunk.status.ChunkStatus#SPAWN", "net.minecraft.world.level.chunk.status.ChunkStatus#isOrAfter", "net.minecraft.world.level.chunk.status.ChunkStatus#isAfter", "net.minecraft.world.level.chunk.status.ChunkStatus#isBefore", "net.minecraft.world.level.chunk.status.ChunkStatus#isOrBefore", "net.minecraft.world.level.chunk.status.ChunkStatus#getIndex", "net.minecraft.world.level.chunk.status.ChunkStatus#getStatusList", "net.minecraft.world.level.chunk.status.ChunkStatus#byName", "net.minecraft.world.level.chunk.status.ChunkStatus#heightmapsAfter", "net.minecraft.world.level.chunk.status.ChunkStatus#getChunkType", "net.minecraft.world.level.chunk.status.ChunkType", "net.minecraft.world.level.chunk.status.ChunkType#LEVELCHUNK", "net.minecraft.world.level.chunk.status.ChunkType#PROTOCHUNK"]
+
+[to]
+api = "mod_api::VanillaStages"
+
+[info]
+status = "partial"
+notes = "The steps before FULL can't be seen or waited for: chunk.status(host) only knows Full. To act during generation, use a feature, a structure type or a chunk generator, whose vanilla_stages() says which vanilla steps still run; to act on a finished chunk, the chunk_load hook."
+since_api = "0.2"

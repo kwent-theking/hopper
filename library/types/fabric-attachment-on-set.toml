@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.attachment.v1.AttachmentTarget$OnAttachedSet"
+
+[to]
+rust = "a call after set"
+
+[info]
+status = "partial"
+notes = "No callback when a value changes: do the work in your own function that sets it."
+since_api = "0.2"

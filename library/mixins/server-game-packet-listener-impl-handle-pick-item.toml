@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "handlePickItemFromBlock"
+aliases = ["net.minecraft.server.network.ServerGamePacketListenerImpl#handlePickItemFromEntity", "net.minecraft.server.network.ServerGamePacketListenerImpl#tryPickItem", "net.minecraft.server.network.ServerGamePacketListenerImpl#addBlockDataToItem"]
+
+[to]
+hook = "player_pick_item"
+
+[info]
+status = "partial"
+notes = "player_pick_item: a player picks a block or an entity with the middle button, before the item enters the hotbar. Return Flow::Cancel to stop it; pos is the block, entity_id the entity."
+since_api = "0.2"

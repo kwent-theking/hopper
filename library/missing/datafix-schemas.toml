@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.datafix.schemas.NamespacedSchema"
+aliases = ["net.minecraft.util.datafix.fixes.ItemStackComponentizationFix$ItemStackData", "net.minecraft.util.datafix.fixes.BlockStateData#upgradeBlock", "net.minecraft.util.datafix.fixes.BlockStateData#getTag", "net.minecraft.util.datafix.fixes.ItemRenameFix", "net.minecraft.util.datafix.fixes.NamespacedTypeRenameFix", "net.minecraft.util.datafix.fixes.LegacyBlockRenameFix#<init>", "net.minecraft.util.datafix.fixes.AddNewChoices", "net.minecraft.util.datafix.fixes.AdvancementsRenameFix", "net.minecraft.util.datafix.fixes.BlockEntityRenameFix", "net.minecraft.util.datafix.fixes.CriteriaRenameFix", "net.minecraft.util.datafix.fixes.LegacyBlockPropertyRenameAndFix", "net.minecraft.util.datafix.fixes.SimplestEntityRenameFix", "net.minecraft.util.datafix.ExtraDataFixUtils", "net.minecraft.util.datafix.DataFixers#createRenamer"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't add fixes or schemas to the game's data fixer. Keep a version number in your own saved data and upgrade it when you load it. host.data_fix runs the game's own fixes on an item, a block state, a block entity or an entity."
+since_api = "0.2"
+
+[sunrise]
+notes = "A mod can't add fixes or schemas to the game's data fixer. Keep a version number in your own saved data and upgrade it when you load it. host.upgrade_nbt runs the game's own fixes on an item, a block state, a block entity or an entity."

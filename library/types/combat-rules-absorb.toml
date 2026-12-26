@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.CombatRules"
+member = "getDamageAfterAbsorb"
+
+[to]
+rust = "the formula"
+
+[info]
+status = "partial"
+notes = "Armour: t = 2 + toughness / 4, a = clamp(armor - damage / t, armor * 0.2, 20), and the damage left is damage * (1 - a / 25). To change it for real hits, use living_damage_pre."
+since_api = "0.2"

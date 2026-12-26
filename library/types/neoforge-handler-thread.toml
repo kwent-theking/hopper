@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.network.registration.HandlerThread"
+
+[to]
+api = "IPayloadContext::enqueue_work"
+
+[info]
+status = "partial"
+notes = "Payload handlers run on the game's own thread already (MAIN). There is no choice of the network thread."
+since_api = "0.2"

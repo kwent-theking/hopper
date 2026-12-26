@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.EndFlashState"
+member = "getXAngle"
+aliases = ["net.minecraft.client.renderer.EndFlashState#getYAngle"]
+
+[to]
+hook = "sky_environment"
+
+[info]
+status = "partial"
+notes = "The End's flashes can't be read. sky_environment tells the time of day, the rain and the thunder a frame is drawn with."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::dimension_type"
+notes = "The End's flashes can't be read. level.dimension_type(host) says whether a level has a sky, a skybox and a day of its own."

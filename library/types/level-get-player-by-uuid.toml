@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.Level"
 member = "getPlayerByUUID"
-aliases = ["net.minecraft.server.level.ServerLevel#getPlayerByUUID"]
+aliases = ["net.minecraft.server.level.ServerLevel#getPlayerByUUID", "net.minecraft.world.level.LevelAccessor#getPlayerByUUID"]
 
 [to]
 host = "host.player"

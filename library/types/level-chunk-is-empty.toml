@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.LevelChunk"
+member = "isEmpty"
+
+[to]
+api = "ChunkRef::loaded"
+
+[info]
+status = "partial"
+notes = "An empty chunk is what a client has in place of one it wasn't sent. chunk.loaded(host) is false then."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::is_loaded"
+notes = "An empty chunk is what a client has in place of one it wasn't sent. level.is_loaded(host, pos), with any block of the chunk, is false then; chunk.loaded(host) only answers on the server."

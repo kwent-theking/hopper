@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.AgeableMob"
+member = "ageBoundaryReached"
+aliases = ["net.minecraft.world.entity.AgeableMob#canAgeUp", "net.minecraft.world.entity.AgeableMob#canUseGoldenDandelion", "net.minecraft.world.entity.PathfinderMob#get", "net.minecraft.world.entity.animal.Animal#checkAnimalSpawnRules", "net.minecraft.world.entity.animal.Animal#getSpeedUpSecondsWhenFeeding", "net.minecraft.world.entity.animal.Animal#isBrightEnoughToSpawn", "net.minecraft.world.entity.animal.cow.Cow#get", "net.minecraft.world.entity.animal.cow.MushroomCow#get", "net.minecraft.world.entity.animal.feline.Cat#get", "net.minecraft.world.entity.animal.fish.AbstractFish#canRandomSwim", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#startFollowing", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#stopFollowing", "net.minecraft.world.entity.animal.fish.Salmon#get", "net.minecraft.world.entity.animal.fish.TropicalFish#get", "net.minecraft.world.entity.animal.fox.Fox#get", "net.minecraft.world.entity.animal.parrot.ShoulderRidingEntity#setEntityOnShoulder", "net.minecraft.world.entity.animal.wolf.Wolf#get", "net.minecraft.world.entity.monster.piglin.PiglinAi#BARTERING_ITEM", "net.minecraft.world.entity.ambient.AmbientCreature#<init>", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish$SchoolSpawnGroupData#<init>", "net.minecraft.world.entity.boss.enderdragon.EndCrystal#<init>", "net.minecraft.world.entity.monster.Phantom#<init>", "net.minecraft.world.entity.monster.spider.Spider$SpiderTargetGoal#<init>", "net.minecraft.world.entity.npc.ClientSideMerchant#<init>", "net.minecraft.world.entity.npc.villager.VillagerData#<init>"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "No class to call or extend. Tell the mob by entity.kind(host), read and write what it saves with entity.nbt(host) and merge_nbt, server side, and use the LivingRef and MobRef calls for health, effects, equipment, goals and targets."
+since_api = "0.2"

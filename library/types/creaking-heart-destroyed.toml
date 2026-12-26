@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.ScaffoldingBlock"
+member = "isLadder"
+aliases = ["net.minecraft.world.level.block.CreakingHeartBlock#onDestroyedByPlayer"]
+
+[to]
+hook = "on_destroyed_by_player"
+
+[info]
+status = "partial"
+notes = "on_destroyed_by_player on the block's part runs as a player breaks it. is_ladder on the part says whether an entity climbs the block."
+since_api = "0.2"

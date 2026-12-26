@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntityType"
+member = "SIGN"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntityType#HANGING_SIGN", "net.minecraft.world.level.block.entity.BlockEntityType#CHEST", "net.minecraft.world.level.block.entity.BlockEntityType#BRUSHABLE_BLOCK", "net.minecraft.world.level.block.entity.BlockEntityType#TRAPPED_CHEST", "net.minecraft.world.level.block.entity.BlockEntityType#ENDER_CHEST", "net.minecraft.world.level.block.entity.BlockEntityType#BANNER"]
+
+[to]
+rust = "block entity type ids"
+
+[info]
+status = "partial"
+notes = "A type is its id: \"minecraft:chest\", \"minecraft:sign\", \"minecraft:hanging_sign\". be.kind(host) gives a BlockEntityTypeKey, whose key.id(host) is that id."
+since_api = "0.2"

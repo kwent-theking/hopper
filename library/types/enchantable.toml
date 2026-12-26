@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.Enchantable"
+member = "<init>"
+aliases = ["net.minecraft.world.item.enchantment.Enchantable#value"]
+
+[to]
+rust = "the minecraft:enchantable component"
+
+[info]
+status = "partial"
+notes = "How well an item takes enchantments is the minecraft:enchantable component: value, 10 for diamond and 22 for gold tools. Set it in the declared Item's components, as (\"minecraft:enchantable\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

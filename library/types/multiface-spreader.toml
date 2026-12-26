@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.MultifaceSpreader"
+
+[to]
+api = "LevelRef::set_block"
+
+[info]
+status = "partial"
+notes = "No spreader: pick a free side yourself and set the state with that side \"true\", through level.set_block. Copying minecraft:glow_lichen as the template gives your block its shape and its bone meal."
+since_api = "0.2"

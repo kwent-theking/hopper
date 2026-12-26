@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.player.Player"
-aliases = ["net.minecraft.entity.player.PlayerEntity"]
+aliases = ["net.minecraft.entity.player.PlayerEntity", "net.minecraft.server.level.ServerPlayer#getProjectile", "net.minecraft.server.level.ServerPlayer#getVoicePitch", "net.minecraft.server.level.ServerPlayer#attack", "net.minecraft.server.level.ServerPlayer#interactOn", "net.minecraft.server.level.ServerPlayer#isSleepingLongEnough", "net.minecraft.client.player.AbstractClientPlayer#isScoping", "net.minecraft.client.player.AbstractClientPlayer#getPlainTextName", "net.minecraft.client.player.AbstractClientPlayer#isSwimming", "net.minecraft.client.player.AbstractClientPlayer#gameMode", "net.minecraft.client.player.AbstractClientPlayer#isLocalPlayer", "net.minecraft.client.player.AbstractClientPlayer#fishing", "net.minecraft.client.player.AbstractClientPlayer#getAttackStrengthScale", "net.minecraft.client.player.RemotePlayer#getGameProfile", "net.minecraft.client.player.RemotePlayer#getAbilities"]
 
 [to]
 api = "mod_api::PlayerRef"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "getFunctions"
+
+[to]
+host = "host.commands"
+
+[info]
+status = "partial"
+notes = "No function manager: run one by its id with host.commands().run_command(\"function mymod:setup\"), server side."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ComponentUtils"
+member = "copyOnClickText"
+
+[to]
+api = "mod_api::text::TextClick"
+
+[info]
+status = "partial"
+notes = "Set the parts of a TextStyle: click = Some(TextClick::CopyToClipboard(s)), hover = Some(TextHover::Text(..)) with Text::translate(\"chat.copy.click\", vec![]), insertion and the colour green. Then put the text in square brackets with \"chat.square_brackets\"."
+since_api = "0.2"

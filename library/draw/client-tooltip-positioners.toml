@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner"
+aliases = ["net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner#<init>", "net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner", "net.minecraft.client.gui.screens.inventory.tooltip.BelowOrAboveWidgetTooltipPositioner#<init>"]
+
+[to]
+host = "draw.gui_tooltip"
+
+[info]
+status = "partial"
+notes = "No positioner to pass: draw.gui_tooltip(&lines, at) hangs the tooltip from the point you give. For one under a widget, pass a point below its bottom edge."
+since_api = "0.2"

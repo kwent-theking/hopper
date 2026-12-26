@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.MagmaBlock"
+member = "stepOn"
+aliases = ["net.minecraft.world.level.block.RedStoneOreBlock#stepOn", "net.minecraft.world.level.block.SculkSensorBlock#stepOn", "net.minecraft.world.level.block.SculkShriekerBlock#stepOn"]
+
+[to]
+hook = "entity_tick_post"
+
+[info]
+status = "partial"
+notes = "No hook as an entity walks on a vanilla block: block_step_on is only for blocks of your own. In entity_tick_post, look at the block under the entity, and do your part there."
+since_api = "0.2"
+
+[sunrise]
+hook = "step_on"
+notes = "step_on on a part attached to the block with r.block_part: an entity walks on it. The block's own step still runs."

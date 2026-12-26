@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions"
+member = "of"
+aliases = ["net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions#collectDynamicTintValues"]
+
+[to]
+hook = "register_block_tint_sources"
+
+[info]
+status = "partial"
+notes = "The effects of hitting or breaking your block are add_hit_effects and add_destroy_effects on its part. Its tints are in register_block_tint_sources."
+since_api = "0.2"

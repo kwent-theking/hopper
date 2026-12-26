@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType"
+aliases = ["com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType$Function", "com.mojang.brigadier.exceptions.Dynamic4CommandExceptionType", "com.mojang.brigadier.exceptions.BuiltInExceptionProvider"]
+
+[to]
+api = "mod_api::CommandArgumentError"
+
+[info]
+status = "partial"
+notes = "No exceptions. A command that can't run answers host.commands().failure(text) and returns; an argument type's parse returns Err(CommandArgumentError::new(text))."
+since_api = "0.2"

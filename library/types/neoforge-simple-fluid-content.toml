@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.fluids.SimpleFluidContent"
+aliases = ["net.neoforged.neoforge.fluids.FluidStackTemplate", "net.neoforged.neoforge.fluids.FluidInstance"]
+
+[to]
+api = "mod_api::FluidStack"
+
+[info]
+status = "partial"
+notes = "A FluidStack: its fluid, amount and components. To keep one on an item, write a Component of your own (id, decode, encode) that holds it. The original it's read from is never changed, so copy isn't needed."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.player.ClientInput"
+member = "<init>"
+aliases = ["net.minecraft.client.player.ClientInput#getMoveVector", "net.minecraft.client.player.ClientInput#tick"]
+
+[to]
+hook = "movement_input"
+
+[info]
+status = "partial"
+notes = "movement_input has the player's input each tick before it is used: change it there. No input object can take the place of the game's."
+since_api = "0.2"
+
+[sunrise]
+hook = "movement_input_update"
+notes = "movement_input_update has the player's input each tick before it is used, in event.input: change it there. No input object can take the place of the game's."

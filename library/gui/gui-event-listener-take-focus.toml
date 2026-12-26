@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.GuiEventListener"
+member = "shouldTakeFocusAfterInteraction"
+
+[to]
+api = "Widgets::set_focus"
+
+[info]
+status = "partial"
+notes = "A click on a widget in Widgets gives it the focus. To keep that from happening, call widgets.set_focus(host, None) after the click."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::should_take_focus_after_interaction"
+status = "direct"
+notes = "should_take_focus_after_interaction() in your ScreenWidget is the same question: return false to keep the focus where it is."

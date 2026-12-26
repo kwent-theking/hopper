@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CraftingTableBlock"
+member = "getAppearance"
+aliases = ["net.minecraft.world.level.block.ColoredFallingBlock#getAppearance", "net.minecraft.world.level.block.PoweredBlock#getAppearance", "net.minecraft.world.level.block.SlabBlock#getAppearance"]
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "No block here says that it looks like another. Read the block itself with level.block_state(host, pos); for a cover of your own, keep the look in the block entity's data and draw it."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::appearance"
+notes = "level.appearance(..) asks what the block at a place looks like, and level.set_appearance gives one of yours the look of another state."

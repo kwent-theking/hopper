@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.DamageResistant"
+member = "<init>"
+aliases = ["net.minecraft.world.item.component.DamageResistant#types"]
+
+[to]
+rust = "the minecraft:damage_resistant component"
+
+[info]
+status = "partial"
+notes = "What a dropped item survives is the minecraft:damage_resistant component: types, a damage type tag such as \"#minecraft:is_fire\". Set it in the declared Item's components, as (\"minecraft:damage_resistant\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

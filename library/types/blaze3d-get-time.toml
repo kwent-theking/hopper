@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.Blaze3D"
+
+[to]
+rust = "std::time::Instant"
+
+[info]
+status = "partial"
+notes = "Keep an Instant from start-up and take start.elapsed().as_secs_f64(). For motion in a draw, draw.game_time() and the partial tick are steadier."
+since_api = "0.2"

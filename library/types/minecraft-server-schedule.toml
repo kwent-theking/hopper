@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "schedule"
+aliases = ["net.minecraft.server.MinecraftServer#wrapRunnable", "net.minecraft.server.MinecraftServer#submit", "net.minecraft.server.level.ServerChunkCache$MainThreadExecutor", "net.minecraft.server.level.ServerChunkCache$MainThreadExecutor#schedule", "net.minecraft.server.level.ServerChunkCache$MainThreadExecutor#execute"]
+
+[to]
+host = "host.schedule_task"
+
+[info]
+status = "partial"
+notes = "Server side: host.schedule_task(0, token) runs your scheduled_task hook with that token at the start of the next tick; a larger delay waits more ticks. You can't hand over work from another thread: put its result in a channel and read that in the server_tick hook."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: host.schedule_task(0, Box::new(|host| ...)) runs the closure at the next tick; a larger delay waits more ticks. You can't hand over work from another thread: put its result in a channel and read that in the server_tick hook."

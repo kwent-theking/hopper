@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.SlotSourceArgument"
+aliases = ["net.minecraft.commands.arguments.SlotSourceArgument$SlotResult", "net.minecraft.commands.arguments.ResourceOrIdArgument", "net.minecraft.commands.arguments.ResourceOrIdArgument$LootTableArgument"]
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "No slot or loot table argument kind. Take the slot as <slot:integer> or a <slot:word>, and the loot table's id as <table:id>."
+since_api = "0.2"

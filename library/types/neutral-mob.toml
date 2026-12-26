@@ -1,6 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.entity.NeutralMob"
+aliases = ["net.minecraft.world.entity.animal.wolf.Wolf#getTarget", "net.minecraft.world.entity.monster.EnderMan#setTarget", "net.minecraft.world.entity.animal.bee.Bee#getTarget"]
 
 [to]
 api = "MobRef::set_target"

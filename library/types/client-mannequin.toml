@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.entity.ClientMannequin"
+member = "getSkin"
+aliases = ["net.minecraft.client.entity.ClientMannequin#updateSkin", "net.minecraft.client.entity.ClientMannequin#DEFAULT_SKIN", "net.minecraft.client.entity.ClientMannequin#avatarState", "net.minecraft.client.entity.ClientAvatarEntity#avatarState", "net.minecraft.client.entity.ClientAvatarEntity#getSkin", "net.minecraft.client.player.AbstractClientPlayer#avatarState"]
+
+[to]
+host = "host.player_skin"
+
+[info]
+status = "partial"
+notes = "host.player_skin(entity) tells where the player's skin and cape are, and whether the arms are slim. A mannequin's skin is its profile: change it in its data on the server."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "A mod can't read or change which skin an entity is drawn with."

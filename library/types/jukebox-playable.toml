@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.JukeboxPlayable"
+member = "song"
+
+[to]
+rust = "the minecraft:jukebox_playable component"
+
+[info]
+status = "partial"
+notes = "The song of a disc is the minecraft:jukebox_playable component: the song's id, such as \"minecraft:cat\". Set it in the declared Item's components, as (\"minecraft:jukebox_playable\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

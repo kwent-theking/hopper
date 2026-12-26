@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "RAIN_DELAY"
+aliases = ["net.minecraft.server.level.ServerLevel#RAIN_DURATION", "net.minecraft.server.level.ServerLevel#THUNDER_DELAY", "net.minecraft.server.level.ServerLevel#THUNDER_DURATION"]
+
+[to]
+rust = "plain numbers of ticks"
+
+[info]
+status = "partial"
+notes = "Draw a number between the two ends, in ticks: RAIN_DELAY 12000 to 180000, RAIN_DURATION 12000 to 24000, THUNDER_DELAY 12000 to 180000, THUNDER_DURATION 3600 to 15600."
+since_api = "0.2"

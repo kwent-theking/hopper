@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.brigadier.arguments.LongArgumentType"
+aliases = ["com.mojang.brigadier.arguments.StringArgumentType$StringType"]
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "partial"
+notes = "Write <name:long> in the usage for a long, and <name:word>, <name:string> or <name:text> for the three kinds of string."
+since_api = "0.2"

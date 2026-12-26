@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.display.SmithingRecipeDisplay"
+member = "addition"
+aliases = ["net.minecraft.world.item.crafting.display.SmithingRecipeDisplay#base", "net.minecraft.world.item.crafting.display.SmithingRecipeDisplay#template", "net.minecraft.world.item.crafting.display.SmithingRecipeDisplay#craftingStation", "net.minecraft.world.item.crafting.display.SmithingRecipeDisplay#<init>", "net.minecraft.world.item.crafting.display.SmithingRecipeDisplay#TYPE", "net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#ingredient", "net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#<init>", "net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#duration", "net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#experience", "net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#fuel", "net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#TYPE", "net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay#craftingStation", "net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay#input", "net.minecraft.world.item.crafting.display.StonecutterRecipeDisplay#TYPE", "net.minecraft.world.item.crafting.display.RecipeDisplay$Type#<init>", "net.minecraft.world.item.crafting.display.RecipeDisplay$Type"]
+
+[to]
+api = "mod_api::RecipeBookDisplay"
+
+[info]
+status = "partial"
+notes = "RecipeBookDisplay::Smithing { template, base, addition, .. }, Furnace { ingredient, fuel, result, station, duration, experience } and Stonecutter { input, result, station }, each part a RecipeSlotDisplay. You give them for your own recipe type in recipe_book_categories; there are no other kinds."
+since_api = "0.2"

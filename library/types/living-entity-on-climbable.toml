@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "onClimbable"
+aliases = ["net.minecraft.client.player.AbstractClientPlayer#onClimbable", "net.minecraft.world.entity.Avatar#onClimbable", "net.minecraft.world.entity.monster.Monster#onClimbable"]
+
+[to]
+api = "LivingRef::is_climbing"
+
+[info]
+status = "partial"
+notes = "living.is_climbing(host). To make a block of yours climbable, put it in the tag minecraft:climbable."
+since_api = "0.2"

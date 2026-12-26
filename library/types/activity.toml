@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.schedule.Activity"
+aliases = ["net.minecraft.world.entity.schedule.Activity#CORE", "net.minecraft.world.entity.schedule.Activity#IDLE", "net.minecraft.world.entity.schedule.Activity#WORK", "net.minecraft.world.entity.schedule.Activity#PLAY", "net.minecraft.world.entity.schedule.Activity#REST", "net.minecraft.world.entity.schedule.Activity#MEET", "net.minecraft.world.entity.schedule.Activity#PANIC", "net.minecraft.world.entity.schedule.Activity#RAID", "net.minecraft.world.entity.schedule.Activity#PRE_RAID", "net.minecraft.world.entity.schedule.Activity#HIDE", "net.minecraft.world.entity.schedule.Activity#FIGHT", "net.minecraft.world.entity.schedule.Activity#PLAY_DEAD", "net.minecraft.world.entity.schedule.Activity#SNIFF", "net.minecraft.world.entity.schedule.Activity#DIG", "net.minecraft.world.entity.schedule.Activity#EMERGE", "net.minecraft.world.entity.schedule.Activity#ROAR", "net.minecraft.world.entity.schedule.Activity#INVESTIGATE", "net.minecraft.world.entity.schedule.Activity#CELEBRATE", "net.minecraft.world.entity.schedule.Activity#ADMIRE_ITEM", "net.minecraft.world.entity.schedule.Activity#AVOID", "net.minecraft.world.entity.schedule.Activity#RIDE", "net.minecraft.world.entity.schedule.Activity#SWIM", "net.minecraft.world.entity.schedule.Activity#LAY_SPAWN", "net.minecraft.world.entity.schedule.Activity#TONGUE", "net.minecraft.world.entity.schedule.Activity#LONG_JUMP", "net.minecraft.world.entity.schedule.Activity#RAM"]
+
+[to]
+api = "mod_api::Activity"
+
+[info]
+status = "partial"
+notes = "Activity::Idle, Core, Fight, Panic and the rest, for behaviors.add in register_behaviors: your behaviour runs in the ones the mob's brain already has. The ones only a single kind of mob uses (celebrate, ride, long jump, lay spawn) aren't there."
+since_api = "0.2"

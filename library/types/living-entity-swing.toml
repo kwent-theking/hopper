@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "swing"
+aliases = ["net.minecraft.world.entity.PathfinderMob#swing", "net.minecraft.server.level.ServerPlayer#swing"]
+
+[to]
+api = "LivingRef::swing"
+
+[info]
+status = "partial"
+notes = "Server side: living.swing(host, Hand::Main, true) swings the arm for everyone who sees it, and for the player itself with true."
+since_api = "0.2"

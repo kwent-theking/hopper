@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags"
+
+[to]
+host = "level.biome_in_tag"
+
+[info]
+status = "partial"
+notes = "A tag is its id: IS_TAIGA is c:is_taiga, #c:is_taiga in data files and in a biome modifier's biomes list. In code, level.biome_in_tag(host, biome, \"c:is_taiga\"), with the biome's id. Check in game that the tag has the biomes you expect; add your own in data/c/tags/worldgen/biome/."
+since_api = "0.2"

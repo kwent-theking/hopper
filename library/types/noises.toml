@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.Noises"
+aliases = ["net.minecraft.world.level.levelgen.synth.NormalNoise$NoiseParameters#<init>", "net.minecraft.world.level.levelgen.synth.NoiseStack$Layer", "net.minecraft.world.level.levelgen.synth.NoiseStack", "net.minecraft.world.level.levelgen.synth.NoiseStack$Builder", "net.minecraft.world.level.levelgen.synth.NoiseStack$Perlin", "net.minecraft.world.level.levelgen.synth.NoiseStack$SmearedPerlin"]
+
+[to]
+rust = "a noise file: data/<ns>/worldgen/noise/<name>.json"
+
+[info]
+status = "partial"
+notes = "A noise is a file, data/<ns>/worldgen/noise/<name>.json, and Noises' constants are its names: Noises.TEMPERATURE is \"minecraft:temperature\". Density functions and material conditions name it. No call reads a noise's value in code."
+since_api = "0.2"

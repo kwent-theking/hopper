@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CrossCollisionBlock"
+member = "PROPERTY_BY_DIRECTION"
+aliases = ["net.minecraft.world.level.block.ChiseledBookShelfBlock#SLOT_OCCUPIED_PROPERTIES", "net.minecraft.world.level.block.EnchantingTableBlock#BOOKSHELF_OFFSETS", "net.minecraft.world.level.block.PipeBlock#PROPERTY_BY_DIRECTION", "net.minecraft.world.level.block.SegmentableBlock"]
+
+[to]
+rust = "a list of your own"
+
+[info]
+status = "partial"
+notes = "Write the list yourself. PROPERTY_BY_DIRECTION is the direction's name: \"north\", \"east\", \"up\". SLOT_OCCUPIED_PROPERTIES are \"slot_0_occupied\" to \"slot_5_occupied\". BOOKSHELF_OFFSETS are the blocks two away from the table, on its level and one above, without the corners' inner ones."
+since_api = "0.2"

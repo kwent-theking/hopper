@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.PiercingWeapon"
+member = "dealsKnockback"
+aliases = ["net.minecraft.world.item.component.PiercingWeapon#dismounts", "net.minecraft.world.item.component.PiercingWeapon#hitSound", "net.minecraft.world.item.component.PiercingWeapon#sound"]
+
+[to]
+rust = "the minecraft:piercing_weapon component"
+
+[info]
+status = "partial"
+notes = "A hit that goes through several entities is the minecraft:piercing_weapon component: deals_knockback, dismounts, sound and hit_sound. Set it in the declared Item's components, as (\"minecraft:piercing_weapon\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

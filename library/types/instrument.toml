@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Instrument"
+member = "<init>"
+aliases = ["net.minecraft.world.item.Instrument", "net.minecraft.world.item.Instrument#description"]
+
+[to]
+rust = "data/<id>/instrument/<name>.json"
+
+[info]
+status = "partial"
+notes = "A file: sound_event, use_duration, range and description. A goat horn names it in its minecraft:instrument component."
+since_api = "0.2"

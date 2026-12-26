@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.fox.Fox"
+member = "pickUpItem"
+aliases = ["net.minecraft.world.entity.monster.cubemob.SulfurCube#equipItem", "net.minecraft.world.entity.monster.illager.Pillager#pickUpItem", "net.minecraft.world.entity.npc.villager.Villager#wantsToPickUp", "net.minecraft.world.entity.raid.Raider#isCaptain", "net.minecraft.world.entity.raid.Raider#pickUpItem"]
+
+[to]
+api = "MobRef::set_can_pick_up_loot"
+
+[info]
+status = "partial"
+notes = "Server side: mob.set_can_pick_up_loot(host, false) stops a mob from picking things up. What it takes can't be chosen, but living_equipment_change hears what it put on. A dropped item only one entity may take is item.set_target(host, ..)."
+since_api = "0.2"

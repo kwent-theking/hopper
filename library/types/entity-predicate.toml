@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.advancements.predicates.entity.EntityPredicate"
-aliases = ["net.minecraft.advancements.predicates.entity.EntityPredicate$Builder", "net.minecraft.advancements.predicates.entity.EntityPredicate$Builder#entity"]
+aliases = ["net.minecraft.advancements.predicates.entity.EntityPredicate$Builder", "net.minecraft.advancements.predicates.entity.EntityPredicate$Builder#entity", "net.minecraft.advancements.criterion.EntityPredicate$Builder", "net.minecraft.advancements.criterion.EntityPredicate$LocationWrapper", "net.minecraft.advancements.criterion.EntityPredicate", "net.minecraft.advancements.criterion.ContextAwarePredicate", "net.minecraft.advancements.criterion.EntityPredicate#ADVANCEMENT_CODEC", "net.minecraft.advancements.criterion.EntityPredicate#CODEC", "net.minecraft.advancements.criterion.EntityPredicate#matches"]
 
 [to]
 rust = "the entity predicate in a data file, or your own check on the entity"

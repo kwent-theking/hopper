@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.clock.ClockNetworkState"
+
+[to]
+api = "LevelRef::clock_time"
+
+[info]
+status = "partial"
+notes = "The game sends its clocks to players by itself. Server side, level.clock_time(host) reads the level's clock and level.set_clock_time(host, ticks) sets it."
+since_api = "0.2"

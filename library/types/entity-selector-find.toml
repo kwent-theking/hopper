@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.selector.EntitySelector"
+member = "COMPILABLE_CODEC"
+aliases = ["net.minecraft.commands.arguments.selector.EntitySelector#findPlayers", "net.minecraft.commands.arguments.selector.EntitySelector#findSingleEntity", "net.minecraft.commands.arguments.selector.EntitySelector#findSinglePlayer", "net.minecraft.commands.arguments.selector.EntitySelector#findSuggestions", "net.minecraft.commands.arguments.selector.EntitySelectorParser"]
+
+[to]
+api = "PlayerRef::select_entities"
+
+[info]
+status = "partial"
+notes = "Server side: player.select_entities(host, \"@e[type=villager]\") gives the entities a selector names for that player. In a command, <name:entities> and <name:players> give them already found."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_commands"
+notes = "There is no call that reads a selector from a string. Let a command take it: <name:entities> and <name:players> in the usage give the entities already found."

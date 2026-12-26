@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.serialization.v1.value.FabricValueInput"
+
+[to]
+api = "mod_api::Compound"
+
+[info]
+status = "partial"
+notes = "Saved data is a Compound: its keys can be listed, and reading a value gives an Option."
+since_api = "0.2"

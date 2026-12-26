@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.DamageSourcePredicate"
+aliases = ["net.minecraft.advancements.predicates.DamageSourcePredicate$Builder", "net.minecraft.advancements.criterion.DamageSourcePredicate$Builder", "net.minecraft.advancements.criterion.DamageSourcePredicate", "net.minecraft.advancements.predicates.DamagePredicate$Builder", "net.minecraft.advancements.predicates.DamagePredicate", "net.minecraft.advancements.criterion.DamagePredicate$Builder", "net.minecraft.advancements.criterion.DamagePredicate", "net.minecraft.advancements.predicates.TagPredicate", "net.minecraft.advancements.criterion.TagPredicate"]
+
+[to]
+rust = "a damage predicate in a data file"
+
+[info]
+status = "partial"
+notes = "JSON in advancement and loot files: {\"dealt\": {\"min\": 5}, \"blocked\": true, \"type\": {\"tags\": [{\"id\": \"#minecraft:is_projectile\", \"expected\": true}], \"direct_entity\": {..}, \"source_entity\": {..}, \"is_direct\": true}}. In code, the damage hooks (living_incoming_damage) give event.source: its type and the entities behind it."
+since_api = "0.2"

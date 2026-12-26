@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.effect.MobEffect"
+member = "CODEC"
+aliases = ["net.minecraft.world.effect.MobEffect#STREAM_CODEC"]
+
+[to]
+api = "mod_api::EffectKey"
+
+[info]
+status = "partial"
+notes = "Save an effect by its id, \"minecraft:speed\", and get its key back with host.effect_key(id)."
+since_api = "0.2"

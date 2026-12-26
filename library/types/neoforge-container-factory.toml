@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.network.IContainerFactory"
+aliases = ["net.neoforged.neoforge.network.ExtendedMenuSupplier", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#writeClientSideData", "net.minecraft.world.level.block.entity.LecternBlockEntity#writeClientSideData", "net.neoforged.neoforge.common.extensions.IMenuProviderExtension"]
+
+[to]
+api = "PlayerRef::open_mod_menu"
+
+[info]
+status = "partial"
+notes = "No factory for the client's menu: the extra bytes given to player.open_mod_menu reach the client with it, and its screen hooks read them."
+since_api = "0.2"

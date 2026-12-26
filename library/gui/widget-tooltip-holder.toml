@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.WidgetTooltipHolder"
+member = "refreshTooltipForNextRenderPass"
+aliases = ["net.minecraft.client.gui.components.WidgetTooltipHolder#<init>", "net.minecraft.client.gui.components.WidgetTooltipHolder#set", "net.minecraft.client.gui.components.WidgetTooltipHolder#get", "net.minecraft.client.gui.components.WidgetTooltipHolder#createTooltipPositioner", "net.minecraft.client.gui.components.AbstractWidget#extractTooltipForNextRenderPass"]
+
+[to]
+api = "DrawContext::gui_tooltip"
+
+[info]
+status = "partial"
+notes = "No tooltip holder. Keep the lines yourself, and in screen_render_post, when event.screen.mouse is over your widget, call event.draw.gui_tooltip(&lines, mouse)."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::client::widgets::WidgetTooltip"
+notes = "WidgetTooltip::new(text) on a widget is the holder: the game shows it on hover or focus and places it. host.screen_widgets()?.set_tooltip(id, tooltip) sets or clears it."

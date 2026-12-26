@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerConfigurationPacketListenerImpl"
+member = "disconnect"
+aliases = ["net.minecraft.server.network.ServerConfigurationPacketListenerImpl#getOwner", "net.minecraft.server.network.ServerConfigurationPacketListenerImpl#startConfiguration", "net.minecraft.server.network.ServerConfigurationPacketListenerImpl#connection", "net.minecraft.server.network.ServerConfigurationPacketListenerImpl#<init>", "net.minecraft.server.network.ConfigurationTask", "net.minecraft.server.network.ConfigurationTask$Type", "net.minecraft.server.network.config.SynchronizeRegistriesTask#<init>"]
+
+[to]
+hook = "player_logged_in"
+
+[info]
+status = "partial"
+notes = "No step of your own while a player's connection is set up. Send what the client needs in player_logged_in, when the player is in the world."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_configuration_tasks"
+notes = "In register_configuration_tasks, event.register(task) adds a ConfigurationTask for a joining player: start sends with context.send_payload and calls context.finish(), or waits for the client's answer."

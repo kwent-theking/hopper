@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.LogicalSide"
+aliases = ["net.neoforged.fml.util.thread.EffectiveSide"]
+
+[to]
+api = "mod_api::HostSide"
+
+[info]
+status = "partial"
+notes = "The host a hook gets tells its side: HostSide::Client(host) or HostSide::Server(host). Many hooks get only one of them, so there is nothing to check."
+since_api = "0.2"

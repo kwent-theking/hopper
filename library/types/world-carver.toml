@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.carver.WorldCarver"
+aliases = ["net.minecraft.world.level.levelgen.carver.CarverConfiguration", "net.minecraft.world.level.levelgen.carver.CarverDebugSettings", "net.minecraft.world.level.levelgen.carver.CanyonWorldCarver", "net.minecraft.world.level.levelgen.carver.CanyonWorldCarver$Shape", "net.minecraft.world.level.levelgen.carver.CaveWorldCarver", "net.minecraft.world.level.levelgen.carver.WorldCarver$CarveSkipChecker", "net.minecraft.world.level.chunk.CarvingMask"]
+
+[to]
+rust = "a carver file: data/<ns>/worldgen/carver/<name>.json"
+
+[info]
+status = "partial"
+notes = "No carver class of your own. A carver file, data/<ns>/worldgen/carver/<name>.json, takes \"minecraft:cave\" or \"minecraft:canyon\" as its type with your own sizes and chance, and a biome names it in \"carvers\". For other shapes, carve in a FeatureType or a ChunkGenerator."
+since_api = "0.2"

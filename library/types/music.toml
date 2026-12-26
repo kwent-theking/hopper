@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.sounds.Music"
+aliases = ["net.minecraft.sounds.Musics#MENU", "net.minecraft.sounds.Musics#GAME", "net.minecraft.sounds.Musics#CREDITS", "net.minecraft.sounds.Musics#CREATIVE", "net.minecraft.sounds.Musics#createGameMusic", "net.minecraft.client.sounds.MusicManager#stopPlaying", "net.minecraft.client.sounds.MusicManager#isPlayingMusic", "net.minecraft.client.sounds.MusicManager#nextSongDelay", "net.minecraft.client.sounds.MusicManager#getCurrentMusicTranslationKey"]
+
+[to]
+hook = "music"
+
+[info]
+status = "partial"
+notes = "In the client, the music hook gives the track the game chose, each tick: set event.music to another track, or None to stop it, and event.volume to fade. A track is a Music struct with its sound and delays."
+since_api = "0.2"

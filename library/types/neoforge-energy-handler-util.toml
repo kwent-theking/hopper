@@ -1,0 +1,16 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil"
+aliases = ["net.neoforged.neoforge.transfer.energy.DelegatingEnergyHandler"]
+
+[to]
+api = "mod_api::move_energy"
+
+[info]
+status = "partial"
+notes = "move is move_energy(host, &from, &to, amount, tx), inside host.transaction. isFull is amount(host) against capacity(host)."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::EnergyHandler"
+notes = "No move helper: in host.transaction, extract from one EnergyHandler and insert into the other, and give back what didn't fit. isFull is amount against capacity."

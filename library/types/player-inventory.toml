@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.player.LocalPlayer"
 member = "getInventory"
-aliases = ["net.minecraft.world.entity.player.Player#getInventory", "net.minecraft.entity.player.PlayerEntity#getInventory"]
+aliases = ["net.minecraft.world.entity.player.Player#getInventory", "net.minecraft.entity.player.PlayerEntity#getInventory", "net.minecraft.client.player.AbstractClientPlayer#getInventory"]
 
 [to]
 api = "PlayerRef::inventory"

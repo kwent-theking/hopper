@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "getAllStarts"
+aliases = ["net.minecraft.world.level.chunk.ChunkAccess#getAllReferences", "net.minecraft.world.level.chunk.ProtoChunk#getAllStarts", "net.minecraft.world.level.chunk.ProtoChunk#getAllReferences"]
+
+[to]
+api = "LevelRef::structure_starts"
+
+[info]
+status = "partial"
+notes = "Server side: level.structure_starts(host, [x, z]) lists the structure starts a chunk refers to. For one position, level.structures_at(host, pos)."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::structures_at"
+notes = "No list for a chunk. Server side, level.structures_at(host, pos, \"#mymod:tag\") names the structures of an id or tag whose box reaches a position, and level.structures_with_piece_at those with a piece there."

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "getPersistedStatus"
+aliases = ["net.minecraft.world.level.chunk.ProtoChunk#getPersistedStatus", "net.minecraft.world.level.chunk.LevelChunk#getPersistedStatus", "net.minecraft.world.level.chunk.ChunkAccess#getHighestGeneratedStatus"]
+
+[to]
+api = "ChunkRef::status"
+
+[info]
+status = "partial"
+notes = "chunk.status(host) is Some(ChunkStatus::Full) for a loaded chunk, and None for any other. Chunks still being made aren't visible."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: chunk.status(host) is Some(ChunkStatus::Full) for a loaded chunk, and None for any other. Chunks still being made aren't visible."

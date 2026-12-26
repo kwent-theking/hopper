@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.LevelRenderer"
+member = "cloudRenderer"
+aliases = ["net.minecraft.client.renderer.LevelRenderer#sectionOcclusionGraph", "net.minecraft.client.renderer.LevelRenderer#removeTransientBlocksInSection", "net.minecraft.client.renderer.LevelRenderer#skyRenderer", "net.minecraft.client.renderer.LevelRenderer#visibleSections", "net.minecraft.client.renderer.LevelRenderer#levelRenderState", "net.minecraft.client.renderer.LevelRenderer#sectionRenderDispatcher", "net.minecraft.client.renderer.LevelRenderer#submitNodeStorage", "net.minecraft.client.renderer.LevelRenderer#setSectionDirty", "net.minecraft.client.renderer.LevelRenderer#blockEntityRenderDispatcher", "net.minecraft.client.renderer.LevelRenderer#allChanged", "net.minecraft.client.renderer.LevelRenderer#viewArea", "net.minecraft.client.renderer.LevelRenderer#getCloudRenderer", "net.minecraft.client.renderer.extract.LevelExtractor#resetSampler", "net.minecraft.client.renderer.extract.LevelExtractor#sectionStatistics", "net.minecraft.client.renderer.extract.LevelExtractor#setSectionRangeDirty", "net.minecraft.client.renderer.extract.LevelExtractor#lastViewDistance", "net.minecraft.client.renderer.extract.LevelExtractor#countRenderedSections"]
+
+[to]
+host = "host.refresh_render_visibility"
+
+[info]
+status = "partial"
+notes = "No LevelRenderer to call. host.refresh_render_visibility() asks block_render_visibility again and meshes the chunks that changed. To draw in the world, use submit_custom_geometry. The list of what is in view isn't given; host.project(pos) tells whether a point is on screen."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.ProjectileUtil"
+member = "getHitResultOnViewVector"
+aliases = ["net.minecraft.world.entity.projectile.ProjectileUtil#getHitResultOnMoveVector"]
+
+[to]
+api = "LevelRef::ray_trace_entities"
+
+[info]
+status = "partial"
+notes = "Server side: level.ray_trace_entities(host, from, to, margin, Some(shooter)) lists the entities on the line, nearest first: take the first your filter accepts. entity.pick(host, distance) gives the block it looks at; the nearer of the two is the hit."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::ray_trace_nearest_entity"
+notes = "level.ray_trace_nearest_entity(host, from, to, margin, Some(shooter), &mut |entity| ...) gives the nearest entity on the line that your filter accepts. entity.pick(host, distance, false) gives the block it looks at, on the server; the nearer of the two is the hit."

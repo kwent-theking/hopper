@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.Container"
+member = "getEntitiesWithContainerOpen"
+aliases = ["net.minecraft.world.RandomizableContainer#getEntitiesWithContainerOpen"]
+
+[to]
+api = "PlayerRef::container_menu"
+
+[info]
+status = "partial"
+notes = "Server side: go through the level's players, and for each with player.container_menu(host), menu.slot_backing(host, 0) says which block entity it shows."
+since_api = "0.2"

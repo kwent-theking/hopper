@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ExperienceOrb"
+member = "followNearbyPlayer"
+
+[to]
+hook = "xp_orb_targeting"
+
+[info]
+status = "partial"
+notes = "xp_orb_targeting comes when an orb looks for a player: event.following is who it goes to. Set it to another player, or to None so that it follows nobody."
+since_api = "0.2"

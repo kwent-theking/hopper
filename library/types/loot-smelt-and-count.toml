@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.SmeltItemFunction"
+aliases = ["net.minecraft.world.level.storage.loot.functions.LimitCount", "net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay", "net.minecraft.world.level.storage.loot.functions.DiscardItem", "net.minecraft.world.level.storage.loot.functions.FilteredFunction$Builder", "net.minecraft.world.level.storage.loot.functions.FilteredFunction", "net.minecraft.world.level.storage.loot.functions.SequenceFunction"]
+
+[to]
+rust = "minecraft:furnace_smelt, minecraft:limit_count and the like in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "One \"modifier\" each in the loot table JSON: smelted() is {\"type\": \"minecraft:furnace_smelt\"}, limitCount is {\"type\": \"minecraft:limit_count\", \"limit\": {\"max\": 9}}, explosionDecay() is {\"type\": \"minecraft:explosion_decay\"}. minecraft:filtered takes \"item_filter\", \"on_pass\" and \"on_fail\"; several modifiers in a row are a plain list. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

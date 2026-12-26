@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext"
+aliases = ["net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext$CloseCallback", "net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext$Result", "net.fabricmc.fabric.api.transfer.v1.transaction.Transaction$Lifecycle", "net.fabricmc.fabric.api.transfer.v1.transaction.Transaction#isOpen", "net.fabricmc.fabric.api.transfer.v1.transaction.Transaction#getLifecycle"]
+
+[to]
+host = "host.transaction"
+
+[info]
+status = "partial"
+notes = "The tx given to host.transaction's closure is passed to every write. openNested is another host.transaction inside it. There are no close callbacks: act after host.transaction returned, on its Ok or Err."
+since_api = "0.2"

@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundTabListPacket"
+
+[to]
+api = "PlayerRef::tab_list"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, player.tab_list(host, &header, &footer) sets the Tab list's header and footer. In the client, host.client_session().client_tab_list() reads them. The packet itself: client_packet sees minecraft:tab_list in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, player.tab_list(host, &header, &footer) sets the Tab list's header and footer. In the client, host.client_session().client_tab_list() reads them. The packet itself: client_packet sees minecraft:tab_list in the client, without its fields. A server mod can't send or see raw packets."

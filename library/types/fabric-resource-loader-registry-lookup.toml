@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.resource.v1.ResourceLoader"
+member = "REGISTRY_LOOKUP_KEY"
+
+[to]
+hook = "add_server_reload_listeners"
+
+[info]
+status = "partial"
+notes = "The context given with add_server_reload_listeners reads the registries during a reload."
+since_api = "0.2"

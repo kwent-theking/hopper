@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.gamerules.GameRules"
+member = "availableRules"
+aliases = ["net.minecraft.world.level.gamerules.GameRules#visitGameRuleTypes", "net.minecraft.world.level.gamerules.GameRuleTypeVisitor", "net.minecraft.world.level.gamerules.GameRuleTypeVisitor#visitBoolean", "net.minecraft.world.level.gamerules.GameRuleTypeVisitor#visitInteger", "net.minecraft.world.level.gamerules.GameRuleType#BOOL", "net.minecraft.world.level.gamerules.GameRuleType#INT"]
+
+[to]
+api = "LevelRef::game_rules"
+
+[info]
+status = "partial"
+notes = "Server side: level.game_rules(host) lists every rule with its value, by id. The value's kind, GameRuleValue::Bool or GameRuleValue::Int, is the rule's kind."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_game_rules"
+notes = "Server side: level.visit_game_rules(host, visit) goes through every rule with its value, by id. The value's kind, GameRuleValue::Bool or GameRuleValue::Int, is the rule's kind."

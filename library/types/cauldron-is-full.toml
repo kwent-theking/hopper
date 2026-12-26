@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.AbstractCauldronBlock"
+member = "isFull"
+
+[to]
+api = "LevelRef::block_property"
+
+[info]
+status = "partial"
+notes = "minecraft:water_cauldron and powder_snow_cauldron are full at \"level\" \"3\": level.block_property(host, pos, \"level\"). A minecraft:lava_cauldron is always full."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "yRotO"
+aliases = ["net.minecraft.world.entity.Entity#xRotO", "net.minecraft.client.player.AbstractClientPlayer#xRotO", "net.minecraft.world.entity.decoration.ArmorStand#yRotO", "net.minecraft.client.player.AbstractClientPlayer#yRotO", "net.minecraft.server.level.ServerPlayer#xRotO", "net.minecraft.server.level.ServerPlayer#yRotO", "net.minecraft.world.entity.Avatar#yRotO", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#xRotO", "net.minecraft.world.entity.vehicle.boat.AbstractBoat#yRotO"]
+
+[to]
+api = "EntityRef::previous_rotation"
+
+[info]
+status = "partial"
+notes = "entity.previous_rotation(host) is [yaw, pitch] when this tick began. They can't be set."
+since_api = "0.2"

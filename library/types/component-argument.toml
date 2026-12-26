@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.ComponentArgument"
+
+[to]
+api = "Registrar::register_command_argument"
+
+[info]
+status = "partial"
+notes = "No text component argument kind. Take <name:text>, last in the usage, and make a text of it with Text::literal, or host.text_from_legacy for § codes. The JSON or SNBT form of a text isn't read for you."
+since_api = "0.2"

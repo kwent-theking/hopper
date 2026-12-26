@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.DoorBlock"
+member = "setOpen"
+aliases = ["net.minecraft.world.level.block.DoorBlock#isOpen", "net.minecraft.world.level.block.DoorBlock#isWoodenDoor", "net.minecraft.world.level.block.DoorBlock#playSound", "net.minecraft.world.level.block.TrapDoorBlock#playSound"]
+
+[to]
+api = "LevelRef::block_property"
+
+[info]
+status = "partial"
+notes = "A door's or trapdoor's \"open\" is \"true\" or \"false\": read it with level.block_property and write both halves of a door with level.set_block, server side; play the sound yourself, minecraft:block.wooden_door.open. An iron one has iron in its id."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ConduitBlockEntity"
+member = "isActive"
+
+[to]
+api = "LivingRef::effect"
+
+[info]
+status = "partial"
+notes = "A conduit doesn't say that it is on. A player near a working one has minecraft:conduit_power, which living.effect(host, key) tells; its frame is prismarine and sea lantern blocks around it."
+since_api = "0.2"

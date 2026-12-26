@@ -1,7 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.common.data.DataMapProvider"
-aliases = ["net.neoforged.neoforge.common.data.DataMapProvider$Builder"]
+aliases = ["net.neoforged.neoforge.common.data.DataMapProvider$Builder", "net.neoforged.neoforge.common.data.DataMapProvider$AdvancedBuilder"]
 
 [to]
 rust = "files: data/<namespace>/data_maps/<registry folder>/<name>.json"

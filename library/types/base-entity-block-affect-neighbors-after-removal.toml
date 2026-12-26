@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BaseEntityBlock"
 member = "affectNeighborsAfterRemoval"
+aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#affectNeighborsAfterRemoval"]
 
 [to]
 hook = "affect_neighbors_after_removal"

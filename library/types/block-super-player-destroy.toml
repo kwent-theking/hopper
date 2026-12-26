@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "playerDestroy"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#destroy", "net.minecraft.world.level.block.ChestBlock#playerDestroy", "net.minecraft.world.level.block.CropBlock#playerDestroy", "net.minecraft.world.level.block.TurtleEggBlock#playerDestroy", "net.minecraft.world.level.block.RotatedPillarBlock#playerDestroy", "net.minecraft.world.level.block.HalfTransparentBlock#playerDestroy"]
+
+[to]
+hook = "player_destroyed_block"
+
+[info]
+status = "partial"
+notes = "player_destroyed_block on your block's part: a player's break has just removed the block, with event.pos and event.state. block_drops changes what falls."
+since_api = "0.2"

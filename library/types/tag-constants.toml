@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.tags.PoiTypeTags"
+member = "ACQUIRABLE_JOB_SITE"
+aliases = ["net.minecraft.tags.PoiTypeTags#BEE_HOME", "net.minecraft.tags.FeatureTags#CAN_SPAWN_FROM_BONE_MEAL", "net.minecraft.tags.InstrumentTags#GOAT_HORNS", "net.minecraft.tags.FluidTags#SWIMMABLE", "net.minecraft.tags.FluidTags#create", "net.minecraft.tags.FluidTags#BUBBLE_COLUMN_CAN_OCCUPY", "net.minecraft.tags.TimelineTags#UNIVERSAL", "net.minecraft.tags.TimelineTags#IN_OVERWORLD", "net.minecraft.tags.PaintingVariantTags#PLACEABLE", "net.minecraft.tags.StructureTags#VILLAGE", "net.minecraft.tags.StructureTags#EYE_OF_ENDER_LOCATED", "net.minecraft.tags.WorldPresetTags#NORMAL", "net.minecraft.tags.VillagerTradeTags#WANDERING_TRADER_UNCOMMON", "net.minecraft.tags.VillagerTradeTags#FARMER_LEVEL_1", "net.minecraft.tags.VillagerTradeTags#FARMER_LEVEL_2", "net.minecraft.tags.VillagerTradeTags#WANDERING_TRADER_COMMON", "net.minecraft.tags.GameEventTags#VIBRATIONS"]
+
+[to]
+api = "KeysHost::registry_entry_in_tag"
+
+[info]
+status = "partial"
+notes = "A tag is its id, the constant in lower case: PoiTypeTags.ACQUIRABLE_JOB_SITE is minecraft:acquirable_job_site, StructureTags.VILLAGE minecraft:village. Get the entry with host.registry_entry(registry, id) and ask host.registry_entry_in_tag(&entry, tag). A tag of your own is a file in data/<id>/tags/<registry>/."
+since_api = "0.2"

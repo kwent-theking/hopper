@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.PlayerEnderChestContainer"
+member = "isEmpty"
+aliases = ["net.minecraft.world.inventory.PlayerEnderChestContainer#setActiveChest"]
+
+[to]
+api = "PlayerRef::ender_chest"
+
+[info]
+status = "partial"
+notes = "Server side: player.ender_chest(host) reads its stacks and set_ender_chest_slot writes one; player.open_ender_chest(host) shows it."
+since_api = "0.2"
+
+[sunrise]
+api = "PlayerRef::with_ender_chest"
+notes = "Server side: player.with_ender_chest(host, ...) lends its stacks and set_ender_chest_slot writes one; player.open_ender_chest(host, title) shows it."

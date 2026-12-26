@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.transfer.v1.storage.base.SidedStorageBlockEntity"
+
+[to]
+api = "Registrar::block_entity_capability"
+
+[info]
+status = "partial"
+notes = "r.block_entity_capability(&ITEMS, &type, provider) in register: the provider gets the side and answers with your handler. FLUIDS works the same way."
+since_api = "0.2"

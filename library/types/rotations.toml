@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.Rotations"
+aliases = ["net.minecraft.core.Rotations#x", "net.minecraft.core.Rotations#y", "net.minecraft.core.Rotations#z", "net.minecraft.core.Rotations#<init>", "net.minecraft.core.Rotations#equals"]
+
+[to]
+rust = "[f32; 3], in degrees"
+
+[info]
+status = "partial"
+notes = "Three angles in degrees: a [f32; 3]. An armor stand keeps its pose as such lists under Pose in entity.nbt(host), server side (Head, Body, LeftArm, RightArm, LeftLeg, RightLeg)."
+since_api = "0.2"

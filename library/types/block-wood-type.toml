@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.DoorBlock"
+member = "type"
+aliases = ["net.minecraft.world.level.block.TrapDoorBlock#type", "net.minecraft.world.level.block.CeilingHangingSignBlock#type", "net.minecraft.world.level.block.WallHangingSignBlock#type", "net.minecraft.world.level.block.BasePressurePlateBlock#type"]
+
+[to]
+rust = "the block's id"
+
+[info]
+status = "partial"
+notes = "A block's wood or metal is in its id: minecraft:oak_door is oak, minecraft:iron_trapdoor iron. For a sign of your own, set the Block's wood_type."
+since_api = "0.2"

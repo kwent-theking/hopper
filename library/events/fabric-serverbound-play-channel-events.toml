@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.networking.v1.ServerboundPlayChannelEvents"
+aliases = ["net.fabricmc.fabric.api.client.networking.v1.ServerboundPlayChannelEvents$Register"]
+
+[to]
+host = "host.has_channel"
+
+[info]
+status = "partial"
+notes = "The two sides agree on their channels before the player joins. In client_player_logging_in, host.has_channel(&id) says whether the server has yours."
+since_api = "0.2"

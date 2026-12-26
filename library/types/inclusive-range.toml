@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.InclusiveRange"
+aliases = ["net.minecraft.util.Interval"]
+
+[to]
+rust = "a std RangeInclusive, min..=max"
+
+[info]
+status = "partial"
+notes = "Use min..=max: range.contains(&x), *range.start() and *range.end(). For whole intervals of f32, keep (min, max) and compare."
+since_api = "0.2"

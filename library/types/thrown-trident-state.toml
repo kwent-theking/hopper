@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.arrow.ThrownTrident"
+member = "isNoPhysics"
+aliases = ["net.minecraft.world.entity.projectile.arrow.ThrownTrident#isFoil", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#clientSideReturnTridentTickCount", "net.minecraft.world.entity.projectile.arrow.ThrownTrident#dealtDamage", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#isNoPhysics", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#setNoPhysics"]
+
+[to]
+api = "EntityRef::no_physics"
+
+[info]
+status = "partial"
+notes = "entity.no_physics(host) is true while a trident with Loyalty flies back. entity.nbt(host) has DealtDamage once it has hit. How long it has been flying back isn't given: count the ticks yourself."
+since_api = "0.2"

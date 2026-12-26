@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "usesAuthentication"
+aliases = ["net.minecraft.server.dedicated.DedicatedServer#usesAuthentication"]
+
+[to]
+host = "host.server_online_mode"
+
+[info]
+status = "partial"
+notes = "Server side: host.server_online_mode(). None when it isn't a dedicated server."
+since_api = "0.2"
+
+[sunrise]
+status = "missing"
+notes = "Sunrise has no call for it: a mod can't ask whether the server checks accounts."

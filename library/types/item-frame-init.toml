@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ItemFrame"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.decoration.HangingEntity#<init>", "net.minecraft.world.entity.decoration.painting.Painting#<init>", "net.minecraft.world.entity.decoration.painting.Painting#create"]
+
+[to]
+host = "host.summon"
+
+[info]
+status = "partial"
+notes = "Server side: host.summon(dimension, \"minecraft:item_frame\", pos, nbt) with Facing and Item, or \"minecraft:painting\" with facing and variant, and block_pos in both. No class of your own can hang on walls the way they do."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::summon"
+notes = "Server side: level.summon(host, \"minecraft:item_frame\", pos, nbt) with Facing and Item, or \"minecraft:painting\" with facing and variant, and block_pos in both. No class of your own can hang on walls the way they do."

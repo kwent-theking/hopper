@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "com.mojang.brigadier.builder.RequiredArgumentBuilder"
+member = "redirect"
+aliases = ["com.mojang.brigadier.builder.RequiredArgumentBuilder#build"]
+
+[to]
+api = "mod_api::Command::alias"
+
+[info]
+status = "partial"
+notes = "No redirects: push one usage for each way to write it, or Command::new(usage).alias(\"name\") for another first word."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_commands"
+notes = "No redirects: push one usage for each way to write it, in register_commands."

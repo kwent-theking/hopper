@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.loading.moddiscovery.ModInfo"
+aliases = ["net.neoforged.fml.loading.moddiscovery.ModFileInfo", "net.neoforged.fml.loading.moddiscovery.ModFile", "net.neoforged.fml.loading.VersionInfo", "net.neoforged.fml.ModContainer#getNamespace"]
+
+[to]
+api = "mod_api::PackageInfo"
+
+[info]
+status = "partial"
+notes = "In register, context.mods().get(\"modid\") gives a PackageInfo: id(), name(), version(), description() and authors(). Another mod's own files and properties can't be read."
+since_api = "0.2"

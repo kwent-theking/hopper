@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.contents.TranslatableFormatException"
+
+[to]
+host = "host.text_string"
+
+[info]
+status = "partial"
+notes = "Nothing is thrown for a translation that doesn't fit its arguments: host.text_string(&text) returns a Result."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "move"
+aliases = ["net.minecraft.world.entity.vehicle.VehicleEntity#move", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#move", "net.minecraft.server.level.ServerPlayer#move", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#move", "net.minecraft.world.entity.PathfinderMob#move"]
+
+[to]
+api = "EntityRef::move_self"
+
+[info]
+status = "partial"
+notes = "Server side: entity.move_self(host, [x, y, z]) moves it that far, stopping at blocks, as move(MoverType.SELF, ...). To hear or change every move, use the entity_move hook: it gives the cause and a delta you can replace."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::move_by"
+notes = "entity.move_by(host, [x, y, z], MoveCause) moves it that far, stopping at blocks, as move(MoverType, ...), and gives back how far it got. To hear or change every move, use the entity_move hook."

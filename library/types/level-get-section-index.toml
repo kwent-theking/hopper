@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getSectionIndex"
+aliases = ["net.minecraft.world.level.Level#getSectionIndexFromSectionY", "net.minecraft.world.level.Level#getSectionYFromSectionIndex", "net.minecraft.server.level.ServerLevel#getSectionIndex", "net.minecraft.server.level.ServerLevel#getSectionIndexFromSectionY", "net.minecraft.server.level.ServerLevel#getSectionYFromSectionIndex", "net.minecraft.world.level.LevelHeightAccessor#getSectionIndex", "net.minecraft.world.level.LevelHeightAccessor#getSectionIndexFromSectionY", "net.minecraft.world.level.LevelHeightAccessor#getSectionYFromSectionIndex", "net.minecraft.world.level.LevelReader#getSectionIndex", "net.minecraft.world.level.LevelReader#getSectionIndexFromSectionY", "net.minecraft.world.level.LevelReader#getSectionYFromSectionIndex", "net.minecraft.world.level.LevelAccessor#getSectionIndex", "net.minecraft.world.level.LevelAccessor#getSectionIndexFromSectionY", "net.minecraft.world.level.LevelAccessor#getSectionYFromSectionIndex", "net.minecraft.world.level.chunk.LevelChunk#getSectionIndex", "net.minecraft.world.level.chunk.LevelChunk#getSectionIndexFromSectionY", "net.minecraft.world.level.chunk.LevelChunk#getSectionYFromSectionIndex", "net.minecraft.world.level.chunk.ChunkAccess#getSectionIndex", "net.minecraft.world.level.chunk.ChunkAccess#getSectionIndexFromSectionY", "net.minecraft.world.level.chunk.ChunkAccess#getSectionYFromSectionIndex"]
+
+[to]
+api = "LevelRef::height"
+
+[info]
+status = "partial"
+notes = "Sections are counted from the bottom. With lowest = min_y >> 4 (min_y is the first number of level.height(host)), a block's index is (y >> 4) - lowest, a section's is its section y - lowest, and an index's section y is index + lowest."
+since_api = "0.2"

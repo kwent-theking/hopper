@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.piston.PistonMovingBlockEntity"
+member = "getMovedState"
+aliases = ["net.minecraft.world.level.block.piston.PistonMovingBlockEntity#isSourcePiston", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#getMovementDirection", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#isExtending", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#getDirection", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#getXOff", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#getYOff", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#getZOff"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) of the minecraft:moving_piston block has \"blockState\", \"facing\", \"progress\", \"extending\" and \"source\". It moves by the direction times progress, minus one while it extends. piston_post says which blocks moved."
+since_api = "0.2"

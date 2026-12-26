@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
+member = "unpackLootTable"
+aliases = ["net.minecraft.world.level.block.entity.BarrelBlockEntity#unpackLootTable"]
+
+[to]
+api = "BlockEntityRef::unpack_loot_table"
+
+[info]
+status = "partial"
+notes = "Server side: be.unpack_loot_table(host) rolls a container's loot now, as the first player to open it would."
+since_api = "0.2"

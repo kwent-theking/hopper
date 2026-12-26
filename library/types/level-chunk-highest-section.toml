@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.LevelChunk"
+member = "getHighestSectionPosition"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#getHighestFilledSectionIndex", "net.minecraft.world.level.chunk.ChunkAccess#getHighestSectionPosition", "net.minecraft.world.level.chunk.ChunkAccess#getHighestFilledSectionIndex"]
+
+[to]
+api = "ChunkRef::sections"
+
+[info]
+status = "partial"
+notes = "Look through chunk.sections(host), bottom to top, for the last section with non_empty_blocks above 0; its y is the section number."
+since_api = "0.2"
+
+[sunrise]
+api = "SectionSnapshot::is_empty"
+notes = "With chunk.snapshot(host), look through section(i) from section_count() - 1 down for the first where is_empty() is false; section_y() is its number."

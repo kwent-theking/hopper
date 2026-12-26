@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.sounds.BiomeAmbientSoundsHandler"
+aliases = ["net.minecraft.client.resources.sounds.AmbientSoundHandler"]
+
+[to]
+hook = "play_sound"
+
+[info]
+status = "partial"
+notes = "Which ambient sounds play is the game's own. play_sound hears each one before it starts, and can change or stop it."
+since_api = "0.2"

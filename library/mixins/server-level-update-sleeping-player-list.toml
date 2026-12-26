@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "updateSleepingPlayerList"
+
+[to]
+hook = "sleepers_needed"
+
+[info]
+status = "partial"
+notes = "sleepers_needed: how many players must sleep to skip the night. Set event.needed."
+since_api = "0.2"

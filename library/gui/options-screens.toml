@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.options.VideoSettingsScreen"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen", "net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen#<init>", "net.minecraft.client.gui.screens.options.LanguageSelectScreen#<init>", "net.minecraft.client.gui.screens.options.LanguageSelectScreen$LanguageSelectionList", "net.minecraft.client.gui.screens.options.MouseSettingsScreen#<init>", "net.minecraft.client.gui.screens.options.SkinCustomizationScreen", "net.minecraft.client.gui.screens.options.SkinCustomizationScreen#<init>", "net.minecraft.client.gui.screens.options.ChatOptionsScreen", "net.minecraft.client.gui.screens.options.ChatOptionsScreen#<init>", "net.minecraft.client.gui.screens.options.OnlineOptionsScreen", "net.minecraft.client.gui.screens.options.OnlineOptionsScreen#<init>", "net.minecraft.client.gui.screens.options.controls.ControlsScreen#<init>", "net.minecraft.client.gui.screens.CreditsAndAttributionScreen", "net.minecraft.client.gui.screens.CreditsAndAttributionScreen#<init>", "net.minecraft.client.gui.screens.options.OptionsScreen#<init>", "net.minecraft.client.gui.screens.options.OptionsScreen#applyPacks", "net.minecraft.client.gui.screens.options.OptionsScreen#openScreenButton", "net.minecraft.client.gui.screens.options.OptionsScreen#repositionElements", "net.minecraft.client.gui.screens.options.VideoSettingsScreen#onClose", "net.minecraft.client.gui.screens.options.LanguageSelectScreen#addContents", "net.minecraft.client.gui.screens.options.LanguageSelectScreen#onDone", "net.minecraft.client.gui.screens.options.LanguageSelectScreen#repositionElements"]
+
+[to]
+host = "host.options_page"
+
+[info]
+status = "partial"
+notes = "All of these are pages of one screen: event.screen.id is \"options\", and host.options_page() names the page (\"main\", \"controls\", \"key_binds\" and so on). In a world, a mod can't open one. On the title's main page, host.request_title_options_page(name) does."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenView::id"
+notes = "Each has its own event.screen.id: options, video_settings, accessibility_options, language_select, mouse_settings, skin_customization, chat_options, online_options, controls or credits_and_attribution. host.open_vanilla_screen_child opens ScreenTarget::Options or ScreenTarget::VideoSettings; the others can't be opened."

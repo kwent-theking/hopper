@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.debug.DebugGroup"
+aliases = ["net.minecraft.client.gui.components.debug.DebugGroup#<init>", "net.minecraft.client.gui.components.debug.DebugGroup$Builder", "net.minecraft.client.gui.components.debug.DebugGroup$Builder#build", "net.minecraft.client.gui.components.debug.DebugGroup$Builder#titled", "net.minecraft.client.gui.components.debug.DebugGroup$Builder#titleless", "net.minecraft.client.gui.components.debug.DebugGroup$Builder#withAccentColor", "net.minecraft.client.gui.components.debug.DebugGroup$Builder#withPreferredColumn", "net.minecraft.client.gui.components.debug.DebugColumn", "net.minecraft.client.gui.components.debug.DebugColumn#add", "net.minecraft.client.gui.components.debug.DebugColumn$Side", "net.minecraft.client.gui.components.debug.DebugColumn$Side#LEFT", "net.minecraft.client.gui.components.debug.DebugColumn$Side#RIGHT", "net.minecraft.client.gui.components.debug.DebugGroupContents", "net.minecraft.client.gui.components.debug.DebugGroupContents#<init>", "net.minecraft.client.gui.components.debug.DebugGroupContents#lines", "net.minecraft.client.gui.components.debug.DebugGroupContents#facts", "net.minecraft.client.gui.components.debug.DebugGroupContents#group", "net.minecraft.client.gui.components.debug.DebugGroupContents#customRenderers", "net.minecraft.client.gui.components.debug.DebugFact", "net.minecraft.client.gui.components.debug.DebugFact#<init>", "net.minecraft.client.gui.components.debug.DebugFact#text", "net.minecraft.client.gui.components.debug.DebugFact#value", "net.minecraft.client.gui.components.debug.DebugFact#formattedValue", "net.minecraft.client.gui.components.debug.DebugFact#result"]
+
+[to]
+hook = "debug_entry_lines"
+
+[info]
+status = "partial"
+notes = "No groups, titles, accent colours or columns of your own: each entry pushes plain lines in debug_entry_lines, and they join one of vanilla's groups. Write a fact as one line, such as \"Speed: 4.3\"; § colour codes work."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_debug_entries"
+notes = "DebugGroup::Named(id) is a group of your own, without a title, accent colour or chosen column. The callback of DebugEntry::text appends plain lines: write a fact as one line, such as \"Speed: 4.3\"."

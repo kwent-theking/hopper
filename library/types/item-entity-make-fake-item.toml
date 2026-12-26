@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.ItemEntity"
+member = "makeFakeItem"
+
+[to]
+api = "ItemEntityRef::set_never_pickup"
+
+[info]
+status = "partial"
+notes = "Server side: item.set_never_pickup(host), so that nobody can take it. makeFakeItem also makes it go away almost at once: item.entity().discard(host) when you are done with it."
+since_api = "0.2"

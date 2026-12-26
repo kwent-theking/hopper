@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.BowItem"
+member = "getPowerForTime"
+
+[to]
+rust = "the formula"
+
+[info]
+status = "partial"
+notes = "t = ticks / 20; power = min((t * t + 2 * t) / 3, 1)."
+since_api = "0.2"

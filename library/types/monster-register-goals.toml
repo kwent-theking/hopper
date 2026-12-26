@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.monster.Monster"
 member = "registerGoals"
+aliases = ["net.minecraft.world.entity.Mob#registerGoals", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#registerGoals", "net.minecraft.world.entity.PathfinderMob#registerGoals", "net.minecraft.world.entity.animal.Animal#registerGoals", "net.minecraft.world.entity.animal.fish.AbstractFish#registerGoals"]
 
 [to]
 api = "GoalRegistrar::add_goal"

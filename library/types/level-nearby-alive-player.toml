@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "hasNearbyAlivePlayer"
+aliases = ["net.minecraft.world.level.LevelAccessor#hasNearbyAlivePlayer"]
+
+[to]
+api = "LevelRef::online_players"
+
+[info]
+status = "partial"
+notes = "Server side: go through level.online_players(host) and compare the distance from each player's position with yours; leave out spectators and the dead."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_online_players"
+notes = "Server side: go through level.visit_online_players and compare the distance from each player's position with yours; leave out spectators and the dead."

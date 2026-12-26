@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives$Line"
+aliases = ["net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives", "net.minecraft.client.renderer.debug.DebugRenderer$SimpleDebugRenderer", "net.minecraft.client.renderer.gizmos.DrawableGizmoPrimitives$Group", "net.minecraft.client.renderer.debug.DebugRenderer#refreshRendererList", "net.minecraft.client.renderer.debug.EntityHitboxDebugRenderer#emitGizmos"]
+
+[to]
+hook = "register_debug_renderers"
+
+[info]
+status = "partial"
+notes = "register_debug_renderers: a DebugRenderer of your own is asked to draw lines and boxes in the world each frame. The game's own list can't be read, but its hit boxes and chunk borders are F3 options of the player's."
+since_api = "0.2"

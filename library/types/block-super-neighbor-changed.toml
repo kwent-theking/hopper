@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "neighborChanged"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#neighborChanged"]
+
+[to]
+hook = "neighbor_changed"
+
+[info]
+status = "partial"
+notes = "neighbor_changed on your block's part, server side: a block beside it changed. Read the signal there with level.has_neighbor_signal(host, pos), and schedule a tick or set a property."
+since_api = "0.2"

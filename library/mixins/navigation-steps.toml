@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.attributes.AttributeInstance"
+member = "addModifier"
+aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#doStuckDetection", "net.minecraft.world.entity.ai.navigation.PathNavigation#resetTimeout", "net.minecraft.world.entity.ConversionTracker#doConversion", "net.minecraft.world.entity.ConversionType#convertCommon"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "How a mob follows its path, gets unstuck or keeps its attribute modifiers can't be changed inside. mob.set_navigation_speed(host, ..), mob.stop(host) and mob.move_to(host, at, speed) steer it from outside, and living_conversion_pre can refuse a change into another mob."
+since_api = "0.2"

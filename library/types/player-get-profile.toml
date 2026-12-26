@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Avatar"
+member = "getProfile"
+aliases = ["net.minecraft.world.entity.decoration.Mannequin#getProfile"]
+
+[to]
+api = "PlayerRef::profile"
+
+[info]
+status = "partial"
+notes = "player.profile(host) is a player's GameProfile on the server: uuid, name and properties. A mannequin's is profile in entity.nbt(host)."
+since_api = "0.2"

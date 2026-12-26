@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.TextureFilteringMethod"
+aliases = ["net.minecraft.client.PreferredGraphicsApi", "net.minecraft.client.InactivityFpsLimit", "net.minecraft.client.GraphicsPreset"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The player's choice for this video option can't be read or set by a mod."
+since_api = "0.2"

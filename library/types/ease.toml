@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.Ease"
+
+[to]
+rust = "an easing formula"
+
+[info]
+status = "partial"
+notes = "Write the curve you need as a function of t from 0 to 1: outCubic is 1.0 - (1.0 - t).powi(3), inQuart is t.powi(4), outSine is (t * PI / 2.0).sin()."
+since_api = "0.2"

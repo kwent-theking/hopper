@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.ClassInstanceMultiMap"
+member = "size"
+aliases = ["net.minecraft.util.ClassInstanceMultiMap#iterator", "net.minecraft.util.ClassInstanceMultiMap#find", "net.minecraft.util.SortedArraySet", "net.minecraft.util.SequencedPriorityIterator", "net.minecraft.util.StaticCache2D", "net.minecraft.util.StaticCache2D$Initializer", "net.minecraft.util.SingleKeyCache", "net.minecraft.util.DependencySorter", "net.minecraft.util.DependencySorter$Entry", "net.minecraft.util.ClassInstanceMultiMap#<init>", "net.minecraft.util.ClassInstanceMultiMap#add", "net.minecraft.util.ClassInstanceMultiMap#remove"]
+
+[to]
+rust = "std collections"
+
+[info]
+status = "partial"
+notes = "Use the standard ones: Vec, BTreeSet, BinaryHeap or a HashMap keyed by a chunk or a section."
+since_api = "0.2"

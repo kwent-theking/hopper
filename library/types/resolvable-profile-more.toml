@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.ResolvableProfile"
+member = "resolveProfile"
+aliases = ["net.minecraft.world.item.component.ResolvableProfile#STREAM_CODEC", "net.minecraft.world.item.component.ResolvableProfile#skinPatch"]
+
+[to]
+rust = "the minecraft:profile component"
+
+[info]
+status = "partial"
+notes = "A head's owner is its minecraft:profile component: name, id, properties, and texture, cape, elytra and model to change the skin. The game looks the skin up itself when it draws the head."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.AbstractContainerEventHandler"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.components.events.AbstractContainerEventHandler#isDragging", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#setDragging", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#getFocused", "net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen#getFocused", "net.minecraft.client.gui.screens.worldselection.SelectWorldScreen#getFocused"]
+
+[to]
+api = "mod_api::client::widgets::Widgets"
+
+[info]
+status = "partial"
+notes = "No container class to extend: Widgets holds the buttons and text fields, passes input to them and knows which has the focus (widgets.focused()). Remember a drag of your own in a bool, set in the press hook and cleared in the release hook."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::ScreenWidgets"
+notes = "No container class to extend: the screen holds the mounted widgets and passes input to them. A ScreenWidget with children of its own passes its calls on to them itself."

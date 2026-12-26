@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.damagesource.DamageContainer"
+aliases = ["net.neoforged.neoforge.common.damagesource.DamageContainer$Reduction"]
+
+[to]
+api = "mod_api::DamageContainer"
+
+[info]
+status = "partial"
+notes = "event.container of the living damage hooks: original() is the damage before anything, new_damage() the one so far, blocked() and health_damage() the rest. add_reduction_modifier changes what one reduction takes off."
+since_api = "0.2"

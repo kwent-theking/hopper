@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ExperienceOrb"
+member = "setValue"
+aliases = ["net.minecraft.world.entity.ExperienceOrb#count"]
+
+[to]
+hook = "pickup_xp"
+
+[info]
+status = "partial"
+notes = "pickup_xp: change the orb's value and count when a player is about to pick it up. To put experience in the world, level.award_experience(host, x, y, z, amount) makes the orbs with the right values."
+since_api = "0.2"
+
+[sunrise]
+api = "ExperienceOrbRef::set_value"
+notes = "Server side: orb.set_value(host, value) and set_count change an orb, value(host) and count(host) read it. pickup_xp can change both as a player picks it up."

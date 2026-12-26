@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.HopperMenu"
+aliases = ["net.minecraft.world.inventory.HopperMenu#<init>", "net.minecraft.world.inventory.HopperMenu#hopper", "net.minecraft.world.inventory.DispenserMenu", "net.minecraft.world.inventory.DispenserMenu#dispenser", "net.minecraft.world.inventory.BlastFurnaceMenu", "net.minecraft.world.inventory.FurnaceMenu", "net.minecraft.world.inventory.SmokerMenu", "net.minecraft.world.inventory.ShulkerBoxMenu#container", "net.minecraft.world.inventory.HorseInventoryMenu#<init>", "net.minecraft.world.inventory.HorseInventoryMenu#mount", "net.minecraft.world.inventory.HorseInventoryMenu#mountContainer", "net.minecraft.world.inventory.NautilusInventoryMenu#<init>", "net.minecraft.world.inventory.NautilusInventoryMenu#mount", "net.minecraft.world.inventory.NautilusInventoryMenu#mountContainer", "net.minecraft.world.inventory.AbstractMountInventoryMenu#<init>", "net.minecraft.world.inventory.AbstractMountInventoryMenu#getInventorySize", "net.minecraft.world.inventory.AbstractMountInventoryMenu#mount", "net.minecraft.world.inventory.AbstractMountInventoryMenu#mountContainer", "net.minecraft.world.inventory.LecternMenu#<init>", "net.minecraft.world.inventory.LecternMenu#getBook", "net.minecraft.world.inventory.LecternMenu#getPage", "net.minecraft.world.inventory.CartographyTableMenu#container", "net.minecraft.world.inventory.CrafterMenu#getContainer", "net.minecraft.world.inventory.CrafterMenu#isPowered", "net.minecraft.world.inventory.CrafterMenu#isSlotDisabled", "net.minecraft.world.inventory.BrewingStandMenu#brewingStand", "net.minecraft.world.inventory.BrewingStandMenu#getBrewingTicks", "net.minecraft.world.inventory.BrewingStandMenu#getFuel", "net.minecraft.world.inventory.ChestMenu#container", "net.minecraft.world.inventory.LoomMenu#getSelectablePatterns", "net.minecraft.world.inventory.LoomMenu#getSelectedBannerPatternIndex"]
+
+[to]
+api = "MenuRef::kind"
+
+[info]
+status = "partial"
+notes = "No menu classes: menu.kind(host) names the type (minecraft:hopper, minecraft:furnace, minecraft:brewing_stand) and menu.slot(host, index) reads its slots. For the chest, furnace or stand behind it, on the server, menu.slot_backing(host, 0) names the block entity. On a client, host.screen_menu() is the menu of the open screen. On a server, player.container_menu(host) gives chests, furnaces, hoppers and the like, but not crafting tables, anvils and other workstations: use their hooks there (prepare_item_craft, anvil_update, prepare_smithing, grindstone_place)."
+since_api = "0.2"
+
+[sunrise]
+notes = "No menu classes: menu.kind(host) names the type (minecraft:hopper, minecraft:furnace, minecraft:brewing_stand) and menu.slot(host, index) reads its slots. For the chest, furnace or stand behind it, on the server, menu.slot_backing(host, 0) names the block entity. player.container_menu(host) is the menu a player has open, on a client for your own player. On a server it doesn't give crafting tables, anvils and other workstations: use their hooks there (prepare_item_craft, anvil_update, prepare_smithing, grindstone_place)."

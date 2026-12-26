@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.render.pip.GuiEntityRenderer"
+aliases = ["net.minecraft.client.gui.render.pip.GuiEntityRenderer#<init>", "net.minecraft.client.gui.render.pip.GuiEntityRenderer#prepare", "net.minecraft.client.gui.render.pip.GuiSkinRenderer", "net.minecraft.client.gui.render.pip.GuiSkinRenderer#<init>", "net.minecraft.client.gui.screens.social.EntityPortraitWidget#<init>", "net.minecraft.client.gui.screens.social.EntityPortraitWidget#extractEntityInInventoryFollowsMouse", "net.minecraft.client.gui.screens.social.EntityPortraitWidget#extractRenderState"]
+
+[to]
+host = "draw.entity"
+
+[info]
+status = "partial"
+notes = "draw.entity(&entity, view) draws a living entity in a rectangle, turned toward the mouse with GuiEntityLook::At. GuiEntity::existing(entity) takes one from the world, GuiEntity::kind(id) one that isn't there."
+since_api = "0.2"

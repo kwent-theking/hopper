@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.structures.JigsawStructure"
+member = "<init>"
+aliases = ["net.minecraft.world.level.levelgen.structure.structures.JigsawStructure#DEFAULT_DIMENSION_PADDING", "net.minecraft.world.level.levelgen.structure.structures.JigsawStructure#DEFAULT_LIQUID_SETTINGS", "net.minecraft.world.level.levelgen.structure.structures.JigsawStructure$MaxDistance", "net.minecraft.world.level.levelgen.structure.pools.DimensionPadding", "net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasLookup#lookup", "net.minecraft.world.level.levelgen.structure.pools.alias.PoolAliasBinding", "net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings"]
+
+[to]
+rust = "a structure file of type minecraft:jigsaw"
+
+[info]
+status = "partial"
+notes = "A structure file, data/<ns>/worldgen/structure/<name>.json, with \"type\": \"minecraft:jigsaw\", a start_pool, a size, a start_height and max_distance_from_center; dimension_padding, liquid_settings and pool_aliases are keys too. A structure type of your own can't ask for a jigsaw layout."
+since_api = "0.2"
+
+[sunrise]
+api = "GenerationContext::assemble_jigsaw"
+notes = "A structure file of type \"minecraft:jigsaw\" with a start_pool, a size and a start_height; dimension_padding, liquid_settings and pool_aliases are keys too. In a structure type of your own, context.assemble_jigsaw(&JigsawSettings::new(pool, depth), pos) lays one out."

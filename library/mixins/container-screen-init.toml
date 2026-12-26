@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen"
 member = "init"
-aliases = ["net.minecraft.client.gui.screens.options.OptionsScreen#init"]
+aliases = ["net.minecraft.client.gui.screens.options.OptionsScreen#init", "net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen#init", "net.minecraft.client.gui.screens.inventory.AbstractMountInventoryScreen#init"]
 
 [to]
 hook = "screen_init_post"

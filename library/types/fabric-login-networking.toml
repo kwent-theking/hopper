@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking"
+aliases = ["net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler", "net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginSynchronizer", "net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents", "net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$QueryStart", "net.fabricmc.fabric.api.networking.v1.LoginPacketSender", "net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking", "net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler", "net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents", "net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Init", "net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$QueryStart", "net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Disconnect"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't ask or answer anything while a player logs in. Use a configuration payload (r.payload_handlers() in register), which runs before the player is in the world, or a play payload once they are. On the server, player_login can refuse a player."
+since_api = "0.2"

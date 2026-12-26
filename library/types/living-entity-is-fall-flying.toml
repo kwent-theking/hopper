@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "isFallFlying"
+aliases = ["net.minecraft.client.player.AbstractClientPlayer#isFallFlying", "net.minecraft.world.entity.Avatar#isFallFlying"]
+
+[to]
+api = "LivingRef::is_gliding"
+
+[info]
+status = "partial"
+notes = "living.is_gliding(host); gliding_ticks(host) says for how long."
+since_api = "0.2"

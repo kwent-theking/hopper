@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "doPostAttackEffectsWithItemSource"
+aliases = ["net.minecraft.world.item.enchantment.EnchantmentHelper#onHitBlock"]
+
+[to]
+hook = "living_damage_post"
+
+[info]
+status = "partial"
+notes = "No call runs only an enchantment's effects: they come with a real attack or hit. For an effect of your own on a hit, use living_damage_post, and projectile_impact for a block that is hit."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.TreeFeature"
+member = "decorators"
+aliases = ["net.minecraft.world.level.levelgen.feature.TreeFeature#trunkProvider", "net.minecraft.world.level.levelgen.feature.TreeFeature#<init>", "net.minecraft.world.level.levelgen.feature.TreeFeature#belowTrunkProvider", "net.minecraft.world.level.levelgen.feature.TreeFeature#foliagePlacer", "net.minecraft.world.level.levelgen.feature.TreeFeature#foliageProvider", "net.minecraft.world.level.levelgen.feature.TreeFeature#ignoreVines", "net.minecraft.world.level.levelgen.feature.TreeFeature#minimumSize", "net.minecraft.world.level.levelgen.feature.TreeFeature#rootPlacer", "net.minecraft.world.level.levelgen.feature.TreeFeature#trunkPlacer", "net.minecraft.world.level.levelgen.feature.TreeFeature$Builder", "net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration$TreeConfigurationBuilder", "net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration", "net.minecraft.world.level.levelgen.feature.configurations.FallenTreeConfiguration$FallenTreeConfigurationBuilder", "net.minecraft.world.level.levelgen.feature.configurations.FallenTreeConfiguration"]
+
+[to]
+rust = "a feature file of type minecraft:tree"
+
+[info]
+status = "partial"
+notes = "A tree is a feature file, data/<ns>/worldgen/feature/<name>.json, with \"type\": \"minecraft:tree\" and the builder's parts as keys: trunk_provider, trunk_placer, foliage_provider, foliage_placer, minimum_size, decorators and ignore_vines. Copy a vanilla one, such as oak.json, and change it."
+since_api = "0.2"

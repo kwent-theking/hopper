@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.damagesource.DamageSource"
+member = "isCreativePlayer"
+aliases = ["net.minecraft.world.damagesource.DamageSource#isDirect"]
+
+[to]
+hook = "living_incoming_damage"
+
+[info]
+status = "partial"
+notes = "In the damage hooks event.source has direct and causing, the ids of the entity that hit and of who is behind it: isDirect is when they are the same. isCreativePlayer: causing is a player, and player.is_creative(host) is Some(true)."
+since_api = "0.2"

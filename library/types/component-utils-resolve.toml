@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ComponentUtils"
+member = "resolve"
+aliases = ["net.minecraft.network.chat.ResolutionContext"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't have the game fill in the selectors, scores and NBT of a text. Read the names and scores yourself and build the text from them."
+since_api = "0.2"

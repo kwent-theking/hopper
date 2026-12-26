@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent"
+member = "registerEntity"
+
+[to]
+api = "Registrar::entity_capability"
+
+[info]
+status = "partial"
+notes = "r.entity_capability(&KEY, \"mymod:golem\", |host, entity, context| ...) in register, answering with your handler or None."
+since_api = "0.2"

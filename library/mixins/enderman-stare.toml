@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.monster.Enderman"
+member = "isBeingStaredBy"
+
+[to]
+hook = "enderman_anger"
+
+[info]
+status = "partial"
+notes = "enderman_anger comes when a player looks an enderman in the eye: event.enderman and event.player, and cancel it to keep the enderman calm."
+since_api = "0.2"

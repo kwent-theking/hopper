@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.item.ClientItem"
+aliases = ["net.minecraft.client.renderer.item.ClientItem$Properties"]
+
+[to]
+rust = "an item definition file: assets/<ns>/items/<name>.json"
+
+[info]
+status = "partial"
+notes = "An item's look is a file, assets/<ns>/items/<name>.json: \"model\" with a node such as {\"type\": \"minecraft:model\", \"model\": \"mymod:item/ruby\"}, and hand_animation_on_swap, oversized_in_gui and swap_animation_scale beside it."
+since_api = "0.2"

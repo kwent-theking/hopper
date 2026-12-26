@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.Gui"
+member = "openChatScreen"
+aliases = ["net.minecraft.client.gui.screens.ChatScreen$ChatConstructor"]
+
+[to]
+host = "host.open_chat"
+
+[info]
+status = "partial"
+notes = "host.open_chat(text) opens the chat with that text in the box. Start it with / for a command. It fails while another screen is open."
+since_api = "0.2"

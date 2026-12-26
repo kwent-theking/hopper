@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.DeathProtection"
+member = "deathEffects"
+aliases = ["net.minecraft.world.item.component.DeathProtection#TOTEM_OF_UNDYING", "net.minecraft.world.item.component.DeathProtection", "net.minecraft.world.item.component.DeathProtection#applyEffects", "net.minecraft.world.item.component.DeathProtection#<init>"]
+
+[to]
+rust = "the minecraft:death_protection component"
+
+[info]
+status = "partial"
+notes = "What saves its holder as a totem does is the minecraft:death_protection component: death_effects, a list of consume effects. Set it in the declared Item's components, as (\"minecraft:death_protection\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

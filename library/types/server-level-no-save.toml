@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "noSave"
+
+[to]
+host = "host.commands"
+
+[info]
+status = "partial"
+notes = "No switch to read or set. On a dedicated server, commands turn saving off and on for all levels: host.commands().run_command(\"save-off\") and \"save-on\"."
+since_api = "0.2"

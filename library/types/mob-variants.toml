@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.chicken.ChickenVariants"
+aliases = ["net.minecraft.world.entity.animal.chicken.ChickenVariants#WARM", "net.minecraft.world.entity.animal.chicken.ChickenVariants#COLD", "net.minecraft.world.entity.animal.chicken.ChickenVariants#TEMPERATE", "net.minecraft.world.entity.animal.chicken.ChickenVariants#DEFAULT", "net.minecraft.world.entity.animal.frog.FrogVariants", "net.minecraft.world.entity.animal.frog.FrogVariants#WARM", "net.minecraft.world.entity.animal.frog.FrogVariants#COLD", "net.minecraft.world.entity.animal.frog.FrogVariants#TEMPERATE", "net.minecraft.world.entity.animal.cow.CowVariants", "net.minecraft.world.entity.animal.cow.CowVariants#WARM", "net.minecraft.world.entity.animal.cow.CowVariants#COLD", "net.minecraft.world.entity.animal.cow.CowVariants#TEMPERATE", "net.minecraft.world.entity.animal.cow.CowVariants#DEFAULT", "net.minecraft.world.entity.animal.pig.PigVariants", "net.minecraft.world.entity.animal.pig.PigVariants#WARM", "net.minecraft.world.entity.animal.pig.PigVariants#COLD", "net.minecraft.world.entity.animal.pig.PigVariants#TEMPERATE", "net.minecraft.world.entity.animal.pig.PigVariants#DEFAULT", "net.minecraft.world.entity.animal.chicken.ChickenVariant", "net.minecraft.world.entity.animal.cow.CowVariant", "net.minecraft.world.entity.animal.pig.PigVariant", "net.minecraft.world.entity.animal.frog.FrogVariant", "net.minecraft.world.entity.animal.feline.CatVariant", "net.minecraft.world.entity.animal.wolf.WolfVariant"]
+
+[to]
+rust = "variant ids (ChickenVariants.WARM is minecraft:warm)"
+
+[info]
+status = "partial"
+notes = "A variant is a file and its id: ChickenVariants.WARM is minecraft:warm. A new one is data/<id>/chicken_variant/<name>.json (cow_variant, pig_variant, frog_variant and so on) with asset_id, baby_asset_id and spawn_conditions."
+since_api = "0.2"

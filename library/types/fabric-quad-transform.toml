@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadTransform"
+aliases = ["net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel", "net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperUnbakedRootBlockStateModel"]
+
+[to]
+hook = "modify_baking_result"
+
+[info]
+status = "partial"
+notes = "No model to wrap. A change that is always the same: edit the baked quads once in modify_baking_result. A texture that depends on the blocks around: register_face_sprite_pickers. Whole extra quads in the world: add_section_geometry."
+since_api = "0.2"
+
+[sunrise]
+notes = "No model to wrap. To change how a block picks its models, register a definition type in register_block_state_models. Whole extra quads in the world, which can look at the blocks around: add_section_geometry."
+hook = "register_block_state_models"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.state.AllayRenderState"
+aliases = ["net.minecraft.client.renderer.entity.state.AxolotlRenderState", "net.minecraft.client.renderer.entity.state.BatRenderState", "net.minecraft.client.renderer.entity.state.BeeRenderState", "net.minecraft.client.renderer.entity.state.BoggedRenderState", "net.minecraft.client.renderer.entity.state.CatRenderState", "net.minecraft.client.renderer.entity.state.ChickenRenderState", "net.minecraft.client.renderer.entity.state.CowRenderState", "net.minecraft.client.renderer.entity.state.CreakingRenderState", "net.minecraft.client.renderer.entity.state.CreeperRenderState", "net.minecraft.client.renderer.entity.state.EnderDragonRenderState", "net.minecraft.client.renderer.entity.state.EndermanRenderState", "net.minecraft.client.renderer.entity.state.FoxRenderState", "net.minecraft.client.renderer.entity.state.FrogRenderState", "net.minecraft.client.renderer.entity.state.GhastRenderState", "net.minecraft.client.renderer.entity.state.HappyGhastRenderState", "net.minecraft.client.renderer.entity.state.HorseRenderState", "net.minecraft.client.renderer.entity.state.IronGolemRenderState", "net.minecraft.client.renderer.entity.state.LlamaRenderState", "net.minecraft.client.renderer.entity.state.MushroomCowRenderState", "net.minecraft.client.renderer.entity.state.NautilusRenderState", "net.minecraft.client.renderer.entity.state.PandaRenderState", "net.minecraft.client.renderer.entity.state.ParrotRenderState", "net.minecraft.client.renderer.entity.state.PigRenderState", "net.minecraft.client.renderer.entity.state.PufferfishRenderState", "net.minecraft.client.renderer.entity.state.RabbitRenderState", "net.minecraft.client.renderer.entity.state.SalmonRenderState", "net.minecraft.client.renderer.entity.state.SheepRenderState", "net.minecraft.client.renderer.entity.state.ShulkerRenderState", "net.minecraft.client.renderer.entity.state.SlimeRenderState", "net.minecraft.client.renderer.entity.state.SnowGolemRenderState", "net.minecraft.client.renderer.entity.state.SulfurCubeRenderState", "net.minecraft.client.renderer.entity.state.TropicalFishRenderState", "net.minecraft.client.renderer.entity.state.VexRenderState", "net.minecraft.client.renderer.entity.state.VillagerRenderState", "net.minecraft.client.renderer.entity.state.WolfRenderState", "net.minecraft.client.renderer.entity.state.ZombifiedPiglinRenderState"]
+
+[to]
+api = "mod_api::LivingRenderState"
+
+[info]
+status = "partial"
+notes = "entity.living has what all living entities share: body_rot, y_rot, x_rot, age_scale, is_baby, walk_animation_pos and speed, death_time and pose. What one mob adds (a cat's collar, a wolf's texture) isn't there: read it from the entity in a modifier from register_entity_render_state_modifiers and store it with values.set(key, tag)."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::LivingRenderState"
+notes = "entity.living has what all living entities share: body_rot, y_rot, x_rot, age_scale, is_baby, walk_animation_pos and speed, death_time and pose. What one mob adds (a cat's collar, a wolf's texture) isn't there: store what you need in register_render_state_modifiers with state.set_render_data."

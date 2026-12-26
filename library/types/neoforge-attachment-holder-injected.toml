@@ -1,0 +1,17 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.entity.item.ItemEntity"
+member = "getData"
+aliases = ["net.minecraft.world.entity.item.ItemEntity#setData", "net.minecraft.world.entity.ambient.Bat#getData", "net.minecraft.world.entity.ambient.Bat#setData", "net.minecraft.world.entity.decoration.ItemFrame#getData", "net.minecraft.world.entity.decoration.ItemFrame#setData", "net.minecraft.client.player.AbstractClientPlayer#getData", "net.minecraft.world.level.chunk.LevelChunk#getData", "net.minecraft.world.level.chunk.LevelChunk#setData", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#setData"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "TYPE.get(host, holder) and TYPE.set(host, holder, value) on your static AttachmentType, with a Holder for the player, entity, block entity, chunk or level."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "The AttachmentKey you got from r.register_attachment_type reads and writes the value, with a holder for the player, entity, block entity, chunk or level."

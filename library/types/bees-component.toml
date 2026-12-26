@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.Bees"
+member = "bees"
+
+[to]
+rust = "the minecraft:bees component"
+
+[info]
+status = "partial"
+notes = "The bees in a hive item is the minecraft:bees component: a list, each with entity_data, ticks_in_hive and min_ticks_in_hive. Set it in the declared Item's components, as (\"minecraft:bees\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

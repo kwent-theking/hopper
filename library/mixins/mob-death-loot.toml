@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.AbstractHorse"
+member = "dropEquipment"
+aliases = ["net.minecraft.world.entity.animal.fox.Fox#dropAllDeathLoot", "net.minecraft.world.entity.monster.zombie.Zombie#killedEntity", "net.minecraft.world.entity.npc.villager.AbstractVillager#die"]
+
+[to]
+hook = "living_drops"
+
+[info]
+status = "partial"
+notes = "living_drops has the drops of a dying mob or player in event.drops: change the list, or return Flow::Cancel for none. living_death comes before it dies, with the damage source that says who killed it."
+since_api = "0.2"

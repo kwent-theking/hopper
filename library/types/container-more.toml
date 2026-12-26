@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.Container"
+member = "canTakeItem"
+aliases = ["net.minecraft.world.Container#iterator"]
+
+[to]
+api = "LevelRef::capability"
+
+[info]
+status = "partial"
+notes = "Server side: level.capability(host, &ITEMS, pos, side) gives a container's item handler: go through its places by number. Whether an item may be taken is what extract answers."
+since_api = "0.2"

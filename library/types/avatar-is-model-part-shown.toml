@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Avatar"
+member = "isModelPartShown"
+aliases = ["net.minecraft.client.player.AbstractClientPlayer#isModelPartShown"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't read which skin layers a player turned off. The game leaves them out itself when it draws the player."
+since_api = "0.2"

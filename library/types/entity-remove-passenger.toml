@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "removePassenger"
+aliases = ["net.minecraft.world.entity.Entity#removeVehicle", "net.minecraft.world.entity.Entity#ejectPassengers", "net.minecraft.world.entity.npc.villager.Villager#removeVehicle", "net.minecraft.world.entity.vehicle.VehicleEntity#removePassenger", "net.minecraft.world.entity.decoration.BlockAttachedEntity#removePassenger", "net.minecraft.world.entity.Display$ItemDisplay#ejectPassengers"]
+
+[to]
+api = "EntityRef::stop_riding"
+
+[info]
+status = "partial"
+notes = "Server side: passenger.stop_riding(host) takes one off, and vehicle.eject_passengers(host) everyone. The entity_mount hook hears it and can refuse."
+since_api = "0.2"

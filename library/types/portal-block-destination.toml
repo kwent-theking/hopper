@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.EndPortalBlock"
+member = "getPortalDestination"
+
+[to]
+api = "LevelRef::portal_destination"
+
+[info]
+status = "partial"
+notes = "Server side: level.portal_destination(host, pos, [width, height]) is where a nether portal leads. An End portal leads to the End's platform, or back to the respawn point."
+since_api = "0.2"

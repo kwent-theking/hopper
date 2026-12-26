@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.state.gui.BlitRenderState"
+aliases = ["net.minecraft.client.renderer.state.gui.ColoredRectangleRenderState", "net.minecraft.client.renderer.state.gui.GlyphRenderState", "net.minecraft.client.renderer.state.gui.GuiRenderState", "net.minecraft.client.renderer.state.gui.GuiRenderState$Node", "net.minecraft.client.renderer.state.gui.GuiRenderState$TraverseRange", "net.minecraft.client.renderer.state.gui.GuiTextRenderState", "net.minecraft.client.renderer.state.gui.PanoramaRenderState", "net.minecraft.client.renderer.state.gui.ScreenArea", "net.minecraft.client.renderer.state.gui.TiledBlitRenderState", "net.minecraft.client.renderer.state.gui.pip.GuiBannerResultRenderState", "net.minecraft.client.renderer.state.gui.pip.GuiBookModelRenderState", "net.minecraft.client.renderer.state.gui.pip.GuiEntityRenderState", "net.minecraft.client.renderer.state.gui.pip.GuiProfilerChartRenderState", "net.minecraft.client.renderer.state.gui.pip.GuiSkinRenderState", "net.minecraft.client.renderer.state.gui.pip.OversizedItemRenderState"]
+
+[to]
+host = "draw.sprite"
+
+[info]
+status = "partial"
+notes = "No list of GUI elements to add to or read. In a HUD or screen hook, draw at once: draw.sprite, draw.fill, draw.fill_gradient, draw.text and draw.item_stack. draw.draw_scene shows blocks in 3D, draw.entity a mob. What you draw later lies on top; draw.blur_behind blurs what lies below."
+since_api = "0.2"
+
+[sunrise]
+host = "draw.sprite"
+notes = "No list of GUI elements to add to or read. In a HUD or screen hook, draw at once: draw.sprite, draw.fill, draw.fill_gradient, draw.text and draw.item_stack. draw.draw_scene shows blocks in 3D, draw.entity a mob. What you draw later lies on top."

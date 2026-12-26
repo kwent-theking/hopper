@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking"
+member = "createClientboundPacket"
+aliases = ["net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking#createServerboundPacket"]
+
+[to]
+api = "ToClient::send"
+
+[info]
+status = "partial"
+notes = "No packet object to make first: token.send(host, player, &value) sends your payload to a player, and token.send(host, &value) sends it to the server. token.send_to_all sends it to everyone."
+since_api = "0.2"

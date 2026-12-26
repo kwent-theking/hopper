@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.Camera"
+member = "getCameraEntityPartialTicks"
+aliases = ["net.minecraft.client.Camera#getFogType", "net.minecraft.client.Camera#calculateFogType", "net.minecraft.client.Camera#getFov", "net.minecraft.client.Camera#isInitialized"]
+
+[to]
+host = "host.camera"
+
+[info]
+status = "partial"
+notes = "host.camera() is None until a world is drawn. Its fov_degrees is the field of view of this frame and partial_tick the part of the tick. What the camera is in (water, lava, powder snow) comes in camera_submersion, as event.fog_type, which you can change."
+since_api = "0.2"

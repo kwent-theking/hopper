@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.data.recipes.RecipeProvider"
-aliases = ["net.minecraft.data.recipes.ShapedRecipeBuilder", "net.minecraft.data.recipes.ShapelessRecipeBuilder", "net.minecraft.data.recipes.RecipeOutput", "net.minecraft.data.recipes.RecipeProvider$Runner", "net.minecraft.data.recipes.RecipeProvider$Runner#<init>", "net.minecraft.data.recipes.RecipeBuilder"]
+aliases = ["net.minecraft.data.recipes.ShapedRecipeBuilder", "net.minecraft.data.recipes.ShapelessRecipeBuilder", "net.minecraft.data.recipes.RecipeOutput", "net.minecraft.data.recipes.RecipeProvider$Runner", "net.minecraft.data.recipes.RecipeProvider$Runner#<init>", "net.minecraft.data.recipes.RecipeBuilder", "net.minecraft.data.recipes.BrewingRecipeBuilder#defaultId", "net.minecraft.data.recipes.BrewingRecipeBuilder#save", "net.minecraft.data.recipes.SingleItemRecipeBuilder#save", "net.minecraft.data.recipes.SingleItemRecipeBuilder#unlockedBy", "net.minecraft.data.recipes.TransmuteRecipeBuilder#group", "net.minecraft.data.recipes.TransmuteRecipeBuilder#save", "net.minecraft.data.recipes.TransmuteRecipeBuilder#unlockedBy"]
 
 [to]
 rust = "a recipe file: data/<id>/recipe/<name>.json"

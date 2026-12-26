@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.Goal"
+member = "canUse"
+aliases = ["net.minecraft.world.entity.ai.goal.Goal#canContinueToUse", "net.minecraft.world.entity.ai.goal.Goal#start", "net.minecraft.world.entity.ai.goal.Goal#stop", "net.minecraft.world.entity.ai.goal.Goal#tick", "net.minecraft.world.entity.ai.goal.Goal#isInterruptable", "net.minecraft.world.entity.ai.goal.Goal#requiresUpdateEveryTick", "net.minecraft.world.entity.ai.goal.Goal#setFlags", "net.minecraft.world.entity.ai.goal.Goal#getFlags", "net.minecraft.world.entity.ai.goal.Goal#adjustedTickDelay", "net.minecraft.world.entity.ai.goal.Goal#reducedTickDelay"]
+
+[to]
+api = "mod_api::Goal"
+
+[info]
+status = "partial"
+notes = "The same methods on your own Goal: can_use, can_continue, start, stop, tick, is_interruptable, requires_update_every_tick, and flags() for setFlags. Each gets a GoalContext with the mob, move_to, look_at and set_target. can_use is asked every other tick, as in Java, so halve the ticks you count unless you ask for every tick."
+since_api = "0.2"

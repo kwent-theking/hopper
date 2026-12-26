@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.item.ItemModels"
+member = "bootstrap"
+aliases = ["net.minecraft.client.renderer.item.ItemStackRenderState#firstLayer", "net.minecraft.client.renderer.item.ItemStackRenderState#getModelBoundingBox", "net.minecraft.client.renderer.item.ItemStackRenderState#isAnimated", "net.minecraft.client.renderer.item.ItemStackRenderState#visitExtents", "net.minecraft.client.renderer.item.SpecialModelWrapper#update"]
+
+[to]
+hook = "item_icon_draw"
+
+[info]
+status = "partial"
+notes = "What a model node or a special renderer draws can't be changed from outside: point the item's definition file at a model or renderer of yours. In a GUI, item_icon_draw can cancel the icon and draw another."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_special_model_renderer"
+notes = "What a model node or a special renderer draws can't be changed from outside: point the item's definition file at a model or a renderer of yours, from register_special_model_renderer."

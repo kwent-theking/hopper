@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.player.PlayerPickItemEvents"
+aliases = ["net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromBlock", "net.fabricmc.fabric.api.event.player.PlayerPickItemEvents$PickItemFromEntity"]
+
+[to]
+hook = "player_pick_item"
+
+[info]
+status = "partial"
+notes = "player_pick_item: a player picks a block or an entity with the middle button, before the item enters the hotbar. event.from_entity tells which. Return Flow::Cancel to stop it and give your own stack instead."
+since_api = "0.2"

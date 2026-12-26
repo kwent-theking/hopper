@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.SubtitleOverlay$Subtitle"
+aliases = ["net.minecraft.client.gui.components.SubtitleOverlay$Subtitle#getText", "net.minecraft.client.gui.components.SubtitleOverlay$Subtitle#isAudibleFrom", "net.minecraft.client.gui.components.SubtitleOverlay$Subtitle#isStillActive", "net.minecraft.client.gui.components.SubtitleOverlay$Subtitle#purgeOldInstances", "net.minecraft.client.gui.components.SubtitleOverlay$SoundPlayedAt", "net.minecraft.client.gui.components.SubtitleOverlay$SoundPlayedAt#location", "net.minecraft.client.gui.components.SubtitleOverlay$SoundPlayedAt#time"]
+
+[to]
+hook = "play_sound"
+
+[info]
+status = "partial"
+notes = "The list of subtitles can't be read. Hear the sounds in the play_sound hook and keep your own list. To hide vanilla's, cancel the minecraft:subtitle_overlay layer in gui_layer_pre."
+since_api = "0.2"

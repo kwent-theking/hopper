@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.resources.RegistryDataLoader"
+aliases = ["net.minecraft.resources.RegistryDataLoader$RegistryData", "net.minecraft.resources.RegistryLoadTask$PendingRegistration"]
+
+[to]
+api = "Registrar::declare_datapack_registry"
+
+[info]
+status = "partial"
+notes = "The game reads the data pack registries itself. r.declare_datapack_registry adds one of yours in register, and host.registry_entries(registry) lists the ids of any."
+since_api = "0.2"

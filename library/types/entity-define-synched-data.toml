@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "defineSynchedData"
+aliases = ["net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#defineSynchedData", "net.minecraft.world.entity.projectile.hurtingprojectile.Fireball#defineSynchedData", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#defineSynchedData", "net.minecraft.world.entity.vehicle.VehicleEntity#defineSynchedData", "net.minecraft.world.entity.decoration.ItemFrame#defineSynchedData", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#defineSynchedData", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#defineSynchedData", "net.minecraft.world.entity.AreaEffectCloud#defineSynchedData", "net.minecraft.world.entity.item.ItemEntity#defineSynchedData", "net.minecraft.world.entity.decoration.HangingEntity#defineSynchedData"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "No synced fields to add. Keep each value in an AttachmentType<T> and get or set it with Holder::Entity(id); turn sync on if the client needs it, and add a codec if it must be saved."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "No synced fields to add. Register an AttachmentDescriptor for each value with r.register_attachment_type and use the key with Holder::Entity(id): .sync(codec) sends it to clients, .serialize(codec) saves it."

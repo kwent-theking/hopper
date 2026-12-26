@@ -2,7 +2,7 @@
 loader = "neoforge"
 class = "net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent"
 member = "registerBlockEntity"
-aliases = ["net.neoforged.neoforge.capabilities.Capabilities$Item"]
+aliases = ["net.neoforged.neoforge.capabilities.Capabilities$Item", "net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent#registerBlock", "net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent#isBlockRegistered", "net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent#setProxyable", "net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent#setNonProxyable"]
 
 [to]
 api = "Registrar::block_capability"

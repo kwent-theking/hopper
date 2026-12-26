@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.border.WorldBorder"
+member = "setSize"
+aliases = ["net.minecraft.world.level.border.WorldBorder#lerpSizeBetween"]
+
+[to]
+api = "LevelRef::set_world_border_size"
+
+[info]
+status = "partial"
+notes = "Server side: level.set_world_border_size(host, size, ticks), with 0 ticks to jump there at once. It moves from the size it has now."
+since_api = "0.2"

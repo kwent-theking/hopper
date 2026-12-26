@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.GameProtocols"
+aliases = ["net.minecraft.network.protocol.game.GameProtocols#CLIENTBOUND_TEMPLATE", "net.minecraft.network.protocol.game.GameProtocols#SERVERBOUND_TEMPLATE", "net.minecraft.network.protocol.game.GameProtocols$Context", "net.minecraft.network.protocol.SimpleUnboundProtocol", "net.minecraft.network.protocol.UnboundProtocol", "net.minecraft.network.protocol.common.CommonPacketTypes", "net.minecraft.network.protocol.PacketType", "net.minecraft.network.protocol.PacketType#id", "net.minecraft.network.protocol.PacketType#<init>", "net.minecraft.network.protocol.game.ClientGamePacketListener", "net.minecraft.network.protocol.game.ServerGamePacketListener", "net.minecraft.network.protocol.common.ClientCommonPacketListener", "net.minecraft.network.protocol.PacketUtils", "net.minecraft.network.protocol.PacketUtils#ensureRunningOnSameThread", "net.minecraft.network.protocol.PacketFlow"]
+
+[to]
+api = "PayloadRegistrar::play_to_server_typed"
+
+[info]
+status = "partial"
+notes = "No protocol tables, packet types or listeners. A payload of your own is a #[derive(PayloadCodec)] struct declared in register for one direction (r.payload_handlers()), and its handler runs on the game's thread by itself."
+since_api = "0.2"

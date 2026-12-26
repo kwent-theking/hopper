@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.WorldGenRegion"
+member = "getCenter"
+aliases = ["net.minecraft.server.level.WorldGenRegion#getChunk", "net.minecraft.server.level.WorldGenRegion#hasChunk", "net.minecraft.world.level.WorldGenLevel#getChunk", "net.minecraft.world.level.WorldGenLevel#hasChunk"]
+
+[to]
+api = "mod_api::FeatureContext"
+
+[info]
+status = "partial"
+notes = "No region or chunk object in a feature: the origin you are given says which chunk it is, [x >> 4, z >> 4], and context reads and writes blocks around it. A structure piece has context.chunk()."
+since_api = "0.2"

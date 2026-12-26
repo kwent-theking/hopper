@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.metadata.animation.AnimationFrame"
+aliases = ["net.minecraft.client.resources.metadata.animation.AnimationMetadataSection", "net.minecraft.client.resources.metadata.gui.GuiMetadataSection", "net.minecraft.client.resources.metadata.gui.GuiSpriteScaling", "net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$NineSlice", "net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$NineSlice$Border", "net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$Stretch", "net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$Tile", "net.minecraft.client.resources.metadata.texture.TextureMetadataSection"]
+
+[to]
+rust = "the texture's .mcmeta file"
+
+[info]
+status = "partial"
+notes = "Write it in the texture's .mcmeta file beside the PNG: \"animation\" with frametime, frames and interpolate, \"texture\" with blur and clamp, or \"gui\" with \"scaling\" of type stretch, tile or nine_slice (width, height, border). The game reads it, and no call gives it to a mod."
+since_api = "0.2"

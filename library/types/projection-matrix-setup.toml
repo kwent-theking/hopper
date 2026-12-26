@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.Projection"
+
+[to]
+host = "host.camera"
+
+[info]
+status = "partial"
+notes = "No projection to set: the hook you draw in has it set. host.camera() gives the world's as a matrix, with near, far and fov_degrees, compute_fov changes the angle of view, and in a GUI you draw in pixels. For a shader of your own, put a matrix in a pipeline buffer."
+since_api = "0.2"
+
+[sunrise]
+host = "host.camera"
+notes = "No projection to set: the hook you draw in has it set. host.camera() gives the world's as a matrix, with near, far and fov_degrees, compute_fov changes the angle of view, and in a GUI you draw in pixels. For a shader of your own, put a matrix in a uniform buffer."

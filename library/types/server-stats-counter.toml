@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.stats.ServerStatsCounter"
+member = "sendStats"
+aliases = ["net.minecraft.stats.ServerStatsCounter#<init>", "net.minecraft.stats.ServerStatsCounter#markAllDirty", "net.minecraft.stats.ServerStatsCounter#increment", "net.minecraft.stats.ServerStatsCounter#setValue", "net.minecraft.stats.ServerStatsCounter#stats", "net.minecraft.stats.StatsCounter#<init>", "net.minecraft.stats.StatsCounter#stats"]
+
+[to]
+api = "PlayerRef::statistics"
+
+[info]
+status = "partial"
+notes = "Server side: player.statistics(host) is all of a player's stats as the JSON of their file; player.stat reads one, award_stat adds to it and reset_stat clears it. They are sent to the client when it asks, when the statistics screen opens."
+since_api = "0.2"

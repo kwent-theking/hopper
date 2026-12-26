@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.contents.KeybindContents"
+member = "MAP_CODEC"
+aliases = ["net.minecraft.network.chat.contents.KeybindContents#getName"]
+
+[to]
+api = "mod_api::text::TextContent"
+
+[info]
+status = "direct"
+notes = "TextContent::Keybind(name): match text.content to get the binding's name. host.text_string(&text) gives the key the player has set."
+since_api = "0.2"

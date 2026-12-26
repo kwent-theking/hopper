@@ -1,0 +1,14 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket"
+
+[to]
+api = "PlayerRef::set_selected_slot"
+
+[info]
+status = "partial"
+notes = "No packet object. On the server, player.set_selected_slot(host, slot) changes the held slot and tells the client; player.selected_slot(host) reads it. The packet itself: client_packet sees minecraft:set_held_slot in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. On the server, player.set_selected_slot(host, slot) changes the held slot and tells the client; player.selected_slot(host) reads it. The packet itself: client_packet sees minecraft:set_held_slot in the client, without its fields. A server mod can't send or see raw packets."

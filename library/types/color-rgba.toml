@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.ColorRGBA"
+
+[to]
+rust = "a u32, 0xAARRGGBB"
+
+[info]
+status = "partial"
+notes = "A colour is a number: rgba() is the value itself."
+since_api = "0.2"

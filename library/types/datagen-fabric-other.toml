@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.datagen.v1.provider.FabricEntityLootSubProvider"
+aliases = ["net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider", "net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider"]
+
+[to]
+rust = "files: data/<id>/"
+
+[info]
+status = "partial"
+notes = "Data generation runs when the original is built: ship the files it wrote in data/<id>/."
+since_api = "0.2"

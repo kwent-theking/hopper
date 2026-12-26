@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "fillBiomesFromNoise"
+
+[to]
+api = "ChunkBiomes::fill_biomes_from_noise"
+
+[info]
+status = "partial"
+notes = "In your chunk generator's create_biomes, call fill_biomes_from_noise on the ChunkBiomes you are lent. For a chunk that is already there, level.set_biome(host, pos, biome) sets one 4 by 4 by 4 cell at a time."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.item.ItemModelResolver"
+member = "shouldPlaySwapAnimation"
+aliases = ["net.minecraft.client.renderer.item.ItemModelResolver#swapAnimationScale"]
+
+[to]
+hook = "item_model_update"
+
+[info]
+status = "partial"
+notes = "Which model a stack gets is in its item definition file. A node of your own, from register_item_models, picks in item_model_update by the stack, who holds it and where it is shown. For an icon in a GUI, item_icon_draw can cancel vanilla's and draw another."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_item_models"
+notes = "Which model a stack gets is in its item definition file. A node of your own, from register_item_models, picks a child model by the stack, who holds it and where it is shown."

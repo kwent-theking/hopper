@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.util.EventResult"
+
+[to]
+api = "runtime::Flow"
+
+[info]
+status = "partial"
+notes = "ALLOW, DENY and PASS are the hook's own answer: Flow::Cancel to deny, Flow::Continue to pass, and Some(..) or None in a hook that returns an Option."
+since_api = "0.2"

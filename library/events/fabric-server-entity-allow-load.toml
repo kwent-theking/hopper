@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents"
+member = "ALLOW_LOAD"
+aliases = ["net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents$AllowLoad"]
+
+[to]
+hook = "entity_join_level"
+
+[info]
+status = "partial"
+notes = "entity_join_level: an entity is about to join a level. Return Flow::Cancel to keep it out; event.loaded_from_disk says whether it came from the save."
+since_api = "0.2"

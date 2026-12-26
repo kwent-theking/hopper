@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "org.lwjgl.glfw.GLFW"
+member = "glfwGetKey"
+aliases = ["org.lwjgl.glfw.GLFW#glfwGetKeyName", "org.lwjgl.glfw.GLFW#glfwGetMouseButton", "org.lwjgl.sdl.SDLKeyboard#SDL_GetKeyboardFocus", "org.lwjgl.sdl.SDLKeyboard#SDL_HasKeyboard", "org.lwjgl.sdl.SDLKeyboard#SDL_ResetKeyboard"]
+
+[to]
+host = "host.is_key_down"
+
+[info]
+status = "partial"
+notes = "host.is_key_down(\"key.keyboard.g\") says whether a key is held, and \"key.mouse.left\" and so on a mouse button. Keys go by vanilla's names, not GLFW's numbers."
+since_api = "0.2"

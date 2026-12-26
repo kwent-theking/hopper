@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "destroyBlockProgress"
+aliases = ["net.minecraft.server.level.ServerLevel#destroyBlockProgress", "net.minecraft.server.level.BlockDestructionProgress", "net.minecraft.server.level.BlockDestructionProgress#getProgress", "net.minecraft.server.level.BlockDestructionProgress#getPos"]
+
+[to]
+api = "LevelRef::set_break_progress"
+
+[info]
+status = "partial"
+notes = "Server side: level.set_break_progress(host, breaker, pos, stage) shows the cracks, stage 0 to 9; any other number takes them away. Give a machine a negative breaker number of its own. The cracks others make can't be read."
+since_api = "0.2"

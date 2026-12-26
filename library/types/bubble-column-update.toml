@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BubbleColumnBlock"
+member = "updateColumn"
+
+[to]
+api = "LevelRef::block_tick"
+
+[info]
+status = "partial"
+notes = "A bubble column follows the block under it by itself: put minecraft:soul_sand or minecraft:magma_block below the water, and give that block a tick with level.block_tick(host, pos)."
+since_api = "0.2"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.events.GuiEventListener"
 member = "mouseDragged"
-aliases = ["net.minecraft.client.gui.components.AbstractWidget#mouseDragged", "net.minecraft.client.gui.components.AbstractSliderButton#mouseDragged", "net.minecraft.client.gui.components.AbstractSelectionList#mouseDragged"]
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#mouseDragged", "net.minecraft.client.gui.components.AbstractSliderButton#mouseDragged", "net.minecraft.client.gui.components.AbstractSelectionList#mouseDragged", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#mouseDragged"]
 
 [to]
 hook = "screen_mouse_dragged_pre"

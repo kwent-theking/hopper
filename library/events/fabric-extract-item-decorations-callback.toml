@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.rendering.v1.ExtractItemDecorationsCallback"
+
+[to]
+hook = "item_decorations"
+
+[info]
+status = "partial"
+notes = "item_decorations comes after an item's bar, cooldown and count are drawn on its icon: draw yours at the place it gives."
+since_api = "0.2"

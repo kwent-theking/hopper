@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition"]
+
+[to]
+rust = "minecraft:table_bonus and minecraft:random_chance_with_enchanted_bonus in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"condition\" of a pool, entry or modifier in the loot table JSON: bonusLevelFlatChance is {\"type\": \"minecraft:table_bonus\", \"enchantment\": \"minecraft:fortune\", \"chances\": [0.05, 0.1]}, one chance for each level from 0. randomChanceAndLootingBoost is {\"type\": \"minecraft:random_chance_with_enchanted_bonus\", \"enchantment\": \"minecraft:looting\", \"unenchanted_chance\": 0.025, \"enchanted_chance\": {\"type\": \"minecraft:linear\", \"base\": 0.035, \"per_level_above_first\": 0.01}}. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

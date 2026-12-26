@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart"
+member = "getDisplayBlockState"
+aliases = ["net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#useExperimentalMovement", "net.minecraft.world.entity.vehicle.minecart.MinecartBehavior#minecart", "net.minecraft.world.entity.vehicle.minecart.MinecartSpawner#getSpawner", "net.minecraft.world.entity.vehicle.minecart.MinecartTNT#setInitialPos", "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior#getDeltaMovement", "net.minecraft.world.entity.vehicle.minecart.OldMinecartBehavior#setDeltaMovement"]
+
+[to]
+api = "mod_api::MinecartRef"
+
+[info]
+status = "partial"
+notes = "Server side: host.minecart(entity) gives a MinecartRef: custom_display_block, display_offset, fuse, fuel, max_speed and is_on_rails. Its motion is entity.velocity(host)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: host.minecart(entity) gives a MinecartRef: custom_display_block, display_offset, fuse, fuel, max_speed and is_on_rails. Its motion is entity.delta_movement(host)."

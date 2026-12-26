@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.block.v1.fluid.FabricFluid$FabricProperties"
+aliases = ["net.fabricmc.fabric.api.block.v1.fluid.FabricFluid", "net.minecraft.world.level.material.Fluid#canEntityDrownInFluid", "net.minecraft.world.level.material.Fluid#canEntityMoveDown", "net.minecraft.world.level.material.Fluid#canEntitySprintInFluid", "net.minecraft.world.level.material.Fluid#canSupportBoats", "net.minecraft.world.level.material.Fluid#getItemEntityMovementMultiplier", "net.minecraft.world.level.material.Fluid#handleEntityTravelInFluid", "net.minecraft.world.level.material.Fluid#onEntityFluidEnter", "net.minecraft.world.level.material.Fluid#onEntityFluidExit"]
+
+[to]
+api = "mod_api::WorldFluid"
+
+[info]
+status = "partial"
+notes = "A mod's fluid is r.declare_world_fluid(path, WorldFluid) in register, with its own fields for how it flows and moves things. There is no code run for each entity in it."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.item.BundleSelectedItemSpecialRenderer"
+aliases = ["net.minecraft.client.renderer.item.BundleSelectedItemSpecialRenderer$Unbaked", "net.minecraft.client.renderer.item.CompositeModel", "net.minecraft.client.renderer.item.CompositeModel$Unbaked", "net.minecraft.client.renderer.item.ConditionalItemModel", "net.minecraft.client.renderer.item.ConditionalItemModel$Unbaked", "net.minecraft.client.renderer.item.EmptyModel", "net.minecraft.client.renderer.item.EmptyModel$Unbaked", "net.minecraft.client.renderer.item.ItemModels", "net.minecraft.client.renderer.item.MissingItemModel", "net.minecraft.client.renderer.item.ModelRenderProperties", "net.minecraft.client.renderer.item.RangeSelectItemModel", "net.minecraft.client.renderer.item.RangeSelectItemModel$Entry", "net.minecraft.client.renderer.item.RangeSelectItemModel$Unbaked", "net.minecraft.client.renderer.item.SelectItemModel", "net.minecraft.client.renderer.item.SelectItemModel$SwitchCase", "net.minecraft.client.renderer.item.SelectItemModel$Unbaked", "net.minecraft.client.renderer.item.SelectItemModel$UnbakedSwitch", "net.minecraft.client.renderer.item.SpecialModelWrapper", "net.minecraft.client.renderer.item.SpecialModelWrapper$Unbaked"]
+
+[to]
+rust = "a node in the item definition file"
+
+[info]
+status = "partial"
+notes = "Nodes of assets/<ns>/items/<name>.json, by \"type\": minecraft:model, select (property, cases, fallback), condition (property, on_true, on_false), range_dispatch (property, entries), composite (models), special and empty. A node of your own is registered in register_item_models."
+since_api = "0.2"

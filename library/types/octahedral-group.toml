@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.math.OctahedralGroup"
+
+[to]
+rust = "a match over the quarter turns"
+
+[info]
+status = "partial"
+notes = "No type for the 48 turns and flips: keep the number of quarter turns around each axis, and turn a position with a match, such as [x, y, z] to [-z, y, x] for a quarter turn around y."
+since_api = "0.2"

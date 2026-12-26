@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.multiplayer.resolver.ServerAddress"
 member = "parseString"
+aliases = ["net.minecraft.client.multiplayer.resolver.ServerAddress#<init>", "net.minecraft.client.multiplayer.resolver.ServerAddress#equals", "net.minecraft.client.multiplayer.resolver.ServerAddress#isValidAddress", "net.minecraft.client.multiplayer.resolver.ServerAddress#toString"]
 
 [to]
 rust = "str::rsplit_once"

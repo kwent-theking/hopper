@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractSelectionList$Entry"
+aliases = ["net.minecraft.client.gui.components.AbstractSelectionList$Entry#<init>", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getWidth", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentBottom", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentHeight", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentRight", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentWidth", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentX", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentXMiddle", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentY", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getContentYMiddle", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getHeight", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getX", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getY", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#setHeight", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#setWidth", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#setX", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#setY", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#visitWidgets", "net.minecraft.client.gui.screens.packs.TransferableSelectionList$Entry#getContentBottom", "net.minecraft.client.gui.screens.packs.TransferableSelectionList$Entry#getContentRight", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#getContentWidth", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#getContentX", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#getContentY", "net.minecraft.client.gui.screens.packs.TransferableSelectionList$PackEntry#getContentHeight", "net.minecraft.client.gui.screens.packs.TransferableSelectionList$PackEntry#getContentWidth", "net.minecraft.client.gui.screens.packs.TransferableSelectionList$PackEntry#getContentX", "net.minecraft.client.gui.screens.packs.TransferableSelectionList$PackEntry#getContentY", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry#getContentWidth", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry#getContentX", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry#getContentY"]
+
+[to]
+rust = "the row's own [x, y, width, height]"
+
+[info]
+status = "partial"
+notes = "No row objects: work out each row's rectangle when you draw the list, y being the list's top + index * row height - scroll. Vanilla's content rectangle is the row less 2 pixels on each side."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::client::widgets::ContainerListEntry"
+notes = "ContainerListEntry::new(children) is a row, with its widgets placed from the row's top left, [0, 0]. .height(h) sets its height. The list places the rows."

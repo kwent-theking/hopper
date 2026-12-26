@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.DecoratedPotPattern"
+aliases = ["net.minecraft.world.level.block.entity.DecoratedPotPatterns", "net.minecraft.world.level.block.entity.DecoratedPotBlockEntity#getDirection"]
+
+[to]
+rust = "the sherd's id"
+
+[info]
+status = "partial"
+notes = "A pot's side shows the sherd's own picture: minecraft:angler_pottery_sherd is entity/decorated_pot/angler_pottery_pattern. A pot's front is its \"facing\". No call adds a pattern for a sherd of your own."
+since_api = "0.2"

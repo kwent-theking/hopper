@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ProtoChunk"
+member = "setBlockEntityNbt"
+aliases = ["net.minecraft.world.level.chunk.ChunkAccess#setBlockEntityNbt"]
+
+[to]
+api = "ChunkAccess::set_block_entity_nbt"
+
+[info]
+status = "direct"
+notes = "In a chunk generator, chunk.set_block_entity_nbt(nbt) keeps the data for the block at its x, y and z, once the chunk is whole. In a structure piece, context.block_entity(pos, nbt)."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.HashedStack"
+aliases = ["net.minecraft.network.HashedStack#create", "net.minecraft.network.HashedStack$ActualItem#count", "net.minecraft.network.HashedPatchMap", "net.minecraft.network.HashedPatchMap$HashGenerator"]
+
+[to]
+api = "MenuRef::click"
+
+[info]
+status = "partial"
+notes = "The client sends hashes of the stacks it clicked by itself. menu.click(host, ..) in the client does a whole click."
+since_api = "0.2"

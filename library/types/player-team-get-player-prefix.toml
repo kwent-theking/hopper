@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.scores.PlayerTeam"
 member = "getPlayerPrefix"
-aliases = ["net.minecraft.world.scores.PlayerTeam#getPlayerSuffix", "net.minecraft.world.scores.PlayerTeam#setPlayerPrefix", "net.minecraft.world.scores.PlayerTeam#setPlayerSuffix"]
+aliases = ["net.minecraft.world.scores.PlayerTeam#getPlayerSuffix", "net.minecraft.world.scores.PlayerTeam#setPlayerPrefix", "net.minecraft.world.scores.PlayerTeam#setPlayerSuffix", "net.minecraft.world.scores.PlayerTeam#formatNameForTeam", "net.minecraft.world.scores.PlayerTeam#getDisplayName", "net.minecraft.world.scores.PlayerTeam#getFormattedDisplayName"]
 
 [to]
 host = "host.commands().run_command"

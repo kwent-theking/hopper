@@ -1,6 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.event.ModifyDefaultComponentsEvent$Initializer"
+aliases = ["net.neoforged.neoforge.event.ModifyDefaultComponentsEvent$ItemWithComponentsPredicate"]
 
 [to]
 hook = "modify_default_components"

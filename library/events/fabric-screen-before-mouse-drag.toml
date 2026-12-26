@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents"
+member = "beforeMouseDrag"
+aliases = ["net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents$BeforeMouseDrag"]
+
+[to]
+hook = "screen_mouse_dragged_pre"
+
+[info]
+status = "direct"
+notes = "screen_mouse_dragged_pre: before the screen handles a drag; event.delta is the movement. Don't cancel, since this listener only watched. One hook for every screen: check event.screen yourself."
+since_api = "0.2"

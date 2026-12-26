@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.ServerList"
+aliases = ["net.minecraft.client.multiplayer.ServerStatusPinger", "net.minecraft.client.multiplayer.ServerStatusPinger$1", "net.minecraft.client.multiplayer.ServerData#read", "net.minecraft.client.multiplayer.ServerData#write", "net.minecraft.client.multiplayer.ServerData#copyNameIconFrom", "net.minecraft.client.multiplayer.ServerData#getIconBytes", "net.minecraft.client.multiplayer.ServerData#getResourcePackStatus", "net.minecraft.client.multiplayer.ServerData#isLan", "net.minecraft.client.multiplayer.ServerData#isRealm", "net.minecraft.client.multiplayer.ServerData#motd", "net.minecraft.client.multiplayer.ServerData#ping", "net.minecraft.client.multiplayer.ServerData#playerList", "net.minecraft.client.multiplayer.ServerData#players", "net.minecraft.client.multiplayer.ServerData#protocol", "net.minecraft.client.multiplayer.ServerData#setIconBytes", "net.minecraft.client.multiplayer.ServerData#setResourcePackStatus", "net.minecraft.client.multiplayer.ServerData#setState", "net.minecraft.client.multiplayer.ServerData#state", "net.minecraft.client.multiplayer.ServerData#status", "net.minecraft.client.multiplayer.ServerData#validateIcon", "net.minecraft.client.multiplayer.ServerData#version", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#keyPressed", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#mouseClicked", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#refreshStatus", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#swap", "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList$OnlineServerEntry#updateServerList"]
+
+[to]
+hook = "server_list_row_decorations"
+
+[info]
+status = "partial"
+notes = "The saved servers can't be listed, changed or pinged by a mod. server_list_row_decorations runs for each one on the screen, with event.name and event.address: draw over its row with event.draw there, and push lines onto event.tooltip."
+since_api = "0.2"
+
+[sunrise]
+notes = "The saved servers can't be listed, changed, pinged or drawn over by a mod. The server the player is on is host.client_session().client_server()."
+api = "ClientSession::client_server"
+status = "partial"

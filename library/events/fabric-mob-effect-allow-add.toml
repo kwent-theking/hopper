@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents"
+member = "ALLOW_ADD"
+aliases = ["net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$AllowAdd"]
+
+[to]
+hook = "mob_effect_applicable"
+
+[info]
+status = "partial"
+notes = "mob_effect_applicable: can this effect land on this entity? Answer to refuse or allow it, or None to leave it to the game."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.extensions.common.IClientItemExtensions"
+member = "of"
+aliases = ["net.neoforged.neoforge.client.extensions.common.IClientItemExtensions$FontContext"]
+
+[to]
+hook = "register_client_item_extensions"
+
+[info]
+status = "partial"
+notes = "register_client_item_extensions gives your item its worn look on the client. A font of its own can't be set."
+since_api = "0.2"

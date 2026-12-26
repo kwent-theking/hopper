@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.npc.villager.VillagerData"
+member = "withProfession"
+aliases = ["net.minecraft.world.entity.npc.villager.VillagerData#withLevel", "net.minecraft.world.entity.npc.villager.VillagerData#withType", "net.minecraft.world.entity.npc.villager.VillagerData#profession", "net.minecraft.world.entity.npc.villager.VillagerData#level", "net.minecraft.world.entity.npc.villager.VillagerData#type"]
+
+[to]
+api = "MerchantRef::set_profession"
+
+[info]
+status = "partial"
+notes = "Server side: host.merchant(entity) gives a MerchantRef: profession, villager_type and level read it, set_profession, set_villager_type and set_level change it."
+since_api = "0.2"

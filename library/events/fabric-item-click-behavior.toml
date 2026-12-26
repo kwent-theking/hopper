@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.item.v1.ItemClickBehaviorCallback"
+
+[to]
+hook = "item_stacked_on_other"
+
+[info]
+status = "partial"
+notes = "item_stacked_on_other: a stack is clicked onto another in a menu, in either direction. Cancel it to do your own thing."
+since_api = "0.2"

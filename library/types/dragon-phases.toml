@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.boss.enderdragon.EndCrystal"
+member = "setBeamTarget"
+aliases = ["net.minecraft.world.entity.boss.enderdragon.EndCrystal#setInvulnerable", "net.minecraft.world.entity.boss.enderdragon.EndCrystal#setShowBottom", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#dragonDeathTime", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#getDragonFight", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#getFightOrigin", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#getPhaseManager", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#onCrystalDestroyed", "net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance#getPhase", "net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance#isSitting", "net.minecraft.world.entity.boss.enderdragon.phases.DragonSittingFlamingPhase#resetFlameCount", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase#DYING", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase#HOVERING", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase#LANDING", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase#LANDING_APPROACH", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase#SITTING_FLAMING", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase#SITTING_SCANNING", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager#getPhase", "net.minecraft.world.entity.boss.enderdragon.phases.AbstractDragonPhaseInstance#<init>", "net.minecraft.world.entity.boss.enderdragon.phases.AbstractDragonPhaseInstance", "net.minecraft.world.entity.boss.enderdragon.phases.DragonLandingPhase", "net.minecraft.world.entity.boss.enderdragon.phases.DragonPhaseInstance", "net.minecraft.world.entity.boss.enderdragon.phases.DragonSittingFlamingPhase", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase", "net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhaseManager"]
+
+[to]
+api = "mod_api::DragonRef"
+
+[info]
+status = "partial"
+notes = "Server side: host.dragon(entity) gives a DragonRef: phase(host), set_phase(host, phase), alive_crystals and previously_killed. DragonPhase::from_id takes vanilla's number for a phase. No phase of your own. entity.nbt(host) has DragonDeathTime. For a crystal, ShowBottom and beam_target."
+since_api = "0.2"

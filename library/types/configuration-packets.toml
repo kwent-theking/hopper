@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.configuration.ClientboundRegistryDataPacket"
+aliases = ["net.minecraft.network.protocol.configuration.ClientboundSelectKnownPacks", "net.minecraft.network.protocol.configuration.ClientboundUpdateEnabledFeaturesPacket", "net.minecraft.network.protocol.configuration.ClientboundCodeOfConductPacket", "net.minecraft.network.protocol.configuration.ClientboundFinishConfigurationPacket", "net.minecraft.network.protocol.configuration.ClientboundResetChatPacket", "net.minecraft.network.protocol.configuration.ClientConfigurationPacketListener", "net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener", "net.minecraft.network.protocol.configuration.ConfigurationProtocols"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The game's own packets from before the player is in the world can't be seen or changed. A payload of your own can go to the server then (configuration_to_server_typed); for the other way, send it in player_logged_in."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_configuration_tasks"
+status = "partial"
+notes = "The game's own packets from before the player is in the world can't be seen or changed. To send yours then, add a ConfigurationTask in register_configuration_tasks; its start sends with context.send_payload."

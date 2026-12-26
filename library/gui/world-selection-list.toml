@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.worldselection.WorldSelectionList"
+member = "children"
+aliases = ["net.minecraft.client.gui.screens.worldselection.WorldSelectionList#returnToScreen", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry#doDeleteWorld", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$Entry", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$Entry#getLevelSummary", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$Entry#<init>", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$EntryType", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$EntryType#SINGLEPLAYER", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry#deleteWorld", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry#extractContent", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry#joinWorld", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList#fillLevels", "net.minecraft.client.gui.screens.worldselection.WorldSelectionList#filterAccepts"]
+
+[to]
+host = "host.instance_dir"
+
+[info]
+status = "partial"
+notes = "The rows of the world list can't be read or changed. For a list of your own, read the folders in saves/ under host.instance_dir(). host.request_world(folder) asks the player to open one, on the title's main page."
+since_api = "0.2"
+
+[sunrise]
+notes = "The rows of the world list can't be read or changed. For a list of your own, read the folders in saves/ under host.instance_dir()."

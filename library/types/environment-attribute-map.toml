@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.attribute.EnvironmentAttributeMap"
-aliases = ["net.minecraft.world.attribute.EnvironmentAttributeMap$Builder", "net.minecraft.world.attribute.EnvironmentAttributeMap$Entry"]
+aliases = ["net.minecraft.world.attribute.EnvironmentAttributeMap$Builder", "net.minecraft.world.attribute.EnvironmentAttributeMap$Entry", "net.minecraft.world.attribute.AmbientParticle", "net.minecraft.world.attribute.AmbientMoodSettings"]
 
 [to]
 api = "Registrar::declare_biome_modifier"

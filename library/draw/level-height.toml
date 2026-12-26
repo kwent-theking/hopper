@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "getMinY"
-aliases = ["net.minecraft.server.level.ServerLevel#getMaxY", "net.minecraft.server.level.ServerLevel#getHeight", "net.minecraft.world.level.Level#getMaxY", "net.minecraft.world.level.Level#getHeight"]
+aliases = ["net.minecraft.server.level.ServerLevel#getMaxY", "net.minecraft.server.level.ServerLevel#getHeight", "net.minecraft.world.level.Level#getMaxY", "net.minecraft.world.level.Level#getHeight", "net.minecraft.world.level.LevelAccessor#getHeight", "net.minecraft.world.level.LevelReader#getHeight", "net.minecraft.world.level.ServerLevelAccessor#getHeight", "net.minecraft.world.level.LevelHeightAccessor#getHeight"]
 
 [to]
 api = "LevelRef::height"

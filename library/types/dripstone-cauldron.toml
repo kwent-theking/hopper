@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.AbstractCauldronBlock"
+member = "canReceiveStalactiteDrip"
+aliases = ["net.minecraft.world.level.block.AbstractCauldronBlock#receiveStalactiteDrip", "net.minecraft.world.level.block.SpeleothemBlock#isFreeHangingStalactite", "net.minecraft.world.level.block.PointedDripstoneBlock#getCauldronFillFluidType", "net.minecraft.world.level.block.PointedDripstoneBlock#findStalactiteTipAboveCauldron", "net.minecraft.world.level.block.PointedDripstoneBlock$FluidInfo"]
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "No dripstone helper. Go up from the cauldron with level.block_state while the blocks are air, up to eleven, until minecraft:pointed_dripstone that points down; the fluid is two above its root. cauldron_level_changed hears the drip fill a cauldron."
+since_api = "0.2"

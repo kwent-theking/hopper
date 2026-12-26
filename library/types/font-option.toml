@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.font.FontOption"
+aliases = ["net.minecraft.client.gui.font.FontOption#UNIFORM"]
+
+[to]
+api = "mod_api::ClientGuiOptions"
+
+[info]
+status = "partial"
+notes = "The player's font settings (Force Unicode Font, Japanese glyphs) can't be changed by a mod. For text in the uniform font, set the style's font to minecraft:uniform."
+since_api = "0.2"

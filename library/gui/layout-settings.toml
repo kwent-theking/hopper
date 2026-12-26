@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.layouts.LayoutSettings"
+aliases = ["net.minecraft.client.gui.layouts.LayoutSettings#alignHorizontallyRight", "net.minecraft.client.gui.layouts.LayoutSettings#alignVerticallyMiddle", "net.minecraft.client.gui.layouts.LayoutSettings#copy", "net.minecraft.client.gui.layouts.LayoutSettings#padding", "net.minecraft.client.gui.layouts.LayoutSettings#paddingTop", "net.minecraft.client.gui.layouts.LayoutSettings#paddingLeft", "net.minecraft.client.gui.layouts.LayoutSettings#alignHorizontallyLeft", "net.minecraft.client.gui.layouts.LayoutSettings#alignVerticallyTop", "net.minecraft.client.gui.layouts.LayoutSettings#paddingBottom", "net.minecraft.client.gui.layouts.LayoutSettings#paddingHorizontal", "net.minecraft.client.gui.layouts.LayoutSettings#alignHorizontally", "net.minecraft.client.gui.layouts.LayoutSettings#alignVerticallyBottom", "net.minecraft.client.gui.layouts.LayoutSettings#alignVertically", "net.minecraft.client.gui.layouts.LayoutSettings#defaults", "net.minecraft.client.gui.layouts.LayoutSettings#paddingRight", "net.minecraft.client.gui.layouts.LayoutSettings#paddingVertical", "net.minecraft.client.gui.layouts.LayoutSettings#align", "net.minecraft.client.gui.layouts.LayoutSettings#getExposed", "net.minecraft.client.gui.layouts.LayoutSettings$LayoutSettingsImpl", "net.minecraft.client.gui.layouts.LayoutSettings$LayoutSettingsImpl#paddingBottom", "net.minecraft.client.gui.layouts.LayoutSettings$LayoutSettingsImpl#paddingLeft", "net.minecraft.client.gui.layouts.LayoutSettings$LayoutSettingsImpl#paddingRight", "net.minecraft.client.gui.layouts.LayoutSettings$LayoutSettingsImpl#paddingTop", "net.minecraft.client.gui.layouts.LayoutSettings$LayoutSettingsImpl#xAlignment", "net.minecraft.client.gui.layouts.LayoutSettings$LayoutSettingsImpl#yAlignment", "net.minecraft.client.gui.layouts.GridLayout$RowHelper#newCellSettings", "net.minecraft.client.gui.layouts.GridLayout$RowHelper#defaultCellSetting", "net.minecraft.client.gui.layouts.GridLayout$RowHelper#getGrid"]
+
+[to]
+rust = "arithmetic on [x, y, width, height]"
+
+[info]
+status = "partial"
+notes = "No layout settings: work the place out. Padding is added to x or y. In a cell of width w, a widget of width n goes to x for left, x + (w - n) / 2 for the middle, and x + w - n for right; the same with heights for top, middle and bottom."
+since_api = "0.2"

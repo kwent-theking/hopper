@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.multiplayer.SessionSearchTrees"
+aliases = ["net.minecraft.client.searchtree.SearchTree#empty", "net.minecraft.client.searchtree.SearchTree#search", "net.minecraft.client.searchtree.SuffixArray#<init>", "net.minecraft.client.searchtree.SuffixArray#add", "net.minecraft.client.searchtree.SuffixArray#generate", "net.minecraft.client.searchtree.SuffixArray#search"]
+
+[to]
+host = "host.creative_search_items"
+
+[info]
+status = "partial"
+notes = "The game's search indexes can't be read. host.creative_search_items() lists every item the creative search holds: keep your own index of those, with host.hover_name for the text to search."
+since_api = "0.2"
+
+[sunrise]
+notes = "The game's search indexes can't be read. host.creative_search_items() lists every item the creative search holds: keep your own index of those."

@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.storage.LevelStorageSource"
-aliases = ["net.minecraft.client.Minecraft#getLevelSource"]
+aliases = ["net.minecraft.client.Minecraft#getLevelSource", "net.minecraft.world.level.storage.LevelStorageException", "net.minecraft.world.level.validation.DirectoryValidator", "net.minecraft.world.level.validation.ContentValidationException"]
 
 [to]
 rust = "std::fs::read_dir"

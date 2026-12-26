@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.object.skull.SkullModelBase$State"
+aliases = ["net.minecraft.client.model.object.skull.SkullModel#<init>", "net.minecraft.client.model.object.skull.SkullModel#createMobHeadLayer", "net.minecraft.client.model.object.skull.SkullModel#head", "net.minecraft.client.model.object.skull.SkullModelBase"]
+
+[to]
+hook = "create_skull_models"
+
+[info]
+status = "partial"
+notes = "create_skull_models: a SkullModel for each head type of yours, with its kind, the model layer it is baked from and its texture. The game then draws it in hand, in a GUI and on a frame."
+since_api = "0.2"

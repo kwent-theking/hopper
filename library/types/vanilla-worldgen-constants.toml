@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.data.worldgen.BiomeDefaultFeatures"
+aliases = ["net.minecraft.data.worldgen.BlockStateProviders", "net.minecraft.data.worldgen.BootstrapContextAccess", "net.minecraft.data.worldgen.Carvers", "net.minecraft.data.worldgen.Pools", "net.minecraft.data.worldgen.biome.BiomeData", "net.minecraft.data.worldgen.biome.OverworldBiomes", "net.minecraft.data.worldgen.features.AquaticFeatures", "net.minecraft.data.worldgen.features.CaveFeatures", "net.minecraft.data.worldgen.features.EndFeatures", "net.minecraft.data.worldgen.features.FeatureUtils", "net.minecraft.data.worldgen.features.MiscOverworldFeatures", "net.minecraft.data.worldgen.features.NetherFeatures", "net.minecraft.data.worldgen.features.OreFeatures", "net.minecraft.data.worldgen.features.TreeFeatures", "net.minecraft.data.worldgen.features.VegetationFeatures", "net.minecraft.data.worldgen.material.EndMaterialRules", "net.minecraft.data.worldgen.material.OverworldMaterialRules", "net.minecraft.data.worldgen.material.VanillaMaterialConditions", "net.minecraft.data.worldgen.material.VanillaMaterialRules", "net.minecraft.data.worldgen.placement.AquaticPlacements", "net.minecraft.data.worldgen.placement.CavePlacements", "net.minecraft.data.worldgen.placement.EndPlacements", "net.minecraft.data.worldgen.placement.MiscOverworldPlacements", "net.minecraft.data.worldgen.placement.NetherPlacements", "net.minecraft.data.worldgen.placement.OrePlacements", "net.minecraft.data.worldgen.placement.TreePlacements", "net.minecraft.data.worldgen.placement.VegetationPlacements"]
+
+[to]
+rust = "ids (\"minecraft:lush_caves_clay\")"
+
+[info]
+status = "partial"
+notes = "A feature or carver of vanilla's is its id, the constant in lower case: CaveFeatures.LUSH_CAVES_CLAY is \"minecraft:lush_caves_clay\". Its settings are the file data/minecraft/worldgen/<kind>/<name>.json, which a data pack can replace."
+since_api = "0.2"

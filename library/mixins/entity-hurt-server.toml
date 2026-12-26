@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.boss.enderdragon.EndCrystal"
+member = "hurtServer"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#causeDamage", "net.minecraft.world.entity.decoration.ArmorStand#hurtServer", "net.minecraft.world.entity.decoration.BlockAttachedEntity#hurtServer", "net.minecraft.world.entity.decoration.ItemFrame#hurtClient", "net.minecraft.world.entity.decoration.ItemFrame#hurtServer", "net.minecraft.world.entity.vehicle.VehicleEntity#hurtServer"]
+
+[to]
+hook = "entity_invulnerability_check"
+
+[info]
+status = "partial"
+notes = "entity_invulnerability_check is asked when damage is about to hit an entity: check event.kind, and set event.invulnerable for no damage. A boat's or a minecart's own is vehicle_damage and vehicle_destroy."
+since_api = "0.2"

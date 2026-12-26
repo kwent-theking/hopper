@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.dimension.v1.DimensionEvents"
+aliases = ["net.fabricmc.fabric.api.dimension.v1.DimensionEvents$ModifyAttributes"]
+
+[to]
+rust = "a file: data/<namespace>/dimension_type/<name>.json"
+
+[info]
+status = "partial"
+notes = "A dimension type is a data file: ship your changed copy, in data/minecraft/dimension_type/ for a vanilla one. The last pack wins."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.recipebook.GhostSlots"
+member = "clear"
+aliases = ["net.minecraft.client.gui.screens.recipebook.GhostSlots$GhostSlot", "net.minecraft.client.gui.screens.recipebook.GhostSlots$GhostSlot#getItem", "net.minecraft.client.gui.screens.recipebook.GhostSlots$GhostSlot#isResultSlot", "net.minecraft.client.gui.screens.recipebook.SlotSelectTime", "net.minecraft.client.gui.screens.recipebook.SlotSelectTime#currentIndex"]
+
+[to]
+hook = "recipe_book_ghost"
+
+[info]
+status = "partial"
+notes = "recipe_book_ghost, on a MenuPart, gives the ghost items the game is about to draw for your own menu: change or clear them there. Vanilla's screens don't ask it."
+since_api = "0.2"

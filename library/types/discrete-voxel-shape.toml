@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.phys.shapes.DiscreteVoxelShape"
+aliases = ["net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape", "net.minecraft.world.phys.shapes.ArrayVoxelShape", "net.minecraft.world.phys.shapes.CubeVoxelShape", "net.minecraft.world.phys.shapes.SubShape", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#<init>", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#fill", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#isFull", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#isFullWide", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#getSize", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#getXSize", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#getYSize", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#getZSize", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#firstFull", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#lastFull", "net.minecraft.world.phys.shapes.DiscreteVoxelShape#forAllBoxes", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#<init>", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#fill", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#isFull", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#isFullWide", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#getSize", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#getXSize", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#getYSize", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#getZSize", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#firstFull", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#lastFull", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#forAllBoxes", "net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape#withFilledBounds", "net.minecraft.world.phys.shapes.SliceShape", "net.minecraft.world.phys.shapes.CubePointRange", "net.minecraft.world.phys.shapes.IndexMerger", "net.minecraft.world.phys.shapes.IndexMerger$IndexConsumer", "net.minecraft.world.phys.shapes.DiscreteVoxelShape$IntFaceConsumer", "net.minecraft.world.phys.shapes.DiscreteVoxelShape$IntLineConsumer"]
+
+[to]
+api = "mod_api::VoxelShape"
+
+[info]
+status = "partial"
+notes = "No grid of cells behind a shape. Build one from boxes with VoxelShape::try_from_boxes, and walk its boxes() to see what it fills."
+since_api = "0.2"

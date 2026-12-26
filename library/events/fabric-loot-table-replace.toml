@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.loot.v3.LootTableEvents"
+member = "REPLACE"
+aliases = ["net.fabricmc.fabric.api.loot.v3.LootTableEvents$Replace"]
+
+[to]
+hook = "loot_table_load"
+
+[info]
+status = "partial"
+notes = "loot_table_load: put your own table's JSON in event.table to replace it. The hook runs once for each table, with its id."
+since_api = "0.2"

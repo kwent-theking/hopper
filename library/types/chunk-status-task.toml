@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.status.ChunkStep"
+aliases = ["net.minecraft.world.level.chunk.status.ChunkPyramid", "net.minecraft.world.level.chunk.status.ChunkDependencies", "net.minecraft.world.level.chunk.status.WorldGenContext", "net.minecraft.world.level.chunk.status.ChunkPyramid#GENERATION_PYRAMID", "net.minecraft.world.level.chunk.status.ChunkPyramid#LOADING_PYRAMID", "net.minecraft.world.level.chunk.status.ChunkPyramid#getStepTo", "net.minecraft.world.level.chunk.status.ChunkStep#targetStatus", "net.minecraft.world.level.chunk.status.ChunkStep#apply", "net.minecraft.world.level.chunk.status.ChunkStep#blockStateWriteRadius", "net.minecraft.world.level.chunk.status.WorldGenContext#level", "net.minecraft.world.level.chunk.status.WorldGenContext#generator"]
+
+[to]
+api = "mod_api::ChunkGenerator"
+
+[info]
+status = "partial"
+notes = "The game's own list of generation steps can't be read or changed. What you can add is a chunk generator (terrain and biomes), a feature or a structure type, each run at its own step."
+since_api = "0.2"

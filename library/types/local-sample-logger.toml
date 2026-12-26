@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.debugchart.LocalSampleLogger"
+
+[to]
+rust = "a VecDeque<f32> of your own"
+
+[info]
+status = "partial"
+notes = "The debug screen's charts aren't open to mods. Keep your own last values in a VecDeque and draw them in a HUD layer."
+since_api = "0.2"

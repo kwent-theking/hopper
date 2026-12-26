@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.serialization.ListBuilder"
+
+[to]
+rust = "Vec::push"
+
+[info]
+status = "direct"
+notes = "Push the values on a Vec, or on a Tag's list for NBT. A value that can't be written is an Err from your own function."
+since_api = "0.2"

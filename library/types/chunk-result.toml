@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkResult"
+aliases = ["net.minecraft.server.level.ChunkResult#orElse", "net.minecraft.server.level.ChunkResult#isSuccess", "net.minecraft.server.level.ChunkResult#ifSuccess", "net.minecraft.server.level.ChunkResult#getError", "net.minecraft.server.level.ChunkResult#of", "net.minecraft.server.level.ChunkResult#orElseThrow"]
+
+[to]
+rust = "Option or Result"
+
+[info]
+status = "partial"
+notes = "No such type: calls that may find no chunk return an Option or a Result. orElse is unwrap_or, isSuccess is_some or is_ok, and ifSuccess an if let."
+since_api = "0.2"

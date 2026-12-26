@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.Heightmap$Types"
+member = "OCEAN_FLOOR"
+aliases = ["net.minecraft.world.level.levelgen.Heightmap$Types#values", "net.minecraft.world.level.levelgen.Heightmap$Types#ordinal", "net.minecraft.world.level.levelgen.Heightmap$Types#getSerializationKey", "net.minecraft.world.level.levelgen.Heightmap$Types#CODEC"]
+
+[to]
+api = "mod_api::Heightmap"
+
+[info]
+status = "partial"
+notes = "Heightmap::OceanFloor; the others are WorldSurface, MotionBlocking and MotionBlockingNoLeaves. In a file, a kind is its constant's name, \"OCEAN_FLOOR\"."
+since_api = "0.2"

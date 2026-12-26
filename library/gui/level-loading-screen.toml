@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.LevelLoadingScreen"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.LevelLoadingScreen#extractChunksForRendering", "net.minecraft.client.gui.screens.LevelLoadingScreen$Reason", "net.minecraft.client.gui.screens.LevelLoadingScreen$Reason#OTHER", "net.minecraft.client.gui.screens.multiplayer.ServerReconfigScreen"]
+
+[to]
+hook = "dimension_transition_screen_draw"
+
+[info]
+status = "partial"
+notes = "Register a loading screen of your own in register_dimension_transition_screen, then draw it whole in dimension_transition_screen_draw, with event.progress and event.reason. The map of chunks being made can't be read."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_dimension_transition_screen"
+notes = "Register a loading screen of your own in register_dimension_transition_screen. The map of chunks being made can't be read."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "isUpgrading"
+aliases = ["net.minecraft.world.level.chunk.ChunkAccess#getHeightAccessorForGeneration", "net.minecraft.world.level.chunk.LevelChunk#setHeightmap", "net.minecraft.world.level.chunk.LevelChunk#replaceBiomes", "net.minecraft.world.level.chunk.LevelChunk#isYSpaceEmpty", "net.minecraft.world.level.chunk.LevelChunk#updateBlockEntityTicker", "net.minecraft.world.level.chunk.LevelChunk#loaded", "net.minecraft.world.level.chunk.LevelChunk#setUnsavedListener", "net.minecraft.world.level.chunk.ChunkAccess#getStartForStructure"]
+
+[to]
+api = "ChunkRef::loaded"
+
+[info]
+status = "partial"
+notes = "A mod works on chunks that are ready: chunk.loaded(host) says so. Heightmaps, tickers and the like are kept by the game; level.set_biome changes a biome, and level.structures_at(host, pos) finds a structure."
+since_api = "0.2"

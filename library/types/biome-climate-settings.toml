@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.Biome$ClimateSettings"
+aliases = ["net.minecraft.world.level.biome.Biome$ClimateSettings#temperature", "net.minecraft.world.level.biome.Biome$ClimateSettings#downfall", "net.minecraft.world.level.biome.Biome$ClimateSettings#hasPrecipitation", "net.minecraft.world.level.biome.Biome$ClimateSettings#temperatureModifier", "net.minecraft.world.level.biome.Biome$ClimateSettings#<init>", "net.minecraft.world.level.biome.Biome$TemperatureModifier", "net.minecraft.world.level.biome.Biome$TemperatureModifier#NONE", "net.minecraft.world.level.biome.Biome$TemperatureModifier#FROZEN"]
+
+[to]
+api = "LevelRef::biome_properties"
+
+[info]
+status = "partial"
+notes = "level.biome_properties(host, \"minecraft:plains\") gives temperature, downfall, has_precipitation and frozen (the temperature modifier). They can't be changed from code: a biome's file, data/<ns>/worldgen/biome/<name>.json, sets them."
+since_api = "0.2"

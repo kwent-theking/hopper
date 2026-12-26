@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.color.block.BlockTintCache"
+
+[to]
+host = "host.refresh_biome_colors"
+
+[info]
+status = "partial"
+notes = "No cache to keep: the game works tints out itself. When the colours you give in biome_colors change, host.refresh_biome_colors() makes it ask again."
+since_api = "0.2"

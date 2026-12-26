@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.JukeboxSong"
+member = "<init>"
+aliases = ["net.minecraft.world.item.JukeboxSong#description", "net.minecraft.world.item.JukeboxSong#STREAM_CODEC", "net.minecraft.world.item.JukeboxSong#fromStack", "net.minecraft.world.item.JukeboxSong#lengthInTicks", "net.minecraft.world.item.JukeboxSong#soundEvent"]
+
+[to]
+host = "host.jukebox_song"
+
+[info]
+status = "partial"
+notes = "A song is a file, data/<id>/jukebox_song/<name>.json: sound_event, description, length_in_seconds and comparator_output. host.jukebox_song(&stack) gives the song of a disc."
+since_api = "0.2"
+
+[sunrise]
+api = "ItemStack::components"
+notes = "A song is a file, data/<id>/jukebox_song/<name>.json: sound_event, description, length_in_seconds and comparator_output. A disc names its song in its minecraft:jukebox_playable component; its length and the rest can't be read from a mod, so keep the ones you need."

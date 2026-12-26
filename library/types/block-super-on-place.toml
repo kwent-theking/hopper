@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "onPlace"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#onPlace", "net.minecraft.world.level.block.MultifaceBlock#onPlace", "net.minecraft.world.level.block.MultifaceSpreadeableBlock#onPlace"]
+
+[to]
+hook = "on_place"
+
+[info]
+status = "partial"
+notes = "on_place on your block's part: the block was just written into the level, by a player, a command or a piston. The old state is in the event. Server side."
+since_api = "0.2"

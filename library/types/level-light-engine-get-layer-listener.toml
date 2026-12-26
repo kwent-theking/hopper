@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.lighting.LevelLightEngine"
+member = "getLayerListener"
+aliases = ["net.minecraft.world.level.lighting.LevelLightEngine#getRawBrightness", "net.minecraft.server.level.ThreadedLevelLightEngine#getLayerListener", "net.minecraft.server.level.ThreadedLevelLightEngine#getRawBrightness", "net.minecraft.world.level.Level#getLightEngine", "net.minecraft.server.level.ServerLevel#getLightEngine", "net.minecraft.world.level.LevelReader#getLightEngine", "net.minecraft.world.level.chunk.ChunkSource#getLightEngine", "net.minecraft.server.level.ServerChunkCache#getLightEngine", "net.minecraft.world.level.LevelAccessor#getLightEngine", "net.minecraft.world.level.BlockAndLightGetter#getLightEngine"]
+
+[to]
+api = "LevelRef::brightness"
+
+[info]
+status = "partial"
+notes = "No light engine object. level.brightness(host, LightLayer::Block, pos) or LightLayer::Sky reads one kind of light, 0 to 15, on both sides. Server side, level.check_light(host, pos) and level.relight_chunks(host, &[[x, z]]) work light out again."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "setYRot"
+aliases = ["net.minecraft.server.level.ServerPlayer#setXRot"]
+
+[to]
+api = "EntityRef::set_rotation"
+
+[info]
+status = "partial"
+notes = "Server side: player.entity().set_rotation(host, yaw, pitch) turns the player and tells their client."
+since_api = "0.2"

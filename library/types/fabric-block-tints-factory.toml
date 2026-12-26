@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.rendering.v1.BlockTintsFactory"
+aliases = ["net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry#getFactory"]
+
+[to]
+host = "host.block_tint_color"
+
+[info]
+status = "partial"
+notes = "The tint of a block that others registered can't be fetched as an object: host.block_tint_color(..) gives the colour itself. Your own goes in register_block_tint_sources."
+since_api = "0.2"

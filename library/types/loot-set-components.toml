@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.SetComponentsFunction"
+aliases = ["net.minecraft.world.level.storage.loot.functions.SetCustomDataFunction", "net.minecraft.world.level.storage.loot.functions.SetCustomModelDataFunction", "net.minecraft.world.level.storage.loot.functions.ToggleTooltips"]
+
+[to]
+rust = "minecraft:set_components in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"modifier\" in the loot table JSON: {\"type\": \"minecraft:set_components\", \"components\": {\"minecraft:trim\": {...}}}, the components written as in any item JSON. minecraft:set_custom_data (\"tag\"), minecraft:set_custom_model_data and minecraft:toggle_tooltips (\"toggles\") are written the same way. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

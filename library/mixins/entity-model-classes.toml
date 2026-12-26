@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.AnimationUtils"
+member = "animateZombieArms"
+aliases = ["net.minecraft.client.model.ArmorStandModelTransformer#apply", "net.minecraft.client.model.geom.builders.CubeDefinition#bake", "net.minecraft.client.model.monster.warden.WardenModel#createBioluminescentLayer", "net.minecraft.client.model.monster.warden.WardenModel#createHeartLayer", "net.minecraft.client.model.monster.warden.WardenModel#createPulsatingSpotsLayer", "net.minecraft.client.model.monster.warden.WardenModel#createTendrilsLayer", "net.minecraft.client.model.monster.witch.WitchModel#createBodyLayer", "net.minecraft.client.model.player.PlayerEarsModel#createEarsLayer", "net.minecraft.client.model.player.PlayerModel#createArmorMeshSet", "net.minecraft.client.model.player.PlayerModel#createMesh"]
+
+[to]
+hook = "living_model_posed"
+
+[info]
+status = "partial"
+notes = "living_model_posed changes a living entity's parts after vanilla has posed them. The shape of a vanilla model can't be changed, but part.visible hides a piece of it, and register_entity_layers draws more on top."
+since_api = "0.2"
+
+[sunrise]
+hook = "living_model_posed"
+notes = "living_model_posed changes a living entity's parts after vanilla has posed them. The shape of a vanilla model can't be changed, but register_entity_layers draws more on top."

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "setTooltip"
-aliases = ["net.minecraft.client.gui.components.SpriteIconButton#setTooltip"]
+aliases = ["net.minecraft.client.gui.components.SpriteIconButton#setTooltip", "net.minecraft.client.gui.components.ImageButton#setTooltip", "net.minecraft.client.gui.components.AbstractButton#setTooltip", "net.minecraft.client.gui.components.MultiLineTextWidget#setTooltip"]
 
 [to]
 hook = "screen_render_post"

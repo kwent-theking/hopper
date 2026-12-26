@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "registries"
+aliases = ["net.minecraft.server.MinecraftServer#levelKeys", "net.minecraft.server.level.ServerLevel#holderLookup", "net.minecraft.server.level.ServerLevel#palettedContainerFactory", "net.minecraft.server.RegistryLayer", "net.minecraft.world.level.Level#holderLookup", "net.minecraft.world.level.Level#palettedContainerFactory", "net.minecraft.world.level.LevelAccessor#holderLookup"]
+
+[to]
+rust = "ids (mymod:ruby)"
+
+[info]
+status = "partial"
+notes = "No registry objects: levels, items and the rest are ids. host.level(id) finds a level, and a datapack file or a register hook adds an entry."
+since_api = "0.2"

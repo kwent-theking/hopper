@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.resources.language.I18n"
+
+[to]
+host = "host.translate"
+
+[info]
+status = "partial"
+notes = "host.translate(key) gives the text of a key in the chosen language, None without one, and Text::translate(key, vec![]) a text that is looked up as it is shown."
+since_api = "0.2"

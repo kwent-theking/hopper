@@ -311,11 +311,11 @@ mod tests {
         assert_eq!((on.shown.as_str(), on.status), ("hook frame_graph_setup", Status::Partial));
 
         // A table with only notes and status keeps the mapping.
-        let failure = entry("draw/command-source-stack-send-failure");
-        let (h, s) = (failure.on(Target::Horizon), failure.on(Target::Sunrise));
+        let offset = entry("types/block-behaviour-offset-type-xz");
+        let (h, s) = (offset.on(Target::Horizon), offset.on(Target::Sunrise));
         assert_eq!((h.host, h.status), (s.host, Status::Partial));
         assert_eq!(s.status, Status::Direct);
-        assert!(s.notes.contains(".failure(") && h.notes.contains("no failure line"));
+        assert!(h.host.is_some() && s.notes != h.notes);
 
         // Sunrise's own way of a hook.
         assert_eq!(entry("events/brigadier-command-context").on(Target::Sunrise).hook, Some("register_client_commands"));

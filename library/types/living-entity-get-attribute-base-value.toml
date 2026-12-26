@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "getAttributeBaseValue"
+aliases = ["net.minecraft.world.entity.monster.cubemob.MagmaCube#getAttributeBaseValue", "net.minecraft.world.entity.monster.zombie.Zombie#getAttributeBaseValue", "net.minecraft.world.entity.animal.equine.AbstractHorse#getAttributeBaseValue", "net.minecraft.server.level.ServerPlayer#getAttributeBaseValue"]
+
+[to]
+api = "LivingRef::attribute_base"
+
+[info]
+status = "partial"
+notes = "living.attribute_base(host, \"minecraft:max_health\") is the value before modifiers; set_attribute_base changes it on the server."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "getDrops"
+aliases = ["net.minecraft.world.level.block.CeilingHangingSignBlock#getLootTable", "net.minecraft.world.level.block.RotatedPillarBlock#spawnAfterBreak", "net.minecraft.world.level.block.HalfTransparentBlock#spawnAfterBreak", "net.minecraft.world.level.block.StandingSignBlock#getLootTable"]
+
+[to]
+hook = "block_drops"
+
+[info]
+status = "partial"
+notes = "What a block drops is its loot table, data/<id>/loot_table/blocks/<name>.json. block_drops hears the stacks and the experience a broken block gives, just before they fall, and can change both."
+since_api = "0.2"

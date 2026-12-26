@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.Validatable"
+aliases = ["net.minecraft.world.level.storage.loot.ValidationContextSource", "net.minecraft.world.level.storage.loot.Validatable#validate", "net.minecraft.world.level.storage.loot.Validatable#validateHolder", "net.minecraft.world.level.storage.loot.ValidationContext", "net.minecraft.world.level.storage.loot.ValidationContext#<init>", "net.minecraft.world.level.storage.loot.ValidationContext#forChild", "net.minecraft.world.level.storage.loot.LootContextUser", "net.minecraft.world.level.storage.loot.LootContextUser#validate"]
+
+[to]
+rust = "nothing to write"
+
+[info]
+status = "partial"
+notes = "The game checks loot tables, conditions and advancements by itself when it loads them, yours too, and logs what is wrong. A mod has nothing to call."
+since_api = "0.2"

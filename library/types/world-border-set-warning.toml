@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.border.WorldBorder"
+member = "setWarningBlocks"
+aliases = ["net.minecraft.world.level.border.WorldBorder#setWarningTime"]
+
+[to]
+api = "LevelRef::set_world_border_warning"
+
+[info]
+status = "partial"
+notes = "Server side: level.set_world_border_warning sets the distance and the time together."
+since_api = "0.2"

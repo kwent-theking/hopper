@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.border.WorldBorder"
+member = "addListener"
+aliases = ["net.minecraft.world.level.border.WorldBorder#removeListener", "net.minecraft.world.level.border.BorderChangeListener"]
+
+[to]
+hook = "world_border_bounds_changed"
+
+[info]
+status = "partial"
+notes = "No listener to add: use the world_border_bounds_changed, world_border_bounds_change_finish and world_border_center_changed hooks."
+since_api = "0.2"

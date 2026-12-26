@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.particle.SingleQuadParticle"
 member = "<init>"
-aliases = ["net.minecraft.client.particle.SpriteSet#get", "net.minecraft.client.particle.SingleQuadParticle$Layer#TRANSLUCENT", "net.minecraft.client.particle.SpriteSet#first", "net.minecraft.client.particle.SingleQuadParticle#tick", "net.minecraft.client.particle.SingleQuadParticle$Layer#OPAQUE"]
+aliases = ["net.minecraft.client.particle.SpriteSet#get", "net.minecraft.client.particle.SingleQuadParticle$Layer#TRANSLUCENT", "net.minecraft.client.particle.SpriteSet#first", "net.minecraft.client.particle.SingleQuadParticle#tick", "net.minecraft.client.particle.SingleQuadParticle$Layer#OPAQUE", "net.minecraft.client.particle.ParticleResources$MutableSpriteSet#first", "net.minecraft.client.particle.ParticleResources$MutableSpriteSet#get"]
 
 [to]
 hook = "register_particle_providers"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.packs.resources.ReloadableResourceManager"
+member = "registerReloadListener"
+
+[to]
+hook = "add_client_reload_listeners"
+
+[info]
+status = "partial"
+notes = "add_client_reload_listeners registers a listener for resource packs, and add_server_reload_listeners one for data packs. client_resources_reloaded comes when a resource reload is done."
+since_api = "0.2"

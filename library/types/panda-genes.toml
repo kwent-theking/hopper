@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.panda.Panda"
+member = "getMainGene"
+aliases = ["net.minecraft.world.entity.animal.panda.Panda#getHiddenGene", "net.minecraft.world.entity.animal.panda.Panda#getVariant", "net.minecraft.world.entity.animal.panda.Panda#setMainGene", "net.minecraft.world.entity.animal.panda.Panda#setHiddenGene"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has MainGene and HiddenGene, such as \"lazy\" or \"brown\". brown and weak only show when both are the same."
+since_api = "0.2"

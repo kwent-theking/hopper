@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.GuiEventListener"
+member = "getRectangle"
+aliases = ["net.minecraft.client.gui.components.events.GuiEventListener#getBorderForArrowNavigation", "net.minecraft.client.gui.components.PlainTextButton#getRectangle", "net.minecraft.client.gui.layouts.LayoutElement#getRectangle", "net.minecraft.client.gui.components.tabs.TabNavigationBar#getRectangle", "net.minecraft.client.gui.components.tabs.MenuTabBar#getRectangle", "net.minecraft.client.gui.components.AbstractSelectionList$Entry#getRectangle", "net.minecraft.client.gui.components.AbstractWidget#getRectangle"]
+
+[to]
+api = "Button::rect"
+
+[info]
+status = "partial"
+notes = "button.rect is [x, y, width, height] in GUI pixels, and the draw calls take such an array as it is. A widget of your own keeps its rectangle itself."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::bounds"
+notes = "bounds() of a ScreenWidget, or rect of a listed ScreenChild, is [x, y, width, height] in GUI pixels."

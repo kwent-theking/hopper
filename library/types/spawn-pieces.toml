@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ConversionType"
+member = "SINGLE"
+aliases = ["net.minecraft.world.entity.EntitySpawnRequest#reason", "net.minecraft.world.entity.PostSpawnProcessor#andThen", "net.minecraft.world.entity.PostSpawnProcessor#apply", "net.minecraft.world.entity.SpawnPlacementType#isSpawnPositionOk", "net.minecraft.world.entity.Targeting#getTarget", "net.minecraft.world.entity.EquipmentTable#<init>", "net.minecraft.world.entity.variant.PriorityProvider$UnpackedEntry#<init>"]
+
+[to]
+api = "LevelRef::spawn_mob"
+
+[info]
+status = "partial"
+notes = "Server side: level.spawn_mob(host, kind, pos, reason) makes a mob and puts it in the world, and what you want to change you change after, on the EntityRef it gives. finalize_spawn has event.reason. mob_spawn_placement_check is asked whether a kind may spawn at a place."
+since_api = "0.2"

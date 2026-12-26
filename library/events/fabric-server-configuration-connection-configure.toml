@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents"
 member = "CONFIGURE"
-aliases = ["net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents", "net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure"]
+aliases = ["net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents", "net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure", "net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents#DISCONNECT", "net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Disconnect"]
 
 [to]
 hook = "player_logged_in"

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.behavior.Behavior"
+member = "start"
+aliases = ["net.minecraft.world.entity.ai.behavior.Behavior#stop", "net.minecraft.world.entity.ai.behavior.Behavior#tick", "net.minecraft.world.entity.ai.behavior.Behavior#checkExtraStartConditions", "net.minecraft.world.entity.ai.behavior.Behavior#<init>", "net.minecraft.world.entity.ai.behavior.BehaviorControl", "net.minecraft.world.entity.ai.behavior.Behavior#canStillUse", "net.minecraft.world.entity.ai.behavior.Behavior#tryStart", "net.minecraft.world.entity.ai.behavior.Behavior#tickOrStop", "net.minecraft.world.entity.ai.behavior.Behavior#doStop", "net.minecraft.world.entity.ai.behavior.Behavior#getStatus", "net.minecraft.world.entity.ai.behavior.Behavior#timedOut", "net.minecraft.world.entity.ai.behavior.Behavior#hasRequiredMemories", "net.minecraft.world.entity.ai.behavior.BehaviorControl#tryStart", "net.minecraft.world.entity.ai.behavior.BehaviorControl#tickOrStop", "net.minecraft.world.entity.ai.behavior.BehaviorControl#getStatus", "net.minecraft.world.entity.ai.behavior.BehaviorControl#doStop", "net.minecraft.world.entity.ai.behavior.BehaviorControl#debugString"]
+
+[to]
+api = "mod_api::Behavior"
+
+[info]
+status = "partial"
+notes = "A struct that implements Behavior: name, check_extra_start_conditions, start, can_still_use, tick and stop. Add it in register_behaviors with behaviors.add(activity, priority, min_ticks, max_ticks, entry_conditions, behavior); the entry conditions are the memories. The game starts and stops it."
+since_api = "0.2"
+
+[sunrise]
+notes = "A struct that implements Behavior: name, check_extra_start_conditions, start, can_still_use, tick and stop. Add it in register_behaviors with event.behaviors.add(activity, priority, min_ticks, max_ticks, entry_conditions, behavior); the entry conditions are the memories. The game starts and stops it."

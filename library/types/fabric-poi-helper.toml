@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.object.builder.v1.world.poi.PoiHelper"
+
+[to]
+hook = "extend_poi_types"
+
+[info]
+status = "partial"
+notes = "extend_poi_types adds your blocks' states to one of the game's own types, such as minecraft:home. A type of your own can't be made."
+since_api = "0.2"

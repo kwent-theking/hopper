@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "canUseSlot"
+aliases = ["net.minecraft.world.entity.LivingEntity#isEquippableInSlot", "net.minecraft.world.entity.animal.equine.AbstractHorse#isEquippableInSlot", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#canUseSlot", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#isEquippableInSlot", "net.minecraft.world.entity.animal.happyghast.HappyGhast#canUseSlot"]
+
+[to]
+hook = "can_equip"
+
+[info]
+status = "partial"
+notes = "can_equip on an item part: whether your item may go in a slot. For vanilla's items, the minecraft:equippable component says the slot and which entities may wear it. What slots a mob has can't be changed."
+since_api = "0.2"

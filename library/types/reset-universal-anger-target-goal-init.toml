@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal"]
+
+[to]
+api = "GoalRegistrar::add_goal"
+
+[info]
+status = "partial"
+notes = "There is no ready one to add. It makes every mob of a kind angry at whom hurt one of them, when the game rule universal_anger is on: do it in living_damage_post with mob.set_target on the ones near by. Write it as your own Goal in register_goals on an entity Part."
+since_api = "0.2"

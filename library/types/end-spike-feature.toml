@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.EndSpikeFeature$EndSpike"
+member = "getCenterX"
+aliases = ["net.minecraft.world.level.levelgen.feature.EndSpikeFeature$EndSpike#getCenterZ", "net.minecraft.world.level.levelgen.feature.EndSpikeFeature$EndSpike#getTopBoundingBox", "net.minecraft.world.level.levelgen.feature.EndSpikeFeature#<init>", "net.minecraft.world.level.levelgen.feature.EndSpikeFeature#place"]
+
+[to]
+api = "LevelRef::dragon_fight_reset_spike_crystals"
+
+[info]
+status = "partial"
+notes = "The End's pillars aren't given as a list: ten stand in a circle 42 blocks from the middle, and end_crystal_destroyed hears each crystal go. level.dragon_fight_reset_spike_crystals(host) takes the beams and the protection off the crystals. Their size and place are vanilla's."
+since_api = "0.2"

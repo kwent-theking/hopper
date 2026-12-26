@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.common.ClientboundDisconnectPacket"
+aliases = ["net.minecraft.network.protocol.common.ClientboundServerLinksPacket", "net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket", "net.minecraft.network.protocol.common.ClientboundStoreCookiePacket", "net.minecraft.network.protocol.common.ClientboundTransferPacket", "net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket", "net.minecraft.network.protocol.game.ClientboundStartConfigurationPacket", "net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket", "net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket"]
+
+[to]
+api = "PlayerRef::disconnect"
+
+[info]
+status = "partial"
+notes = "These steer the connection, and the packet hooks don't hear them. Server side, player.disconnect(host, reason) sends a player away; in the client, host.disconnect(Some(reason)) leaves."
+since_api = "0.2"

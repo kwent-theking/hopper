@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "extractRenderState"
-aliases = ["net.minecraft.client.gui.components.ImageButton#extractRenderState", "net.minecraft.client.gui.components.MultiLineTextWidget#extractRenderState", "net.minecraft.client.gui.components.AbstractSliderButton#extractRenderState", "net.minecraft.client.gui.components.MultiLineEditBox#extractRenderState", "net.minecraft.client.gui.components.FocusableTextWidget#extractRenderState", "net.minecraft.client.gui.components.SpriteIconButton#extractRenderState", "net.minecraft.client.gui.components.AbstractButton#extractRenderState", "net.minecraft.client.gui.components.AbstractWidget#render"]
+aliases = ["net.minecraft.client.gui.components.ImageButton#extractRenderState", "net.minecraft.client.gui.components.MultiLineTextWidget#extractRenderState", "net.minecraft.client.gui.components.AbstractSliderButton#extractRenderState", "net.minecraft.client.gui.components.MultiLineEditBox#extractRenderState", "net.minecraft.client.gui.components.FocusableTextWidget#extractRenderState", "net.minecraft.client.gui.components.SpriteIconButton#extractRenderState", "net.minecraft.client.gui.components.AbstractButton#extractRenderState", "net.minecraft.client.gui.components.AbstractWidget#render", "net.minecraft.client.gui.components.PlainTextButton#extractRenderState"]
 
 [to]
 api = "Widgets::draw"

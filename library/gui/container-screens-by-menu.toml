@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.ContainerScreen"
+aliases = ["net.minecraft.client.gui.screens.inventory.ContainerScreen#<init>", "net.minecraft.client.gui.screens.inventory.CraftingScreen#<init>", "net.minecraft.client.gui.screens.inventory.FurnaceScreen", "net.minecraft.client.gui.screens.inventory.BlastFurnaceScreen", "net.minecraft.client.gui.screens.inventory.SmokerScreen", "net.minecraft.client.gui.screens.inventory.HopperScreen#<init>", "net.minecraft.client.gui.screens.inventory.MerchantScreen#<init>", "net.minecraft.client.gui.screens.inventory.MerchantScreen#title", "net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen#<init>"]
+
+[to]
+api = "ScreenView::menu"
+
+[info]
+status = "partial"
+notes = "Container screens have no class of their own here. In a screen hook, event.screen.id is \"inventory\" and event.screen.menu says which one it is: minecraft:generic_9x3 for a chest, crafting, furnace, blast_furnace, smoker, brewing_stand, hopper, generic_3x3 (dispenser, dropper), beacon, grindstone, loom, shulker_box, cartography_table, crafter_3x3, smithing or merchant. You can't open one without its menu."
+since_api = "0.2"

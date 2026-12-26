@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.permissions.PermissionSet"
+member = "ALL_PERMISSIONS"
+aliases = ["net.minecraft.server.permissions.PermissionSet#NO_PERMISSIONS", "net.minecraft.server.permissions.PermissionProviderCheck", "net.minecraft.server.permissions.PermissionSetSupplier", "net.minecraft.server.permissions.PermissionSetUnion", "net.minecraft.server.permissions.PermissionCheck$AlwaysPass", "net.minecraft.commands.ParseContext#permissions", "net.minecraft.commands.suggestions.SuggestionContext#permissions"]
+
+[to]
+api = "mod_api::PermissionLevel"
+
+[info]
+status = "partial"
+notes = "A set of permissions is a PermissionLevel: Owners for all, All for none. player.permission_level(host) is a player's, from 0 to 4, on the server."
+since_api = "0.2"

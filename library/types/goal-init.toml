@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.ai.goal.Goal"
 member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.Goal", "net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal#getServerLevel"]
 
 [to]
 api = "GoalRegistrar::add_goal"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BonemealableFeaturePlacerBlock"
+member = "performBonemeal"
+
+[to]
+hook = "bonemeal"
+
+[info]
+status = "partial"
+notes = "bonemeal: bone meal is about to be used on a block. Return Flow::Cancel to stop it and do your own."
+since_api = "0.2"

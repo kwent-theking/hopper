@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.SlotRange"
+member = "slots"
+aliases = ["net.minecraft.world.inventory.SlotRange#size"]
+
+[to]
+rust = "a Vec of slot numbers"
+
+[info]
+status = "partial"
+notes = "A name such as container.* or armor.chest stands for some slot numbers in commands. Keep the numbers you mean in a Vec; /item takes the names."
+since_api = "0.2"

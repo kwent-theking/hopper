@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkHolder"
+member = "getPos"
+
+[to]
+api = "ChunkRef::pos"
+
+[info]
+status = "partial"
+notes = "No holder: a ChunkRef names the chunk, and chunk.pos() is [x, z]."
+since_api = "0.2"

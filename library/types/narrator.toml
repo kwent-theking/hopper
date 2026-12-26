@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "com.mojang.text2speech.Narrator"
+member = "EMPTY"
+aliases = ["com.mojang.text2speech.Narrator#clear", "com.mojang.text2speech.NarratorLinux", "com.mojang.text2speech.Narrator$InitializeException", "com.mojang.text2speech.OperatingSystem"]
+
+[to]
+host = "host.narrate"
+
+[info]
+status = "partial"
+notes = "host.narrate(&text, narration) reads a line aloud with the narrator the player has turned on. The speech engine itself isn't open to mods; std::env::consts::OS names the system."
+since_api = "0.2"

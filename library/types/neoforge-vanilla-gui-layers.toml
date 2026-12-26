@@ -1,6 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.client.gui.VanillaGuiLayers"
+aliases = ["net.neoforged.neoforge.client.gui.VanillaHudLayers"]
 
 [to]
 hook = "gui_layer_pre"

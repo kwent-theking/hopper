@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ChatDecorator"
+aliases = ["net.minecraft.network.chat.OutgoingChatMessage"]
+
+[to]
+hook = "server_chat"
+
+[info]
+status = "partial"
+notes = "Server side: server_chat hears each chat message before it is sent out. Change its message, or cancel it and send your own line."
+since_api = "0.2"

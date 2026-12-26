@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "findSlotMatchingCraftingIngredient"
+aliases = ["net.minecraft.world.entity.player.Inventory#getDisplayName", "net.minecraft.world.entity.player.Inventory#getTimesChanged", "net.minecraft.world.entity.player.Inventory#hasAnyMatching", "net.minecraft.world.entity.player.Inventory#hasAnyOf", "net.minecraft.world.entity.player.Inventory#isEmpty", "net.minecraft.world.entity.player.Inventory#isUsableForCrafting", "net.minecraft.world.entity.player.Inventory#removeItemNoUpdate", "net.minecraft.world.entity.player.Inventory#replaceWith", "net.minecraft.world.entity.player.Inventory#tick"]
+
+[to]
+api = "PlayerRef::inventory_slots"
+
+[info]
+status = "partial"
+notes = "Server side: player.inventory_slots(host) lists the slots that hold something, as (number, stack): empty means an empty list, and .iter().any(..) finds a stack. player.set_inventory_slot(host, slot, stack) writes one, None to clear it. The game ticks and saves it by itself; to notice a change, keep the last list and compare."
+since_api = "0.2"
+
+[sunrise]
+api = "PlayerRef::with_inventory"
+notes = "Server side: player.with_inventory(host, |inv| ...) lends the inventory by slot number: go through it to find a stack or see that it is empty. player.set_inventory_slot(host, slot, stack) writes one, None to clear it. The game ticks and saves it by itself; to notice a change, keep what you saw and compare."

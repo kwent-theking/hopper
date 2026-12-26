@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.OptionInstance$Enum"
 member = "<init>"
+aliases = ["net.minecraft.client.OptionInstance$ButtonFactory", "net.minecraft.client.gui.components.CycleButton$DisplayState", "net.minecraft.client.gui.components.CycleButton$SpriteSupplier", "net.minecraft.client.gui.components.AbstractCycleButton$ValueListSupplier", "net.minecraft.client.OptionInstance$Enum#valueListSupplier", "net.minecraft.client.OptionInstance$Enum#values"]
 
 [to]
 api = "SettingSpec::choice"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntity"
+member = "getModelData"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntity#requestModelDataUpdate", "net.minecraft.world.level.block.entity.BlockEntity#getRenderData"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "No model data object. What a block looks like comes from its state and its synced data: set the state, or draw it yourself in block_entity_submit from the block entity's data."
+since_api = "0.2"

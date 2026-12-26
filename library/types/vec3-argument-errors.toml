@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.coordinates.Vec3Argument"
+member = "getCoordinates"
+aliases = ["net.minecraft.commands.arguments.coordinates.Vec3Argument#ERROR_NOT_COMPLETE", "net.minecraft.commands.arguments.coordinates.Vec3Argument#ERROR_MIXED_TYPE"]
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "partial"
+notes = "Write the argument in the usage as <name:vec3>. In run_mod_command, event.command.argument(\"name\") gives CommandArgumentValue::Vec3([x, y, z]), with ~ and ^ already worked out. The host answers a position that is cut short or mixes ~ and ^."
+since_api = "0.2"
+
+[sunrise]
+notes = "Write the argument in the usage as <name:vec3>. In the closure given to Command::executes, invocation.argument(\"name\") gives CommandArgumentValue::Vec3([x, y, z]), with ~ and ^ already worked out. The host answers a position that is cut short or mixes ~ and ^."

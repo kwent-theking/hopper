@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "onDisconnect"
+aliases = ["net.minecraft.server.network.ServerGamePacketListenerImpl#removePlayerFromWorld"]
+
+[to]
+hook = "player_logged_out"
+
+[info]
+status = "partial"
+notes = "player_logged_out: a player left the game, by any path. They are already gone from the player list."
+since_api = "0.2"

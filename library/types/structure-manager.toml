@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.StructureManager"
+
+[to]
+api = "LevelRef::structures_at"
+
+[info]
+status = "partial"
+notes = "Server side: level.structures_at(host, pos) lists the structures at a place, with in_piece for whether a piece covers it, and level.find_nearest_structure looks for one."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::structures_with_piece_at"
+notes = "Server side: level.structures_with_piece_at lists the structures with a piece at a place, level.structures_at the ones whose whole box covers it, and level.find_nearest_structure looks for one."

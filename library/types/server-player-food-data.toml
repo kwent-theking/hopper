@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "foodData"
+
+[to]
+api = "PlayerRef::food"
+
+[info]
+status = "partial"
+notes = "player.food(host) is the food level, the saturation and the exhaustion in one. set_food_level and set_exhaustion change them, on the server."
+since_api = "0.2"

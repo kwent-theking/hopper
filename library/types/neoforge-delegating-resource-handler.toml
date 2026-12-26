@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.DelegatingResourceHandler"
+
+[to]
+api = "mod_api::ResourceHandler"
+
+[info]
+status = "partial"
+notes = "Write a small struct that holds the inner handler and implements ResourceHandler: change the calls you want and pass the rest on."
+since_api = "0.2"

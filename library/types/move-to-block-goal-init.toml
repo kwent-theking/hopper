@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.MoveToBlockGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.MoveToBlockGoal"]
+
+[to]
+api = "GoalRegistrar::add_goal"
+
+[info]
+status = "partial"
+notes = "There is no ready one to add. In can_use, look at the blocks around the mob every so often and keep the position you like; walk there with cx.move_to and do the work when it is near. Write it as your own Goal in register_goals on an entity Part."
+since_api = "0.2"

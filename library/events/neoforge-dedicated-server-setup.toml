@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupEvent"
+
+[to]
+hook = "server_starting"
+
+[info]
+status = "partial"
+notes = "server_starting, when host.dist() is the dedicated server."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.NoiseRouter"
+member = "finalDensity"
+aliases = ["net.minecraft.world.level.levelgen.NoiseRouter#chunkSurfaceLevel", "net.minecraft.world.level.levelgen.NoiseRouter#continents", "net.minecraft.world.level.levelgen.NoiseRouter#depth", "net.minecraft.world.level.levelgen.NoiseRouter#erosion", "net.minecraft.world.level.levelgen.NoiseRouter#ridges", "net.minecraft.world.level.levelgen.NoiseRouter#temperature", "net.minecraft.world.level.levelgen.NoiseRouter#vegetation", "net.minecraft.world.level.levelgen.NoiseRouter#<init>"]
+
+[to]
+rust = "\"noise_router\" in data/<ns>/worldgen/noise_settings/<name>.json"
+
+[info]
+status = "partial"
+notes = "Keys of \"noise_router\" in a noise settings file, data/<ns>/worldgen/noise_settings/<name>.json: final_density, chunk_surface_level, continents, depth, erosion, ridges, temperature and vegetation, each a density function. A running world's can't be asked for a value."
+since_api = "0.2"

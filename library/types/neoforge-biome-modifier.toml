@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.world.BiomeModifier"
+aliases = ["net.neoforged.neoforge.common.world.BiomeModifier$Phase", "net.neoforged.neoforge.common.world.ModifiableBiomeInfo", "net.neoforged.neoforge.common.world.ModifiableBiomeInfo$BiomeInfo", "net.neoforged.neoforge.common.world.ModifiableBiomeInfo$BiomeInfo$Builder", "net.neoforged.neoforge.common.world.BiomeGenerationSettingsBuilder"]
+
+[to]
+api = "mod_api::BiomeModifierOperation"
+
+[info]
+status = "partial"
+notes = "No modifier code of your own runs for each biome: declare data ones, r.declare_biome_modifier(path, BiomeModifier { biomes, operation }), or ship them as files in data/<id>/neoforge/biome_modifier/."
+since_api = "0.2"

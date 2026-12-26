@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.MapDecorations"
+member = "decorations"
+aliases = ["net.minecraft.world.item.component.MapDecorations#EMPTY", "net.minecraft.world.item.component.MapDecorations$Entry#type", "net.minecraft.world.item.component.MapDecorations$Entry#x", "net.minecraft.world.item.component.MapDecorations$Entry#z", "net.minecraft.world.item.component.MapDecorations$Entry#rotation"]
+
+[to]
+rust = "the minecraft:map_decorations component"
+
+[info]
+status = "partial"
+notes = "The marks an explorer map comes with is the minecraft:map_decorations component: a name for each, with type (\"minecraft:red_x\"), x, z and rotation. Set it in the declared Item's components, as (\"minecraft:map_decorations\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

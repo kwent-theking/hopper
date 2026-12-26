@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.LocalMobCapCalculator"
+member = "chunkMap"
+aliases = ["net.minecraft.world.level.LocalMobCapCalculator#getPlayersNear", "net.minecraft.world.level.LocalMobCapCalculator#playerMobCounts", "net.minecraft.world.level.LocalMobCapCalculator$MobCounts#counts", "net.minecraft.world.level.LocalMobCapCalculator$MobCounts#add", "net.minecraft.world.level.LocalMobCapCalculator$MobCounts#canSpawn", "net.minecraft.world.level.NaturalSpawner#MAGIC_NUMBER", "net.minecraft.world.level.NaturalSpawner#isValidEmptySpawnBlock", "net.minecraft.world.level.NaturalSpawner$AfterSpawnCallback", "net.minecraft.world.level.NaturalSpawner$SpawnPredicate"]
+
+[to]
+api = "LevelRef::spawn_limits"
+
+[info]
+status = "partial"
+notes = "Server side: level.spawn_limits(host) gives how many mobs of each category may live, per 289 loaded chunks, and level.set_spawn_limits changes it. How many there are now is yours to count, over the entities you find."
+since_api = "0.2"

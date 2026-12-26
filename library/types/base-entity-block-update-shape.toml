@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BaseEntityBlock"
 member = "updateShape"
-aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#updateShape", "net.minecraft.world.level.block.DispenserBlock#updateShape", "net.minecraft.world.level.block.ButtonBlock#updateShape", "net.minecraft.world.level.block.BrushableBlock#updateShape", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#updateShape", "net.minecraft.world.level.block.BedBlock#updateShape", "net.minecraft.world.level.block.FenceGateBlock#updateShape"]
+aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#updateShape", "net.minecraft.world.level.block.DispenserBlock#updateShape", "net.minecraft.world.level.block.ButtonBlock#updateShape", "net.minecraft.world.level.block.BrushableBlock#updateShape", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#updateShape", "net.minecraft.world.level.block.BedBlock#updateShape", "net.minecraft.world.level.block.FenceGateBlock#updateShape", "net.minecraft.world.level.block.AbstractCandleBlock#updateShape", "net.minecraft.world.level.block.CrossCollisionBlock#updateShape", "net.minecraft.world.level.block.MultifaceBlock#updateShape", "net.minecraft.world.level.block.MultifaceSpreadeableBlock#updateShape", "net.minecraft.world.level.block.GrowingPlantHeadBlock#updateShape", "net.minecraft.world.level.block.TallFlowerBlock#updateShape", "net.minecraft.world.level.block.GrowingPlantBodyBlock#updateShape"]
 
 [to]
 hook = "update_shape"

@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.entity.Mob"
 member = "doHurtTarget"
-aliases = ["net.minecraft.world.entity.PathfinderMob#doHurtTarget", "net.minecraft.world.entity.monster.Monster#doHurtTarget", "net.minecraft.world.entity.monster.cubemob.Slime#doHurtTarget", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#doHurtTarget", "net.minecraft.world.entity.animal.Animal#doHurtTarget", "net.minecraft.world.entity.animal.fish.AbstractFish#doHurtTarget", "net.minecraft.world.entity.monster.spider.Spider#doHurtTarget"]
+aliases = ["net.minecraft.world.entity.PathfinderMob#doHurtTarget", "net.minecraft.world.entity.monster.Monster#doHurtTarget", "net.minecraft.world.entity.monster.cubemob.Slime#doHurtTarget", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#doHurtTarget", "net.minecraft.world.entity.animal.Animal#doHurtTarget", "net.minecraft.world.entity.animal.fish.AbstractFish#doHurtTarget", "net.minecraft.world.entity.monster.spider.Spider#doHurtTarget", "net.minecraft.world.entity.animal.golem.IronGolem#doHurtTarget", "net.minecraft.world.entity.monster.creaking.Creaking#doHurtTarget", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#dealDamage", "net.minecraft.world.entity.monster.zombie.Zombie#doHurtTarget"]
 
 [to]
 hook = "living_incoming_damage"

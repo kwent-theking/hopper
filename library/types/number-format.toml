@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.numbers.NumberFormat"
+aliases = ["net.minecraft.network.chat.numbers.StyledFormat"]
+
+[to]
+api = "mod_api::text::TextStyle"
+
+[info]
+status = "partial"
+notes = "How a score is shown is the objective's own setting, which the game applies in the sidebar and the Tab list. Where you draw a score yourself, give its text a TextStyle: the sidebar's default is red, the Tab list's yellow."
+since_api = "0.2"

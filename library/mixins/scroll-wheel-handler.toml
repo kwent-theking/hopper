@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.ScrollWheelHandler"
+
+[to]
+hook = "mouse_scrolling"
+
+[info]
+status = "partial"
+notes = "mouse_scrolling comes before the wheel changes the hotbar slot: event.accumulated has the whole steps. Return Flow::Cancel to keep the slot, and pick one yourself with host.select_hotbar_slot(slot)."
+since_api = "0.2"

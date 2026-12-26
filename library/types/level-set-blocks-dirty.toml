@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "setBlocksDirty"
+
+[to]
+api = "LevelRef::send_block_updated"
+
+[info]
+status = "partial"
+notes = "Setting a block already redraws it. After a change that isn't in the state, level.send_block_updated sends the block again, server side."
+since_api = "0.2"

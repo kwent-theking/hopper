@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.CombinedResourceHandler"
+
+[to]
+api = "mod_api::CombinedResourceHandler"
+
+[info]
+status = "partial"
+notes = "CombinedResourceHandler::new(vec![a, b]) makes several handlers one: the slots of the first, then of the second."
+since_api = "0.2"
+
+[sunrise]
+api = "content::resource_util::CombinedResourceHandler"
+notes = "content::resource_util::CombinedResourceHandler::new(host, handlers) makes several handlers one: the slots of the first, then of the second."

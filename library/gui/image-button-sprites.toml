@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.ImageButton"
+member = "sprites"
+aliases = ["net.minecraft.client.gui.components.ScaledWidgetSprites", "net.minecraft.client.gui.components.ScaledWidgetSprites#<init>", "net.minecraft.client.gui.components.ImageWidget#sprite", "net.minecraft.client.gui.components.ImageWidget#texture", "net.minecraft.client.gui.components.ImageWidget#updateResource", "net.minecraft.client.gui.components.ImageWidget", "net.minecraft.client.gui.components.ImageWidget#extractRenderState"]
+
+[to]
+host = "draw.sprite"
+
+[info]
+status = "partial"
+notes = "No picture widget: draw the picture with draw.sprite(name, src, dst, tint) in screen_render_post, and choose another name when the mouse is over it."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::client::widgets::ImageWidget"
+notes = "ImageWidget::new(rect, sprite) is a picture on the screen, and set_sprite changes it. A Button takes .sprites(ButtonSprites { .. }) with its normal, highlighted and disabled pictures."

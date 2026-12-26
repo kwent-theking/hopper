@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.conditions.ModLoadedCondition"
+aliases = ["net.neoforged.neoforge.common.conditions.NotCondition", "net.neoforged.neoforge.common.conditions.AndCondition", "net.neoforged.neoforge.common.conditions.OrCondition", "net.neoforged.neoforge.common.conditions.TagEmptyCondition", "net.neoforged.neoforge.common.conditions.RegisteredCondition", "net.neoforged.neoforge.common.conditions.AlwaysCondition", "net.neoforged.neoforge.common.conditions.NeverCondition", "net.neoforged.neoforge.common.conditions.NeoForgeConditions"]
+
+[to]
+rust = "\"neoforge:conditions\" in the data file"
+
+[info]
+status = "partial"
+notes = "Write the condition in the data file: \"neoforge:conditions\": [{\"type\": \"neoforge:mod_loaded\", \"modid\": \"x\"}]. Files the original's data generation wrote have it already. Check in game that the file is left out when it should be."
+since_api = "0.2"

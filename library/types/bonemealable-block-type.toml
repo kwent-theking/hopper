@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BonemealableBlock$Type"
+
+[to]
+hook = "perform_bonemeal"
+
+[info]
+status = "partial"
+notes = "The type only says where bone meal's sparkles show, on the block or around it. For your own block, add the particles in perform_bonemeal."
+since_api = "0.2"

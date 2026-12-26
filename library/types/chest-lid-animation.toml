@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
+member = "lidAnimateTick"
+aliases = ["net.minecraft.world.level.block.entity.ChestBlockEntity#signalOpenCount", "net.minecraft.world.level.block.entity.ChestBlockEntity#openersCounter", "net.minecraft.world.level.block.entity.ChestBlockEntity#getEntitiesWithContainerOpen", "net.minecraft.world.level.block.entity.BarrelBlockEntity#openersCounter", "net.minecraft.world.level.block.entity.ChestLidController#<init>", "net.minecraft.world.level.block.entity.ChestLidController#shouldBeOpen", "net.minecraft.world.level.block.entity.ChestLidController#tickLid", "net.minecraft.world.level.block.entity.ChestLidController", "net.minecraft.world.level.block.entity.EnderChestBlockEntity#lidAnimateTick"]
+
+[to]
+api = "BlockEntityRef::viewers"
+
+[info]
+status = "partial"
+notes = "A vanilla chest's lid can't be read or moved. Server side, be.viewers(host) lists who has it open. For a chest of your own, mod_container_viewers tells you when to open: keep the angle yourself, step it by 0.1 each client tick, and draw with it."
+since_api = "0.2"

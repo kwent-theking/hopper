@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes"
+
+[to]
+rust = "the dimension's own settings"
+
+[info]
+status = "partial"
+notes = "No attributes that pick a sky, cloud or weather drawer. Draw your own in the client's world drawing hooks, after checking the dimension."
+since_api = "0.2"

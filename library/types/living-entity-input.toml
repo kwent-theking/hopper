@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "xxa"
+aliases = ["net.minecraft.world.entity.LivingEntity#yya", "net.minecraft.world.entity.LivingEntity#zza", "net.minecraft.world.entity.ambient.Bat#zza", "net.minecraft.world.entity.PathfinderMob#xxa", "net.minecraft.world.entity.PathfinderMob#yya", "net.minecraft.world.entity.PathfinderMob#zza", "net.minecraft.client.player.AbstractClientPlayer#xxa", "net.minecraft.client.player.AbstractClientPlayer#zza"]
+
+[to]
+hook = "movement_input"
+
+[info]
+status = "partial"
+notes = "For the local player on a client, movement_input gives the keys' movement to read or change. For a mob there is no call: send it somewhere with mob.move_to or set_wanted_position on the server."
+since_api = "0.2"
+
+[sunrise]
+hook = "movement_input_update"
+notes = "For the local player on a client, movement_input_update lends the sampled movement: change event.input.move_vector. For a mob there is no call: send it somewhere with mob.move_to or set_wanted_position on the server."

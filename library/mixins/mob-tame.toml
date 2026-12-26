@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.AbstractHorse"
+member = "setOwner"
+aliases = ["net.minecraft.world.entity.animal.feline.Cat#tryToTame", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#tryToTame", "net.minecraft.world.entity.animal.wolf.Wolf#tryToTame"]
+
+[to]
+hook = "animal_tame"
+
+[info]
+status = "partial"
+notes = "animal_tame comes when the roll to tame a mob has worked: event.tamer, event.entity and event.kind, and event.cancelled to refuse. entity_tame hears it done. The chance itself can't be changed; for a rule of your own, answer entity_interact."
+since_api = "0.2"

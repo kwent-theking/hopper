@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.platform.FramerateLimitTracker"
+
+[to]
+hook = "framerate_limit"
+
+[info]
+status = "partial"
+notes = "framerate_limit sets how many frames a second the window is held to, for this frame, after the slowdown for a player who is away."
+since_api = "0.2"

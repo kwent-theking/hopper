@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.player.AvatarRenderer"
+member = "renderLeftHand"
+aliases = ["net.minecraft.client.renderer.entity.player.AvatarRenderer#renderRightHand", "net.minecraft.client.renderer.entity.player.AvatarRenderer#submitHand", "net.minecraft.client.renderer.entity.player.AvatarRenderer#submitLeftHand", "net.minecraft.client.renderer.entity.player.AvatarRenderer#submitRightHand"]
+
+[to]
+hook = "render_arm"
+
+[info]
+status = "partial"
+notes = "render_arm comes before the first-person arm is drawn: draw your own with event.draw and cancel to leave vanilla's out. event.left says which arm."
+since_api = "0.2"

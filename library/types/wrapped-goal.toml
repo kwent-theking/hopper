@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.WrappedGoal"
+member = "isRunning"
+aliases = ["net.minecraft.world.entity.ai.goal.WrappedGoal#getPriority", "net.minecraft.world.entity.ai.goal.WrappedGoal"]
+
+[to]
+api = "MobRef::goals"
+
+[info]
+status = "partial"
+notes = "Server side: each entry of mob.goals(host) has the priority, the kind's name and whether it runs."
+since_api = "0.2"

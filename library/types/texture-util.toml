@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.platform.TextureUtil"
+
+[to]
+rust = "a crate such as png"
+
+[info]
+status = "partial"
+notes = "Encode a picture you made with a crate such as png or image and write it under host.instance_dir(). The game's own textures can't be saved."
+since_api = "0.2"

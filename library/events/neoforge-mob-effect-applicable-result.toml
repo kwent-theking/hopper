@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.event.entity.living.MobEffectEvent$Applicable$Result"
+
+[to]
+hook = "mob_effect_applicable"
+
+[info]
+status = "partial"
+notes = "The hook's own answer: an EffectApplicable to apply or refuse, or None to leave it to the game."
+since_api = "0.2"

@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.debug.DebugGroups"
+aliases = ["net.minecraft.client.gui.components.debug.DebugGroups#MEMORY", "net.minecraft.client.gui.components.debug.DebugGroups#PERFORMANCE_IMPACTORS", "net.minecraft.client.gui.components.debug.DebugGroups#PRIORITY", "net.minecraft.client.gui.components.debug.DebugGroups#MISC", "net.minecraft.client.gui.components.debug.DebugGroups#CHUNK_GENERATION", "net.minecraft.client.gui.components.debug.DebugGroups#CHUNK_RENDERING", "net.minecraft.client.gui.components.debug.DebugGroups#HEIGHTMAP", "net.minecraft.client.gui.components.debug.DebugGroups#HELP", "net.minecraft.client.gui.components.debug.DebugGroups#LIGHT", "net.minecraft.client.gui.components.debug.DebugGroups#LOOKING_AT_BLOCK", "net.minecraft.client.gui.components.debug.DebugGroups#LOOKING_AT_ENTITY", "net.minecraft.client.gui.components.debug.DebugGroups#LOOKING_AT_FLUID", "net.minecraft.client.gui.components.debug.DebugGroups#POSITION", "net.minecraft.client.gui.components.debug.DebugGroups#SPAWN_COUNTS", "net.minecraft.client.gui.components.debug.DebugGroups#SYSTEM_SPECS", "net.minecraft.client.gui.components.debug.DebugEntryCategory", "net.minecraft.client.gui.components.debug.DebugEntryCategory#<init>", "net.minecraft.client.gui.components.debug.DebugEntryCategory#SCREEN_TEXT", "net.minecraft.client.gui.components.debug.DebugEntryCategory#RENDERER"]
+
+[to]
+api = "mod_api::DebugGroup"
+
+[info]
+status = "partial"
+notes = "DebugGroup has Position, Light, Memory, LookingAtBlock, LookingAtEntity, LookingAtFluid, ChunkGeneration and Renderer. For another of vanilla's groups, take the nearest one."
+since_api = "0.2"
+
+[sunrise]
+notes = "DebugGroup has Position, Light, Memory, LookingAtBlock, LookingAtEntity, LookingAtFluid and ChunkGeneration. For another, DebugGroup::Named(id) is a group of your own."

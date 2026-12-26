@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.CeilingHangingSignBlock"
+member = "getDescriptionId"
+aliases = ["net.minecraft.world.level.block.StandingSignBlock#getDescriptionId"]
+
+[to]
+rust = "\"block.<namespace>.<path>\""
+
+[info]
+status = "partial"
+notes = "The key is made of the id: minecraft:oak_sign is \"block.minecraft.oak_sign\". Text::translate(key, vec![]) shows the name in the player's language."
+since_api = "0.2"

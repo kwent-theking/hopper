@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "onSyncedDataUpdated"
+aliases = ["net.minecraft.world.entity.PathfinderMob#onSyncedDataUpdated", "net.minecraft.world.entity.monster.Monster#onSyncedDataUpdated", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#onSyncedDataUpdated", "net.minecraft.world.entity.AgeableMob#onSyncedDataUpdated", "net.minecraft.world.entity.animal.Animal#onSyncedDataUpdated", "net.minecraft.network.syncher.SyncedDataHolder#onSyncedDataUpdated"]
+
+[to]
+rust = "compare with the value you kept"
+
+[info]
+status = "partial"
+notes = "No call back when one of vanilla's synced fields changes. Read the value each tick (entity_tick_post on the server, client_tick_post on a client) and compare it with the last one you kept. For a pose or size change, entity_size is asked again. A value of your own goes in a synced attachment, and you know when you set it."
+since_api = "0.2"

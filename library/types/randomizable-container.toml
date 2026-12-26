@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.RandomizableContainer"
+member = "getLootTable"
+aliases = ["net.minecraft.world.RandomizableContainer#unpackLootTable", "net.minecraft.world.RandomizableContainer#getLootTableSeed", "net.minecraft.world.RandomizableContainer#setLootTable", "net.minecraft.world.RandomizableContainer#setBlockEntityLootTable"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "Server side: a chest that hasn't been opened has LootTable and LootTableSeed in block_entity.data(host). The game fills it at the first opening; container_loot_filled hears that. For your own block, be.set_loot_table(host, table, seed)."
+since_api = "0.2"

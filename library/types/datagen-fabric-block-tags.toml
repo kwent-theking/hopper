@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$BlockTagsProvider"
-aliases = ["net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$ItemTagsProvider", "net.minecraft.data.tags.TagAppender"]
+aliases = ["net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider$ItemTagsProvider", "net.minecraft.data.tags.TagAppender", "net.minecraft.data.tags.BlockItemTagAppender#addTag", "net.minecraft.data.tags.BlockItemTagAppender#addOptional", "net.minecraft.data.tags.BlockItemTagAppender#addAll", "net.minecraft.data.tags.BlockItemTagAppender#addOptionalTag"]
 
 [to]
 rust = "a file: data/<id>/tags/block/<name>.json"

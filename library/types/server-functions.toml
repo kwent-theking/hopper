@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.ServerFunctionManager"
+member = "get"
+aliases = ["net.minecraft.server.ServerFunctionManager#getFunctionNames", "net.minecraft.server.ServerFunctionManager#execute", "net.minecraft.server.ServerFunctionLibrary"]
+
+[to]
+host = "host.commands().run_command"
+
+[info]
+status = "partial"
+notes = "Server side: host.commands().run_command(\"function mymod:name\") runs a function from a data pack. The list of functions isn't given."
+since_api = "0.2"

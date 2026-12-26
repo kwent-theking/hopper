@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "onServerCrash"
+aliases = ["net.minecraft.server.MinecraftServer#fillSystemReport"]
+
+[to]
+api = "Registrar::crash_section"
+
+[info]
+status = "partial"
+notes = "r.crash_section(label, Arc::new(section)) in register adds lines of yours to a crash report. A mod can't stop a crash or hear it."
+since_api = "0.2"

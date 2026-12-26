@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "addEntity"
+aliases = ["net.minecraft.server.level.ServerLevel$EntityCallbacks#onTrackingStart"]
+
+[to]
+hook = "entity_join_level"
+
+[info]
+status = "partial"
+notes = "entity_join_level: an entity is about to enter a level. player_start_tracking says when a player's client begins to see it."
+since_api = "0.2"

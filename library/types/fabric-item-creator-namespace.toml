@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.Item"
+member = "getCreatorNamespace"
+
+[to]
+rust = "the id before the colon"
+
+[info]
+status = "partial"
+notes = "The namespace of an item is the part of its id before the colon."
+since_api = "0.2"

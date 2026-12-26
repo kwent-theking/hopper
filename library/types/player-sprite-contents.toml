@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.contents.objects.PlayerSprite"
+member = "player"
+aliases = ["net.minecraft.network.chat.contents.objects.PlayerSprite#<init>", "net.minecraft.network.chat.FontDescription$PlayerSprite"]
+
+[to]
+api = "mod_api::text::TextObject"
+
+[info]
+status = "direct"
+notes = "TextObject::Player { profile, hat, fallback }: a player's face in a text, hat for the outer layer. Put it in a text with Text::new(TextContent::Object(..))."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.AbstractWidget"
+member = "onDrag"
+aliases = ["net.minecraft.client.gui.components.AbstractSliderButton#onDrag", "net.minecraft.client.gui.components.AbstractSliderButton#setValueFromMouse", "net.minecraft.client.gui.components.ImageButton#onDrag", "net.minecraft.client.gui.components.AbstractStringWidget#onDrag"]
+
+[to]
+hook = "screen_mouse_dragged_pre"
+
+[info]
+status = "partial"
+notes = "screen_mouse_dragged_pre: the pointer moved with a button held, for every screen. Remember in the press hook that the drag began on your widget. For a slider, the value is ((mouse x - x) / width).clamp(0.0, 1.0)."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::mouse_dragged"
+notes = "mouse_dragged in your ScreenWidget: the pointer moved with a button held after a press on it. The built-in Slider follows the drag by itself."

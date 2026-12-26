@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.LivingEntityRenderer"
+member = "isUpsideDownName"
+aliases = ["net.minecraft.client.renderer.entity.player.AvatarRenderer#isEntityUpsideDown", "net.minecraft.client.renderer.entity.LivingEntityRenderer#isEntityUpsideDown"]
+
+[to]
+api = "LivingRenderState::is_upside_down"
+
+[info]
+status = "partial"
+notes = "living.is_upside_down says it for the frame. The names that do it are Dinnerbone and Grumm."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "walkAnimation"
+aliases = ["net.minecraft.world.entity.Avatar#walkAnimation", "net.minecraft.client.player.AbstractClientPlayer#walkAnimation", "net.minecraft.world.entity.animal.equine.AbstractHorse#walkAnimation"]
+
+[to]
+hook = "living_model_posed"
+
+[info]
+status = "partial"
+notes = "living_model_posed runs once a living entity's model is posed: event.entity.living has walk_animation_pos and walk_animation_speed, and you can turn the model's parts there. On the server there is no walk animation to read."
+since_api = "0.2"

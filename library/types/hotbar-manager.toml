@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.HotbarManager"
+aliases = ["net.minecraft.client.player.inventory.Hotbar"]
+
+[to]
+rust = "std::fs"
+
+[info]
+status = "partial"
+notes = "The creative screen's saved hotbars can't be read or changed through the game. They are in hotbar.nbt in host.instance_dir()."
+since_api = "0.2"

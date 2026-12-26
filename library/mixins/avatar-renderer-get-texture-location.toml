@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.player.AvatarRenderer"
+member = "getTextureLocation"
+
+[to]
+hook = "resolve_player_skin"
+
+[info]
+status = "partial"
+notes = "resolve_player_skin gives the local player another skin for a frame, as a PlayerSkinOverride with a texture and a model. A mob's texture comes from its variant's file, or from a renderer of yours in register_entity_renderers."
+since_api = "0.2"

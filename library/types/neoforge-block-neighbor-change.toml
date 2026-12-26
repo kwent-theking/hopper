@@ -1,0 +1,13 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.level.block.ChestBlock"
+member = "onNeighborChange"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#onNeighborChange"]
+
+[to]
+hook = "neighbor_changed"
+
+[info]
+status = "partial"
+notes = "neighbor_changed on your block's part: a block beside it changed."
+since_api = "0.2"

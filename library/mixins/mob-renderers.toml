@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.AbstractCubeMobRenderer"
+member = "applySizeAndSquish"
+aliases = ["net.minecraft.client.renderer.entity.AbstractCubeMobRenderer#extractRenderState", "net.minecraft.client.renderer.entity.AbstractCubeMobRenderer#getShadowRadius", "net.minecraft.client.renderer.entity.AbstractZombieRenderer#extractRenderState", "net.minecraft.client.renderer.entity.ArmorStandRenderer#extractRenderState", "net.minecraft.client.renderer.entity.ArmorStandRenderer#setupRotations", "net.minecraft.client.renderer.entity.ChickenRenderer#submit", "net.minecraft.client.renderer.entity.CodRenderer#setupRotations", "net.minecraft.client.renderer.entity.DrownedRenderer#setupRotations", "net.minecraft.client.renderer.entity.EndermanRenderer#extractRenderState", "net.minecraft.client.renderer.entity.LivingEntityRenderer#isShaking", "net.minecraft.client.renderer.entity.LivingEntityRenderer#scale", "net.minecraft.client.renderer.entity.LivingEntityRenderer#shouldRenderLayers", "net.minecraft.client.renderer.entity.MagmaCubeRenderer#getBlockLightLevel", "net.minecraft.client.renderer.entity.NautilusRenderer#extractRenderState", "net.minecraft.client.renderer.entity.PigRenderer#submit", "net.minecraft.client.renderer.entity.PufferfishRenderer#setupRotations", "net.minecraft.client.renderer.entity.SalmonRenderer#setupRotations", "net.minecraft.client.renderer.entity.ShulkerRenderer#extractRenderState", "net.minecraft.client.renderer.entity.SpiderRenderer#createRenderState", "net.minecraft.client.renderer.entity.SpiderRenderer#extractRenderState", "net.minecraft.client.renderer.entity.SquidRenderer#extractRenderState", "net.minecraft.client.renderer.entity.SquidRenderer#setupRotations", "net.minecraft.client.renderer.entity.SulfurCubeRenderer#applySizeAndSquish", "net.minecraft.client.renderer.entity.TropicalFishRenderer#setupRotations", "net.minecraft.client.renderer.entity.ZombieNautilusRenderer#extractRenderState", "net.minecraft.client.renderer.entity.ZombieVillagerRenderer#extractRenderState", "net.minecraft.client.renderer.entity.ZombifiedPiglinRenderer#extractRenderState", "net.minecraft.client.renderer.entity.player.AvatarRenderer#getRenderOffset", "net.minecraft.client.renderer.entity.player.AvatarRenderer#scale", "net.minecraft.client.renderer.entity.player.AvatarRenderer#submit"]
+
+[to]
+hook = "render_living_pre"
+
+[info]
+status = "partial"
+notes = "render_living_pre comes before a living entity is drawn, with its render state: cancel to hide it, or leave out a part. living_model_posed moves, turns and sizes its parts, and render_living_tint colours it. To carry data of your own, register_entity_render_state_modifiers. A whole renderer is replaced with register_entity_renderers."
+since_api = "0.2"
+
+[sunrise]
+hook = "render_living_pre"
+notes = "render_living_pre comes before a living entity is drawn, with its render state: cancel to hide it, or leave out a part. living_model_posed moves, turns and sizes its parts. To carry data of your own, register_render_state_modifiers. A whole renderer is replaced with register_entity_renderers."

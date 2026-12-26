@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.SharedConstants"
+member = "<clinit>"
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The game's start-up constants and debug switches are built in: a mod can't change them."
+since_api = "0.2"

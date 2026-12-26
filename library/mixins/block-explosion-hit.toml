@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.TntBlock"
+member = "wasExploded"
+
+[to]
+hook = "explosion_detonate"
+
+[info]
+status = "partial"
+notes = "explosion_detonate: an explosion has worked out which blocks it breaks. Take a block out of event.blocks to spare it."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity"
+member = "cookingTotalTime"
+aliases = ["net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#cookingTimer", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#litTimeRemaining", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#litTotalTime", "net.minecraft.world.level.block.entity.BrewingStandBlockEntity#brewTime", "net.minecraft.world.level.block.entity.BrewingStandBlockEntity#fuel"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "In be.data(host): a furnace has lit_time_remaining, lit_total_time, cooking_time_spent and cooking_total_time, in ticks, and a brewing stand \"BrewTime\", which counts down, and \"Fuel\". Server side, be.merge_data(host, compound) changes them."
+since_api = "0.2"

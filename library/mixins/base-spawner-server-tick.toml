@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.BaseSpawner"
+member = "serverTick"
+
+[to]
+hook = "spawner_active"
+
+[info]
+status = "partial"
+notes = "spawner_active: whether a spawner works this tick; answer to stop it or to keep it going with nobody near. finalize_spawn hears each mob it makes."
+since_api = "0.2"

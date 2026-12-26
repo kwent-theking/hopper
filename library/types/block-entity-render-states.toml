@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.blockentity.state.BannerRenderState"
+aliases = ["net.minecraft.client.renderer.blockentity.state.BeaconRenderState", "net.minecraft.client.renderer.blockentity.state.BeaconRenderState$Section", "net.minecraft.client.renderer.blockentity.state.BellRenderState", "net.minecraft.client.renderer.blockentity.state.BrushableBlockRenderState", "net.minecraft.client.renderer.blockentity.state.ChestRenderState", "net.minecraft.client.renderer.blockentity.state.ChestRenderState$ChestMaterialType", "net.minecraft.client.renderer.blockentity.state.ConduitRenderState", "net.minecraft.client.renderer.blockentity.state.DecoratedPotRenderState", "net.minecraft.client.renderer.blockentity.state.EndPortalRenderState", "net.minecraft.client.renderer.blockentity.state.HangingSignRenderState", "net.minecraft.client.renderer.blockentity.state.LecternRenderState", "net.minecraft.client.renderer.blockentity.state.ShulkerBoxRenderState", "net.minecraft.client.renderer.blockentity.state.SignRenderState", "net.minecraft.client.renderer.blockentity.state.SignRenderState$SignTransformations", "net.minecraft.client.renderer.blockentity.state.SkullBlockRenderState", "net.minecraft.client.renderer.blockentity.state.SpawnerRenderState", "net.minecraft.client.renderer.blockentity.state.StandingSignRenderState"]
+
+[to]
+hook = "block_entity_submit"
+
+[info]
+status = "partial"
+notes = "No render state: block_entity_submit draws straight from your block entity's synced data, with its place, state, light and the partial tick. Keep last tick's value in it as well when something moves, and take the point between them."
+since_api = "0.2"

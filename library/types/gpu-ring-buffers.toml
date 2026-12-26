@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.DynamicGpuData"
+aliases = ["net.minecraft.client.renderer.DynamicGpuData$Transform", "net.minecraft.client.renderer.DynamicGpuDataStorage", "net.minecraft.client.renderer.DynamicGpuDataStorage$DynamicGpuData", "net.minecraft.client.renderer.DynamicGpuDataStorageMapped", "net.minecraft.client.renderer.DynamicUniforms", "net.minecraft.client.renderer.GlobalSettingsUniform", "net.minecraft.client.renderer.MappableRingBuffer", "net.minecraft.client.renderer.StagedVertexBuffer$GpuBufferPool", "net.minecraft.client.renderer.StagedVertexBuffer$GpuBufferPool$PendingRecycle"]
+
+[to]
+api = "mod_api::PipelineBuffer"
+
+[info]
+status = "partial"
+notes = "Name a PipelineBuffer on your RenderPipeline with reads_buffer(name, size), and fill it each frame with event.draw.write_pipeline_buffer in the hook you draw in. The game keeps the copies for each frame. The time and the size of the view are given to a shader by themselves."
+since_api = "0.2"
+
+[sunrise]
+host = "host.create_uniform_buffer"
+notes = "host.create_uniform_buffer(..) makes a buffer your shader reads, and write fills it when a value changes; name it in the pipeline's bind_group_layout. host.create_storage_buffer is for bigger data and host.create_mesh for geometry you keep. The game takes care of using a new copy each frame."

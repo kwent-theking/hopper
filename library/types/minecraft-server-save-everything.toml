@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.MinecraftServer"
+member = "saveEverything"
+aliases = ["net.minecraft.server.MinecraftServer#saveAllChunks", "net.minecraft.server.level.ServerLevel#save", "net.minecraft.server.level.ServerChunkCache#save"]
+
+[to]
+api = "LevelRef::request_save"
+
+[info]
+status = "partial"
+notes = "Server side: level.request_save(host) saves one level, at the next tick. For the whole server, players too, a dedicated server has a command: host.commands().run_command(\"save-all\")."
+since_api = "0.2"

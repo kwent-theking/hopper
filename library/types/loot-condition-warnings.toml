@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.predicates.LootItemCondition$ConstantConditionEvaluationContext"
+aliases = ["net.minecraft.world.level.storage.loot.predicates.LootItemCondition$AlwaysTrueWarning", "net.minecraft.world.level.storage.loot.predicates.LootItemCondition$AlwaysFalseWarning"]
+
+[to]
+rust = "nothing to write"
+
+[info]
+status = "partial"
+notes = "Part of the game's own check of data files in 26.4: it warns about a condition that is always true or always false. A mod has nothing to do here; the check runs on your files too."
+since_api = "0.2"

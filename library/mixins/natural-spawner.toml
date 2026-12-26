@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.NaturalSpawner"
+member = "createState"
+aliases = ["net.minecraft.world.level.NaturalSpawner#getFilteredSpawningCategories", "net.minecraft.world.level.NaturalSpawner#isInNetherFortressBounds", "net.minecraft.world.level.NaturalSpawner#isValidPositionForMob", "net.minecraft.world.level.NaturalSpawner#isValidSpawnPostitionForType", "net.minecraft.world.level.NaturalSpawner#mobsAt", "net.minecraft.world.level.NaturalSpawner#spawnCategoryForChunk", "net.minecraft.world.level.NaturalSpawner#spawnForChunk", "net.minecraft.world.level.NaturalSpawner#spawnMobsForChunkGeneration"]
+
+[to]
+hook = "mob_spawn_position_check"
+
+[info]
+status = "partial"
+notes = "mob_spawn_placement_check says whether a kind may spawn at a place and mob_spawn_position_check whether this mob may stand there. potential_spawns changes the list for a place, finalize_spawn hears each mob, and level.set_spawn_limits(host, ..) changes the numbers."
+since_api = "0.2"

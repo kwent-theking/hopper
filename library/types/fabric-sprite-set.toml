@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet"
+
+[to]
+hook = "register_particle_providers"
+
+[info]
+status = "partial"
+notes = "The factory you give in register_particle_providers gets the particle's sprites to pick from."
+since_api = "0.2"

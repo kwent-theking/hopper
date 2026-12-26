@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.math.MatrixUtil"
+aliases = ["com.mojang.math.Divisor"]
+
+[to]
+rust = "the glam crate"
+
+[info]
+status = "partial"
+notes = "Use a maths crate such as glam: Mat4::to_scale_rotation_translation takes a matrix apart."
+since_api = "0.2"

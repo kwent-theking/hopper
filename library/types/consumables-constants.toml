@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.Consumables"
+member = "DEFAULT_FOOD"
+aliases = ["net.minecraft.world.item.component.Consumables#DEFAULT_DRINK"]
+
+[to]
+rust = "an empty minecraft:consumable component"
+
+[info]
+status = "partial"
+notes = "DEFAULT_FOOD is minecraft:consumable as an empty compound: 1.6 seconds, eating, with crumbs. DEFAULT_DRINK is the same with animation \"drink\", sound \"minecraft:entity.generic.drink\" and has_consume_particles false."
+since_api = "0.2"

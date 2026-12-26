@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.contents.objects.AtlasSprite"
+
+[to]
+api = "mod_api::text::TextObject"
+
+[info]
+status = "direct"
+notes = "TextObject::Atlas { atlas, sprite, fallback }: both ids are strings, such as \"minecraft:blocks\" (the default atlas) and \"minecraft:block/stone\". Put it in a text with Text::new(TextContent::Object(..))."
+since_api = "0.2"

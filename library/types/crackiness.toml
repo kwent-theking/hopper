@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Crackiness$Level"
+member = "HIGH"
+aliases = ["net.minecraft.world.entity.Crackiness$Level#LOW", "net.minecraft.world.entity.Crackiness$Level#MEDIUM", "net.minecraft.world.entity.Crackiness$Level#NONE", "net.minecraft.world.entity.Crackiness$Level#values", "net.minecraft.world.entity.Crackiness"]
+
+[to]
+rust = "health / max health"
+
+[info]
+status = "partial"
+notes = "Work it out: health divided by max health. For an iron golem, below 0.75 is low, below 0.5 medium and below 0.25 high; for wolf armor, what is left of its durability, below 0.95, 0.69 and 0.32."
+since_api = "0.2"

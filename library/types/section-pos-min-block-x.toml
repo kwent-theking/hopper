@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.SectionPos"
+member = "minBlockX"
+aliases = ["net.minecraft.core.SectionPos#minBlockY", "net.minecraft.core.SectionPos#minBlockZ", "net.minecraft.core.SectionPos#maxBlockX", "net.minecraft.core.SectionPos#maxBlockY", "net.minecraft.core.SectionPos#maxBlockZ", "net.minecraft.core.SectionPos#origin"]
+
+[to]
+rust = "s << 4 and (s << 4) + 15"
+
+[info]
+status = "partial"
+notes = "Plain arithmetic on a section number s: its first block is s << 4 and its last (s << 4) + 15, on each axis. origin() is the three first blocks."
+since_api = "0.2"

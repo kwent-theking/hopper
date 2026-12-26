@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "isBlockInLine"
+aliases = ["net.minecraft.world.level.LevelAccessor#isBlockInLine", "net.minecraft.world.level.LevelReader#isBlockInLine", "net.minecraft.world.level.BlockGetter#clipWithInteractionOverride", "net.minecraft.world.level.LevelReader#clipWithInteractionOverride", "net.minecraft.world.level.ClipBlockStateContext", "net.minecraft.world.level.Level#clipWithInteractionOverride", "net.minecraft.world.level.LevelAccessor#clipWithInteractionOverride"]
+
+[to]
+api = "LevelRef::clip"
+
+[info]
+status = "partial"
+notes = "level.clip(host, from, to, ClipBlock::Outline, ClipFluid::None) finds the first block on a line. To look for one kind only, step along the line yourself and test level.block_state(host, pos)."
+since_api = "0.2"

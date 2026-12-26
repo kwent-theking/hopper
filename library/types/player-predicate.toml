@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.entity.PlayerPredicate"
+aliases = ["net.minecraft.advancements.predicates.entity.PlayerPredicate$AdvancementCriterionsPredicate", "net.minecraft.advancements.predicates.entity.PlayerPredicate$AdvancementDonePredicate", "net.minecraft.advancements.predicates.entity.PlayerPredicate$AdvancementPredicate", "net.minecraft.advancements.predicates.entity.PlayerPredicate$Builder", "net.minecraft.advancements.predicates.entity.PlayerPredicate$StatMatcher", "net.minecraft.advancements.criterion.PlayerPredicate$AdvancementCriterionsPredicate", "net.minecraft.advancements.criterion.PlayerPredicate$AdvancementDonePredicate", "net.minecraft.advancements.criterion.PlayerPredicate$AdvancementPredicate", "net.minecraft.advancements.criterion.PlayerPredicate$Builder", "net.minecraft.advancements.criterion.PlayerPredicate$StatMatcher", "net.minecraft.advancements.criterion.PlayerPredicate", "net.minecraft.advancements.predicates.FoodPredicate$Builder", "net.minecraft.advancements.predicates.FoodPredicate#level", "net.minecraft.advancements.predicates.FoodPredicate#saturation", "net.minecraft.advancements.predicates.FoodPredicate#ANY", "net.minecraft.advancements.predicates.FoodPredicate#<init>", "net.minecraft.advancements.criterion.FoodPredicate$Builder", "net.minecraft.advancements.criterion.FoodPredicate", "net.minecraft.advancements.predicates.GameTypePredicate", "net.minecraft.advancements.criterion.GameTypePredicate", "net.minecraft.advancements.predicates.InputPredicate", "net.minecraft.advancements.criterion.InputPredicate"]
+
+[to]
+rust = "\"minecraft:type_specific/player\" in an entity predicate's JSON"
+
+[info]
+status = "partial"
+notes = "Part of an entity predicate in a data file: \"minecraft:type_specific/player\": {\"gamemode\": [\"survival\"], \"level\": {\"min\": 30}, \"food\": {..}, \"looking_at\": {..}, \"stats\": [..], \"recipes\": {..}, \"advancements\": {..}, \"input\": {\"jump\": true}}. In code, ask the player: player.game_mode(host), player.food(host), player.stat, player.advancement_progress."
+since_api = "0.2"

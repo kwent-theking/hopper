@@ -1,6 +1,7 @@
 [from]
 loader = "neoforge"
 class = "net.neoforged.neoforge.transfer.item.ResourceHandlerSlot"
+aliases = ["net.neoforged.neoforge.world.inventory.StackCopySlot"]
 
 [to]
 api = "PlayerRef::back_mod_menu_slots"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.texture.OverlayTexture"
+
+[to]
+api = "LivingRenderState::has_red_overlay"
+
+[info]
+status = "partial"
+notes = "No overlay coordinates to pack. entity.living has has_red_overlay for the frame, and you tint what you draw by it. The red and white of vanilla's overlay can't be changed."
+since_api = "0.2"

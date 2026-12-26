@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.world.level.block.Block"
-aliases = ["net.minecraft.block.Block"]
+aliases = ["net.minecraft.block.Block", "net.minecraft.world.level.block.CropBlock#defaultBlockState", "net.minecraft.world.level.block.CropBlock#asItem", "net.minecraft.world.level.block.CocoaBlock#defaultBlockState"]
 
 [to]
 host = "host.block_key"

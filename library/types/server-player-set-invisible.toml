@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "setInvisible"
+aliases = ["net.minecraft.server.level.ServerPlayer#setGlowingTag"]
+
+[to]
+api = "EntityRef::set_invisible"
+
+[info]
+status = "partial"
+notes = "Server side: player.entity().set_invisible(host, true) and set_glowing(host, true)."
+since_api = "0.2"

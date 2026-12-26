@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Client"
+member = "emitConnectionParticlesForNearbyPlayers"
+aliases = ["net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Client#playIdleSounds", "net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Client#tick", "net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Server#playInsertFailSound", "net.minecraft.world.level.block.entity.vault.VaultBlockEntity$Server#tryInsertKey", "net.minecraft.world.level.block.entity.vault.VaultState$3#onEnter", "net.minecraft.world.level.block.entity.vault.VaultState$4#onEnter", "net.minecraft.world.level.block.entity.vault.VaultState$4#onExit"]
+
+[to]
+hook = "vault_change_state"
+
+[info]
+status = "partial"
+notes = "vault_change_state hears a vault change (\"active\", \"unlocking\", \"ejecting\"), and vault_loot what it gives. For a key of your own on it, right_click_block comes first and can cancel the click."
+since_api = "0.2"

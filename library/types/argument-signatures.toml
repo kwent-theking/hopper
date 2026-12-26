@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.commands.arguments.ArgumentSignatures"
+member = "EMPTY"
+aliases = ["net.minecraft.commands.arguments.ArgumentSignatures#entries", "net.minecraft.commands.arguments.ArgumentSignatures$Entry", "net.minecraft.commands.arguments.ArgumentSignatures$Signer", "net.minecraft.commands.CommandSigningContext", "net.minecraft.commands.CommandSourceStack#getSigningContext"]
+
+[to]
+hook = "register_commands"
+
+[info]
+status = "partial"
+notes = "The game signs the messages in commands by itself and a mod never sees the signatures. A command's text argument is a plain string."
+since_api = "0.2"

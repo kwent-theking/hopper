@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.control.MoveControl"
+member = "tick"
+aliases = ["net.minecraft.world.entity.ai.control.MoveControl#rotlerp"]
+
+[to]
+hook = "entity_move"
+
+[info]
+status = "partial"
+notes = "A mob's move control can't be swapped or changed inside. entity_move hears each move of an entity and lets you replace it; a Goal of your own can set the velocity (cx.set_delta_movement)."
+since_api = "0.2"

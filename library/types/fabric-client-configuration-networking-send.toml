@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking"
+member = "send"
+aliases = ["net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking#canSend"]
+
+[to]
+api = "PayloadRegistrar::configuration_to_server_typed"
+
+[info]
+status = "partial"
+notes = "Declare the payload in register with r.payload_handlers().registrar(\"1\").configuration_to_server_typed, and answer the server from the handler of its own configuration payload. Nothing can be sent before the server has spoken."
+since_api = "0.2"

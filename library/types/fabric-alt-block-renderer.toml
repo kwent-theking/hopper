@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.renderer.v1.render.AltModelBlockRenderer"
+aliases = ["net.fabricmc.fabric.api.client.renderer.v1.render.ChunkSectionLayerHelper"]
+
+[to]
+api = "RenderAssets::block_state_model"
+
+[info]
+status = "partial"
+notes = "host.render_assets().block_state_model(state) is a block state's model, ready to draw, in a block entity's or an entity's submit or in submit_custom_geometry. How the game builds the blocks of a chunk can't be replaced."
+since_api = "0.2"

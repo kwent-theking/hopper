@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.ChestBlockEntity"
+member = "createMenu"
+aliases = ["net.minecraft.world.level.block.EnchantingTableBlock#getMenuProvider", "net.minecraft.world.level.block.entity.BaseContainerBlockEntity#sendChestLockedNotifications", "net.minecraft.world.level.block.ChestBlock#isBlockedChestByBlock"]
+
+[to]
+hook = "container_opened"
+
+[info]
+status = "partial"
+notes = "container_opened: a player is about to open a vanilla container; cancel it to keep them out, and open your own menu with player.open_mod_menu."
+since_api = "0.2"

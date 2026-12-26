@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BannerPatternLayers$Builder"
+aliases = ["net.minecraft.world.level.block.entity.BannerPattern"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "A pattern is a file, data/<ns>/banner_pattern/<name>.json, with asset_id and translation_key. The layers on a banner are a list, bottom first, of {\"pattern\": id, \"color\": dye}: \"patterns\" in be.data(host), and the minecraft:banner_patterns component on an item."
+since_api = "0.2"

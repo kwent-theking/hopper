@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.feature.configurations.DripstoneClusterConfiguration"
+aliases = ["net.minecraft.world.level.levelgen.feature.configurations.EndSpikeConfiguration", "net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration", "net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration", "net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration", "net.minecraft.world.level.levelgen.feature.configurations.LargeDripstoneConfiguration", "net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration", "net.minecraft.world.level.levelgen.feature.configurations.SpeleothemClusterConfiguration", "net.minecraft.world.level.levelgen.feature.BlockReplacement", "net.minecraft.world.level.levelgen.GeodeBlockSettings"]
+
+[to]
+rust = "the keys of a feature file: data/<ns>/worldgen/feature/<name>.json"
+
+[info]
+status = "partial"
+notes = "A feature's configuration is the keys of its file, data/<ns>/worldgen/feature/<name>.json, in snake case beside \"type\". For a FeatureType of your own, list the fields you want in r.register_feature_type and read them with context.config()."
+since_api = "0.2"

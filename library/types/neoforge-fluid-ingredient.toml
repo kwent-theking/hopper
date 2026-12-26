@@ -1,0 +1,16 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient"
+aliases = ["net.neoforged.neoforge.fluids.crafting.FluidIngredient"]
+
+[to]
+api = "mod_api::SizedFluidIngredient"
+
+[info]
+status = "partial"
+notes = "FluidIngredient and SizedFluidIngredient are read from a recipe's JSON with from_json, and test(&stack) checks a FluidStack. ingredient and amount are fields."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::FluidStack"
+notes = "No fluid ingredients: keep the fluid's id or tag and the amount in your recipe's own fields, and compare them with the FluidStack's."

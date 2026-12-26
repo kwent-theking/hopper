@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.dedicated.DedicatedServer"
+member = "getProperties"
+aliases = ["net.minecraft.server.dedicated.DedicatedServer#getMotd", "net.minecraft.server.dedicated.DedicatedServer#setMotd", "net.minecraft.server.dedicated.DedicatedServer#allowFlight", "net.minecraft.server.dedicated.DedicatedServer#setAllowFlight", "net.minecraft.server.dedicated.DedicatedServer#getServerPort"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't read or change these settings of the server. They are lines of its server.properties file, which its owner edits."
+since_api = "0.2"

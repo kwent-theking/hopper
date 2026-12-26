@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.attribute.EnvironmentAttributeSystem"
 member = "getValue"
+aliases = ["net.minecraft.world.attribute.EnvironmentAttributeSystem$Builder", "net.minecraft.world.attribute.EnvironmentAttributeSystem#addDynamicLayers", "net.minecraft.world.attribute.EnvironmentAttributeSystem#addStaticLayers", "net.minecraft.world.attribute.EnvironmentAttributeSystem#builder", "net.minecraft.world.attribute.EnvironmentAttributeSystem#getDimensionValue", "net.minecraft.world.attribute.EnvironmentAttributeSystem#invalidateTickCache"]
 
 [to]
 api = "LevelRef::environment_value"

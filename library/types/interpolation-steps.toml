@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.InterpolationTracker"
+member = "clear"
+aliases = ["net.minecraft.world.entity.InterpolationTracker#getPositionPath", "net.minecraft.world.entity.LinearInterpolationHandler#create", "net.minecraft.world.entity.MoveSimulationType#SERVER_AND_CLIENT", "net.minecraft.world.entity.SteppedInterpolationHandler$InterpolationData#advance", "net.minecraft.world.entity.LinearInterpolationHandler#startInterpolating", "net.minecraft.world.entity.SteppedInterpolationHandler#doInterpolate", "net.minecraft.world.entity.SteppedInterpolationHandler$InterpolationData#reset", "net.minecraft.world.entity.SteppedInterpolationHandler$InterpolationData#setStartingPoint", "net.minecraft.world.entity.AbstractInterpolationHandler#<init>"]
+
+[to]
+rust = "the game moves entities smoothly itself"
+
+[info]
+status = "partial"
+notes = "The client moves every entity smoothly to where the server puts it, and the steps in between can't be changed. For drawing, entity.position_at(host, partial) is the smooth place."
+since_api = "0.2"

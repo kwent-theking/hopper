@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents"
+aliases = ["net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents$Load", "net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents$Unload"]
+
+[to]
+hook = "chunk_load"
+
+[info]
+status = "partial"
+notes = "No hook for one block entity. In chunk_load, level.block_entities(host, from, to) lists the ones in the chunk; on_block_state_change hears a block placed or removed. For your own block entity, on_chunk_unloaded on its part hears its chunk go."
+since_api = "0.2"

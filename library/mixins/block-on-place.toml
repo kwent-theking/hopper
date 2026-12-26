@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BrushableBlock"
+member = "onPlace"
+aliases = ["net.minecraft.world.level.block.DiodeBlock#onPlace", "net.minecraft.world.level.block.FrostedIceBlock#onPlace", "net.minecraft.world.level.block.WitherSkullBlock#checkSpawn", "net.minecraft.world.level.block.CarvedPumpkinBlock#trySpawnGolem"]
+
+[to]
+hook = "on_place"
+
+[info]
+status = "partial"
+notes = "on_place on a part attached to the vanilla block with r.block_part: it was just written into the level, by whatever means. Mobs built from blocks are heard in finalize_spawn, where you can refuse them."
+since_api = "0.2"

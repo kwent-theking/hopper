@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.core.component.BlockTransformer"
+member = "transforms"
+aliases = ["net.minecraft.core.component.BlockTransformer#<init>", "net.minecraft.core.component.BlockTransformer$BlockTransformData#blockStateProvider", "net.minecraft.core.component.BlockTransformer$BlockTransformData#builder", "net.minecraft.core.component.BlockTransformer$BlockTransformData#disallowedFaces", "net.minecraft.core.component.BlockTransformer$BlockTransformData#updateFromNeighbors", "net.minecraft.core.component.BlockTransformer$BlockTransformData#particle", "net.minecraft.core.component.BlockTransformer$BlockTransformData$Builder#build", "net.minecraft.core.component.BlockTransformer$BlockTransformData$Builder#sound", "net.minecraft.core.component.BlockTransformer$BlockTransformData$Builder#disallowedFaces", "net.minecraft.core.component.BlockTransformer$BlockTransformData$Builder#particle", "net.minecraft.core.component.BlockTransformer$DropStrategy#CLICKED_FACE", "net.minecraft.core.component.BlockTransformer$DropStrategy#CODEC", "net.minecraft.core.component.BlockTransformer$DropStrategy#FROM_MIDDLE", "net.minecraft.core.component.BlockTransformer$DropStrategy#pop", "net.minecraft.core.component.BlockTransformer$DropStrategy#values", "net.minecraft.core.component.BlockTransformer$TransformParticle#SCRAPE", "net.minecraft.core.component.BlockTransformer$TransformParticle#WAX_OFF", "net.minecraft.core.component.BlockTransformer$TransformParticle#NONE", "net.minecraft.world.item.component.BlockTransformers#axeStrippables"]
+
+[to]
+rust = "data/<id>/block_transformer/<name>.json"
+
+[info]
+status = "partial"
+notes = "What an axe, hoe, shovel or honeycomb turns a block into is a file named by the item's minecraft:block_transformer component: a list with block_state_provider, sound, particle, disallowed_faces, loot, drop_strategy, transform_type and item_damage_per_use. tool_modified_state changes one block's answer in code."
+since_api = "0.2"
+
+[sunrise]
+notes = "What an axe, hoe or shovel turns a block into is a file named by the item's minecraft:block_transformer component: a list with block_state_provider, sound, particle, disallowed_faces, loot, drop_strategy, transform_type and item_damage_per_use. tool_modified_state changes one block's answer in code. Honeycomb isn't one of these files yet: host.block_states().waxed(state) is what it makes."

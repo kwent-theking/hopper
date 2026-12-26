@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket", "net.minecraft.network.protocol.game.ClientboundContainerClosePacket", "net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket", "net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket"]
+
+[to]
+hook = "client_packet"
+
+[info]
+status = "partial"
+notes = "No packet object. The server sends a menu's items by itself when you change them. In the client, client_menu_contents_synced runs after they arrive. The packet itself: client_packet sees minecraft:container_set_content, minecraft:container_set_data, minecraft:container_close, minecraft:set_cursor_item and minecraft:set_player_inventory in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. The server sends a menu's items by itself when you change them. In the client, read them from the open menu in client_tick_post. The packet itself: client_packet sees minecraft:container_set_content, minecraft:container_set_data, minecraft:container_close, minecraft:set_cursor_item and minecraft:set_player_inventory in the client, without its fields. A server mod can't send or see raw packets."

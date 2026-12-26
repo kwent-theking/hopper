@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.Climate$RTree"
+member = "create"
+aliases = ["net.minecraft.world.level.biome.MultiNoiseBiomeSource#parameters", "net.minecraft.world.level.biome.MultiNoiseBiomeSource#createFromPreset", "net.minecraft.world.level.biome.NoiseBiomeResolver", "net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList$Preset", "net.minecraft.world.level.biome.OverworldBiomeBuilder#<init>", "net.minecraft.world.level.biome.OverworldBiomeBuilder#spawnTarget", "net.minecraft.world.level.biome.Climate$RTree$Leaf", "net.minecraft.world.level.biome.Climate$RTree$Node", "net.minecraft.world.level.biome.Climate$RTree$SubTree", "net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists", "net.minecraft.world.level.biome.NoiseBiomeChunk", "net.minecraft.world.level.biome.Climate$Parameter#equals", "net.minecraft.world.level.biome.Climate$DistanceMetric", "net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList#parameters", "net.minecraft.world.level.biome.BiomeSources", "net.minecraft.world.level.biome.Climate$RTree"]
+
+[to]
+api = "mod_api::BiomePoint"
+
+[info]
+status = "partial"
+notes = "The climate table of the Overworld and the Nether can't be read or built in code. Add your biomes to it with r.declare_biome_region, whose BiomePoints say where each goes, or give a dimension of your own a biome source in its file or DimensionSettings."
+since_api = "0.2"

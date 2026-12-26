@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.LevelChunk"
+member = "getSkyLightSources"
+aliases = ["net.minecraft.world.level.chunk.LevelChunk#initializeLightSources", "net.minecraft.world.level.chunk.ChunkAccess#initializeLightSources", "net.minecraft.world.level.chunk.ChunkAccess#getSkyLightSources"]
+
+[to]
+api = "LevelRef::brightness"
+
+[info]
+status = "partial"
+notes = "level.brightness(host, LightLayer::Sky, pos) reads the light of the sky at a place. Where it comes from can't be read."
+since_api = "0.2"

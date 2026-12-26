@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.FoliageColor"
+aliases = ["net.minecraft.world.level.DryFoliageColor", "net.minecraft.world.level.GrassColor#get", "net.minecraft.world.level.GrassColor#getDefaultColor", "net.minecraft.world.level.GrassColor#pixels", "net.minecraft.world.level.FoliageColor#get", "net.minecraft.world.level.FoliageColor#pixels", "net.minecraft.world.level.DryFoliageColor#get", "net.minecraft.world.level.DryFoliageColor#pixels"]
+
+[to]
+hook = "biome_colors"
+
+[info]
+status = "partial"
+notes = "The colour map isn't readable. For a block of yours, a tint source gives it the biome's grass or foliage colour; to change those colours, use the biome_colors hook, client side."
+since_api = "0.2"

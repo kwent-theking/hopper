@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.navigation.ScreenAxis"
+aliases = ["net.minecraft.client.gui.navigation.ScreenAxis#HORIZONTAL", "net.minecraft.client.gui.navigation.ScreenAxis#VERTICAL", "net.minecraft.client.gui.navigation.ScreenAxis#orthogonal", "net.minecraft.client.gui.navigation.ScreenAxis#getPositive", "net.minecraft.client.gui.navigation.ScreenAxis#getNegative", "net.minecraft.client.gui.navigation.ScreenAxis#getDirection"]
+
+[to]
+rust = "an enum of your own, or an index"
+
+[info]
+status = "partial"
+notes = "Make your own enum with Horizontal and Vertical, or use the index into [x, y]: 0 is horizontal, 1 vertical, and orthogonal is 1 - axis."
+since_api = "0.2"

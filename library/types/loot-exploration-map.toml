@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction"
+member = "DEFAULT_DECORATION"
+aliases = ["net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#DEFAULT_ZOOM", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#DEFAULT_SEARCH_RADIUS", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#DEFAULT_SKIP_EXISTING", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#MAP_CODEC", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#destination", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#mapDecoration", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#zoom", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#searchRadius", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#skipKnownStructures", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#<init>", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#getReferencedContextParams", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#claimStructureAt", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#makeExplorationMap", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#getRequiredParams", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction#DEFAULT_DESTINATION", "net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction$Builder"]
+
+[to]
+rust = "minecraft:exploration_map in the loot table JSON"
+
+[info]
+status = "partial"
+notes = "A \"modifier\" in the loot table JSON, on a minecraft:map item: {\"type\": \"minecraft:exploration_map\", \"destination\": \"#minecraft:on_treasure_maps\", \"decoration\": \"minecraft:red_x\", \"zoom\": 1, \"skip_existing_chunks\": false}. destination is a structure tag; search_radius is in chunks. Write it in a data file, data/<id>/loot_table/<name>.json, or into event.table in the loot_table_load hook."
+since_api = "0.2"

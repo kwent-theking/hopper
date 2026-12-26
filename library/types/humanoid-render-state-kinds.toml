@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.state.ArmedEntityRenderState"
+aliases = ["net.minecraft.client.renderer.entity.state.ArmorStandRenderState", "net.minecraft.client.renderer.entity.state.CopperGolemRenderState", "net.minecraft.client.renderer.entity.state.HoldingEntityRenderState", "net.minecraft.client.renderer.entity.state.IllagerRenderState", "net.minecraft.client.renderer.entity.state.PiglinRenderState", "net.minecraft.client.renderer.entity.state.SkeletonRenderState", "net.minecraft.client.renderer.entity.state.UndeadRenderState", "net.minecraft.client.renderer.entity.state.WitchRenderState", "net.minecraft.client.renderer.entity.state.ZombieRenderState", "net.minecraft.client.renderer.entity.state.ZombieVillagerRenderState"]
+
+[to]
+api = "mod_api::LivingRenderState"
+
+[info]
+status = "partial"
+notes = "In a renderer or layer, entity.living holds the shared numbers: body_rot, y_rot, x_rot, walk_animation_pos and speed, death_time, is_baby, pose. For arms, get_arm_pose gets a HumanoidRenderState with both hands' stacks and the arm in use. Worn and held items go through render_worn_equipment. Data of your own goes in register_entity_render_state_modifiers."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::LivingRenderState"
+notes = "In a renderer or layer, entity.living holds the shared numbers: body_rot, y_rot, x_rot, walk_animation_pos and speed, death_time, is_baby, pose. For arms, get_arm_pose gets a HumanoidRenderState with both hands' stacks and the arm in use. entity.head_equipment() and the like give what is worn. Data of your own goes in register_render_state_modifiers."

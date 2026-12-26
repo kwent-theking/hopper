@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.transaction.RootCommitJournal"
+
+[to]
+host = "host.transaction"
+
+[info]
+status = "partial"
+notes = "Do the work after the outermost host.transaction returned Ok: that is the root commit."
+since_api = "0.2"
+
+[sunrise]
+api = "SnapshotJournal::on_root_commit"
+notes = "on_root_commit of your SnapshotJournal runs after the outermost transaction. For work of your own, just do it after host.transaction returned Ok."

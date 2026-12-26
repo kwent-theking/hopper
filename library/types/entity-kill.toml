@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "kill"
+aliases = ["net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#kill", "net.minecraft.world.entity.monster.Monster#kill", "net.minecraft.server.level.ServerPlayer#kill", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#kill", "net.minecraft.world.entity.boss.enderdragon.EnderDragon#kill"]
+
+[to]
+api = "EntityRef::hurt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.hurt(host, \"minecraft:generic_kill\", f32::MAX, None, None) kills a mob or a player with its death and drops, as /kill does. For anything else, entity.discard(host) just removes it."
+since_api = "0.2"
+
+[sunrise]
+api = "EntityRef::kill"
+notes = "Server side: entity.kill(host) is Entity.kill: a mob or a player dies with its drops, anything else is removed."

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.CraftingInput$Positioned"
+member = "input"
+aliases = ["net.minecraft.world.item.crafting.CraftingInput$Positioned#left", "net.minecraft.world.item.crafting.CraftingInput$Positioned#top"]
+
+[to]
+api = "mod_api::CraftingGrid"
+
+[info]
+status = "partial"
+notes = "No trimmed grid: find the first row and column of your CraftingGrid that hold something, and count from there."
+since_api = "0.2"

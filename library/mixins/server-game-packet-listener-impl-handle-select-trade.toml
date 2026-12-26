@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "handleSelectTrade"
+
+[to]
+hook = "trade_select"
+
+[info]
+status = "partial"
+notes = "trade_select: a player picked a trade in a villager's screen; index says which."
+since_api = "0.2"

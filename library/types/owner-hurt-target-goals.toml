@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal#<init>", "net.minecraft.world.entity.ai.goal.target.DefendVillageTargetGoal#<init>", "net.minecraft.world.entity.ai.goal.target.NonTameRandomTargetGoal#<init>", "net.minecraft.world.entity.ai.goal.target.NearestAttackableWitchTargetGoal#<init>", "net.minecraft.world.entity.ai.goal.target.NearestHealableRaiderTargetGoal#<init>", "net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal", "net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal", "net.minecraft.world.entity.ai.goal.target.NonTameRandomTargetGoal", "net.minecraft.world.entity.ai.goal.target.NearestAttackableWitchTargetGoal", "net.minecraft.world.entity.ai.goal.target.NearestHealableRaiderTargetGoal"]
+
+[to]
+api = "GoalRegistrar::add_goal"
+
+[info]
+status = "partial"
+notes = "There is no ready one to add; a wolf, and a mob type of yours copied from one, has the owner goals already. Otherwise write a Goal with GoalFlags::TARGET, added with add_target_goal: remember in living_damage_post who hurt the owner, or whom they hit, and give it to cx.set_target."
+since_api = "0.2"

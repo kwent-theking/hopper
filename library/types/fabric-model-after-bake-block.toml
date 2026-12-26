@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier"
-aliases = ["net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock$Context", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock$Context#state"]
+aliases = ["net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock$Context", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$AfterBakeBlock$Context#state", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoadBlock", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$OnLoadBlock$Context", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeBlock", "net.fabricmc.fabric.api.client.model.loading.v1.ModelModifier$BeforeBakeBlock$Context"]
 
 [to]
 hook = "modify_baking_result"

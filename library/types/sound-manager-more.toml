@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.sounds.SoundManager"
+member = "getSoundEvent"
+aliases = ["net.minecraft.client.sounds.SoundManager#playDelayed", "net.minecraft.client.sounds.SoundManager#queueTickingSound", "net.minecraft.client.sounds.SoundManager#tick", "net.minecraft.client.sounds.SoundManager#refreshCategoryVolume", "net.minecraft.client.sounds.SoundManager#updateSource", "net.minecraft.client.sounds.SoundManager#updateCategoryVolume", "net.minecraft.client.sounds.SoundManager#resume", "net.minecraft.client.sounds.SoundManager#pauseAllExcept", "net.minecraft.client.sounds.SoundManager#addListener", "net.minecraft.client.sounds.SoundManager#removeListener", "net.minecraft.client.sounds.SoundManager#getListenerTransform", "net.minecraft.client.sounds.SoundManager#getChannelDebugString", "net.minecraft.client.sounds.SoundManager#soundEngine"]
+
+[to]
+host = "host.play_local_sound"
+
+[info]
+status = "partial"
+notes = "No sound manager. In the client, host.play_local_sound(&sound, delay) plays one, after a delay if you like, and the SoundRef it returns can be faded, moved and stopped. play_sound hears every sound before it plays, and host.sound_events() lists them."
+since_api = "0.2"
+
+[sunrise]
+host = "host.play_local_sound"
+notes = "No sound manager. In the client, host.play_local_sound(&sound, delay) plays one, after a delay if you like, and the SoundRef it returns can be faded, moved and stopped. play_sound hears every sound before it plays."

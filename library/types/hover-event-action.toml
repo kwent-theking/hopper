@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.HoverEvent$Action"
+
+[to]
+api = "mod_api::TextHover"
+
+[info]
+status = "partial"
+notes = "No action enum: match text.style.hover, a TextHover::Text, TextHover::Item or TextHover::Entity. SHOW_TEXT, SHOW_ITEM and SHOW_ENTITY are those three."
+since_api = "0.2"

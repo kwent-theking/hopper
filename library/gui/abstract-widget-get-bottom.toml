@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "getBottom"
-aliases = ["net.minecraft.client.gui.components.AbstractWidget#getRight", "net.minecraft.client.gui.components.AbstractWidget#setPosition", "net.minecraft.client.gui.layouts.LayoutElement#setPosition"]
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#getRight", "net.minecraft.client.gui.components.AbstractWidget#setPosition", "net.minecraft.client.gui.layouts.LayoutElement#setPosition", "net.minecraft.client.gui.components.MultiLineTextWidget#setPosition", "net.minecraft.client.gui.components.MultiLineEditBox#setPosition", "net.minecraft.client.gui.screens.social.EntityPortraitWidget#setPosition", "net.minecraft.client.gui.components.ImageButton#setPosition", "net.minecraft.client.gui.components.AbstractButton#getBottom", "net.minecraft.client.gui.components.AbstractButton#getRight", "net.minecraft.client.gui.components.AbstractSelectionList#getBottom", "net.minecraft.client.gui.components.AbstractSelectionList#getRight", "net.minecraft.client.gui.components.AbstractButton#setPosition"]
 
 [to]
 api = "Button::rect"

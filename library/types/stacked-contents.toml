@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.StackedContents"
+aliases = ["net.minecraft.world.entity.player.StackedContents$Output", "net.minecraft.world.entity.player.StackedContents$IngredientInfo", "net.minecraft.world.entity.player.Inventory#fillStackedContents"]
+
+[to]
+rust = "count the items yourself"
+
+[info]
+status = "partial"
+notes = "The recipe book's counting of what a player has isn't open. Go through the inventory, add up a HashMap from item id to count, and take each ingredient of the recipe from it."
+since_api = "0.2"

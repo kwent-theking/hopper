@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel"
+aliases = ["net.fabricmc.fabric.api.client.model.loading.v1.BlockStateResolver", "net.fabricmc.fabric.api.client.model.loading.v1.BlockStateResolver$Context", "net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel", "net.fabricmc.fabric.api.client.renderer.v1.model.ModelHelper"]
+
+[to]
+hook = "register_block_state_models"
+
+[info]
+status = "partial"
+notes = "Which model a block state draws is picked when resources load: name a definition type of yours in register_block_state_models and in the block's blockstate file. Quads that change with the world go in add_section_geometry."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SignBlockEntity"
+member = "getMaxTextLineWidth"
+aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#getTextLineHeight"]
+
+[to]
+rust = "two numbers"
+
+[info]
+status = "partial"
+notes = "A sign's line is 90 pixels wide and 10 high; a hanging sign's 60 wide and 9 high."
+since_api = "0.2"

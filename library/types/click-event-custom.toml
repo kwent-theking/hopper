@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.chat.ClickEvent$Custom"
+
+[to]
+api = "mod_api::text::TextClick"
+
+[info]
+status = "direct"
+notes = "TextClick::Custom { id, payload }: the click is sent to the server, where custom_click_action hears it."
+since_api = "0.2"

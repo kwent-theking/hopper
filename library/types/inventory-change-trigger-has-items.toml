@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.advancements.triggers.InventoryChangeTrigger$TriggerInstance"
 member = "hasItems"
+aliases = ["net.minecraft.advancements.criterion.InventoryChangeTrigger$TriggerInstance#hasItems", "net.minecraft.advancements.criterion.InventoryChangeTrigger", "net.minecraft.advancements.criterion.InventoryChangeTrigger$TriggerInstance"]
 
 [to]
 rust = "a minecraft:inventory_changed criterion in an advancement file"

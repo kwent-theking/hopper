@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.Ingredient"
+member = "requiresTesting"
+
+[to]
+api = "Ingredient::item_keys"
+
+[info]
+status = "partial"
+notes = "ingredient.item_keys(host) fails when the ingredient can't be written as a plain list of items: then test each stack with ingredient.test(host, &stack)."
+since_api = "0.2"

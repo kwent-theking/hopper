@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "getLastClientInput"
+aliases = ["net.minecraft.server.level.ServerPlayer#setLastClientInput", "net.minecraft.server.level.ServerPlayer#isJumping", "net.minecraft.server.level.ServerPlayer#calculateViewVector"]
+
+[to]
+hook = "player_input"
+
+[info]
+status = "partial"
+notes = "player_input hears the keys a player's client reports, on the server: keep the last ones by the player's UUID. player.entity().view_vector(host) is the direction they look."
+since_api = "0.2"
+
+[sunrise]
+notes = "player_input hears the keys a player's client reports, on the server: keep the last ones by the player's UUID. player.entity().view_vector(host) is the direction they look."

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.Block"
 member = "animateTick"
+aliases = ["net.minecraft.world.level.block.BlastFurnaceBlock#animateTick", "net.minecraft.world.level.block.BrushableBlock#animateTick", "net.minecraft.world.level.block.EnchantingTableBlock#animateTick", "net.minecraft.world.level.block.EndPortalBlock#animateTick", "net.minecraft.world.level.block.FallingParticlesLeavesBlock#animateTick", "net.minecraft.world.level.block.FurnaceBlock#animateTick", "net.minecraft.world.level.block.SmokerBlock#animateTick", "net.minecraft.world.level.block.FallingParticlesLeavesBlock#makeFallingLeavesParticles", "net.minecraft.world.level.block.entity.CampfireBlockEntity#particleTick"]
 
 [to]
 hook = "block_animate_tick"

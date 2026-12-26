@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.AdvancementProgress"
+member = "getPercent"
+aliases = ["net.minecraft.advancements.AdvancementProgress#getProgressText", "net.minecraft.advancements.AdvancementProgress#hasProgress", "net.minecraft.advancements.AdvancementProgress#getCompletedCriteria", "net.minecraft.advancements.AdvancementProgress#getCriterion", "net.minecraft.advancements.AdvancementProgress#isCriterionDone", "net.minecraft.advancements.AdvancementProgress#countCompletedRequirements", "net.minecraft.advancements.AdvancementProgress#getFirstProgressDate", "net.minecraft.advancements.AdvancementProgress#compareTo", "net.minecraft.advancements.CriterionProgress", "net.minecraft.advancements.CriterionProgress#isDone", "net.minecraft.advancements.CriterionProgress#getObtained"]
+
+[to]
+api = "PlayerRef::advancement_progress"
+
+[info]
+status = "partial"
+notes = "Server side: player.advancement_progress(host, &id) gives the criteria, each with obtained_at (None until done), and the requirements. getPercent is completed_requirements divided by the number of requirements, and getProgressText is those two as \"3/10\". On a client, host.local_advancement_progress(&id) reads the local player's."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: player.advancement_progress(host, &id) gives the criteria, each with obtained_at (None until done), and the requirements. getPercent is completed_requirements divided by the number of requirements, and getProgressText is those two as \"3/10\"."

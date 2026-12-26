@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.navigation.ScreenDirection"
+aliases = ["net.minecraft.client.gui.navigation.ScreenDirection#UP", "net.minecraft.client.gui.navigation.ScreenDirection#DOWN", "net.minecraft.client.gui.navigation.ScreenDirection#LEFT", "net.minecraft.client.gui.navigation.ScreenDirection#RIGHT", "net.minecraft.client.gui.navigation.ScreenDirection#getAxis", "net.minecraft.client.gui.navigation.ScreenDirection#getOpposite", "net.minecraft.client.gui.navigation.ScreenDirection#isPositive", "net.minecraft.client.gui.navigation.ScreenDirection#isAfter", "net.minecraft.client.gui.navigation.ScreenDirection#isBefore", "net.minecraft.client.gui.navigation.ScreenDirection#values", "net.minecraft.client.gui.navigation.ScreenDirection#valueOf"]
+
+[to]
+rust = "an enum of your own"
+
+[info]
+status = "partial"
+notes = "Make your own enum with Up, Down, Left and Right, in this order. Up and Down are vertical, Left and Right horizontal; Down and Right are the positive ones. The keys are key.keyboard.up, down, left and right in screen_key_pressed_pre."
+since_api = "0.2"

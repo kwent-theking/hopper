@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.Bootstrap"
+member = "realStdoutPrintln"
+aliases = ["net.minecraft.server.ChainedJsonException#<init>", "net.minecraft.server.ServerLinks", "net.minecraft.server.dialog.Dialog#CODEC", "net.minecraft.server.Main#main"]
+
+[to]
+rust = "leave it out"
+
+[info]
+status = "partial"
+notes = "The game's own start-up code: a port doesn't need it. For a line in the server's log, use host.messages().console_log."
+since_api = "0.2"
+
+[sunrise]
+notes = "The game's own start-up code: a port doesn't need it. For a line in the log, use the log crate: log::info!."

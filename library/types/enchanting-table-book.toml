@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity"
+member = "time"
+aliases = ["net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#flip", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#oFlip", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#flipT", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#flipA", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#open", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#oOpen", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#rot", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#oRot", "net.minecraft.world.level.block.entity.EnchantingTableBlockEntity#tRot"]
+
+[to]
+rust = "fields of your own"
+
+[info]
+status = "partial"
+notes = "The book's movement over a vanilla table can't be read. For a table of your own, keep the same numbers in your client state, step them in block_entity_client_tick, and draw with block_entity_submit."
+since_api = "0.2"

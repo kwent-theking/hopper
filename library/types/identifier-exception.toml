@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.IdentifierException"
+
+[to]
+api = "mod_api::Identifier::parse"
+
+[info]
+status = "partial"
+notes = "Nothing is thrown: Identifier::parse(\"mymod:name\") returns a Result, and its Err says what is wrong."
+since_api = "0.2"

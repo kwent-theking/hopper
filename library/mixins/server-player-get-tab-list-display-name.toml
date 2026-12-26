@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "getTabListDisplayName"
+
+[to]
+hook = "player_tab_list_name_format"
+
+[info]
+status = "partial"
+notes = "player_tab_list_name_format: the name the Tab list shows for a player. Set event.display_name to change it."
+since_api = "0.2"

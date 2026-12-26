@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "blockEntityChanged"
+aliases = ["net.minecraft.server.level.ServerLevel#blockEntityChanged", "net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity#setChanged", "net.minecraft.world.level.block.entity.BaseContainerBlockEntity#setChanged", "net.minecraft.world.level.block.entity.BrewingStandBlockEntity#setChanged", "net.minecraft.world.level.block.entity.CampfireBlockEntity#setChanged", "net.minecraft.world.level.block.entity.LecternBlockEntity#setChanged", "net.minecraft.world.level.block.entity.SignBlockEntity#setChanged", "net.minecraft.world.level.block.entity.SkullBlockEntity#setChanged", "net.minecraft.world.level.block.entity.ChestBlockEntity#setChanged"]
+
+[to]
+api = "BlockEntityRef::set_changed"
+
+[info]
+status = "partial"
+notes = "Server side: be.set_changed(host). Writes through BlockEntityRef::merge_data and BlockEntityRef::replace_data do it by themselves."
+since_api = "0.2"

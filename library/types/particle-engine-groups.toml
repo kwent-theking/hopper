@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.particle.ParticleGroup"
+aliases = ["net.minecraft.client.particle.QuadParticleGroup", "net.minecraft.client.particle.ParticleResources$MutableSpriteSet", "net.minecraft.client.particle.ParticleEngine#createParticleGroup", "net.minecraft.client.particle.ParticleEngine#extract", "net.minecraft.client.particle.ParticleEngine#setLevel"]
+
+[to]
+host = "host.particle_count"
+
+[info]
+status = "partial"
+notes = "The game keeps and draws the particles itself, and picks the ones on the screen. host.particle_count() is how many there are, and host.clear_particles() takes them all away."
+since_api = "0.2"

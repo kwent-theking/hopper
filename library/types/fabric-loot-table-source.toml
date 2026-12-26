@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.loot.v3.LootTableSource"
+
+[to]
+hook = "loot_table_load"
+
+[info]
+status = "partial"
+notes = "loot_table_load isn't told where a table came from. It gets the table as the data packs left it."
+since_api = "0.2"

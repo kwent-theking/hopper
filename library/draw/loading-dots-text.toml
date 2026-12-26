@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.LoadingDotsText"
+aliases = ["net.minecraft.client.gui.screens.LoadingDotsText#get", "net.minecraft.client.gui.components.LoadingDotsWidget", "net.minecraft.client.gui.components.LoadingDotsWidget#<init>"]
+
+[to]
+rust = "[\"O o o\", \"o O o\", \"o o O\", \"o O o\"]"
+
+[info]
+status = "partial"
+notes = "Pick from the list [\"O o o\", \"o O o\", \"o o O\", \"o O o\"] with (host.millis() / 300) % 4, and draw it with draw.text."
+since_api = "0.2"

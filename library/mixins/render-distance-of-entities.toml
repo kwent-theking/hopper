@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Display"
+member = "shouldRenderAtSqrDistance"
+aliases = ["net.minecraft.world.entity.projectile.EyeOfEnder#shouldRenderAtSqrDistance", "net.minecraft.world.entity.projectile.ThrowableProjectile#shouldRenderAtSqrDistance", "net.minecraft.world.entity.projectile.hurtingprojectile.Fireball#shouldRenderAtSqrDistance", "net.minecraft.world.entity.projectile.hurtingprojectile.windcharge.WindCharge#shouldRenderAtSqrDistance", "net.minecraft.world.entity.Display#affectedByCulling"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "How far off an entity is still drawn can't be changed for one kind. The player has the option Entity Distance for all of them, and a display has set_view_range."
+since_api = "0.2"

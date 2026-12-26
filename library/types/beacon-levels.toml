@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BeaconBlockEntity"
+member = "levels"
+aliases = ["net.minecraft.world.level.block.entity.BeaconBlockEntity#BEACON_EFFECTS", "net.minecraft.world.level.block.entity.BeaconBlockEntity#VALID_EFFECTS", "net.minecraft.world.level.block.entity.BeaconBlockEntity#getBeamSections", "net.minecraft.world.level.block.entity.BeaconBeamOwner$Section", "net.minecraft.world.level.block.entity.BeaconBeamOwner"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "be.data(host) has \"Levels\", 0 to 4, \"primary_effect\" and \"secondary_effect\". The effects each level offers are fixed: speed and haste, resistance and jump boost, strength, regeneration. A beam's sections can't be read; beacon_color_multiplier colours it from your block."
+since_api = "0.2"

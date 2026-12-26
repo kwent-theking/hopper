@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.WorldOptions"
+member = "parseSeed"
+aliases = ["net.minecraft.world.level.levelgen.WorldOptions#randomSeed"]
+
+[to]
+rust = "text.trim().parse::<i64>()"
+
+[info]
+status = "partial"
+notes = "Parse the text as an i64; when it isn't a number, vanilla takes the text's Java hashCode, which you compute yourself: hash = hash * 31 + each UTF-16 unit, wrapping, as an i32. For a random seed use the rand crate."
+since_api = "0.2"

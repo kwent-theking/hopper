@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ArmorStand"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.decoration.Mannequin#<init>", "net.minecraft.world.entity.Marker#<init>", "net.minecraft.world.entity.Interaction#<init>", "net.minecraft.world.entity.Display$BlockDisplay#<init>", "net.minecraft.world.entity.Display$ItemDisplay#<init>", "net.minecraft.world.entity.Display$TextDisplay#<init>"]
+
+[to]
+host = "host.summon"
+
+[info]
+status = "partial"
+notes = "Not made and then added: server side, host.summon(dimension, \"minecraft:armor_stand\", pos, nbt) makes the entity from its saved data and gives its id (minecraft:marker, minecraft:interaction, minecraft:block_display and minecraft:mannequin the same way)."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::summon"
+notes = "Not made and then added: server side, level.summon(host, \"minecraft:armor_stand\", pos, nbt) makes the entity from its saved data (minecraft:marker, minecraft:interaction, minecraft:block_display and minecraft:mannequin the same way)."

@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient"
+aliases = ["net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer"]
+
+[to]
+hook = "ingredient"
+
+[info]
+status = "partial"
+notes = "The ingredient hook reads an ingredient of your own type (mymod:something) from a recipe file, in place of the serializer, and ingredient_test tests a stack against it."
+since_api = "0.2"
+
+[sunrise]
+hook = "ingredient"
+notes = "The ingredient hook reads an ingredient of your own type (mymod:something) from a recipe file, in place of the serializer, and says how to test a stack."

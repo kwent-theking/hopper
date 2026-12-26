@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext"
+
+[to]
+api = "Registrar::declare_biome_modifier_selecting"
+
+[info]
+status = "partial"
+notes = "No code runs for each biome. r.declare_biome_modifier_selecting(path, BiomeSelector { include, exclude, all }, operation) picks biomes by id or #tag (hasTag, getBiomeKey), and can leave some out. Picking a biome by the features it has isn't possible: list the ids."
+since_api = "0.2"
+
+[sunrise]
+api = "Registrar::declare_biome_modifier"
+notes = "No code runs for each biome. A BiomeModifier lists biome ids and #tags in biomes (hasTag, getBiomeKey). Picking a biome by the features it has isn't possible: list the ids."

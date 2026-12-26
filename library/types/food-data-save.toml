@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.food.FoodData"
+member = "readAdditionalSaveData"
+aliases = ["net.minecraft.world.food.FoodData#<init>", "net.minecraft.world.food.FoodData#addAdditionalSaveData"]
+
+[to]
+api = "PlayerRef::food"
+
+[info]
+status = "partial"
+notes = "Server side: player.food(host) gives level, saturation and exhaustion, and set_food_level, set_saturation and set_exhaustion change them. The game saves them."
+since_api = "0.2"

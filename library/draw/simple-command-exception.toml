@@ -8,8 +8,5 @@ host = "host.commands"
 
 [info]
 status = "partial"
-notes = "No exceptions: answer the failure with a line (host.commands().feedback in red on Horizon) and return."
+notes = "No exceptions: host.commands().failure(text) sends the failure line, as a thrown CommandSyntaxException shows it. Then return."
 since_api = "0.2"
-
-[sunrise]
-notes = "No exceptions: host.commands().failure(text) sends the failure line, as a thrown CommandSyntaxException shows it."

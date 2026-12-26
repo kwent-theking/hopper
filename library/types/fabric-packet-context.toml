@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.networking.v1.context.PacketContext"
+aliases = ["net.fabricmc.fabric.api.networking.v1.context.PacketContextProvider", "net.fabricmc.fabric.api.networking.v1.context.PacketContext$Key", "net.minecraft.server.network.ServerConfigurationPacketListenerImpl#getPacketContext", "net.minecraft.network.Connection#getPacketContext", "net.minecraft.client.multiplayer.ClientPacketListener#getPacketContext", "net.minecraft.server.network.ServerGamePacketListenerImpl#getPacketContext"]
+
+[to]
+api = "IPayloadContext"
+
+[info]
+status = "partial"
+notes = "No context to carry data through a packet's codec: a payload is read without the game. Look the values up in the handler, from context.server_host() or context.client_host()."
+since_api = "0.2"

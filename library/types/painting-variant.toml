@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.painting.PaintingVariant"
+aliases = ["net.minecraft.world.entity.decoration.painting.PaintingVariant#width", "net.minecraft.world.entity.decoration.painting.PaintingVariant#height", "net.minecraft.world.entity.decoration.painting.PaintingVariant#<init>", "net.minecraft.world.entity.decoration.painting.PaintingVariant#assetId", "net.minecraft.world.entity.decoration.painting.PaintingVariant#title", "net.minecraft.world.entity.decoration.painting.PaintingVariant#author", "net.minecraft.world.entity.decoration.painting.PaintingVariant#area", "net.minecraft.world.entity.decoration.painting.Painting#setVariant"]
+
+[to]
+rust = "data/<id>/painting_variant/<name>.json"
+
+[info]
+status = "partial"
+notes = "A painting is a file: data/<id>/painting_variant/<name>.json with width and height in blocks, asset_id, and title and author, plus its picture in assets/<id>/textures/painting/. Which one hangs somewhere is variant in entity.nbt(host), on the server."
+since_api = "0.2"

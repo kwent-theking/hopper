@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.events.GuiEventListener"
+member = "mouseMoved"
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#mouseMoved"]
+
+[to]
+hook = "screen_mouse_moved_pre"
+
+[info]
+status = "partial"
+notes = "screen_mouse_moved_pre: the pointer moved over an open screen with no button held. event.screen.mouse is where it is, in GUI pixels. While a button is held, use screen_mouse_dragged_pre."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenWidget::mouse_moved"
+notes = "mouse_moved in your ScreenWidget: the pointer moved. For a whole screen, use the screen_mouse_moved_pre hook, which also runs while a button is held."

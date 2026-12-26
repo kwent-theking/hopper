@@ -1,0 +1,11 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.common.MutableDataComponentHolder"
+
+[to]
+api = "mod_api::ItemStack"
+
+[info]
+status = "partial"
+notes = "Read and write the stack itself: it keeps its components as a Compound, and set_components replaces them all. Read, change one, and write the whole back."
+since_api = "0.2"

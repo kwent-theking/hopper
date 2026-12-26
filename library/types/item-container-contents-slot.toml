@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.ItemContainerContents$Slot"
+member = "index"
+aliases = ["net.minecraft.world.item.component.ItemContainerContents$Slot#item"]
+
+[to]
+rust = "the minecraft:container component"
+
+[info]
+status = "partial"
+notes = "What a shulker box item holds is the minecraft:container component: a list of {slot, item}. Set it in the declared Item's components, as (\"minecraft:container\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

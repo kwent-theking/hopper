@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket"
+aliases = ["net.minecraft.network.protocol.game.ClientboundSetBorderLerpSizePacket", "net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket", "net.minecraft.network.protocol.game.ClientboundSetBorderSizePacket", "net.minecraft.network.protocol.game.ClientboundSetBorderWarningDelayPacket", "net.minecraft.network.protocol.game.ClientboundSetBorderWarningDistancePacket"]
+
+[to]
+api = "LevelRef::world_border"
+
+[info]
+status = "partial"
+notes = "No packet object. level.world_border(host) reads the border on both sides. On the server, LevelRef::set_world_border_size and set_world_border_center change it and tell the clients. The packet itself: client_packet sees minecraft:initialize_border, minecraft:set_border_lerp_size, minecraft:set_border_center, minecraft:set_border_size, minecraft:set_border_warning_delay and minecraft:set_border_warning_distance in the client and client_packet_body gives its bytes, read-only; host.player_send_packet sends one from the server as its id and bytes."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. level.world_border(host) reads the border on both sides. On the server, LevelRef::set_world_border_size and set_world_border_center change it and tell the clients. The packet itself: client_packet sees minecraft:initialize_border, minecraft:set_border_lerp_size, minecraft:set_border_center, minecraft:set_border_size, minecraft:set_border_warning_delay and minecraft:set_border_warning_distance in the client, without its fields. A server mod can't send or see raw packets."

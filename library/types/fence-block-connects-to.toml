@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.FenceGateBlock"
+member = "connectsToDirection"
+aliases = ["net.minecraft.world.level.block.TripWireBlock#shouldConnectTo", "net.minecraft.world.level.block.FenceBlock#connectsTo"]
+
+[to]
+api = "LevelRef::block_property"
+
+[info]
+status = "partial"
+notes = "Whether a placed fence joins a side is in its state: level.block_property(host, pos, \"north\"). For a block of your own that joins others, set the Block's connects_to."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.valueproviders.IntProviders"
+aliases = ["net.minecraft.util.valueproviders.FloatProviders"]
+
+[to]
+rust = "serde"
+
+[info]
+status = "partial"
+notes = "No codecs. Where your own data file takes a number or a range, read it with a serde enum of a number and a { min, max } struct, and check the bounds after."
+since_api = "0.2"

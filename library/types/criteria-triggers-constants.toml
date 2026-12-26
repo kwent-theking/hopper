@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.triggers.CriteriaTriggers"
+member = "SUMMONED_ENTITY"
+aliases = ["net.minecraft.advancements.triggers.CriteriaTriggers#PLACED_BLOCK", "net.minecraft.advancements.triggers.CriteriaTriggers#IMPOSSIBLE", "net.minecraft.advancements.triggers.CriteriaTriggers#ITEM_USED_ON_BLOCK", "net.minecraft.advancements.triggers.CriteriaTriggers#CONSUME_ITEM", "net.minecraft.advancements.CriteriaTriggers#SUMMONED_ENTITY", "net.minecraft.advancements.CriteriaTriggers#PLACED_BLOCK", "net.minecraft.advancements.CriteriaTriggers#IMPOSSIBLE", "net.minecraft.advancements.CriteriaTriggers#ITEM_USED_ON_BLOCK", "net.minecraft.advancements.CriteriaTriggers#CONSUME_ITEM", "net.minecraft.advancements.CriteriaTriggers#<init>"]
+
+[to]
+rust = "trigger ids (CriteriaTriggers.PLACED_BLOCK is minecraft:placed_block)"
+
+[info]
+status = "partial"
+notes = "In the advancement file a trigger is its id, the constant in lower case: SUMMONED_ENTITY is minecraft:summoned_entity. A mod can fire three of vanilla's itself: player.trigger_consume_item, trigger_block_use and trigger_item_used_on_block. IMPOSSIBLE is for advancements only commands or code give: player.award_advancement."
+since_api = "0.2"

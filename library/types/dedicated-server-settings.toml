@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.dedicated.DedicatedServerProperties"
+member = "serverIp"
+aliases = ["net.minecraft.server.dedicated.DedicatedServerProperties#worldOptions", "net.minecraft.server.dedicated.DedicatedServerProperties#useNativeTransport", "net.minecraft.server.dedicated.DedicatedServerProperties#<init>", "net.minecraft.server.dedicated.Settings#loadFromFile", "net.minecraft.server.dedicated.DedicatedServer#getServerModName"]
+
+[to]
+rust = "std::fs on server.properties"
+
+[info]
+status = "partial"
+notes = "The dedicated server's settings aren't given as an object. A native mod can read server.properties in the server's folder with std::fs; keep your own settings in your mod's config."
+since_api = "0.2"

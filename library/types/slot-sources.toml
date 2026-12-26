@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.slot.SlotCollection"
+member = "modifySlots"
+aliases = ["net.minecraft.world.item.slot.ContentsSlotSource#component", "net.minecraft.world.item.slot.ContentsSlotSource#slotSource", "net.minecraft.world.item.slot.FilteredSlotSource#filter", "net.minecraft.world.item.slot.FilteredSlotSource#slotSource", "net.minecraft.world.item.slot.LimitSlotSource#limit", "net.minecraft.world.item.slot.LimitSlotSource#slotSource", "net.minecraft.world.item.slot.RangeSlotSource#slotRange", "net.minecraft.world.item.slot.RangeSlotSource#source", "net.minecraft.world.item.slot.SlotSource#codec", "net.minecraft.world.item.slot.GroupSlotSource#terms", "net.minecraft.world.item.slot.EmptySlotSource"]
+
+[to]
+rust = "slot_source in a loot table"
+
+[info]
+status = "partial"
+notes = "Part of a loot table or item modifier file, which slots to take from: minecraft:slot_range, contents, filtered, limit_slots, group and empty. In code, go through the slots yourself."
+since_api = "0.2"

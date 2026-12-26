@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.projectile.hurtingprojectile.Fireball"
+member = "<init>"
+aliases = ["net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull#<init>", "net.minecraft.world.entity.projectile.FireworkRocketEntity#<init>", "net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile#<init>", "net.minecraft.world.entity.projectile.arrow.Arrow#<init>", "net.minecraft.world.entity.projectile.ThrowableProjectile#<init>", "net.minecraft.world.entity.projectile.hurtingprojectile.LargeFireball#<init>", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion#<init>", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownLingeringPotion#<init>", "net.minecraft.world.entity.projectile.hurtingprojectile.SmallFireball#<init>"]
+
+[to]
+host = "host.spawn_projectile_from_rotation"
+
+[info]
+status = "partial"
+notes = "Server side: host.spawn_projectile_from_rotation(owner, &type_id, &stack, offset, power, inaccuracy) throws a snowball, egg, pearl, potion, wind charge or a thrown type of yours. For an arrow, a fireball or a firework, use host.summon with its data (Item, Motion, Owner, FireworksItem)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Server side: host.spawn_projectile_from_rotation throws a snowball, egg, pearl, potion, wind charge or a thrown type of yours. For an arrow, a fireball or a firework, use level.summon with its data (Item, Motion, Owner, FireworksItem)."

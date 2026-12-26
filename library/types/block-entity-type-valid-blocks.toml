@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.BlockEntityType"
+member = "validBlocks"
+aliases = ["net.minecraft.world.level.block.entity.BlockEntityType#onlyOpCanSetNbt", "net.minecraft.world.level.block.entity.BlockEntityType#builtInRegistryHolder"]
+
+[to]
+api = "BlockEntityTypeKey::id"
+
+[info]
+status = "partial"
+notes = "The type's blocks aren't listed: ask a block which type it carries. block_entity_type_add_blocks adds your blocks to a type, and a tag on types is read by id."
+since_api = "0.2"

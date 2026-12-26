@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.jarcontents.JarContents"
+aliases = ["net.neoforged.fml.jarcontents.JarResource"]
+
+[to]
+rust = "include_bytes!"
+
+[info]
+status = "partial"
+notes = "A file of your own that the code needs is built in: include_bytes!(\"file.json\"), or include_str!. Resource and data files are read with host.resource(pack_type, &id)."
+since_api = "0.2"
+
+[sunrise]
+notes = "A file of your own that the code needs is built in: include_bytes!(\"file.json\"), or include_str!. Resource and data files are read with host.open_resource."

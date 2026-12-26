@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "com.mojang.authlib.minecraft.MinecraftProfileTextures"
+aliases = ["com.mojang.authlib.minecraft.MinecraftProfileTexture", "com.mojang.authlib.minecraft.MinecraftProfileTexture$Type", "com.mojang.authlib.SignatureState"]
+
+[to]
+host = "host.player_skin"
+
+[info]
+status = "partial"
+notes = "In the client, host.player_skin(entity) tells where a player's skin and cape are in the GUI atlas. On the server the links are in the profile's textures property: decode its base64 value and read the JSON (textures, SKIN, CAPE or ELYTRA, url)."
+since_api = "0.2"
+
+[sunrise]
+host = "host.client_session"
+notes = "In the client, host.client_session().client_player_skins() lists each player's skin texture. On the server the links are in the profile's textures property: decode its base64 value and read the JSON (textures, SKIN, CAPE or ELYTRA, url)."

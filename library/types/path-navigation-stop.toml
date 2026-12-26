@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.ai.navigation.PathNavigation"
+member = "recomputePath"
+aliases = ["net.minecraft.world.entity.ai.navigation.PathNavigation#stop", "net.minecraft.world.entity.ai.navigation.PathNavigation#setSpeedModifier", "net.minecraft.world.entity.ai.navigation.PathNavigation#isStuck", "net.minecraft.world.entity.ai.navigation.PathNavigation#tick", "net.minecraft.world.entity.ai.navigation.WallClimberNavigation#tick"]
+
+[to]
+api = "MobRef::stop"
+
+[info]
+status = "partial"
+notes = "Server side: mob.stop(host) stops it, mob.set_navigation_speed(host, speed) changes how fast it walks, and calling mob.move_to again finds a new path."
+since_api = "0.2"

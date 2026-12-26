@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.AbstractHorse"
+member = "createInventory"
+aliases = ["net.minecraft.world.entity.animal.equine.AbstractHorse#handleEating", "net.minecraft.world.entity.animal.nautilus.AbstractNautilus#createInventory"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "The slots of a horse's inventory and what it does with its food can't be changed. player.open_mount_inventory(host, mount) opens its screen; to feed it your own way, answer entity_interact."
+since_api = "0.2"

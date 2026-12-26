@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.state.MapRenderState"
+aliases = ["net.minecraft.client.renderer.state.MapRenderState$MapDecorationRenderState", "net.minecraft.client.resources.MapTextureManager$MapInstance", "net.minecraft.client.resources.MapTextureManager#getOrCreateMapInstance", "net.minecraft.client.resources.MapTextureManager#resetData"]
+
+[to]
+host = "host.map_data"
+
+[info]
+status = "partial"
+notes = "host.map_data(id) has the map's colours, 128 by 128, and host.map_palette() the 62 colours they index. Paint them into a dynamic texture of yours; host.map_revision(id) says when to do it again. The icons on a map are map_decorations."
+since_api = "0.2"
+
+[sunrise]
+hook = "map_decorations"
+notes = "map_decorations adds icons to a map as it is drawn. A map's picture can't be drawn or read on a client; server side, level.visit_map_data has its colours."

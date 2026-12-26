@@ -1,7 +1,7 @@
 [from]
 loader = "fabric"
 class = "net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl"
-aliases = ["net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl#<init>"]
+aliases = ["net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl#<init>", "net.minecraft.client.multiplayer.ClientPacketListener#showDialog", "net.minecraft.client.multiplayer.ClientPacketListener#handleCustomPayload", "net.minecraft.client.multiplayer.ClientPacketListener#shouldHandleMessage", "net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl#connection"]
 
 [to]
 hook = "client_player_logging_in"

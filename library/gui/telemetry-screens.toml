@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget"
+member = "onOptInChanged"
+aliases = ["net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$Content", "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$ContentBuilder", "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$ContentBuilder#addHeader", "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget$ContentBuilder#addLine", "com.mojang.authlib.minecraft.TelemetrySession", "com.mojang.authlib.minecraft.TelemetryEvent", "net.minecraft.client.telemetry.ClientTelemetryManager", "net.minecraft.client.telemetry.TelemetryEventSender", "net.minecraft.client.telemetry.TelemetryEventInstance#export", "com.mojang.authlib.yggdrasil.YggdrasilUserApiService#newTelemetrySession", "com.mojang.authlib.services.MinecraftServicesUserApiService#newTelemetrySession", "net.minecraft.client.gui.screens.telemetry.TelemetryInfoScreen#init", "net.minecraft.client.gui.screens.telemetry.TelemetryInfoScreen#repositionElements", "net.minecraft.client.gui.screens.telemetry.TelemetryEventWidget#buildContent"]
+
+[to]
+rust = "nothing to port"
+
+[info]
+status = "partial"
+notes = "Horizon never sends Mojang's telemetry, so there is nothing to block or show: leave the code out."
+since_api = "0.2"

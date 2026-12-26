@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.fml.loading.FMLConfig"
+aliases = ["net.neoforged.fml.loading.TracingPrintStream", "net.neoforged.neoforge.client.config.NeoForgeClientConfig"]
+
+[to]
+rust = "nothing to read"
+
+[info]
+status = "partial"
+notes = "The loader's own settings don't exist here: leave the check out."
+since_api = "0.2"

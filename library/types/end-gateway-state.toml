@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity"
+member = "isSpawning"
+aliases = ["net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity#isCoolingDown"]
+
+[to]
+api = "BlockEntityRef::data"
+
+[info]
+status = "partial"
+notes = "\"Age\" in be.data(host) is its age in ticks: it is still appearing below 200. player_teleport_end_gateway hears a player about to go through."
+since_api = "0.2"

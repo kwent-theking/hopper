@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.geom.LayerDefinitions"
+member = "BABY_INNER_ARMOR_DEFORMATION"
+aliases = ["net.minecraft.client.model.geom.LayerDefinitions#BABY_OUTER_ARMOR_DEFORMATION", "net.minecraft.client.model.geom.LayerDefinitions#INNER_ARMOR_DEFORMATION", "net.minecraft.client.model.geom.LayerDefinitions#OUTER_ARMOR_DEFORMATION", "net.minecraft.client.model.geom.EntityModelSet#vanilla", "net.minecraft.client.model.geom.LayerDefinitions#createRoots"]
+
+[to]
+hook = "register_layer_definitions"
+
+[info]
+status = "partial"
+notes = "register_layer_definitions adds the layers of your own models, each under an id such as mymod:golem#main. Vanilla's can't be changed there: pose the parts in living_model_posed instead."
+since_api = "0.2"

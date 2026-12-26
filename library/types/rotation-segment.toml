@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.state.properties.RotationSegment"
+
+[to]
+rust = "arithmetic"
+
+[info]
+status = "partial"
+notes = "A sign's or skull's \"rotation\" is 0 to 15, each 22.5 degrees. From degrees: ((yaw * 16.0 / 360.0 + 0.5).floor() as i32) & 15. Back: segment as f32 * 22.5, minus 360 above 180."
+since_api = "0.2"

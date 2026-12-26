@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.BlockUtil"
+aliases = ["net.minecraft.util.BlockUtil#getTopConnectedBlock", "net.minecraft.util.BlockUtil$FoundRectangle"]
+
+[to]
+rust = "a loop over positions"
+
+[info]
+status = "partial"
+notes = "Step from block to block yourself with level.block(host, pos), and stop at the first one that isn't yours."
+since_api = "0.2"

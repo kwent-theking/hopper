@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.InventoryMenu"
+member = "getCraftSlots"
+aliases = ["net.minecraft.world.inventory.InventoryMenu#isHotbarSlot", "net.minecraft.world.inventory.InventoryMenu#SLOT_IDS", "net.minecraft.world.inventory.InventoryMenu#getGridHeight", "net.minecraft.world.inventory.InventoryMenu#getGridWidth", "net.minecraft.world.inventory.InventoryMenu#isValidSlotIndex", "net.minecraft.world.inventory.AbstractCraftingMenu#getGridHeight", "net.minecraft.world.inventory.AbstractCraftingMenu#getGridWidth", "net.minecraft.world.inventory.AbstractCraftingMenu#getInputGridSlots", "net.minecraft.world.inventory.AbstractCraftingMenu#getResultSlot", "net.minecraft.world.inventory.AbstractCraftingMenu#<init>", "net.minecraft.world.inventory.AbstractCraftingMenu#fillCraftSlotsStackedContents", "net.minecraft.world.inventory.CraftingMenu#<init>", "net.minecraft.world.inventory.CraftingMenu#getGridHeight", "net.minecraft.world.inventory.CraftingMenu#getGridWidth"]
+
+[to]
+api = "MenuRef::slot"
+
+[info]
+status = "partial"
+notes = "Slots by number. Player's own menu: 0 the result, 1 to 4 the 2x2 grid, 5 to 8 armour from the head down, 9 to 35 the inventory, 36 to 44 the hotbar, 45 the off hand. Crafting table: 0 the result, 1 to 9 the 3x3 grid, then the player's 36. menu.slot(host, index) reads one. On a client, host.screen_menu() is the menu of the open screen. On a server, player.container_menu(host) gives chests, furnaces, hoppers and the like, but not crafting tables, anvils and other workstations: use their hooks there (prepare_item_craft, anvil_update, prepare_smithing, grindstone_place)."
+since_api = "0.2"
+
+[sunrise]
+notes = "Slots by number. Player's own menu: 0 the result, 1 to 4 the 2x2 grid, 5 to 8 armour from the head down, 9 to 35 the inventory, 36 to 44 the hotbar, 45 the off hand. Crafting table: 0 the result, 1 to 9 the 3x3 grid, then the player's 36. menu.slot(host, index) reads one. player.container_menu(host) is the menu a player has open, on a client for your own player. On a server it doesn't give crafting tables, anvils and other workstations: use their hooks there (prepare_item_craft, anvil_update, prepare_smithing, grindstone_place)."

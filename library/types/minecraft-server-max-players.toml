@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.dedicated.DedicatedServer"
+member = "getMaxPlayers"
+aliases = ["net.minecraft.server.dedicated.DedicatedServer#setMaxPlayers", "net.minecraft.server.MinecraftServer#getMaxPlayers"]
+
+[to]
+host = "host.server_max_players"
+
+[info]
+status = "partial"
+notes = "Server side: host.server_max_players() and host.server_set_max_players(count)."
+since_api = "0.2"

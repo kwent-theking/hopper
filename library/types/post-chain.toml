@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.GpuWarnlistManager"
+aliases = ["net.minecraft.client.renderer.PostChain", "net.minecraft.client.renderer.PostChain$TargetBundle", "net.minecraft.client.renderer.PostChainConfig", "net.minecraft.client.renderer.PostChainConfig$Pass", "net.minecraft.client.renderer.PostPass", "net.minecraft.client.renderer.ShaderManager$Configs", "net.minecraft.client.renderer.ShaderManager$PipelineCompilationContext", "net.minecraft.client.renderer.ShaderManager$PostChainCache"]
+
+[to]
+hook = "mod_post_effects"
+
+[info]
+status = "partial"
+notes = "A post chain is a file, assets/<ns>/post_effect/<name>.json, with targets and passes (shaders, inputs, output, uniforms). In mod_post_effects, push ModPostEffect::new(id, params) each frame you want yours to run. The four params are what your shader reads."
+since_api = "0.2"
+
+[sunrise]
+hook = "frame_graph_setup"
+notes = "frame_graph_setup records passes of your own, with targets and a RenderPipeline for each. A post chain file, assets/<ns>/post_effect/<name>.json, runs for a player with player.add_post_effect(host, &id), server side."

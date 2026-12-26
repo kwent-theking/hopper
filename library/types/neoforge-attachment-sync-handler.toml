@@ -1,0 +1,15 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.attachment.AttachmentSyncHandler"
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "sync: true on your AttachmentType, with a codec, sends the value to the clients that see the holder. Which players get it can't be chosen."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = ".sync(codec) on the AttachmentDescriptor sends the value to the clients tracking the holder."

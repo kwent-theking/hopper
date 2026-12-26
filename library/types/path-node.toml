@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.pathfinder.Node"
+aliases = ["net.minecraft.world.level.pathfinder.BinaryHeap", "net.minecraft.world.level.pathfinder.Target"]
+
+[to]
+api = "mod_api::PathNode"
+
+[info]
+status = "partial"
+notes = "PathNode is one step of a path you give a mob: x, y and z of its block. The search's own numbers (g, h, f) and path types aren't in it."
+since_api = "0.2"

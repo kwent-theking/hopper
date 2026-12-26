@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext"
+aliases = ["net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext", "net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection", "net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext", "net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder", "net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest"]
+
+[to]
+hook = "register_game_tests"
+
+[info]
+status = "partial"
+notes = "Tests aren't part of what a player gets, so a port can leave them out. register_game_tests adds server tests; there are none for a client."
+since_api = "0.2"

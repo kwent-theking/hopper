@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.waypoints.WaypointTransmitter"
+aliases = ["net.minecraft.world.waypoints.Waypoint$Icon"]
+
+[to]
+api = "LivingRef::set_waypoint_color"
+
+[info]
+status = "partial"
+notes = "Every living entity can be on the locator bar. Server side, living.set_waypoint_color(host, Some(0xRRGGBB)) and living.set_waypoint_style(host, &id) set its icon, and its attribute minecraft:waypoint_transmit_range how far it is seen."
+since_api = "0.2"

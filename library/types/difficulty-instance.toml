@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.DifficultyInstance"
+member = "getSpecialMultiplier"
+aliases = ["net.minecraft.world.DifficultyInstance#getEffectiveDifficulty", "net.minecraft.world.DifficultyInstance#<init>", "net.minecraft.world.DifficultyInstance", "net.minecraft.world.DifficultyInstance#getDifficulty"]
+
+[to]
+api = "LevelRef::local_difficulty"
+
+[info]
+status = "partial"
+notes = "Server side: level.local_difficulty(host, pos) gives base, the world's difficulty from 0 to 3, and effective. getSpecialMultiplier is 0 below 2, 1 above 4, and (effective - 2) / 2 between."
+since_api = "0.2"

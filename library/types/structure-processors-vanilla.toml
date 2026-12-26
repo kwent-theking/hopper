@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor"
+aliases = ["net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType", "net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList", "net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifier", "net.minecraft.world.level.levelgen.structure.templatesystem.BlockRotProcessor", "net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor", "net.minecraft.world.level.levelgen.structure.templatesystem.CornerConstraint", "net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.Passthrough", "net.minecraft.world.level.levelgen.structure.templatesystem.ProcessorRule", "net.minecraft.world.level.levelgen.structure.templatesystem.RuleProcessor", "net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifierType"]
+
+[to]
+rust = "a processor list file: data/<ns>/worldgen/processor_list/<name>.json"
+
+[info]
+status = "partial"
+notes = "Vanilla's processors are entries of data/<ns>/worldgen/processor_list/<name>.json: BlockIgnoreProcessor is \"processor_type\": \"minecraft:block_ignore\", BlockRotProcessor \"minecraft:block_rot\", RuleProcessor \"minecraft:rule\" with its rules. A template pool names the list."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.ChestBlock"
+member = "getConnectedBlockPos"
+aliases = ["net.minecraft.world.level.block.ChestBlock#candidatePartnerFacing", "net.minecraft.world.level.block.ChestBlock#getBlockType", "net.minecraft.world.level.block.DoubleBlockCombiner$BlockType", "net.minecraft.world.level.block.DoubleBlockCombiner", "net.minecraft.world.level.block.DoubleBlockCombiner$NeighborCombineResult", "net.minecraft.world.level.block.DoubleBlockCombiner$Combiner"]
+
+[to]
+api = "LevelRef::block_property"
+
+[info]
+status = "partial"
+notes = "Read \"type\" and \"facing\": \"single\" stands alone. With \"left\" the other half is clockwise from the way it faces, with \"right\" counterclockwise. level.block_property(host, pos, \"type\") reads one."
+since_api = "0.2"

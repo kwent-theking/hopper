@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "com.mojang.logging.LogUtils"
+member = "FATAL_MARKER"
+
+[to]
+host = "host.messages"
+
+[info]
+status = "partial"
+notes = "No markers: write the line with ConsoleLevel::Error, host.messages().console_log(\"mymod\", ConsoleLevel::Error, line), on the server."
+since_api = "0.2"
+
+[sunrise]
+notes = "No markers: write the line with the log crate, log::error!."

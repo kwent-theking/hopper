@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.trading.TradeSet"
+member = "trades"
+aliases = ["net.minecraft.world.item.trading.TradeSet#<init>", "net.minecraft.world.item.trading.TradeSet#allowDuplicates", "net.minecraft.world.item.trading.TradeSet#calculateNumberOfTrades", "net.minecraft.world.item.trading.TradeSet#randomSequence", "net.minecraft.world.item.trading.TradeSet#amount", "net.minecraft.world.item.trading.TradeSets#WANDERING_TRADER_BUYING", "net.minecraft.world.item.trading.TradeSets#WANDERING_TRADER_COMMON", "net.minecraft.world.item.trading.TradeSets#WANDERING_TRADER_UNCOMMON", "net.minecraft.world.item.trading.TradeSets#ARMORER_LEVEL_3", "net.minecraft.world.item.trading.TradeSets#CARTOGRAPHER_LEVEL_3"]
+
+[to]
+rust = "data/<id>/trade_set/<name>.json"
+
+[info]
+status = "partial"
+notes = "A trade set is a file: trades (a #tag or ids of villager_trade files), amount, allow_duplicates and random_sequence. TradeSets.WANDERING_TRADER_COMMON is minecraft:wandering_trader/common, ARMORER_LEVEL_3 minecraft:armorer/level_3. To add a trade to one of vanilla's, add it to the tag its file names."
+since_api = "0.2"

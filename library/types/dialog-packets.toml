@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.common.ClientboundShowDialogPacket"
+aliases = ["net.minecraft.network.protocol.common.ClientboundClearDialogPacket", "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket", "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket#<init>", "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket#id", "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket#payload"]
+
+[to]
+api = "PlayerRef::show_dialog"
+
+[info]
+status = "partial"
+notes = "Server side: player.show_dialog(host, &nbt) or player.show_dialog_id(host, id) opens a dialog, and player.clear_dialog(host) closes it. custom_click_action hears a dialog's custom click there."
+since_api = "0.2"
+
+[sunrise]
+host = "host.commands().run_command"
+notes = "Server side: run vanilla's command, host.commands().run_command(\"dialog show <player> <dialog>\") or \"dialog clear <player>\". custom_click_action hears a dialog's custom click there."

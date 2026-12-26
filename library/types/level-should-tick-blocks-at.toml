@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "shouldTickBlocksAt"
+aliases = ["net.minecraft.server.level.ServerLevel#shouldTickBlocksAt"]
+
+[to]
+api = "LevelRef::should_tick_blocks_at"
+
+[info]
+status = "partial"
+notes = "Server side: level.should_tick_blocks_at(host, pos)."
+since_api = "0.2"

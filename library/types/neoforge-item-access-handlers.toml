@@ -1,0 +1,16 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.item.ItemAccessItemHandler"
+aliases = ["net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler", "net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler", "net.neoforged.neoforge.transfer.fluid.BucketResourceHandler", "net.neoforged.neoforge.transfer.ItemAccessResourceHandler"]
+
+[to]
+api = "Registrar::item_capability"
+
+[info]
+status = "partial"
+notes = "In r.item_capability(&ITEM_FLUIDS, item, |host, place| ...), answer with a handler of your own that keeps its contents on the stack: read with place.stack(host) and change it with place.edit(host, tx, ...). The game answers for buckets by itself."
+since_api = "0.2"
+
+[sunrise]
+api = "Registrar::item_capability"
+notes = "In r.item_capability(&ITEM_FLUIDS, item, |host, place| ...), answer with a handler of your own that keeps its contents on the stack at that place. The game answers for buckets by itself."

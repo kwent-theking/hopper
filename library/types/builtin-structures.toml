@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.BuiltinStructures"
+aliases = ["net.minecraft.world.level.levelgen.structure.BuiltinStructureSets", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#STRONGHOLD", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#JUNGLE_TEMPLE", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#DESERT_PYRAMID", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#END_CITY", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#SWAMP_HUT", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#PILLAGER_OUTPOST", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#OCEAN_MONUMENT", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#FORTRESS", "net.minecraft.world.level.levelgen.structure.BuiltinStructures#MINESHAFT", "net.minecraft.world.level.levelgen.structure.BuiltinStructureSets#STRONGHOLDS", "net.minecraft.world.level.levelgen.structure.BuiltinStructureSets#VILLAGES"]
+
+[to]
+rust = "structure ids (\"minecraft:stronghold\")"
+
+[info]
+status = "partial"
+notes = "A structure is its id: BuiltinStructures.END_CITY is \"minecraft:end_city\", FORTRESS \"minecraft:fortress\" and OCEAN_MONUMENT \"minecraft:monument\". Server side, level.find_nearest_structure(host, id, search) finds one and level.structures_at the ones at a place. A set is a file, data/<ns>/worldgen/structure_set/<name>.json."
+since_api = "0.2"

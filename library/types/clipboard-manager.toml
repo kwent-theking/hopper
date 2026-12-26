@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "com.mojang.blaze3d.platform.ClipboardManager"
+
+[to]
+host = "host.clipboard_text"
+
+[info]
+status = "partial"
+notes = "host.clipboard_text() reads the clipboard and host.set_clipboard_text(text) writes it."
+since_api = "0.2"

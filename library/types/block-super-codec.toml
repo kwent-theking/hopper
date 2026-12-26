@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BaseEntityBlock"
+member = "simpleCodec"
+aliases = ["net.minecraft.world.level.block.BaseEntityBlock#propertiesCodec", "net.minecraft.world.level.block.AbstractCandleBlock#simpleCodec", "net.minecraft.world.level.block.state.StateDefinition#propertiesCodec"]
+
+[to]
+rust = "nothing to write"
+
+[info]
+status = "partial"
+notes = "A block's codec only says how the game would write its class to a file. A Block you declare is data already, so leave it out."
+since_api = "0.2"

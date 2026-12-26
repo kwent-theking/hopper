@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.raid.Raid"
+member = "getOminousBannerInstance"
+
+[to]
+rust = "a white banner with its components"
+
+[info]
+status = "partial"
+notes = "Make the stack yourself: a minecraft:white_banner with the components the captain's banner has (banner_patterns, item_name, rarity); copy them from an ominous banner with /data get."
+since_api = "0.2"

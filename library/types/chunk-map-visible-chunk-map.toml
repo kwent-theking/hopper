@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "visibleChunkMap"
+aliases = ["net.minecraft.server.level.ChunkMap#updatingChunkMap", "net.minecraft.server.level.ChunkMap#getUpdatingChunkIfPresent", "net.minecraft.server.level.ChunkMap#getVisibleChunkIfPresent", "net.minecraft.server.level.ChunkMap#pendingUnloads", "net.minecraft.server.level.ChunkMap#forEachBlockTickingChunk", "net.minecraft.server.level.ServerChunkCache#getLoadedChunksCount"]
+
+[to]
+api = "LevelRef::loaded_chunks"
+
+[info]
+status = "partial"
+notes = "Server side: level.loaded_chunks(host) lists the loaded chunks, so its length is their number. chunk.full_status(host) says if one ticks. Holders and chunks on their way out aren't shown; the chunk_unload hook hears one leave."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::visit_loaded_chunks"
+notes = "Server side: level.visit_loaded_chunks goes through the loaded chunks, and level.entity_ticking(host, pos) says if one ticks. Holders and chunks on their way out aren't shown; the chunk_unload hook hears one leave."

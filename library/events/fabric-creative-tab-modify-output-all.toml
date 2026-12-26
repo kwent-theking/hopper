@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents"
+member = "MODIFY_OUTPUT_ALL"
+aliases = ["net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents$ModifyOutputAll"]
+
+[to]
+hook = "build_creative_mode_tab_contents"
+
+[info]
+status = "direct"
+notes = "build_creative_mode_tab_contents runs for every tab: event.tab says which one, so leave the check out to change them all."
+since_api = "0.2"

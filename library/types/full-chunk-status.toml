@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.FullChunkStatus"
+aliases = ["net.minecraft.server.level.FullChunkStatus#FULL", "net.minecraft.server.level.FullChunkStatus#BLOCK_TICKING", "net.minecraft.server.level.FullChunkStatus#ENTITY_TICKING", "net.minecraft.server.level.FullChunkStatus#INACCESSIBLE", "net.minecraft.server.level.FullChunkStatus#isOrAfter", "net.minecraft.server.level.FullChunkStatus#ordinal", "net.minecraft.server.level.FullChunkStatus#values", "net.minecraft.world.level.chunk.LevelChunk#getFullStatus"]
+
+[to]
+api = "mod_api::FullChunkStatus"
+
+[info]
+status = "partial"
+notes = "FullChunkStatus, with Inaccessible, Full, BlockTicking and EntityTicking. Server side, chunk.full_status(host) reads a loaded chunk's."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::entity_ticking"
+notes = "No FullChunkStatus. Server side: chunk.loaded(host) for FULL, level.should_tick_blocks_at(host, pos) for BLOCK_TICKING and level.entity_ticking(host, pos) for ENTITY_TICKING. The chunk_ticket_level_updated hook hears a chunk go from one level to another."

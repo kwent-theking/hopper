@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.PlaceholderLookupProvider"
+aliases = ["net.minecraft.util.RegistryContextSwapper"]
+
+[to]
+rust = "ids (mymod:ruby)"
+
+[info]
+status = "partial"
+notes = "Registry entries are ids, which stay the same from one world to the next, so there is nothing to swap."
+since_api = "0.2"

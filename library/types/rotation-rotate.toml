@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.Rotation"
 member = "rotate"
-aliases = ["net.minecraft.world.level.block.state.BlockBehaviour#rotate", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#rotate"]
+aliases = ["net.minecraft.world.level.block.state.BlockBehaviour#rotate", "net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock#rotate", "net.minecraft.world.level.block.Rotation#getRotated", "net.minecraft.world.level.block.Rotation#rotation"]
 
 [to]
 hook = "rotate"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.HorizontalDirectionalBlock"
+member = "onExplosionHit"
+aliases = ["net.minecraft.world.level.block.HorizontalDirectionalBlock#wasExploded", "net.minecraft.world.level.block.ChestBlock#getExplosionResistance", "net.minecraft.world.level.block.LeverBlock#onExplosionHit", "net.minecraft.world.level.block.ButtonBlock#onExplosionHit", "net.minecraft.world.level.block.FenceGateBlock#onExplosionHit", "net.minecraft.world.level.block.BrushableBlock#getExplosionResistance", "net.minecraft.world.level.block.DecoratedPotBlock#getExplosionResistance"]
+
+[to]
+hook = "explosion_resistance"
+
+[info]
+status = "partial"
+notes = "explosion_resistance on your block's part answers how well the block at a place stands up to an explosion; a fixed number goes in BlockProperties.explosion_resistance. can_drop_from_explosion says whether it drops, and explosion_detonate has the list of blocks an explosion breaks."
+since_api = "0.2"

@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback"
+
+[to]
+hook = "client_level_load"
+
+[info]
+status = "partial"
+notes = "Nothing runs when the game rebuilds all chunks. client_level_load comes for a new world and client_resources_reloaded after a resource reload: drop what you keep there."
+since_api = "0.2"

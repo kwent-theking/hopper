@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen"
+member = "<init>"
+aliases = ["net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen#line", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen#setMessage", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen#text", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen#signLines", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen#messages", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen#sign", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen#slot", "net.minecraft.client.gui.screens.inventory.HangingSignEditScreen#sign", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen$SignLineEditBox", "net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen$SignLineEditBox#setValue"]
+
+[to]
+host = "host.sign_editor"
+
+[info]
+status = "partial"
+notes = "host.sign_editor() gives the sign being edited: its place and side. The lines being typed can't be changed on the client. Change the text on the server, in the sign_changed hook."
+since_api = "0.2"
+
+[sunrise]
+notes = "host.sign_editor() gives the sign being edited: its place and side. The lines being typed can't be changed on the client."

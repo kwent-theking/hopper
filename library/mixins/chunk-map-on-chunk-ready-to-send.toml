@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "onChunkReadyToSend"
+aliases = ["net.minecraft.server.level.ChunkMap#markChunkPendingToSend", "net.minecraft.server.network.PlayerChunkSender#sendChunk"]
+
+[to]
+hook = "chunk_sent"
+
+[info]
+status = "partial"
+notes = "chunk_sent: a chunk went to a player. Send your own data about it there."
+since_api = "0.2"

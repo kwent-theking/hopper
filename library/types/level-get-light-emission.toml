@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.Level"
+member = "getLightEmission"
+aliases = ["net.minecraft.world.level.LevelReader#getLightEmission", "net.minecraft.world.level.BlockGetter#getLightEmission", "net.minecraft.world.level.LevelAccessor#getLightEmission"]
+
+[to]
+api = "BlockStates::light_emission"
+
+[info]
+status = "partial"
+notes = "Read the state, level.block_state(host, pos), and ask host.block_states().light_emission(state)."
+since_api = "0.2"

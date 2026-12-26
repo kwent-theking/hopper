@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "close"
+aliases = ["net.minecraft.server.level.ChunkMap#dropChunk", "net.minecraft.server.level.ChunkMap#hasWork", "net.minecraft.server.level.ChunkMap#save", "net.minecraft.server.level.ChunkMap#saveAllChunks", "net.minecraft.server.level.ChunkMap#saveChunkIfNeeded", "net.minecraft.server.level.ChunkMap#setChunkUnsaved", "net.minecraft.server.MinecraftServer#computeNextAutosaveInterval"]
+
+[to]
+hook = "world_save_start"
+
+[info]
+status = "partial"
+notes = "world_save_start and world_saved come around a whole save, and level_save after each level's. One chunk's save can't be heard or held back, and when the game saves can't be changed, but level.request_save(host) asks for one."
+since_api = "0.2"
+
+[sunrise]
+notes = "world_save_start and world_saved come around a whole save, level_save after each level's, and chunk_data_save as one chunk is about to be written, with the data a mod adds to it. When the game saves can't be changed, but level.request_save(host) asks for one."

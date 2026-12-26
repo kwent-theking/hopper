@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ParticleStatus"
+aliases = ["net.minecraft.server.level.ParticleStatus#ALL", "net.minecraft.server.level.ParticleStatus#DECREASED", "net.minecraft.server.level.ParticleStatus#MINIMAL", "net.minecraft.server.level.ClientInformation#particleStatus", "net.minecraft.server.level.ClientInformation#viewDistance", "net.minecraft.server.level.ClientInformation#language", "net.minecraft.server.level.ClientInformation#chatVisibility", "net.minecraft.server.level.ClientInformation#chatColors", "net.minecraft.server.level.ClientInformation#allowsListing"]
+
+[to]
+api = "mod_api::ClientInfo"
+
+[info]
+status = "partial"
+notes = "Server side, the client_information_updated hook gives a player's settings, old and new, as a ClientInfo: language, view_distance, chat_visibility, chat_colors, allows_listing and particle_status, which is All, Decreased or Minimal."
+since_api = "0.2"

@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.fabricmc.fabric.api.event.player.AttackBlockCallback"
 member = "EVENT"
+aliases = ["net.fabricmc.fabric.api.event.player.AttackBlockCallback"]
 
 [to]
 hook = "left_click_block"

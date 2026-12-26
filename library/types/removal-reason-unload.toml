@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity$RemovalReason"
+member = "UNLOADED_WITH_PLAYER"
+aliases = ["net.minecraft.world.entity.Entity$RemovalReason#UNLOADED_TO_CHUNK", "net.minecraft.world.entity.Entity$RemovalReason#CHANGED_DIMENSION", "net.minecraft.world.entity.Entity$RemovalReason#shouldSave", "net.minecraft.world.entity.Entity$RemovalReason"]
+
+[to]
+hook = "entity_leave_level"
+
+[info]
+status = "partial"
+notes = "entity_leave_level hears an entity go for any reason, and living_death a death. A mod removes with entity.remove(host, RemovalReason::Discarded) or Killed only; the others are the game's."
+since_api = "0.2"

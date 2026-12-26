@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.VecDeltaCodec"
+aliases = ["net.minecraft.network.protocol.game.VecDeltaCodec#<init>", "net.minecraft.network.protocol.game.VecDeltaCodec#setBase", "net.minecraft.network.protocol.game.VecDeltaCodec#getBase", "net.minecraft.network.protocol.game.VecDelta"]
+
+[to]
+rust = "(v * 4096.0).round() as i64"
+
+[info]
+status = "partial"
+notes = "The game sends an entity's small moves as whole numbers of 1/4096 of a block: (v * 4096.0).round() as i64, less the same of the last position. You only need it to decode a move packet's bytes yourself."
+since_api = "0.2"

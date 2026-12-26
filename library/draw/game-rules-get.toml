@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.gamerules.GameRules"
 member = "get"
-aliases = ["net.minecraft.server.level.ServerLevel#getGameRules", "net.minecraft.world.level.Level#getGameRules", "net.minecraft.server.MinecraftServer#getGameRules"]
+aliases = ["net.minecraft.server.level.ServerLevel#getGameRules", "net.minecraft.world.level.Level#getGameRules", "net.minecraft.server.MinecraftServer#getGameRules", "net.minecraft.client.server.IntegratedServer#getGameRules"]
 
 [to]
 api = "LevelRef::game_rule"

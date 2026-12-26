@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "doCloseContainer"
+aliases = ["net.minecraft.server.level.ServerPlayer#containerCounter"]
+
+[to]
+host = "host.close_menu"
+
+[info]
+status = "partial"
+notes = "Server side: host.close_menu(player.uuid()) closes the menu of a mod a player has open. player_container_close hears any menu close."
+since_api = "0.2"
+
+[sunrise]
+hook = "player_container_close"
+notes = "A server mod can't close a player's menu. player_container_close hears it close."

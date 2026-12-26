@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerLevel"
+member = "isPvpAllowed"
+aliases = ["net.minecraft.server.level.ServerLevel#isFlat", "net.minecraft.server.level.ServerLevel#areEntitiesLoaded"]
+
+[to]
+api = "LevelRef::game_rule"
+
+[info]
+status = "partial"
+notes = "PvP is the game rule minecraft:pvp: level.game_rule(host, \"minecraft:pvp\"). level.entity_ticking(host, pos) tells whether a place is loaded and ticking."
+since_api = "0.2"

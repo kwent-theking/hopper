@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.StructureBlockEntity"
+member = "setStructureName"
+aliases = ["net.minecraft.world.level.block.entity.StructureBlockEntity#setStructurePos", "net.minecraft.world.level.block.entity.StructureBlockEntity#setStructureSize"]
+
+[to]
+api = "BlockEntityRef::merge_data"
+
+[info]
+status = "partial"
+notes = "Server side: be.merge_data(host, compound) with name, posX, posY, posZ, sizeX, sizeY, sizeZ and mode. To place a template without a structure block, host.structure_template gives its blocks."
+since_api = "0.2"
+
+[sunrise]
+api = "BlockEntityRef::merge_data"
+notes = "Server side: be.merge_data(host, compound) with name, posX, posY, posZ, sizeX, sizeY, sizeZ and mode. To place a template without a structure block, level.place_template(..)."

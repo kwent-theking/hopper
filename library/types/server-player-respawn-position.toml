@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ServerPlayer"
+member = "findRespawnPositionAndUseSpawnBlock"
+aliases = ["net.minecraft.server.level.ServerPlayer$RespawnPosAngle", "net.minecraft.server.level.PlayerSpawnFinder#findSpawn"]
+
+[to]
+api = "PlayerRef::respawn_config"
+
+[info]
+status = "partial"
+notes = "Server side: player.respawn_config(host) is the bed or anchor a player has set. The search for a free place next to it is the game's own; player_respawn_position lets you change where a player comes back."
+since_api = "0.2"

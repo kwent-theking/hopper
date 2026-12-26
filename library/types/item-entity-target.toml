@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.item.ItemEntity"
+member = "target"
+
+[to]
+api = "ItemEntityRef::target"
+
+[info]
+status = "partial"
+notes = "Server side: host.item_entity(entity) gives the dropped item; item.target(host) is the UUID of the only one who may pick it up, and item.set_target(host, ..) sets it."
+since_api = "0.2"

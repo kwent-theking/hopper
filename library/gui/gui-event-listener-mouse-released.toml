@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.events.GuiEventListener"
 member = "mouseReleased"
-aliases = ["net.minecraft.client.gui.components.AbstractWidget#mouseReleased", "net.minecraft.client.gui.components.AbstractSelectionList#mouseReleased"]
+aliases = ["net.minecraft.client.gui.components.AbstractWidget#mouseReleased", "net.minecraft.client.gui.components.AbstractSelectionList#mouseReleased", "net.minecraft.client.gui.components.SpriteIconButton#mouseReleased", "net.minecraft.client.gui.components.Button$Plain#mouseReleased", "net.minecraft.client.gui.components.events.AbstractContainerEventHandler#mouseReleased", "net.minecraft.client.gui.components.AbstractSliderButton#mouseReleased", "net.minecraft.client.gui.components.ImageButton#mouseReleased"]
 
 [to]
 hook = "screen_mouse_button_released_pre"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "addAdditionalSaveData"
+aliases = ["net.minecraft.world.entity.Entity#readAdditionalSaveData", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#addAdditionalSaveData", "net.minecraft.world.entity.vehicle.boat.AbstractChestBoat#readAdditionalSaveData", "net.minecraft.world.entity.projectile.hurtingprojectile.Fireball#addAdditionalSaveData", "net.minecraft.world.entity.projectile.hurtingprojectile.Fireball#readAdditionalSaveData", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#addAdditionalSaveData", "net.minecraft.world.entity.projectile.arrow.AbstractArrow#readAdditionalSaveData", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#addAdditionalSaveData", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecart#readAdditionalSaveData", "net.minecraft.world.entity.decoration.ItemFrame#addAdditionalSaveData", "net.minecraft.world.entity.decoration.ItemFrame#readAdditionalSaveData", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#addAdditionalSaveData", "net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer#readAdditionalSaveData", "net.minecraft.world.entity.projectile.ThrowableProjectile#addAdditionalSaveData", "net.minecraft.world.entity.projectile.ThrowableProjectile#readAdditionalSaveData", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#addAdditionalSaveData", "net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile#readAdditionalSaveData", "net.minecraft.world.entity.decoration.BlockAttachedEntity#addAdditionalSaveData", "net.minecraft.world.entity.decoration.BlockAttachedEntity#readAdditionalSaveData", "net.minecraft.world.entity.item.ItemEntity#addAdditionalSaveData", "net.minecraft.world.entity.item.ItemEntity#readAdditionalSaveData", "net.minecraft.world.entity.Marker#addAdditionalSaveData", "net.minecraft.world.entity.Marker#readAdditionalSaveData", "net.minecraft.world.entity.decoration.HangingEntity#addAdditionalSaveData", "net.minecraft.world.entity.decoration.HangingEntity#readAdditionalSaveData"]
+
+[to]
+api = "mod_api::AttachmentType"
+
+[info]
+status = "partial"
+notes = "No mixin needed to save your own data on an entity: declare an AttachmentType<T> with a codec, and get or set it with Holder::Entity(id); it is saved and loaded with the entity. Vanilla's own saved fields: read them with entity.nbt(host), server side."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::AttachmentDescriptor"
+notes = "No mixin needed to save your own data on an entity: register an AttachmentDescriptor with .serialize(codec) through r.register_attachment_type, and use the key with Holder::Entity(id). Vanilla's own saved fields: read them with entity.nbt(host), server side."

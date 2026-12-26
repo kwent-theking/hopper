@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.components.debug.DebugEntrySystemSpecs"
+aliases = ["net.minecraft.client.gui.components.debug.DebugEntrySystemSpecs#getCpuInfo"]
+
+[to]
+rust = "the \"sysinfo\" crate, or std::thread::available_parallelism"
+
+[info]
+status = "partial"
+notes = "No read of the processor's name. std::thread::available_parallelism gives the number of threads; for the name, use a crate such as sysinfo."
+since_api = "0.2"

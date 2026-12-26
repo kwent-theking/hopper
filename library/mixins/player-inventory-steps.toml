@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Inventory"
+member = "load"
+
+[to]
+hook = "server_tick"
+
+[info]
+status = "partial"
+notes = "No hook in the inventory's own steps. In server_tick, compare player.inventory_slots(host) with what you kept from the tick before; living_equipment_change hears worn and held items. To save data with a player, use an AttachmentType on Holder::Player(uuid)."
+since_api = "0.2"
+
+[sunrise]
+notes = "No hook in the inventory's own steps. In server_tick, compare what player.with_inventory(host, |inv| ...) shows with what you kept from the tick before; living_equipment_change hears worn and held items. To save data with a player, use an AttachmentType on Holder::Player(uuid)."

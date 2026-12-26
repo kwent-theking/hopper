@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.storage.LevelData$RespawnData"
+
+[to]
+api = "LevelRef::respawn_data"
+
+[info]
+status = "partial"
+notes = "Server side: level.respawn_data(host) gives the world's spawn (dimension, position, yaw and pitch), and level.set_respawn_data(host, pos, yaw, pitch) moves it. spawn_change hears it move."
+since_api = "0.2"

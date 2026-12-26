@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "deathTime"
+aliases = ["net.minecraft.server.level.ServerPlayer#deathTime", "net.minecraft.client.player.RemotePlayer#deathTime", "net.minecraft.client.player.AbstractClientPlayer#deathTime", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#deathTime", "net.minecraft.world.entity.Avatar#deathTime"]
+
+[to]
+api = "EntityRef::nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has DeathTime, the ticks since it died, up to 20. living.alive(host) is false from the first."
+since_api = "0.2"

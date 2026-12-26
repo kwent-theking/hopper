@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ChunkMap"
+member = "getPlayers"
+aliases = ["net.minecraft.server.level.ChunkMap#isChunkTracked"]
+
+[to]
+api = "ChunkRef::watchers"
+
+[info]
+status = "partial"
+notes = "Server side: chunk.watchers(host) lists the players a chunk is sent to. To send your own packet to them, go through that list."
+since_api = "0.2"
+
+[sunrise]
+api = "ChunkRef::visit_watchers"
+notes = "Server side: chunk.visit_watchers(host, visit) goes through the players a chunk is sent to. To send your own packet to them, send it to each."

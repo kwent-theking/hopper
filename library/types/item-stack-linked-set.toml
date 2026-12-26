@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.ItemStackLinkedSet"
+member = "createTypeAndComponentsSet"
+aliases = ["net.minecraft.world.item.ItemStackLinkedSet#TYPE_AND_TAG"]
+
+[to]
+rust = "a Vec checked for the same stack"
+
+[info]
+status = "partial"
+notes = "Keep a Vec and add a stack only if none in it has the same item and components: a.same_item(&b) and equal components()."
+since_api = "0.2"

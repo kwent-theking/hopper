@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.RecipeManager$ServerDisplayInfo"
+member = "display"
+aliases = ["net.minecraft.world.item.crafting.RecipeManager$ServerDisplayInfo#parent", "net.minecraft.world.item.crafting.RecipeManager$IngredientExtractor"]
+
+[to]
+host = "host.recipes_of_type"
+
+[info]
+status = "partial"
+notes = "The recipe manager's lists aren't open: go through host.recipes_of_type(type) and build what you need from it, again in recipes_received on a client."
+since_api = "0.2"

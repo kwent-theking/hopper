@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.inventory.BookEditScreen"
+member = "currentPage"
+aliases = ["net.minecraft.client.gui.screens.inventory.BookEditScreen#getNumPages", "net.minecraft.client.gui.screens.inventory.LecternScreen#currentPage", "net.minecraft.client.gui.screens.inventory.LecternScreen#getNumPages", "net.minecraft.client.gui.screens.inventory.LecternScreen#pageBack", "net.minecraft.client.gui.screens.inventory.LecternScreen#pageForward", "net.minecraft.client.gui.screens.inventory.LecternScreen#updateButtonVisibility", "net.minecraft.client.gui.screens.inventory.LecternScreen#createMenuControls"]
+
+[to]
+host = "host.editor_overlay"
+
+[info]
+status = "partial"
+notes = "host.editor_overlay() gives the open book: page (from 0), page_count and the text, for a book and quill, a written book and a lectern. No call turns the page."
+since_api = "0.2"
+
+[sunrise]
+api = "ScreenView::id"
+notes = "The page of an open book can't be read or turned. event.screen.id is \"book_edit\", \"book_view\" or \"lectern\" in the screen hooks."

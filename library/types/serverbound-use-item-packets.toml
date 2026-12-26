@@ -1,0 +1,15 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.network.protocol.game.ServerboundUseItemOnPacket"
+aliases = ["net.minecraft.network.protocol.game.ServerboundUseItemPacket", "net.minecraft.network.protocol.game.ServerboundInteractPacket", "net.minecraft.network.protocol.game.ServerboundAttackPacket"]
+
+[to]
+hook = "right_click_block"
+
+[info]
+status = "partial"
+notes = "No packet object. right_click_block, right_click_item and entity_interact hear a use, on both sides, and attack_entity a hit, on the server. The packet itself: host.send_packet sends minecraft:use_item_on, minecraft:use_item, minecraft:interact and minecraft:attack from the client as its id and bytes, client_packet_send can stop one there, and serverbound_packet can on the server."
+since_api = "0.2"
+
+[sunrise]
+notes = "No packet object. right_click_block, right_click_item and entity_interact hear a use, on both sides, and attack_entity a hit, on the server. The packet itself: host.send_packet sends minecraft:use_item_on, minecraft:use_item, minecraft:interact and minecraft:attack from the client as its id and bytes, and client_packet_send can stop one there. A server mod can't see raw packets."

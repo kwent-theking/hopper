@@ -1,0 +1,11 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.Optionull"
+
+[to]
+rust = "Option::map"
+
+[info]
+status = "direct"
+notes = "Use an Option: map(v, f) is v.map(f), mapOrDefault is v.map(f).unwrap_or(default) and isNullOrEmpty is v.map_or(true, |s| s.is_empty())."
+since_api = "0.2"

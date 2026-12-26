@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler"
+aliases = ["net.neoforged.neoforge.transfer.item.ItemStackResourceHandler", "net.neoforged.neoforge.transfer.StacksResourceHandler#insert", "net.neoforged.neoforge.transfer.StacksResourceHandler#extract", "net.neoforged.neoforge.transfer.StacksResourceHandler#size", "net.neoforged.neoforge.transfer.StacksResourceHandler#getResource", "net.neoforged.neoforge.transfer.StacksResourceHandler#getAmountAsInt", "net.neoforged.neoforge.transfer.StacksResourceHandler#getAmountAsLong", "net.neoforged.neoforge.transfer.StacksResourceHandler#getCapacity", "net.neoforged.neoforge.transfer.StacksResourceHandler#getCapacityAsLong", "net.neoforged.neoforge.transfer.StacksResourceHandler#isValid", "net.neoforged.neoforge.transfer.StacksResourceHandler#serialize", "net.neoforged.neoforge.transfer.StacksResourceHandler#deserialize", "net.neoforged.neoforge.transfer.StacksResourceHandler#onContentsChanged", "net.neoforged.neoforge.transfer.StacksResourceHandler#copyToList", "net.neoforged.neoforge.transfer.StacksResourceHandler#setStacks"]
+
+[to]
+api = "mod_api::ResourceHandler"
+
+[info]
+status = "partial"
+notes = "Slots you declared (r.block_container for a mod block, AttachedItems elsewhere) are a ResourceHandler: insert, extract, resource (getResource), amount and capacity, each with the host and the slot. The game saves them. For onContentsChanged, do the work in the function that changes them, or look at them in your block's tick."
+since_api = "0.2"

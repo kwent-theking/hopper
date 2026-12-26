@@ -2,6 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.MinecraftServer"
 member = "createCommandSourceStack"
+aliases = ["net.minecraft.client.server.IntegratedServer#createCommandSourceStack"]
 
 [to]
 host = "host.commands().run_command"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.serialization.JavaOps"
+aliases = ["com.mojang.serialization.JavaOps#INSTANCE", "com.mojang.serialization.JavaOps#createMap", "com.mojang.serialization.JavaOps#convertTo", "com.mojang.serialization.DynamicLike"]
+
+[to]
+rust = "plain Rust values"
+
+[info]
+status = "partial"
+notes = "Nothing to convert between: read the file or the Compound into a struct of your own and use its fields."
+since_api = "0.2"

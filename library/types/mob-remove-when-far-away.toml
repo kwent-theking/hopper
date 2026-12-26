@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Mob"
+member = "removeWhenFarAway"
+aliases = ["net.minecraft.world.entity.monster.Monster#removeWhenFarAway", "net.minecraft.world.entity.animal.fish.AbstractSchoolingFish#removeWhenFarAway", "net.minecraft.world.entity.animal.fish.AbstractFish#removeWhenFarAway"]
+
+[to]
+hook = "mob_despawn"
+
+[info]
+status = "partial"
+notes = "mob_despawn: asked once a tick for each mob that could go away. Set event.result to Despawn::Deny to keep it. For good, server side: mob.set_persistence_required(host)."
+since_api = "0.2"

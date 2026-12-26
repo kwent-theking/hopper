@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess"
+member = "markUnsaved"
+aliases = ["net.minecraft.world.level.chunk.ChunkAccess#isUnsaved", "net.minecraft.world.level.chunk.ChunkAccess#tryMarkSaved", "net.minecraft.world.level.chunk.LevelChunk#markUnsaved", "net.minecraft.world.level.chunk.LevelChunk#isUnsaved", "net.minecraft.world.level.chunk.LevelChunk#tryMarkSaved"]
+
+[to]
+api = "LevelRef::request_save"
+
+[info]
+status = "partial"
+notes = "Nothing to mark: every write through the level or a block entity marks its chunk by itself. level.request_save(host) asks for the whole level to be saved now."
+since_api = "0.2"

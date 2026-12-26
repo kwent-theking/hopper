@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.advancements.predicates.entity.EntitySubPredicate"
+aliases = ["net.minecraft.advancements.criterion.EntitySubPredicate", "net.minecraft.advancements.predicates.entity.EntitySubPredicates", "net.minecraft.advancements.criterion.EntitySubPredicates", "net.minecraft.advancements.predicates.entity.VehiclePredicate", "net.minecraft.advancements.predicates.entity.PassengerPredicate", "net.minecraft.advancements.predicates.entity.TargetedEntityPredicate", "net.minecraft.advancements.predicates.entity.TeamPredicate", "net.minecraft.advancements.predicates.entity.PeriodicEntityTickPredicate", "net.minecraft.advancements.predicates.entity.CubeMobPredicate", "net.minecraft.advancements.predicates.entity.SheepPredicate", "net.minecraft.advancements.criterion.SheepPredicate", "net.minecraft.advancements.predicates.entity.RaiderPredicate", "net.minecraft.advancements.criterion.RaiderPredicate", "net.minecraft.advancements.predicates.entity.LightningBoltPredicate", "net.minecraft.advancements.criterion.LightningBoltPredicate", "net.minecraft.advancements.predicates.entity.FishingHookPredicate", "net.minecraft.advancements.criterion.FishingHookPredicate"]
+
+[to]
+rust = "the fields of an entity predicate's JSON"
+
+[info]
+status = "partial"
+notes = "Each is one field of an entity predicate in a data file: minecraft:vehicle, minecraft:passenger and minecraft:targeted_entity hold another entity predicate, minecraft:team a name, minecraft:periodic_tick a number, and minecraft:type_specific/sheep, cube_mob, raider, lightning and fishing_hook the details of one kind. A mod can't add a kind of its own: for that test, fire a trigger of yours with player.trigger_criterion."
+since_api = "0.2"

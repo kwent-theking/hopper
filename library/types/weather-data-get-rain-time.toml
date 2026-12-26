@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.saveddata.WeatherData"
+member = "getRainTime"
+aliases = ["net.minecraft.world.level.saveddata.WeatherData#getThunderTime", "net.minecraft.world.level.saveddata.WeatherData#getClearWeatherTime", "net.minecraft.server.level.ServerLevel#getWeatherData"]
+
+[to]
+api = "LevelRef::weather"
+
+[info]
+status = "partial"
+notes = "The ticks left can't be read. level.weather(host) gives how strong rain and thunder are now, 0 to 1. If you set the weather yourself with level.set_weather, keep the length you gave it and count down from there."
+since_api = "0.2"

@@ -10,3 +10,6 @@ hook = "render_level_stage"
 status = "partial"
 notes = "Nothing to fetch: drawing in the world goes in render_level_stage, asked at each stage of the world view, with event.draw for lines and quads. Changing how the game draws the world has no hook."
 since_api = "0.2"
+
+[sunrise]
+notes = "Nothing to fetch. Drawing in the world: submit_custom_geometry (event.draw takes lines and quads), or render_level_stage for a set stage (prepare the batches in prepare_render_buffers, then pass.draw them). Changing how the game draws the world has no hook."

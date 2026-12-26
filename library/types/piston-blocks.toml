@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.piston.MovingPistonBlock"
+member = "<init>"
+aliases = ["net.minecraft.world.level.block.piston.PistonHeadBlock", "net.minecraft.world.level.block.piston.PistonBaseBlock#<init>", "net.minecraft.world.level.block.piston.PistonMath"]
+
+[to]
+rust = "block ids"
+
+[info]
+status = "partial"
+notes = "minecraft:piston, minecraft:sticky_piston, minecraft:piston_head and minecraft:moving_piston. FACING is \"facing\", EXTENDED \"extended\" and TYPE \"type\" (normal, sticky). A piston of your own copies one as its template."
+since_api = "0.2"

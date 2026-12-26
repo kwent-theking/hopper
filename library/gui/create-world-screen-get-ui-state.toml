@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen"
+member = "getUiState"
+aliases = ["net.minecraft.client.gui.screens.worldselection.WorldCreationContext", "net.minecraft.client.gui.screens.worldselection.WorldCreationContext#worldgenLoadContext", "net.minecraft.client.gui.screens.worldselection.WorldCreationContext#dataConfiguration", "net.minecraft.client.gui.screens.worldselection.WorldCreationContext#withOptions", "net.minecraft.client.gui.screens.worldselection.WorldCreationContext#selectedDimensions", "net.minecraft.client.gui.screens.worldselection.WorldCreationContext#options", "net.minecraft.client.gui.screens.worldselection.WorldCreationContext$DimensionsUpdater", "net.minecraft.client.gui.screens.worldselection.WorldCreationContext$OptionsModifier", "net.minecraft.client.gui.screens.worldselection.CreateWorldCallback", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#getDataPackSelectionSettings", "net.minecraft.client.gui.screens.worldselection.CreateWorldScreen#tryApplyNewDataPacks"]
+
+[to]
+host = "host.preset_editor_dimensions"
+
+[info]
+status = "partial"
+notes = "The fields of the create world screen (name, seed, game mode, rules, data packs) can't be read or set. Only a world preset's dimensions can: register an editor in register_preset_editors, then host.preset_editor_dimensions() and host.set_preset_editor_dimensions(..)."
+since_api = "0.2"

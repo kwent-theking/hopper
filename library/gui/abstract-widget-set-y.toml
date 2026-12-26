@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.client.gui.components.AbstractWidget"
 member = "setY"
-aliases = ["net.minecraft.client.gui.layouts.LayoutElement#setY", "net.minecraft.client.gui.components.MultiLineTextWidget#setY", "net.minecraft.client.gui.components.AbstractSliderButton#setY", "net.minecraft.client.gui.components.SpriteIconButton#setY", "net.minecraft.client.gui.components.MultiLineEditBox#setY", "net.minecraft.client.gui.components.AbstractButton#setY", "net.minecraft.client.gui.components.ImageButton#setY", "net.minecraft.client.gui.components.ImageWidget#setY"]
+aliases = ["net.minecraft.client.gui.layouts.LayoutElement#setY", "net.minecraft.client.gui.components.MultiLineTextWidget#setY", "net.minecraft.client.gui.components.AbstractSliderButton#setY", "net.minecraft.client.gui.components.SpriteIconButton#setY", "net.minecraft.client.gui.components.MultiLineEditBox#setY", "net.minecraft.client.gui.components.AbstractButton#setY", "net.minecraft.client.gui.components.ImageButton#setY", "net.minecraft.client.gui.components.ImageWidget#setY", "net.minecraft.client.gui.components.Button$Plain#setY"]
 
 [to]
 api = "Button::rect"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.biome.BiomeResolver"
+aliases = ["net.minecraft.world.level.biome.BiomeResolver#getNoiseBiome", "net.minecraft.world.level.biome.BiomeSource#possibleBiomes", "net.minecraft.world.level.biome.FixedBiomeSource#<init>", "net.minecraft.world.level.biome.FixedBiomeSource"]
+
+[to]
+api = "BiomeSource::noise_biome"
+
+[info]
+status = "partial"
+notes = "For a biome source of yours, noise_biome([x, y, z], seed) answers with a number into possible_biomes(), in quarter positions (block >> 2). A vanilla source can't be asked. One biome everywhere is \"biome_source\": {\"type\": \"minecraft:fixed\", \"biome\": ...} in the dimension's file."
+since_api = "0.2"

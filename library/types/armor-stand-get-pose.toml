@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.decoration.ArmorStand"
+member = "getBodyPose"
+aliases = ["net.minecraft.world.entity.decoration.ArmorStand#getLeftArmPose", "net.minecraft.world.entity.decoration.ArmorStand#getRightArmPose", "net.minecraft.world.entity.decoration.ArmorStand#getLeftLegPose", "net.minecraft.world.entity.decoration.ArmorStand#getRightLegPose"]
+
+[to]
+api = "EntityRef::armor_stand_pose"
+
+[info]
+status = "partial"
+notes = "entity.armor_stand_pose(host) gives head, body, left_arm, right_arm, left_leg and right_leg, each [x, y, z] in degrees. On a client it is what the server last sent."
+since_api = "0.2"

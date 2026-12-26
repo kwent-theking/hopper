@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SignBlockEntity"
+member = "isFacingFrontText"
+aliases = ["net.minecraft.world.level.block.entity.SignBlockEntity#getSlotPlayerIsFacing"]
+
+[to]
+rust = "arithmetic"
+
+[info]
+status = "partial"
+notes = "Work it out: turn the way from the sign to the player into degrees and compare it with the sign's own, its \"rotation\" times 22.5 or its \"facing\". Within 90 degrees it is the front. player_open_sign says which side a player edits."
+since_api = "0.2"

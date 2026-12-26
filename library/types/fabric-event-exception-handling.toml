@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.event.EventFactory$ExceptionHandling"
+aliases = ["net.fabricmc.fabric.api.event.EventFactory$Behavior"]
+
+[to]
+rust = "a Vec of callbacks"
+
+[info]
+status = "partial"
+notes = "An event of your own is a list of functions you call in a loop, so what happens when one fails is yours to write."
+since_api = "0.2"

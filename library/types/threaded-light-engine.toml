@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.ThreadedLevelLightEngine"
+member = "waitForPendingTasks"
+aliases = ["net.minecraft.server.level.ThreadedLevelLightEngine#close", "net.minecraft.server.level.ThreadedLevelLightEngine$TaskType", "net.minecraft.server.level.ThreadedLevelLightEngine#runUpdate"]
+
+[to]
+api = "LevelRef::relight_chunks"
+
+[info]
+status = "partial"
+notes = "Server side: level.relight_chunks(host, &[[x, z]]) works a chunk's light out again, and level.check_light(host, pos) one block's. The light threads are the game's own."
+since_api = "0.2"

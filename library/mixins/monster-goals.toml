@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.bee.Bee"
+member = "registerGoals"
+aliases = ["net.minecraft.world.entity.monster.Creeper#registerGoals", "net.minecraft.world.entity.monster.Witch#registerGoals", "net.minecraft.world.entity.monster.skeleton.AbstractSkeleton#registerGoals", "net.minecraft.world.entity.monster.spider.Spider#registerGoals", "net.minecraft.world.entity.monster.zombie.Zombie#registerGoals"]
+
+[to]
+api = "MobRef::add_goal"
+
+[info]
+status = "partial"
+notes = "Change a mob's goals when it joins a level: in entity_join_level, take host.mob(entity), then mob.add_goal(host, priority, &spec), add_target_goal, remove_goal and remove_target_goal. mob.goals(host) lists what it has. A goal of your own comes from register_goals on an EntityPart."
+since_api = "0.2"

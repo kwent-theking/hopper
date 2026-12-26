@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "damageSources"
+aliases = ["net.minecraft.world.entity.item.ItemEntity#damageSources", "net.minecraft.world.entity.ambient.Bat#damageSources", "net.minecraft.world.entity.monster.spider.Spider#damageSources"]
+
+[to]
+rust = "a damage type id (\"minecraft:generic\")"
+
+[info]
+status = "partial"
+notes = "No DamageSources object: a damage type is its id. Server side: entity.hurt(host, \"minecraft:in_fire\", amount, direct, causing), with who did it as Option<EntityRef>. A type of your own is data/<id>/damage_type/<name>.json."
+since_api = "0.2"

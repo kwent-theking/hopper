@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.dimension.end.EnderDragonFight"
+member = "isArenaLoaded"
+aliases = ["net.minecraft.world.level.dimension.end.EnderDragonFight#onCrystalDestroyed", "net.minecraft.world.level.dimension.end.EnderDragonFight#respawnDragon", "net.minecraft.world.level.dimension.end.EnderDragonFight#setDragonKilled", "net.minecraft.world.level.dimension.end.EnderDragonFight#spawnNewGateway", "net.minecraft.world.level.dimension.end.EnderDragonFight#tick"]
+
+[to]
+hook = "dragon_fight_tick"
+
+[info]
+status = "partial"
+notes = "dragon_fight_tick: the fight is about to tick; cancel it to stop it. dragon_fight_won, dragon_respawn_stage and end_crystal_destroyed hear its steps, and dragon_egg_form the egg."
+since_api = "0.2"
+
+[sunrise]
+hook = "dragon_fight_tick"
+notes = "dragon_fight_tick: the fight is about to tick. dragon_fight_won, dragon_respawn_stage and end_crystal_destroyed hear its steps."

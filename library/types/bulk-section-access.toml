@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.chunk.ChunkAccess$PackedTicks"
+aliases = ["net.minecraft.world.level.chunk.BulkSectionAccess", "net.minecraft.world.level.chunk.ChunkSource", "net.minecraft.world.level.chunk.CarverOutput", "net.minecraft.world.level.chunk.EmptyLevelChunk", "net.minecraft.world.level.chunk.LevelChunk$UnsavedListener", "net.minecraft.world.level.chunk.BlockColumn", "net.minecraft.world.level.NoiseColumn#getBlock"]
+
+[to]
+api = "LevelRef::block_state"
+
+[info]
+status = "partial"
+notes = "No sections to hold: read and write with level.block_state(host, pos) and level.set_block, or in world generation with the context you are given. chunk.sections(host) copies a loaded chunk's blocks at once, server side."
+since_api = "0.2"
+
+[sunrise]
+api = "ChunkRef::snapshot"
+notes = "No sections to hold: read and write with level.block_state(host, pos) and level.set_block, or in world generation with the context you are given. chunk.snapshot(host) copies a loaded chunk's blocks at once, server side."

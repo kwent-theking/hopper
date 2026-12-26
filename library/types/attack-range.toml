@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.component.AttackRange"
+member = "hitboxMargin"
+aliases = ["net.minecraft.world.item.component.AttackRange#maxCreativeReach", "net.minecraft.world.item.component.AttackRange#maxReach", "net.minecraft.world.item.component.AttackRange#minCreativeReach", "net.minecraft.world.item.component.AttackRange#minReach", "net.minecraft.world.item.component.AttackRange#mobFactor", "net.minecraft.world.item.component.AttackRange#<init>", "net.minecraft.world.item.component.AttackRange#getClosesetHit"]
+
+[to]
+rust = "the minecraft:attack_range component"
+
+[info]
+status = "partial"
+notes = "How far an item hits is the minecraft:attack_range component: min_reach, max_reach, min_creative_reach, max_creative_reach, hitbox_margin and mob_factor. Set it in the declared Item's components, as (\"minecraft:attack_range\", Some(tag)); on a stack, read it from stack.components(), and an item's own from host.item_default_component(item, id)."
+since_api = "0.2"

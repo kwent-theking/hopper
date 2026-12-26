@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.WorldGenLevel"
+member = "scheduleTick"
+aliases = ["net.minecraft.server.level.WorldGenRegion#scheduleTick", "net.minecraft.world.level.ServerLevelAccessor#scheduleTick"]
+
+[to]
+api = "LevelTicksHost::schedule_block_tick"
+
+[info]
+status = "partial"
+notes = "No tick can be asked for while a chunk is being made. Later, a block's own callback can: level.schedule_block_tick(pos, block, delay)."
+since_api = "0.2"
+
+[sunrise]
+api = "LevelRef::schedule_block_tick"
+notes = "No tick can be asked for from a feature. On a loaded chunk, server side, level.schedule_block_tick(host, pos, block, delay, TickPriority::Normal)."

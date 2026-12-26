@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.gui.screens.packs.PackSelectionModel"
+member = "selected"
+aliases = ["net.minecraft.client.gui.screens.packs.PackSelectionModel#unselected", "net.minecraft.client.gui.screens.packs.PackSelectionModel#<init>", "net.minecraft.client.gui.screens.packs.PackSelectionModel#findNewPacks", "net.minecraft.client.gui.screens.packs.PackSelectionModel#getSelected", "net.minecraft.client.gui.screens.packs.PackSelectionModel#getUnselected", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#getCompatibility", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#getTitle", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#canMoveDown", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#canMoveUp", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#canSelect", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#canUnselect", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#getExtendedDescription", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#getIconTexture", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#getId", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#isFixedPosition", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#isRequired", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#isSelected", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#moveDown", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#moveUp", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#select", "net.minecraft.client.gui.screens.packs.PackSelectionModel$Entry#unselect", "net.minecraft.client.gui.screens.packs.PackSelectionModel$EntryBase", "net.minecraft.client.gui.screens.packs.PackSelectionModel$EntryBase#getIconTexture", "net.minecraft.client.gui.screens.packs.PackSelectionModel$EntryBase#getTitle", "net.minecraft.client.gui.screens.packs.PackSelectionModel$EntryBase#pack", "net.minecraft.client.gui.screens.packs.TransferableSelectionList", "net.minecraft.client.gui.screens.packs.TransferableSelectionList$Entry", "net.minecraft.client.gui.screens.packs.TransferableSelectionList#maxScrollAmount", "net.minecraft.client.gui.screens.packs.TransferableSelectionList#screen"]
+
+[to]
+missing = "unrequested"
+
+[info]
+status = "missing"
+notes = "A mod can't list, select, reorder or remove resource or data packs, or change the pack screen's list. It can only add its own packs, in add_pack_finders."
+since_api = "0.2"

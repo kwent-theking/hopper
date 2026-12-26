@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.InsideBlockEffectType"
+aliases = ["net.minecraft.world.entity.InsideBlockEffectType#FREEZE", "net.minecraft.world.entity.InsideBlockEffectType#CLEAR_FREEZE", "net.minecraft.world.entity.InsideBlockEffectType#FIRE_IGNITE", "net.minecraft.world.entity.InsideBlockEffectType#LAVA_IGNITE", "net.minecraft.world.entity.InsideBlockEffectType#EXTINGUISH"]
+
+[to]
+hook = "entity_inside"
+
+[info]
+status = "partial"
+notes = "In entity_inside on a block part, event.apply queues one of these on the entity standing in your block, applied at the end of its move as in vanilla."
+since_api = "0.2"

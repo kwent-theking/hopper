@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.inventory.DataSlot"
+member = "<init>"
+
+[to]
+api = "BlockEntityRef::set_data_slot"
+
+[info]
+status = "partial"
+notes = "No DataSlot objects: a mod block entity has numbered data slots, sent to whoever has its menu open. set_data_slot(host, slot, value) on the server, data_slots(host) to read."
+since_api = "0.2"

@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.neoforged.neoforge.client.event.RegisterHudLayersEvent"
+aliases = ["net.neoforged.neoforge.client.gui.HudLayer"]
+
+[to]
+hook = "register_gui_layers"
+
+[info]
+status = "partial"
+notes = "register_gui_layers: add a HUD layer of your own, or wrap or replace one. gui_layer_pre and gui_layer_post run around a vanilla layer."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.synth.NormalNoise"
+member = "createForLegacyNetherBiome"
+aliases = ["net.minecraft.world.level.levelgen.synth.NormalNoise#create", "net.minecraft.world.level.levelgen.synth.NormalNoise#createParity", "net.minecraft.world.level.levelgen.synth.NormalNoise#getValue", "net.minecraft.world.level.levelgen.synth.PerlinNoise#<init>", "net.minecraft.world.level.levelgen.synth.PerlinNoise#get", "net.minecraft.world.level.levelgen.synth.PerlinNoise#create", "net.minecraft.world.level.levelgen.synth.PerlinNoise#getValue", "net.minecraft.world.level.levelgen.synth.BlendedNoise$FbmSet", "net.minecraft.world.level.levelgen.synth.Noise", "net.minecraft.world.level.levelgen.synth.ImprovedNoise", "net.minecraft.world.level.levelgen.synth.SimplexNoise", "net.minecraft.world.level.levelgen.synth.GradientNoise", "net.minecraft.world.level.levelgen.synth.LegacyFbmInitializer"]
+
+[to]
+rust = "a noise crate, or your own few lines"
+
+[info]
+status = "partial"
+notes = "The game's noise classes aren't given to mods. Use a noise crate, such as noise or fastnoise-lite, seeded with level.seed(host) or your context's seed(). The shapes are alike, but the numbers differ from vanilla's. In data, name a noise file in a density function."
+since_api = "0.2"

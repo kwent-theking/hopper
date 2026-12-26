@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.players.PlayerList"
+member = "deop"
+
+[to]
+hook = "permissions_changed"
+
+[info]
+status = "partial"
+notes = "permissions_changed: the operator list is about to change a player's level, old and new."
+since_api = "0.2"

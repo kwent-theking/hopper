@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Entity"
+member = "getPosition"
+aliases = ["net.minecraft.client.player.AbstractClientPlayer#getPosition", "net.minecraft.world.entity.decoration.ArmorStand#getPosition", "net.minecraft.world.entity.monster.Guardian#getPosition", "net.minecraft.world.entity.Avatar#getPosition"]
+
+[to]
+api = "EntityRef::position_at"
+
+[info]
+status = "partial"
+notes = "entity.position_at(host, partial) is getPosition(partialTick): where the entity is that far through its tick."
+since_api = "0.2"

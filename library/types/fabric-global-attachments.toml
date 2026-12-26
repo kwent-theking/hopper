@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.attachment.v1.GlobalAttachments"
+aliases = ["net.fabricmc.fabric.api.attachment.v1.GlobalAttachmentsProvider", "net.minecraft.server.MinecraftServer#globalAttachments", "net.minecraft.server.level.ServerLevel#globalAttachments", "net.minecraft.world.level.Level#globalAttachments"]
+
+[to]
+api = "mod_api::Holder"
+
+[info]
+status = "partial"
+notes = "No attachment for the whole server: put it on one level, such as the Overworld, with Holder::Level."
+since_api = "0.2"

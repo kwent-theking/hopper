@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.LivingEntity"
+member = "getScale"
+aliases = ["net.minecraft.world.entity.animal.sniffer.Sniffer#getScale", "net.minecraft.world.entity.animal.happyghast.HappyGhast#getScale", "net.minecraft.client.player.AbstractClientPlayer#getScale"]
+
+[to]
+api = "LivingRef::attribute_value"
+
+[info]
+status = "partial"
+notes = "living.attribute_value(host, \"minecraft:scale\"); 1 is the normal size."
+since_api = "0.2"

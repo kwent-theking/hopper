@@ -1,0 +1,12 @@
+[from]
+loader = "neoforge"
+class = "net.minecraft.world.item.crafting.RecipeType"
+member = "simple"
+
+[to]
+rust = "the type's id (mymod:pressing)"
+
+[info]
+status = "partial"
+notes = "A recipe type is its id, the \"type\" in the recipe files: host.recipes_of_type(\"mymod:pressing\") lists its recipes."
+since_api = "0.2"

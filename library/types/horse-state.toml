@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.AbstractChestedHorse"
+member = "isTamed"
+aliases = ["net.minecraft.world.entity.animal.equine.AbstractChestedHorse#setChest", "net.minecraft.world.entity.animal.equine.AbstractHorse#MAX_JUMP_STRENGTH", "net.minecraft.world.entity.animal.equine.AbstractHorse#MAX_MOVEMENT_SPEED", "net.minecraft.world.entity.animal.equine.AbstractHorse#canEatGrass", "net.minecraft.world.entity.animal.equine.AbstractHorse#gallopSoundCounter", "net.minecraft.world.entity.animal.equine.AbstractHorse#getFlag", "net.minecraft.world.entity.animal.equine.AbstractHorse#getInventoryColumns", "net.minecraft.world.entity.animal.equine.AbstractHorse#getTemper", "net.minecraft.world.entity.animal.equine.AbstractHorse#isEating", "net.minecraft.world.entity.animal.equine.AbstractHorse#isStanding", "net.minecraft.world.entity.animal.equine.AbstractHorse#setEating", "net.minecraft.world.entity.animal.equine.AbstractHorse#setTamed", "net.minecraft.world.entity.animal.equine.AbstractHorse#tameWithName", "net.minecraft.world.entity.animal.equine.SkeletonHorse#setTamed", "net.minecraft.world.entity.animal.equine.SkeletonHorse#setTrap", "net.minecraft.world.entity.animal.equine.ZombieHorse#setTamed"]
+
+[to]
+api = "EntityRef::merge_nbt"
+
+[info]
+status = "partial"
+notes = "Server side: entity.nbt(host) has Tame, Temper, EatingHaystack, Bred and Owner; a donkey, mule or llama also ChestedHorse and Items, a skeleton horse SkeletonTrap. entity.merge_nbt(host, compound) writes them. Its speed and jump are the attributes minecraft:movement_speed and minecraft:jump_strength."
+since_api = "0.2"

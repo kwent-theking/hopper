@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.entity.SkullBlockEntity"
+member = "isAnimating"
+aliases = ["net.minecraft.world.level.block.entity.SkullBlockEntity#animation"]
+
+[to]
+api = "LevelRef::has_neighbor_signal"
+
+[info]
+status = "partial"
+notes = "A dragon or piglin head moves while it has a redstone signal: the \"powered\" property of the block says so. How far it is can't be read."
+since_api = "0.2"

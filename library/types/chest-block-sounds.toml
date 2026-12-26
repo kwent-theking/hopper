@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.ChestBlock"
+member = "getOpenChestSound"
+aliases = ["net.minecraft.world.level.block.ChestBlock#getCloseChestSound", "net.minecraft.world.level.block.ChestBlock#isChestBlockedAt"]
+
+[to]
+api = "LevelRef::play_sound"
+
+[info]
+status = "partial"
+notes = "A chest's sounds are minecraft:block.chest.open and minecraft:block.chest.close, and a copper chest has its own; play one with level.play_sound. A chest is blocked by a full block above it or a sitting cat: check the block with host.block_states().is_redstone_conductor(state)."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.enchantment.EnchantmentHelper"
+member = "processDurabilityChange"
+aliases = ["net.minecraft.world.item.enchantment.EnchantmentHelper#modifyDurabilityToRepairFromXp"]
+
+[to]
+api = "LivingRef::hurt_and_break"
+
+[info]
+status = "partial"
+notes = "Server side: living.hurt_and_break(host, slot, amount) wears an item with Unbreaking counted. player_item_mend changes what Mending repairs."
+since_api = "0.2"

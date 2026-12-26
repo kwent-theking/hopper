@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.Display$RenderState"
+aliases = ["net.minecraft.world.entity.Display$GenericInterpolator", "net.minecraft.world.entity.Display$IntInterpolator", "net.minecraft.world.entity.Display$FloatInterpolator", "net.minecraft.world.entity.Display$RenderState#transformation", "net.minecraft.world.entity.Display$RenderState#billboardConstraints", "net.minecraft.world.entity.Display$RenderState#brightnessOverride", "net.minecraft.world.entity.Display$RenderState#shadowRadius", "net.minecraft.world.entity.Display$RenderState#shadowStrength", "net.minecraft.world.entity.Display$RenderState#<init>", "net.minecraft.world.entity.Display$RenderState#glowColorOverride", "net.minecraft.world.entity.Display$GenericInterpolator#get", "net.minecraft.world.entity.Display$GenericInterpolator#constant", "net.minecraft.world.entity.Display#renderState"]
+
+[to]
+api = "DisplayRef::transformation"
+
+[info]
+status = "partial"
+notes = "No render state to read: host.display(entity) gives a DisplayRef with transformation, billboard, brightness, shadow_radius and the rest as they are set. The game goes smoothly between two of them by interpolation_duration."
+since_api = "0.2"

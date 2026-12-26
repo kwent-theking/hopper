@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.BambooSaplingBlock"
+member = "getShape"
+aliases = ["net.minecraft.world.level.block.BambooStalkBlock#getShape", "net.minecraft.world.level.block.BubbleColumnBlock#getShape", "net.minecraft.world.level.block.ConduitBlock#getShape", "net.minecraft.world.level.block.GrowingPlantBlock#getShape", "net.minecraft.world.level.block.LightBlock#getShape", "net.minecraft.world.level.block.piston.PistonMovingBlockEntity#getCollisionShape", "net.minecraft.world.level.block.WallBlock#makeShapes"]
+
+[to]
+hook = "vanilla_block_shapes"
+
+[info]
+status = "partial"
+notes = "vanilla_block_shapes gives a vanilla block other shapes, for everyone or by the kind of entity: push a VanillaBlockShapes for the group of blocks. They are fixed at the start."
+since_api = "0.2"
+
+[sunrise]
+hook = "collision_shape"
+notes = "collision_shape changes what a block's collision is for one query, by state, place and entity. The outline a player sees can't be changed for a vanilla block."

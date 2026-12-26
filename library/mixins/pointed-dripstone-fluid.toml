@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.block.PointedDripstoneBlock"
+member = "getFluidAboveStalactite"
+aliases = ["net.minecraft.world.level.block.PointedDripstoneBlock#maybeTransferFluid"]
+
+[to]
+hook = "cauldron_level_changed"
+
+[info]
+status = "partial"
+notes = "cauldron_level_changed: dripstone, rain or a player is about to change a cauldron. Cancel it, or fill it yourself. What drips through can't be changed."
+since_api = "0.2"

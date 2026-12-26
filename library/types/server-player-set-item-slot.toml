@@ -8,5 +8,5 @@ api = "LivingRef::set_equipment"
 
 [info]
 status = "partial"
-notes = "Server side: player.living().set_equipment(host, EquipmentSlot::Head, Some(stack)); None empties the slot. The slots are MainHand, OffHand, Feet, Legs, Chest, Head, Body and Saddle. The write is final at once, even inside a transaction."
+notes = "Server side: get the LivingRef with host.living(player.entity()), then living.set_equipment(host, EquipmentSlot::Head, Some(stack)); None empties the slot. The slots are MainHand, OffHand, Feet, Legs, Chest, Head, Body and Saddle. The write is final at once, even inside a transaction."
 since_api = "0.2"

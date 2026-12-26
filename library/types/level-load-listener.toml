@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.level.progress.LevelLoadListener"
+aliases = ["net.minecraft.server.level.progress.LevelLoadListener$Stage", "net.minecraft.server.level.progress.ChunkLoadStatusView", "net.minecraft.client.multiplayer.LevelLoadTracker#start", "net.minecraft.client.multiplayer.LevelLoadTracker#update", "net.minecraft.client.multiplayer.LevelLoadTracker#updateFocus"]
+
+[to]
+hook = "server_started"
+
+[info]
+status = "partial"
+notes = "A mod can't follow how far a world has loaded. server_starting and server_started tell when it begins and when it is ready."
+since_api = "0.2"

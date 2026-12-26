@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.animal.equine.AbstractChestedHorse"
+member = "playGallopSound"
+aliases = ["net.minecraft.world.entity.animal.feline.Cat#getSoundSet", "net.minecraft.world.entity.monster.cubemob.AbstractCubeMob#getSquishSound", "net.minecraft.world.entity.LivingEntity$Fallsounds#big", "net.minecraft.world.entity.LivingEntity$Fallsounds#small", "net.minecraft.world.entity.Saddleable#DEFAULT_EQUIP_SOUND"]
+
+[to]
+rust = "the sound's id"
+
+[info]
+status = "partial"
+notes = "A mob's sound is its id, such as minecraft:entity.slime.squish: play it with entity.play_sound(host, id, volume, pitch), server side. A mob can't be asked for its own sounds."
+since_api = "0.2"

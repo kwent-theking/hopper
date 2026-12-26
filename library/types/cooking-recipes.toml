@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.item.crafting.SmokingRecipe"
+member = "input"
+aliases = ["net.minecraft.world.item.crafting.SmokingRecipe", "net.minecraft.world.item.crafting.SmokingRecipe#assemble", "net.minecraft.world.item.crafting.SmokingRecipe#SERIALIZER", "net.minecraft.world.item.crafting.SmokingRecipe#cookingTime", "net.minecraft.world.item.crafting.SmokingRecipe#result", "net.minecraft.world.item.crafting.SmokingRecipe#matches", "net.minecraft.world.item.crafting.BlastingRecipe", "net.minecraft.world.item.crafting.BlastingRecipe#<init>", "net.minecraft.world.item.crafting.BlastingRecipe#SERIALIZER", "net.minecraft.world.item.crafting.BlastingRecipe#input", "net.minecraft.world.item.crafting.BlastingRecipe#result", "net.minecraft.world.item.crafting.BlastingRecipe#assemble", "net.minecraft.world.item.crafting.BlastingRecipe#cookingTime", "net.minecraft.world.item.crafting.BlastingRecipe#matches", "net.minecraft.world.item.crafting.CampfireCookingRecipe#cookingTime", "net.minecraft.world.item.crafting.CampfireCookingRecipe#SERIALIZER", "net.minecraft.world.item.crafting.CampfireCookingRecipe#input", "net.minecraft.world.item.crafting.CampfireCookingRecipe#assemble", "net.minecraft.world.item.crafting.CampfireCookingRecipe#result", "net.minecraft.world.item.crafting.CampfireCookingRecipe", "net.minecraft.world.item.crafting.CampfireCookingRecipe#matches", "net.minecraft.world.item.crafting.CampfireCookingRecipe#display", "net.minecraft.world.item.crafting.AbstractCookingRecipe$CookingBookInfo#<init>", "net.minecraft.world.item.crafting.AbstractCookingRecipe$CookingBookInfo", "net.minecraft.world.item.crafting.AbstractCookingRecipe$Factory", "net.minecraft.world.item.crafting.SingleItemRecipe#input", "net.minecraft.world.item.crafting.SingleItemRecipe#result", "net.minecraft.world.item.crafting.SingleItemRecipe#assemble", "net.minecraft.world.item.crafting.SingleItemRecipe#<init>", "net.minecraft.world.item.crafting.SingleItemRecipe$Factory"]
+
+[to]
+host = "host.recipes_of_type"
+
+[info]
+status = "partial"
+notes = "A recipe file of type minecraft:smoking, minecraft:blasting or minecraft:campfire_cooking, with ingredient, result, cookingtime and experience. host.recipes_of_type(\"minecraft:smoking\") lists them, each with ingredients, results, cooking_time and experience. On a server, level.recipe_for(host, &type_id, &RecipeInput::Single(stack)) finds the one for a stack, with its output."
+since_api = "0.2"

@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.EndFlashState"
+member = "calculateFlashParameters"
+aliases = ["net.minecraft.client.renderer.EndFlashState#calculateIntensity", "net.minecraft.client.renderer.EndFlashState#flashStartedThisTick", "net.minecraft.client.renderer.EndFlashState#getIntensity", "net.minecraft.client.renderer.EndFlashState#tick", "net.minecraft.client.renderer.SkyRenderer#buildSkyDisc", "net.minecraft.client.renderer.SkyRenderer#buildStars", "net.minecraft.client.renderer.SkyRenderer#close", "net.minecraft.client.renderer.SkyRenderer#drawCelestialBody", "net.minecraft.client.renderer.SkyRenderer#render", "net.minecraft.client.renderer.SkyRenderer#renderDarkDisc", "net.minecraft.client.renderer.SkyRenderer#renderEndFlash", "net.minecraft.client.renderer.SkyRenderer#renderEndSky", "net.minecraft.client.renderer.SkyRenderer#renderSkyOccluder", "net.minecraft.client.renderer.SkyRenderer#renderStars", "net.minecraft.client.renderer.SkyRenderer#renderSunriseAndSunset"]
+
+[to]
+hook = "sky_environment"
+
+[info]
+status = "partial"
+notes = "sky_environment changes the time of day, rain and thunder the sky is drawn with, and render_stars the stars. render_level_stage has a stage right after the sky, for a sky picture of your own. A dimension of your own has skybox, sky_color, hide_sun and hide_moon in DimensionSettings. The End's sky and flashes can't be changed."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::DimensionSettings"
+notes = "The sky's own parts can't be changed or left out while the game runs. A dimension of your own has skybox and sky_color in DimensionSettings."

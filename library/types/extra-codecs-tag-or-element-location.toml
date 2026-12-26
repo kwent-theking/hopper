@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.util.ExtraCodecs$TagOrElementLocation"
+aliases = ["net.minecraft.util.ExtraCodecs$StrictUnboundedMapCodec", "net.minecraft.util.CompilableString", "net.minecraft.util.IdentifierPattern", "net.minecraft.util.NullOps", "net.minecraft.util.HashOps", "net.minecraft.util.EncoderCache"]
+
+[to]
+rust = "serde"
+
+[info]
+status = "partial"
+notes = "No codecs. An id or a #tag is a string: strip_prefix('#') tells them apart, and the rest is the id. Read the rest of a data file with serde."
+since_api = "0.2"

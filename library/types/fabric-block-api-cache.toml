@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache"
+aliases = ["net.neoforged.neoforge.capabilities.BlockCapabilityCache"]
+
+[to]
+api = "mod_api::BlockCapabilityCache"
+
+[info]
+status = "direct"
+notes = "BlockCapabilityCache::new(&KEY, level, pos, side), then .get(host): the handler is kept while it is still good, and looked up again when it isn't."
+since_api = "0.2"

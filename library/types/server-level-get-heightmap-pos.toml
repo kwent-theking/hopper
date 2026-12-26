@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.server.level.ServerLevel"
 member = "getHeightmapPos"
-aliases = ["net.minecraft.world.level.Level#getHeightmapPos", "net.minecraft.world.level.LevelReader#getHeightmapPos", "net.minecraft.world.level.LevelAccessor#getHeightmapPos"]
+aliases = ["net.minecraft.world.level.Level#getHeightmapPos", "net.minecraft.world.level.LevelReader#getHeightmapPos", "net.minecraft.world.level.LevelAccessor#getHeightmapPos", "net.minecraft.world.level.ServerLevelAccessor#getHeightmapPos"]
 
 [to]
 host = "host.surface_heights"

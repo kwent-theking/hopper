@@ -2,7 +2,7 @@
 loader = "fabric"
 class = "net.minecraft.world.level.block.BaseEntityBlock"
 member = "getFluidState"
-aliases = ["net.minecraft.world.level.block.DispenserBlock#getFluidState"]
+aliases = ["net.minecraft.world.level.block.DispenserBlock#getFluidState", "net.minecraft.world.level.block.HorizontalDirectionalBlock#getFluidState", "net.minecraft.world.level.block.ChestBlock#getFluidState", "net.minecraft.world.level.block.AbstractCandleBlock#getFluidState", "net.minecraft.world.level.block.ButtonBlock#getFluidState", "net.minecraft.world.level.block.MultifaceBlock#getFluidState", "net.minecraft.world.level.block.MultifaceSpreadeableBlock#getFluidState", "net.minecraft.world.level.block.TallFlowerBlock#getFluidState"]
 
 [to]
 rust = "the waterlogged state property"

@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement"
+aliases = ["net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement#<init>", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement#spacing", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement#separation", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement#spreadType", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement#getPotentialStructureChunk", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement#isStructureChunk", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType#LINEAR", "net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType#TRIANGULAR"]
+
+[to]
+rust = "\"placement\" in data/<ns>/worldgen/structure_set/<name>.json"
+
+[info]
+status = "partial"
+notes = "The \"placement\" of a structure set file, data/<ns>/worldgen/structure_set/<name>.json: \"type\": \"minecraft:random_spread\" with spacing, separation, salt and spread_type (\"linear\" or \"triangular\"). No call works out where a set may start; server side, level.find_nearest_structure finds the nearest one."
+since_api = "0.2"

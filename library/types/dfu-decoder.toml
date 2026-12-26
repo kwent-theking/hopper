@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "com.mojang.serialization.Decoder"
+aliases = ["com.mojang.serialization.Encoder", "com.mojang.serialization.MapDecoder", "com.mojang.serialization.MapEncoder", "com.mojang.serialization.Keyable", "com.mojang.serialization.codecs.SimpleMapCodec", "com.mojang.serialization.codecs.PairMapCodec", "com.mojang.serialization.codecs.BaseMapCodec", "com.mojang.serialization.codecs.KeyDispatchCodec", "com.mojang.serialization.MapCodec$ResultFunction", "com.mojang.serialization.Codec$ResultFunction", "com.mojang.serialization.RecordBuilder$AbstractStringBuilder"]
+
+[to]
+rust = "serde"
+
+[info]
+status = "partial"
+notes = "No codecs: #[derive(Serialize, Deserialize)] with serde_json for JSON files, and a pair of functions over a Compound for saved data. Parsing is serde_json::from_str, and decoding NBT reads each value with get."
+since_api = "0.2"

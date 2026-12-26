@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.level.levelgen.NoiseGeneratorSettings"
+member = "OVERWORLD"
+aliases = ["net.minecraft.world.level.levelgen.NoiseGeneratorSettings#LARGE_BIOMES", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#AMPLIFIED", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#NETHER", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#END", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#CAVES", "net.minecraft.world.level.levelgen.NoiseGeneratorSettings#FLOATING_ISLANDS"]
+
+[to]
+rust = "noise settings ids (\"minecraft:overworld\")"
+
+[info]
+status = "partial"
+notes = "Noise settings are named by id: OVERWORLD is \"minecraft:overworld\", LARGE_BIOMES \"minecraft:large_biomes\". A dimension's file names them in its generator, \"settings\": \"minecraft:overworld\"."
+since_api = "0.2"

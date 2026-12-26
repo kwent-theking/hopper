@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.server.network.ServerGamePacketListenerImpl"
+member = "handlePlayerInput"
+
+[to]
+hook = "player_input"
+
+[info]
+status = "partial"
+notes = "player_input: the keys a player holds, after the server took them in."
+since_api = "0.2"

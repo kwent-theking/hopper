@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.player.Input"
+member = "EMPTY"
+
+[to]
+rust = "no keys down"
+
+[info]
+status = "partial"
+notes = "Input.EMPTY is every key up: a value of your own with all of them false."
+since_api = "0.2"
