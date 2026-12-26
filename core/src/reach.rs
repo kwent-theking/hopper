@@ -20,6 +20,9 @@ const ANNOTATIONS: &[&str] =
 /// mods, those that start in another way had up to 40, and support on the side had 58 to 98. It doesn't
 /// tell every mod made for another: many have more, and most of those say that they require it.
 const ENOUGH: usize = 75;
+/// The share when the classes that other mods start are left out of the rest: it is known what starts those. It
+/// stays above the 40 of the mods that start in another way.
+const ENOUGH_WITH_PLUGINS: usize = 50;
 /// The most links between classes kept. The most seen in those mods: 22,380. With more, nothing is called optional.
 const MAX_LINKS: usize = 1_000_000;
 /// The most memory the names in them may take, each kept once. The most seen: 0.6 MB. With more, nothing is called optional.
@@ -39,6 +42,8 @@ pub(crate) struct Links {
     /// The keys of entry points outside [`ENTRY_POINTS`], and a class each starts.
     keys: Vec<(u32, u32)>,
     starts: BTreeSet<u32>,
+    /// The classes another mod starts because of their annotation.
+    plugins: BTreeSet<u32>,
     read: BTreeSet<u32>,
     /// Something couldn't be followed, so nothing is called optional.
     unsure: bool,
@@ -98,6 +103,13 @@ impl Links {
         }
     }
 
+    /// Adds a class another mod starts, when that one is there.
+    pub fn plugin(&mut self, class: &str) {
+        if let Some(id) = self.id(class) {
+            self.plugins.insert(id);
+        }
+    }
+
     /// Adds a class that whoever calls the entry points of `key` starts.
     pub fn entry_point(&mut self, key: &str, class: &str) {
         let link = self.pair(key, class);
@@ -132,19 +144,26 @@ impl Links {
         for &(from, to) in self.links.iter().chain(maybe).chain(services).chain(&self.keys) {
             next.entry(from).or_default().push(to);
         }
-        let mut led_to = BTreeSet::new();
-        let mut todo: Vec<u32> = self.starts.iter().copied().collect();
-        while let Some(class) = todo.pop() {
-            if led_to.insert(class) {
-                todo.extend(next.get(&class).into_iter().flatten().filter(|to| !led_to.contains(to)));
+        let follow = |mut led_to: BTreeSet<u32>, mut todo: Vec<u32>| {
+            while let Some(class) = todo.pop() {
+                if led_to.insert(class) {
+                    todo.extend(next.get(&class).into_iter().flatten().filter(|to| !led_to.contains(to)));
+                }
             }
-        }
+            led_to
+        };
+        let led_to = follow(BTreeSet::new(), self.starts.iter().copied().collect());
         if library && !keys.is_subset(&led_to) {
             return false;
         }
-        let share = self.read.intersection(&led_to).count() * 100;
+        let count = |led_to: &BTreeSet<u32>| self.read.intersection(led_to).count();
+        let (share, all) = (count(&led_to) * 100, self.read.len());
+        // What other mods start, and what only that leads to.
+        let others = follow(led_to.clone(), self.plugins.iter().chain(&keys).copied().collect());
+        let rest = all - (count(&others) - count(&led_to));
+        let enough = share >= all * ENOUGH || share >= rest * ENOUGH && share >= all * ENOUGH_WITH_PLUGINS;
         let mut used = outside.filter_map(|c| self.ids.get(c)).peekable();
-        used.peek().is_some() && share >= self.read.len() * ENOUGH && used.all(|c| !led_to.contains(c))
+        used.peek().is_some() && enough && used.all(|c| !led_to.contains(c))
     }
 }
 

@@ -33,6 +33,8 @@ pub struct ClassInfo {
     pub neoforge_mod: Option<Vec<String>>,
     /// Whether NeoForge or Forge itself starts the class, because of an annotation (see [`STARTED`]).
     pub started: bool,
+    /// Whether another mod starts the class, when it is there, because of an annotation (see [`PLUGINS`]).
+    pub plugin: bool,
 }
 
 /// The [`ParseError`] of a class that is past a limit rather than broken.
@@ -138,6 +140,18 @@ const STARTED: &[&str] = &[
     "Lnet/neoforged/fml/common/Mod$EventBusSubscriber;",
     "Lnet/minecraftforge/fml/common/Mod;",
     "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;",
+];
+
+/// The annotations of the classes that other mods look for and start: JEI, REI, EMI, Jade, Simple Voice Chat and
+/// JourneyMap.
+const PLUGINS: &[&str] = &[
+    "Lmezz/jei/api/JeiPlugin;",
+    "Lme/shedaniel/rei/forge/REIPluginClient;",
+    "Lme/shedaniel/rei/forge/REIPluginCommon;",
+    "Ldev/emi/emi/api/EmiEntrypoint;",
+    "Lsnownee/jade/api/WailaPlugin;",
+    "Lde/maxhenkel/voicechat/api/ForgeVoicechatPlugin;",
+    "Ljourneymap/api/v2/common/JourneyMapPlugin;",
 ];
 
 /// The NeoForge classes among a method descriptor's parameters (`(Lnet/neoforged/...;)V`). A
@@ -302,6 +316,7 @@ pub(crate) fn parse(data: &[u8], limits: &Limits) -> Result<ClassInfo, ParseErro
     for a in attributes(&mut r, &utf8)? {
         a.values.iter().for_each(|(_, v)| classes(v, &mut info.annotated));
         info.started |= STARTED.contains(&a.ty.as_str());
+        info.plugin |= PLUGINS.contains(&a.ty.as_str());
         if a.ty == MIXIN {
             let mut targets: Vec<String> = a.strings("value");
             targets.extend(a.strings("targets"));

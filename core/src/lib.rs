@@ -496,6 +496,9 @@ impl Reading {
         maybe.extend(class.texts.iter().chain(&dotted).chain(&class.annotated).map(String::as_str));
         if self.own.contains(&class.name) {
             self.links.class(&class.name, &uses, &maybe, class.started || reach::started_by_mixin(class));
+            if class.plugin {
+                self.links.plugin(&class.name);
+            }
         } else {
             self.links.give_up();
         }
