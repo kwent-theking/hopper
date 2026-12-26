@@ -3,6 +3,7 @@
 
 pub(super) mod kinds;
 
+use super::mixin::annotations;
 use super::own::{Method, Own, Place, simple};
 use super::state::{Field, State, Written};
 use super::{HookShape, Listener, Role, text, walk};
@@ -46,6 +47,8 @@ struct Frame<'a> {
     variables: Rc<BTreeSet<&'a str>>,
     declared: Rc<BTreeSet<&'a str>>,
     roles: BTreeMap<String, Role>,
+    /// In a mixin, the fields of Minecraft's class that stand for something.
+    shadowed: BTreeMap<&'static str, Role>,
     /// Its variables that hold a key mapping → that one's id.
     keys: BTreeMap<String, String>,
     /// Locals declared so far (Java name → Rust name, or the value itself).
@@ -79,6 +82,7 @@ impl<'a> Frame<'a> {
             variables: code.variables.clone(),
             declared: code.declared.clone(),
             roles: BTreeMap::new(),
+            shadowed: BTreeMap::new(),
             keys: BTreeMap::new(),
             locals: BTreeMap::new(),
             reassigned: reassigned(&nodes, src),
@@ -322,6 +326,23 @@ impl<'a> Translator<'a> {
             done: 0,
             written: Written { listeners: vec![(listener.place.file, listener.body.start_byte())], ..Written::default() },
         }
+    }
+
+    /// The code of a mixin's method: what its parameters are, and the fields of the class it is in.
+    pub(super) fn in_mixin(mut self, listener: &Listener<'a>, roles: &[Role], fields: &[(&'static str, Role)]) -> Self {
+        let own = self.of.own;
+        let class = listener.place.class.map(|c| &own.classes()[c]);
+        let shadowed = |name: &str| {
+            let src = own.files[listener.place.file].text;
+            let field = class.and_then(|c| c.declared.get(name));
+            field.is_some_and(|(field, _)| annotations(*field, src).iter().any(|(name, _)| *name == "Shadow"))
+        };
+        self.frame.shadowed = fields.iter().filter(|(name, _)| shadowed(name)).copied().collect();
+        for (name, role) in listener.params.iter().zip(roles) {
+            let role = if self.frame.reassigned.contains(name) { Role::Other } else { *role };
+            self.frame.roles.insert(name.to_string(), role);
+        }
+        self
     }
 
     /// The same, writing HUD layers as Sunrise has them.
@@ -793,6 +814,9 @@ impl<'a> Translator<'a> {
         let pad = "    ".repeat(depth);
         let code = Listener::of_method(method, self.of.own)?;
         let mut frame = Frame::new(self.of.own, &code, most);
+        if method.place == self.frame.place {
+            frame.shadowed = self.frame.shadowed.clone();
+        }
         let mut lines = Vec::new();
         for ((&java, ty), arg) in code.params.iter().zip(method.types(self.of.own)).zip(self.arg_nodes(call)) {
             let changes = frame.reassigned.contains(java);
@@ -1001,13 +1025,24 @@ impl<'a> Translator<'a> {
                 let object = e.child_by_field_name("object").map(|o| self.t(o));
                 name == Some("getInstance") && matches!(object, Some("Minecraft" | "MinecraftClient"))
             }
+            // `(Minecraft) (Object) this`: there is only one.
+            "cast_expression" => {
+                e.child_by_field_name("type").is_some_and(|ty| matches!(simple(self.t(ty)), "Minecraft" | "MinecraftClient"))
+            }
+            "parenthesized_expression" => named(e).first().is_some_and(|inner| self.is_client(*inner)),
             _ => false,
         }
     }
 
     fn role(&self, e: Node) -> Option<Role> {
         match e.kind() {
-            "identifier" => self.frame.roles.get(self.t(e)).copied(),
+            "identifier" => {
+                let shadowed = || self.frame.shadowed.get(self.t(e)).filter(|_| !self.frame.variables.contains(self.t(e)));
+                self.frame.roles.get(self.t(e)).or_else(shadowed).copied()
+            }
+            "field_access" if e.child_by_field_name("object")?.kind() == "this" => {
+                self.frame.shadowed.get(self.t(e.child_by_field_name("field")?)).copied()
+            }
             "field_access" if self.is_client(e.child_by_field_name("object")?) => match self.t(e.child_by_field_name("field")?) {
                 "player" => Some(Role::Player),
                 "level" | "world" => Some(Role::Level),
@@ -1025,8 +1060,12 @@ impl<'a> Translator<'a> {
         }
     }
 
-    /// `event.setCanceled(true)` on the listener's NeoForge event.
+    /// `event.setCanceled(true)` on the listener's NeoForge event, or `ci.cancel()` in a mixin.
     fn is_cancel(&self, e: Node) -> bool {
+        let callback = || e.child_by_field_name("object").and_then(|o| self.role(o)) == Some(Role::Callback);
+        if e.kind() == "method_invocation" && self.t(e).ends_with("cancel()") && callback() {
+            return true;
+        }
         e.kind() == "method_invocation"
             && e.child_by_field_name("name").map(|n| self.t(n)) == Some("setCanceled")
             && e.child_by_field_name("object").and_then(|o| self.role(o)) == Some(Role::Event)

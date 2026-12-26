@@ -2,6 +2,7 @@
 //! never changes is its value. One that anything else changes too stays Java, since the port's would be wrong.
 
 use super::java::kinds::{Kind, is_same};
+use super::mixin::annotations;
 use super::own::{Own, is, simple};
 use super::{Finder, text, walk};
 use std::collections::{BTreeMap, BTreeSet};
@@ -116,8 +117,14 @@ impl<'t> State<'t> {
             for (name, (field, declared)) in &class.declared {
                 let ty = class.fields[name];
                 let first = declared.child_by_field_name("value");
+                // A mixin's `@Unique` says that it is the mod's own; others, that something else sets it.
+                let annotated = annotations(*field, src).iter().any(|(name, _)| *name != "Unique");
                 let (of_class, never_changes) = (class.interface || is(*field, "static"), class.interface || is(*field, "final"));
                 if of_class && never_changes {
+                    // Minecraft's own, which only stands in for that.
+                    if annotations(*field, src).iter().any(|(name, _)| *name == "Shadow") {
+                        continue;
+                    }
                     let Some(first) = first else { continue };
                     let constant = match (ty, value(first, src, 8)) {
                         ("String", _) if first.kind() == "string_literal" && is_same(text(first, src)) => {
@@ -142,10 +149,6 @@ impl<'t> State<'t> {
                     };
                     !class.open && if class.main { made.is_empty() } else { matches!(made, [n] if kept(n)) }
                 };
-                let annotated = field
-                    .child(0)
-                    .filter(|m| m.kind() == "modifiers")
-                    .is_some_and(|m| m.named_children(&mut m.walk()).any(|a| a.kind().ends_with("annotation")));
                 if never_changes || annotated || looked_into.contains(class.written) || !(of_class || one()) {
                     continue;
                 }

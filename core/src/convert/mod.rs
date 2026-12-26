@@ -9,6 +9,7 @@
 mod commands;
 mod copies;
 mod java;
+mod mixin;
 mod own;
 mod state;
 
@@ -48,6 +49,8 @@ pub enum Role {
     Event,
     /// A HUD layer's id (NeoForge's `event.getName()`): compared with `VanillaGuiLayers`.
     Layer,
+    /// A mixin's `CallbackInfo`: `ci.cancel()`.
+    Callback,
     /// Something the hook has no equivalent for (a tick counter): any use stays Java.
     Other,
 }
@@ -667,6 +670,8 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> (Co
         // Every listener found, with its shape and the condition its code runs under (on Horizon,
         // and on Sunrise, whose HUD layers differ).
         let mut found: Vec<(HookShape, Option<String>, Option<String>, Node)> = Vec::new();
+        // Only around that layer: the hook fires for each.
+        let guard = |l: &str| format!("event.layer.ends_with(\"{l}\")");
         for call in nodes.iter().filter(|n| n.kind() == "method_invocation") {
             let Some(name) = call.child_by_field_name("name").map(|n| text(n, src)) else { continue };
             let Some(object) = call.child_by_field_name("object") else { continue };
@@ -730,8 +735,6 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> (Co
                 let Some(found) = hud_element(*call, name, src) else { continue };
                 found
             };
-            // Only around that layer: the hook fires for each.
-            let guard = |l: &str| format!("event.layer.ends_with(\"{l}\")");
             found.push((shape, layer.map(|(h, _)| guard(h)), layer.map(|(_, s)| guard(s)), listener));
         }
         for (event, listener) in neoforge_listeners(nodes, &finder) {
@@ -740,8 +743,16 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> (Co
                 found.push((shape, guard.map(str::to_string), guard.map(str::to_string), listener));
             }
         }
-        for (shape, guard, sunrise_guard, listener) in found {
-            let takes = (!shape.kept).then_some(shape.params.len());
+        // The code of mixins, after that of events, with what is only known of that.
+        let mixins = mixin::injected(library, nodes, &finder);
+        let events = found.len();
+        for m in &mixins {
+            let layer = m.layer.map(guard);
+            found.push((m.shape, layer.clone(), layer, m.method));
+        }
+        for (at, (shape, guard, sunrise_guard, listener)) in found.into_iter().enumerate() {
+            let mixin = at.checked_sub(events).map(|at| &mixins[at]);
+            let takes = (!shape.kept && mixin.is_none()).then_some(shape.params.len());
             let given = (i, listener.start_byte());
             let Some(listener) = finder.listener(listener, takes) else { continue };
             written.given.push(given);
@@ -764,15 +775,23 @@ fn listeners<'t>(library: &Library, of: Mod<'t>, nodes: &[Vec<Node<'t>>]) -> (Co
                     .collect(),
                 None => lines,
             };
-            let mut t = Translator::new(of, &listener, shape);
-            let lines = guarded(guard, t.body(body));
+            let translator = || {
+                let t = Translator::new(of, &listener, shape);
+                if let Some(m) = mixin { t.in_mixin(&listener, &m.roles, m.fields) } else { t }
+            };
+            let from = |mut lines: Vec<String>| {
+                lines.splice(0..0, mixin.map(|m| format!("// {}:", m.from)));
+                lines
+            };
+            let mut t = translator();
+            let lines = from(guarded(guard, t.body(body)));
             *seen += t.seen;
             out.converted += t.done;
             written.add(t.written);
             // Code about HUD layers again, as Sunrise has them.
             let sunrise = if matches!(shape.hook, "gui_layer_pre" | "gui_layer_post") {
-                let mut t = Translator::new(of, &listener, shape).for_sunrise();
-                let lines = guarded(sunrise_guard, t.body(body));
+                let mut t = translator().for_sunrise();
+                let lines = from(guarded(sunrise_guard, t.body(body)));
                 written.add(t.written);
                 lines
             } else {

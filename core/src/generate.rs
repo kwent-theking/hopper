@@ -1027,7 +1027,7 @@ fn readme(
         if c.kept > 0 {
             let _ = writeln!(
                 s,
-                "Hopper also put {} of the Java statements in the other listeners in the hooks that their events map to, as `// TODO (Java):` lines. Those blocks start with `// From ...`: port them by hand.\n",
+                "Hopper also put {} of the Java statements in its other listeners and in its mixins in the hooks that these map to, as `// TODO (Java):` lines. Those blocks start with `// From ...`: port them by hand.\n",
                 c.kept
             );
         }
@@ -1417,7 +1417,7 @@ mod tests {
         };
         let (lib, readme) = files(&c, Target::Horizon);
         assert!(readme.contains("converted 1 of the 2 Java statements in the listeners it has rules for"), "{readme}");
-        assert!(readme.contains("1 of the Java statements in the other listeners"), "{readme}");
+        assert!(readme.contains("1 of the Java statements in its other listeners and in its mixins"), "{readme}");
         assert!(
             lib.contains("        // From Keys.java, which Hopper has no rules for:\n        // TODO (Java): load(server);\n"),
             "{lib}"

@@ -151,8 +151,13 @@ impl<'t> Own<'t> {
         let loaded = node.child_by_field_name("interfaces").is_some_and(|i| text(i, src).contains("ModInitializer"));
         let marked = node.child(0).filter(|m| m.kind() == "modifiers").is_some_and(|m| {
             let marks = children(m).into_iter().filter_map(|a| a.child_by_field_name("name"));
+            // Or it is part of a class of the game that there is one of.
+            let one = ["Minecraft", "Hud", "Gui"].map(|class| format!("@Mixin({class}.class)"));
             marks.into_iter().any(|name| simple(text(name, src)) == "Mod")
+                || children(m).iter().any(|a| one.iter().any(|mixin| text(*a, src) == mixin))
         });
+        // Often abstract, but part of one class of the game.
+        let mixin = super::mixin::annotations(node, src).iter().any(|(name, _)| *name == "Mixin");
         let index = self.classes.len();
         self.classes.push(Class {
             name: name.clone(),
@@ -161,7 +166,7 @@ impl<'t> Own<'t> {
             main: loaded || marked,
             place: Place { file, class: outer },
             extends: interface || node.child_by_field_name("superclass").is_some(),
-            open: interface || is(node, "abstract") || extended.contains(written),
+            open: interface || is(node, "abstract") && !mixin || extended.contains(written),
             methods: BTreeMap::new(),
             fields: BTreeMap::new(),
             declared: BTreeMap::new(),
@@ -311,7 +316,9 @@ impl<'t> Own<'t> {
         let fits = |m: &&Node<'t>| params(**m, src).is_some_and(|p| takes.is_none_or(|n| p.len() == n));
         let [node] = methods.get(name)?.iter().filter(fits).copied().collect::<Vec<_>>()[..] else { return None };
         let sure = is(node, "static") || !of_class && (!open || is(node, "private") || is(node, "final"));
-        let body = node.child_by_field_name("body").filter(|_| sure)?;
+        // In a mixin, a method of Minecraft's class only stands in for that.
+        let shadow = super::mixin::annotations(node, src).iter().any(|(name, _)| *name == "Shadow");
+        let body = node.child_by_field_name("body").filter(|_| sure && !shadow)?;
         Some(Method { place: Place { file: place.file, class: Some(class) }, node, body })
     }
 
