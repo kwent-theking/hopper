@@ -55,6 +55,8 @@ pub struct Converted {
     pub sunrise: BTreeMap<String, Vec<Block>>,
     /// Lang key of a key mapping (`key.showfps.open_config`) → its default key (`key.keyboard.n`).
     pub key_defaults: BTreeMap<String, String>,
+    /// The lang keys of the key mappings the source makes, whatever they start with.
+    pub keys: BTreeSet<String>,
     /// Java statements seen inside listeners, and how many became Rust.
     pub statements: usize,
     pub converted: usize,
@@ -311,7 +313,7 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
     };
 
     // Lang keys of key mappings: `key.<mod>.<action>`, not the categories.
-    let keys: Vec<String> = lang
+    let mut keys: Vec<String> = lang
         .as_deref()
         .and_then(|l| serde_json::from_slice::<serde_json::Map<String, serde_json::Value>>(l).ok())
         .map(|m| {
@@ -321,6 +323,12 @@ pub fn generate(library: &Library, source: &Source, jar: &[u8]) -> Result<Projec
                 .collect()
         })
         .unwrap_or_default();
+    // Not every mod starts them with `key.`: the converted code reads these too, so they must exist.
+    for k in source.converted.iter().flat_map(|(c, _)| &c.keys) {
+        if keys.iter().all(|known| key_id(known) != key_id(k)) {
+            keys.push(k.clone());
+        }
+    }
 
     let entries: BTreeMap<&str, &Entry> = library.entries.iter().map(|e| (e.id.as_str(), e)).collect();
     let mut files = Vec::new();
@@ -1137,6 +1145,19 @@ mod tests {
         let p = generate(&Library::default(), &source, &jar()).unwrap();
         let file = |name: &str| p.files.iter().find(|(n, _)| n == name).map(|(_, b)| String::from_utf8_lossy(b).into_owned());
         (file("src/lib.rs").unwrap(), file("README.md").unwrap())
+    }
+
+    #[test]
+    fn keys_the_source_makes_are_registered() {
+        let mut c = Converted::default();
+        c.keys.insert("com.demo.keys.toggleMod".into());
+        c.keys.insert("key.keys.open".into());
+        c.key_defaults.insert("com.demo.keys.toggleMod".into(), "key.keyboard.k".into());
+        c.hooks.insert("client_tick_post".into(), block(&["while host.consume_click(ID, \"demo_keys_togglemod\") {", "}"]));
+        let (lib, _) = files(&c, Target::Horizon);
+        let new = "KeyRegistration::new(\"demo_keys_togglemod\", \"key.keyboard.k\").label(\"com.demo.keys.toggleMod\")";
+        assert!(lib.contains(new), "{lib}");
+        assert_eq!(lib.matches("KeyRegistration::new(\"open\"").count(), 1, "one of each key: {lib}");
     }
 
     #[test]

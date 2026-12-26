@@ -445,7 +445,8 @@ pub fn convert(_library: &Library, files: &[JavaFile], key_id: &dyn Fn(&str) -> 
     let parsed: Vec<(String, &str, tree_sitter::Tree)> =
         files.iter().filter_map(|f| Some((f.path.clone(), f.text.as_str(), parser.parse(&f.text, None)?))).collect();
     let (key_vars, key_defaults) = key_mappings(&parsed);
-    let mut out = Converted { key_defaults, ..Converted::default() };
+    let keys = key_vars.values().cloned().collect();
+    let mut out = Converted { key_defaults, keys, ..Converted::default() };
     // Each listener's code as Sunrise has it, and the hooks where that differs from Horizon's.
     let mut sunrise_hooks: BTreeMap<String, Vec<Block>> = BTreeMap::new();
     let mut sunrise_differs = std::collections::BTreeSet::new();

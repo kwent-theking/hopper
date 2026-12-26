@@ -28,6 +28,7 @@ public class Keys {
     }
 }"#);
     assert_eq!(c.key_defaults["key.showfps.open_config"], "key.keyboard.n");
+    assert!(c.keys.contains("key.showfps.open_config"));
     let lines = &c.hooks["client_tick_post"][0].lines;
     assert_eq!(lines[0], "while host.consume_click(ID, \"open_config\") {");
     assert_eq!(lines[1], "    // TODO (Java): client.gui.setScreen(new ConfigScreen(null));");
