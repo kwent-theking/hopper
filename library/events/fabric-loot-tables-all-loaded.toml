@@ -1,0 +1,18 @@
+[from]
+loader = "fabric"
+class = "net.fabricmc.fabric.api.loot.v3.LootTableEvents"
+member = "ALL_LOADED"
+aliases = ["net.fabricmc.fabric.api.loot.v3.LootTableEvents$Loaded"]
+
+[to]
+hook = "loot_tables_all_loaded"
+
+[info]
+status = "partial"
+notes = "loot_tables_all_loaded: every loot table has loaded, with each mod's changes. Fabric's event hands over the tables; here event.table_count is how many there are, and event.reload is true after a /reload. It only hears: change tables in loot_table_load."
+since_api = "0.2"
+
+[sunrise]
+hook = "tags_updated"
+status = "partial"
+notes = "tags_updated with event.cause TagsUpdateCause::ServerDataLoad { reload }: the server's data tables are built then, loot included. reload is false when a world first opens and true after a /reload. The hook also runs for ClientPacketReceived, so check event.cause. It only hears, and gives neither the tables nor how many there are: change tables in loot_table_load."

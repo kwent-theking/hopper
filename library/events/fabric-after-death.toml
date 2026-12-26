@@ -5,9 +5,9 @@ member = "AFTER_DEATH"
 aliases = ["net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents$AfterDeath"]
 
 [to]
-hook = "living_death"
+hook = "living_death_post"
 
 [info]
 status = "partial"
-notes = "living_death: a mob or player is about to die, before its loot and death message (Fabric's AFTER_DEATH runs after them)."
+notes = "living_death_post: a mob or player has died, after its loot and death message. event.entity is its id, event.damage_type names what killed it, and event.attacker is the id of who did (0 for none). It only hears: to stop a death, use living_death. It's for mobs, the ender dragon and players: armor stands aren't told."
 since_api = "0.2"
