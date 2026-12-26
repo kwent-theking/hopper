@@ -94,6 +94,13 @@ fn hook_signatures(target: Target) -> BTreeMap<&'static str, &'static str> {
     target.hooks().iter().map(|(n, s)| (n.as_str(), s.as_str())).collect()
 }
 
+/// Whether a mod for `environment` can have the hook with this signature: the game refuses to start with a
+/// `side = "server"` mod that listens to a client hook. The ones given a `ClientHost` are told apart; the
+/// client's few `register_*` hooks without one map from classes a server doesn't have.
+fn side_fits(environment: &str, sig: &str) -> bool {
+    environment != "server" || !sig.contains("ClientHost")
+}
+
 /// The `host.x` and `draw.x` functions a line of Rust calls, the handle methods a library answer
 /// names (`LevelRef::is_village`, as `level_is_village`), and the API constructors Hopper writes
 /// that a target may not have (`Command::new` alone, Horizon's way: Sunrise's commands carry
@@ -576,10 +583,12 @@ fn imports(signatures: &[&str], extra: &[&str]) -> String {
 
 fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap<&str, &Entry>, keys: &[String]) -> String {
     let build = source.build;
-    // Only the hooks the targeted build has.
-    let sigs: BTreeMap<&str, &str> = hook_signatures(build.target)
-        .into_iter()
-        .filter(|(h, _)| build.has(h))
+    // Only the hooks the targeted build has, and for a server-only mod not the client's.
+    let all = hook_signatures(build.target);
+    let sigs: BTreeMap<&str, &str> = all
+        .iter()
+        .map(|(h, s)| (*h, *s))
+        .filter(|(h, s)| build.has(h) && side_fits(&scan.environment, s))
         .map(|(h, s)| (h, build.was.get(h).map_or(s, String::as_str)))
         .collect();
     // Each hook, with what of the original lands there.
@@ -645,7 +654,12 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
                 let on = e.on(build.target);
                 on.hook.is_some_and(|h| !build.has(h)) || on.host.is_some_and(|h| calls(h).any(|n| !build.has(&n)))
             });
+            let client = entries
+                .get(m.entry.as_str())
+                .and_then(|e| all.get(e.on(build.target).hook?))
+                .is_some_and(|sig| !side_fits(&scan.environment, sig));
             let note = match (newer, build.target) {
+                (false, _) if client => ", on the client: a server-only mod can't have it".to_string(),
                 (false, _) => String::new(),
                 (true, Target::Horizon) => ", needs a newer Horizon build".to_string(),
                 (true, t) => format!(", not in {}", t.name()),
@@ -938,6 +952,19 @@ fn readme(
                 dropped.join(", "),
                 target.name(),
                 build.label()
+            );
+        }
+        let client: Vec<String> = c
+            .hooks
+            .keys()
+            .filter(|h| sigs.get(h.as_str()).is_some_and(|s| !side_fits(&scan.environment, s)))
+            .map(|h| format!("`{h}`"))
+            .collect();
+        if !client.is_empty() {
+            let _ = writeln!(
+                s,
+                "Code Hopper converted for {} isn't in `src/lib.rs`: it runs on the client, and the original is a server-only mod.\n",
+                client.join(", ")
             );
         }
     }
@@ -1391,6 +1418,35 @@ mod tests {
         assert!(lib(builds::newest(Target::Horizon)).contains("fn living_breathe(&self, _host: &mut dyn ServerHost,"));
         let old = lib(builds::find(Target::Horizon, "7ec3f5b").unwrap());
         assert!(old.contains("fn living_breathe(&self, _host: &dyn LoopContext,") && !old.contains("ServerHost"), "{old}");
+    }
+
+    #[test]
+    fn a_server_only_mod_gets_no_client_hooks() {
+        use std::io::Write;
+        let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        z.start_file("fabric.mod.json", zip::write::SimpleFileOptions::default()).unwrap();
+        z.write_all(br#"{"id":"keys","name":"Keys","environment":"server"}"#).unwrap();
+        let jar = z.finish().unwrap().into_inner();
+        let mut c = Converted::default();
+        for hook in ["command", "player_logged_in"] {
+            c.hooks.insert(hook.into(), block(&["let _ = 1;"]));
+        }
+        let source = Source {
+            title: "Keys",
+            url: "https://modrinth.com/mod/keys",
+            license: "MIT",
+            converted: Some((&c, "https://github.com/a/keys")),
+            unconverted: None,
+            source_code: None,
+            build: builds::newest(Target::Horizon),
+            private: false,
+        };
+        let p = generate(&Library::default(), &source, &jar).unwrap();
+        let file = |name: &str| String::from_utf8_lossy(&p.files.iter().find(|(n, _)| n == name).unwrap().1).into_owned();
+        assert!(file("horizon-mod.toml").contains("side = \"server\""));
+        let lib = file("src/lib.rs");
+        assert!(lib.contains("fn player_logged_in(") && !lib.contains("fn command(") && !lib.contains("ClientHost"), "{lib}");
+        assert!(file("README.md").contains("Code Hopper converted for `command` isn't in"));
     }
 
     #[test]
