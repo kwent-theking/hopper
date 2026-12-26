@@ -930,6 +930,87 @@ fn an_else_if_that_never_holds_closes_the_if() {
 }
 
 #[test]
+fn whole_numbers_as_fractions() {
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+class A {
+    void init() { ClientTickEvents.END_CLIENT_TICK.register(client -> tick(7, 3)); }
+    private void tick(float width, int count) {
+        double x = 5;
+        float half = -count / 2;
+        x += 1;
+        x++;
+        x += 0.5;
+        long big = 5000000000L;
+        while (width / 2 > x - 1 && count / 2 < half && big > 10L) return;
+    }
+}"#);
+    assert_eq!(
+        lines(&c),
+        &[
+            "// tick(7, 3):",
+            "'in_tick: {",
+            "    let mut x = 5.0;",
+            // Java divides these as whole numbers first.
+            "    let half = (-3 / 2) as f64;",
+            "    x += 1.0;",
+            "    x += 1.0;",
+            "    x += 0.5;",
+            "    let big = 5000000000i64;",
+            "    while 7.0 / 2.0 > x - 1.0 && ((3 / 2) as f64) < half && big > 10 {",
+            "        break 'in_tick;",
+            "    }",
+            "}",
+        ]
+    );
+}
+
+#[test]
+fn text_joined_from_the_left() {
+    let c = run(&in_block(
+        r#"int x = 1; String s = "At "; String all = s + x + ", " + client.isPaused(); client.player.sendMessage(Text.literal(all + (x + 1) + x), false); client.player.sendMessage(Text.literal("Half: " + 0.5), false);"#,
+    ));
+    assert_eq!(
+        lines(&c),
+        &[
+            "let x = 1;",
+            "let s = \"At \";",
+            "let all = format!(\"{}{}{}{}\", s, x, \", \", host.is_paused());",
+            "let _ = host.chat_line(Text::literal(format!(\"{}{}{}\", all, x + 1, x)));",
+            // Java writes a fraction its own way.
+            "// TODO (Java): client.player.sendMessage(Text.literal(\"Half: \" + 0.5), false);",
+        ]
+    );
+}
+
+#[test]
+fn text_that_changes_or_is_used_again() {
+    let c = run(&in_block(
+        r#"Text hi = Text.literal("Hi"); String name = "a" + 1; String line = "b"; line = "c"; line += 1;
+        while (KEY.consumeClick()) client.player.sendMessage(hi, false);
+        client.player.sendMessage(Text.literal(name), false);
+        client.player.sendMessage(Text.literal(name), false);
+        client.player.sendMessage(Text.literal(line), false);"#,
+    ));
+    assert_eq!(
+        lines(&c),
+        &[
+            "let hi = Text::literal(\"Hi\");",
+            "let name = format!(\"{}{}\", \"a\", 1);",
+            "let mut line = \"b\".to_string();",
+            "line = \"c\".to_string();",
+            "line = format!(\"{}{}\", line, 1);",
+            "while host.consume_click(ID, \"key\") {",
+            "    let _ = host.chat_line(hi.clone());",
+            "}",
+            "let _ = host.chat_line(Text::literal(name.clone()));",
+            "let _ = host.chat_line(Text::literal(name.clone()));",
+            "let _ = host.chat_line(Text::literal(line));",
+        ]
+    );
+}
+
+#[test]
 fn a_name_declared_again_means_the_new_one() {
     let c = run(&in_block(
         r#"{ int n = 1; client.player.sendMessage(Text.literal("" + n), false); }
@@ -1060,7 +1141,7 @@ class Long {{
 fn a_variable_that_java_changes_stays_java() {
     let c = run(&in_block(
         r#"int n = 0; int m = 1; if (n > 3) { client.player.sendMessage(Text.literal("a"), false); } n = count(); m += 2;
-        for (String s : names) { m++; } int sure = 2; client.player.sendMessage(Text.literal("b" + sure), false);"#,
+        for (String s : names) { m++; } String sure = "b"; client.player.sendMessage(Text.literal(sure + 1), false);"#,
     ));
     assert_eq!(
         lines(&c),
@@ -1071,8 +1152,8 @@ fn a_variable_that_java_changes_stays_java() {
             "// TODO (Java): n = count();",
             "// TODO (Java): m += 2;",
             "// TODO (Java): for (String s : names) { m++; }",
-            "let sure = 2;",
-            "let _ = host.chat_line(Text::literal(format!(\"{}{}\", \"b\", sure)));",
+            "let sure = \"b\";",
+            "let _ = host.chat_line(Text::literal(format!(\"{}{}\", sure, 1)));",
         ]
     );
     assert_eq!((c.statements, c.converted), (8, 2));
@@ -1186,6 +1267,37 @@ class A {
     let usages: Vec<&str> = run.iter().filter_map(|l| l.strip_prefix("// /")).collect();
     assert_eq!(usages, ["home list", "home <name:word>", "home <n:integer>"]);
     assert!(run.iter().any(|l| l.trim() == "// TODO (Java): only for a n that is IntegerArgumentType.integer(1, 9)"), "{run:?}");
+}
+
+/// What the code of a mod's class becomes. `inside` is its members, `tick` what its
+/// tick listener does.
+fn with_members(inside: &str, tick: &str) -> Vec<String> {
+    let c = run(&format!(
+        r#"
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import org.slf4j.Logger;
+class Main implements ClientModInitializer {{
+    static final KeyMapping KEY = new KeyMapping("key.a.go", GLFW.GLFW_KEY_N, "a");
+    {inside}
+    public void onInitializeClient() {{
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {{
+            {tick}
+        }});
+    }}
+}}"#
+    ));
+    c.hooks["client_tick_post"][0].lines.clone()
+}
+
+#[test]
+fn a_text_that_changes_stays_java_where_it_is_used_again() {
+    let lines = with_members(
+        "",
+        r#"MutableComponent a = Component.literal("a"); a.append("b"); client.player.sendSystemMessage(a);
+        MutableComponent b = Component.literal("b"); client.player.sendSystemMessage(b.withStyle(ChatFormatting.RED)); client.player.sendSystemMessage(b);"#,
+    );
+    assert!(lines.contains(&"// TODO (Java): a.append(\"b\");".to_string()), "{lines:?}");
+    assert!(lines.contains(&"// TODO (Java): client.player.sendSystemMessage(b.withStyle(ChatFormatting.RED));".to_string()));
 }
 
 #[test]

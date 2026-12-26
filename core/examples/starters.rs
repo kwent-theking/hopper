@@ -105,6 +105,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -141,6 +142,21 @@ public class Main implements ClientModInitializer {
     private static void tick(Minecraft client) {
         if (CLIENT.level == null || client.isPaused()) return;
         greet(client.player, "Hi", open.isDown());
+        count(client.player, 7, 3);
+    }
+
+    // Whole numbers that become fractions, and text that is joined, changed and used again.
+    private static void count(LocalPlayer player, float width, int columns) {
+        double column = 5;
+        column += 1;
+        float half = columns / 2;
+        String line = "At ";
+        line = line + columns + ", " + open.isDown();
+        line += 1;
+        Component text = Component.literal(line);
+        while (width / columns > column - half && open.consumeClick()) player.sendSystemMessage(text);
+        player.sendSystemMessage(text);
+        player.sendSystemMessage(Component.literal(line).withStyle(ChatFormatting.GOLD));
     }
 
     private static void greet(LocalPlayer player, String text, boolean again) {

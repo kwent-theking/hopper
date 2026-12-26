@@ -86,6 +86,13 @@ impl<'t> Method<'t> {
         params(self.node, own.files[self.place.file].text)
     }
 
+    /// The types of its parameters, as it writes them.
+    pub fn types(&self, own: &Own<'t>) -> Vec<&'t str> {
+        let params = self.node.child_by_field_name("parameters").map(children).unwrap_or_default();
+        let types = params.iter().filter(|p| p.kind() == "formal_parameter").filter_map(|p| p.child_by_field_name("type"));
+        types.map(|ty| text(ty, own.files[self.place.file].text)).collect()
+    }
+
     /// What it is known by: its file, and where its code starts.
     pub fn key(&self) -> (usize, usize) {
         (self.place.file, self.body.start_byte())

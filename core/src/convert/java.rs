@@ -1,9 +1,12 @@
 //! Java statements and expressions to Rust, by rules. Every rule either produces Rust it is sure
 //! of or gives up (None): the statement around it is then kept as Java in a TODO comment.
 
+pub(super) mod kinds;
+
 use super::own::{Method, Own, Place, simple};
 use super::{HookShape, Listener, Role, text, walk};
 use crate::builds::Target;
+use kinds::Kind;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use tree_sitter::Node;
@@ -47,6 +50,11 @@ struct Frame<'a> {
     locals: BTreeMap<String, String>,
     /// Locals assigned after their declaration, which need `let mut`.
     reassigned: BTreeSet<&'a str>,
+    /// What the locals are where that makes a difference, which of them are gone once used, and which are
+    /// used again.
+    kinds: BTreeMap<String, Kind>,
+    moved: BTreeSet<String>,
+    read_again: BTreeSet<&'a str>,
     /// Each converted `let`: its Rust name and the Java it came from (none for a parameter), checked once
     /// the body is done.
     lets: Vec<(String, Option<String>)>,
@@ -72,6 +80,9 @@ impl<'a> Frame<'a> {
             keys: BTreeMap::new(),
             locals: BTreeMap::new(),
             reassigned: reassigned(&nodes, src),
+            kinds: BTreeMap::new(),
+            moved: BTreeSet::new(),
+            read_again: kinds::read_again(&nodes, src),
             lets: Vec::new(),
             lost: BTreeSet::new(),
             body: code.body.id(),
@@ -79,11 +90,20 @@ impl<'a> Frame<'a> {
         }
     }
 
+    /// A local, by its Java name: its Rust, what it is, and whether it is gone once used.
+    fn declare(&mut self, name: &str, rust: String, kind: Option<Kind>, moved: bool) {
+        self.locals.insert(name.to_string(), rust);
+        self.kinds.extend(kind.map(|kind| (name.to_string(), kind)));
+        self.moved.extend(moved.then(|| name.to_string()));
+    }
+
     /// Forgets what `name` meant: it is declared again.
     fn forget(&mut self, name: &str) {
         self.roles.remove(name);
         self.keys.remove(name);
         self.locals.remove(name);
+        self.kinds.remove(name);
+        self.moved.remove(name);
     }
 }
 
@@ -217,6 +237,9 @@ fn is_plain(e: Node) -> bool {
     })
 }
 
+/// What changes the text it is called on.
+const TEXT_CHANGES: &[&str] = &["append", "withStyle", "formatted"];
+
 /// Written after Java that can end the listener, when code follows it.
 const ONLY_THEN: &str = "// TODO: the code below must only run when the Java above doesn't leave first.";
 
@@ -260,13 +283,6 @@ fn code_follows(lines: &[String], i: usize) -> bool {
         around = around.min(at);
     }
     false
-}
-
-/// Whether a Java string literal is the same in Rust: no text block, and only escapes that both have.
-fn is_same(literal: &str) -> bool {
-    let mut chars = literal.chars();
-    let mut escapes = std::iter::from_fn(|| chars.find(|c| *c == '\\').and_then(|_| chars.next()));
-    !literal.starts_with("\"\"\"") && escapes.all(|c| matches!(c, 'n' | 't' | 'r' | '\\' | '"' | '\''))
 }
 
 /// `x`, what a call gives, beside an operator: `Objects.equals(a, b)` is a comparison in Rust.
@@ -454,12 +470,12 @@ impl<'a> Translator<'a> {
 
     /// The statements of a block. What is declared in it means nothing after it.
     fn block(&mut self, block: Node<'a>, depth: usize) -> Vec<String> {
-        let Frame { roles, keys, locals, .. } = self.frame.clone();
+        let Frame { roles, keys, locals, kinds, moved, .. } = self.frame.clone();
         let mut out = Vec::new();
         for s in named(block) {
             out.extend(self.statement(s, depth));
         }
-        self.frame = Frame { roles, keys, locals, ..self.frame.clone() };
+        self.frame = Frame { roles, keys, locals, kinds, moved, ..self.frame.clone() };
         out
     }
 
@@ -647,6 +663,7 @@ impl<'a> Translator<'a> {
     /// `int count = 0;`: a `let` for each variable, or none for one that something else stands for.
     fn declaration(&mut self, s: Node<'a>, depth: usize) -> Option<Vec<String>> {
         let pad = "    ".repeat(depth);
+        let ty = self.t(s.child_by_field_name("type")?);
         let mut out = Vec::new();
         for d in named(s).into_iter().filter(|d| d.kind() == "variable_declarator") {
             let (java, value) = (self.t(d.child_by_field_name("name")?), d.child_by_field_name("value")?);
@@ -671,7 +688,7 @@ impl<'a> Translator<'a> {
                 self.frame.keys.insert(java.to_string(), key);
                 continue;
             }
-            let value = self.expr(value)?;
+            let (value, kind, moved) = self.first_value(ty, value, changes)?;
             let rust = variable(java);
             // `int count = getInteger(context, "count")`: already bound by that name.
             if value != rust || changes {
@@ -679,7 +696,7 @@ impl<'a> Translator<'a> {
                 self.frame.lets.push((rust.clone(), Some(self.t(s).to_string())));
             }
             self.frame.forget(java);
-            self.frame.locals.insert(java.to_string(), rust);
+            self.frame.declare(java, rust, kind, moved);
         }
         Some(out)
     }
@@ -768,7 +785,7 @@ impl<'a> Translator<'a> {
         let code = Listener::of_method(method, self.of.own)?;
         let mut frame = Frame::new(self.of.own, &code, most);
         let mut lines = Vec::new();
-        for (&java, arg) in code.params.iter().zip(self.arg_nodes(call)) {
+        for ((&java, ty), arg) in code.params.iter().zip(method.types(self.of.own)).zip(self.arg_nodes(call)) {
             let changes = frame.reassigned.contains(java);
             let role = if self.is_client(arg) { Some(Role::Client) } else { self.role(arg) };
             if let Some(role) = role {
@@ -779,7 +796,7 @@ impl<'a> Translator<'a> {
                 frame.keys.extend((!changes).then(|| (java.to_string(), key)));
                 continue;
             }
-            let Some(value) = self.expr(arg) else {
+            let Some((value, kind, moved)) = self.first_value(ty, arg, changes) else {
                 // What it is, only the call says, so what uses it stays Java: something has to.
                 let mut nodes = Vec::new();
                 walk(method.body, &mut nodes);
@@ -792,7 +809,7 @@ impl<'a> Translator<'a> {
             let rust = variable(java);
             let literal = arg.kind().ends_with("_literal") || matches!(arg.kind(), "true" | "false");
             if !changes && (literal || value == rust) {
-                frame.locals.insert(java.to_string(), value);
+                frame.declare(java, value, kind, moved);
                 continue;
             }
             // A click is taken once, by the call. And a value with a name that means the parameter before it by
@@ -802,7 +819,7 @@ impl<'a> Translator<'a> {
             }
             lines.push(format!("{pad}let {}{rust} = {value};", if changes { "mut " } else { "" }));
             frame.lets.push((rust.clone(), None));
-            frame.locals.insert(java.to_string(), rust);
+            frame.declare(java, rust, kind, moved);
         }
         Some((frame, lines))
     }
@@ -812,32 +829,44 @@ impl<'a> Translator<'a> {
     fn statement_expr(&mut self, e: Node) -> Option<String> {
         match e.kind() {
             "method_invocation" => {
+                // These change a text, which isn't used here.
+                if e.child_by_field_name("name").is_some_and(|n| TEXT_CHANGES.contains(&self.t(n))) {
+                    return None;
+                }
                 let (rust, result) = self.call(e)?;
                 Some(if result { format!("let _ = {rust};") } else { format!("{rust};") })
             }
             "assignment_expression" => {
-                let left = e.child_by_field_name("left")?;
+                let (left, right) = (e.child_by_field_name("left")?, e.child_by_field_name("right")?);
                 let name = self.frame.locals.get(self.t(left))?.clone();
                 let op = e.child_by_field_name("operator").map(|o| self.t(o))?;
-                if !matches!(op, "=" | "+=" | "-=" | "*=" | "/=") {
-                    return None;
-                }
-                let right = self.expr(e.child_by_field_name("right")?)?;
-                Some(format!("{name} {op} {right};"))
+                matches!(op, "=" | "+=" | "-=" | "*=" | "/=").then(|| self.assigned(left, &name, op, right))?
             }
             "update_expression" => {
                 let t = self.t(e);
                 let var = named(e).into_iter().find(|c| c.kind() == "identifier")?;
                 let name = self.frame.locals.get(self.t(var))?.clone();
+                let one = if self.kind(var) == Some(Kind::Fraction) { "1.0" } else { "1" };
                 if t.contains("++") {
-                    Some(format!("{name} += 1;"))
+                    Some(format!("{name} += {one};"))
                 } else if t.contains("--") {
-                    Some(format!("{name} -= 1;"))
+                    Some(format!("{name} -= {one};"))
                 } else {
                     None
                 }
             }
             _ => None,
+        }
+    }
+
+    /// Whether a text that a call changes is a variable that is used again: that one changes too.
+    fn is_kept_text(&self, e: Node) -> bool {
+        match e.kind() {
+            "identifier" => self.frame.read_again.contains(self.t(e)),
+            "method_invocation" if e.child_by_field_name("name").is_some_and(|n| TEXT_CHANGES.contains(&self.t(n))) => {
+                e.child_by_field_name("object").is_some_and(|o| self.is_kept_text(o))
+            }
+            _ => false,
         }
     }
 
@@ -1062,6 +1091,20 @@ impl<'a> Translator<'a> {
             let text = self.expr(*text)?;
             return Some((format!("host.chat_line({text})"), true));
         }
+        // `text.append(other)`.
+        if name == "append" && object.is_some_and(|o| self.kind(o) == Some(Kind::Text)) {
+            let (object, [other]) = (object?, args.as_slice()) else { return None };
+            if self.is_kept_text(object) {
+                return None;
+            }
+            let other = match self.kind(*other)? {
+                Kind::Text => self.expr(*other)?,
+                Kind::String => format!("Text::literal({})", self.expr(*other)?),
+                Kind::Fraction => return None,
+            };
+            return Some((format!("{}.append({other})", self.expr(object)?), false));
+        }
+
         // Sending chat and commands: `client.player.networkHandler.sendChatMessage(s)`,
         // `client.getConnection().sendChat(s)`, `...sendCommand(s)` / `sendChatCommand(s)`.
         if matches!(name, "sendChatMessage" | "sendChat" | "sendChatCommand" | "sendCommand")
@@ -1071,7 +1114,7 @@ impl<'a> Translator<'a> {
             if self.read_only {
                 return None;
             }
-            let s = self.expr(*s)?;
+            let s = self.looked_at(*s)?;
             return Some(match name {
                 "sendChatMessage" | "sendChat" => (format!("host.send_chat(&{s})"), true),
                 _ => (format!("host.send_chat(&format!(\"/{{}}\", {s}))"), true),
@@ -1094,6 +1137,9 @@ impl<'a> Translator<'a> {
                 }
                 _ => return None,
             };
+            if object.is_some_and(|o| self.is_kept_text(o)) {
+                return None;
+            }
             let text = self.expr(object?)?;
             // It keeps the style the text has: `with_style` would take that away.
             let styled = text.strip_suffix("; t }").filter(|t| t.starts_with("{ let mut t = "));
@@ -1125,7 +1171,7 @@ impl<'a> Translator<'a> {
         // `Objects.equals(a, b)`.
         if name == "equals" && object.map(|o| self.t(o)) == Some("Objects") {
             let [a, b] = args.as_slice() else { return None };
-            return Some((format!("{} == {}", self.expr(*a)?, self.expr(*b)?), false));
+            return Some((format!("{} == {}", self.looked_at(*a)?, self.looked_at(*b)?), false));
         }
 
         // The HUD: `context.fill(x1, y1, x2, y2, color)` and `drawString` / `text` / Yarn's
@@ -1192,7 +1238,7 @@ impl<'a> Translator<'a> {
     fn expr(&mut self, e: Node) -> Option<String> {
         let t = self.t(e);
         match e.kind() {
-            "string_literal" => is_same(t).then(|| t.to_string()),
+            "string_literal" => kinds::is_same(t).then(|| t.to_string()),
             "decimal_integer_literal" => {
                 let n = t.trim_end_matches(['L', 'l']).replace('_', "");
                 Some(if n.parse::<i32>().is_ok() { n } else { format!("{n}i64") })
@@ -1215,7 +1261,11 @@ impl<'a> Translator<'a> {
                 Some(Role::Message) => Some("event.message.clone()".into()),
                 Some(Role::Overlay) => Some("event.overlay".into()),
                 Some(_) => None,
-                None => self.frame.locals.get(t).cloned(),
+                None => {
+                    let value = self.frame.locals.get(t)?;
+                    let again = self.frame.moved.contains(t) && self.frame.read_again.contains(t);
+                    Some(if again { format!("{value}.clone()") } else { value.clone() })
+                }
             },
             "parenthesized_expression" => Some(format!("({})", self.expr(named(e).into_iter().next()?)?)),
             "unary_expression" => {
@@ -1226,6 +1276,7 @@ impl<'a> Translator<'a> {
                 matches!(op, "!" | "-").then(|| format!("{op}{x}"))
             }
             "binary_expression" => self.binary(e),
+            "ternary_expression" => self.either(e),
             "method_invocation" => match self.role(e) {
                 // `event.getMessage()`, `event.isOverlay()` on a NeoForge chat event.
                 Some(Role::Message) => Some("event.message.clone()".into()),
@@ -1238,6 +1289,26 @@ impl<'a> Translator<'a> {
             },
             _ => None,
         }
+    }
+
+    /// `a ? b : c`.
+    fn either(&mut self, e: Node) -> Option<String> {
+        let [condition, a, b] = ["condition", "consequence", "alternative"].map(|name| e.child_by_field_name(name));
+        let (condition, a, b) = (self.condition(condition?)?, a?, b?);
+        let (x, y) = if self.kind(e) == Some(Kind::Fraction) {
+            (self.fraction(a)?, self.fraction(b)?)
+        } else {
+            // Rust wants the same of both.
+            if self.kind(a) != self.kind(b) || self.is_moved(a) != self.is_moved(b) {
+                return None;
+            }
+            (self.expr(a)?, self.expr(b)?)
+        };
+        Some(match condition.as_str() {
+            "true" => x,
+            "false" => y,
+            _ => format!("if {condition} {{ {x} }} else {{ {y} }}"),
+        })
     }
 
     fn binary(&mut self, e: Node) -> Option<String> {
@@ -1261,9 +1332,8 @@ impl<'a> Translator<'a> {
             return None;
         }
         // String joining: `"FPS: " + fps`.
-        if op == "+" && (l.kind() == "string_literal" || r.kind() == "string_literal") {
-            let parts = [self.expr(l)?, self.expr(r)?];
-            return Some(format!("format!(\"{{}}{{}}\", {}, {})", parts[0], parts[1]));
+        if self.kind(e) == Some(Kind::String) {
+            return self.text_of(e);
         }
         if !matches!(op, "+" | "-" | "*" | "/" | "%" | "<" | ">" | "<=" | ">=" | "==" | "!=" | "&&" | "||") {
             return None;
@@ -1281,7 +1351,10 @@ impl<'a> Translator<'a> {
                 _ => format!("{a} {op} {b}"),
             });
         }
-        let (a, b) = (self.expr(l)?, self.expr(r)?);
+        if [l, r].iter().any(|side| self.kind(*side) == Some(Kind::Fraction)) {
+            return self.fractions(l, op, r);
+        }
+        let (a, b) = (self.looked_at(l)?, self.looked_at(r)?);
         Some(format!("{} {op} {}", compared(l, a), compared(r, b)))
     }
 }
