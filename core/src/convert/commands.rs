@@ -5,7 +5,7 @@
 //! Only trees built in the registration listener itself are followed; a usage whose argument
 //! type has no rule is left out, and its code stays Java.
 
-use super::java::{Translator, snake};
+use super::java::{Translator, snake, variable};
 use super::{HookShape, LEFT_OUT, Role, code_size, listener_body, text};
 use std::collections::BTreeMap;
 use tree_sitter::Node;
@@ -259,7 +259,7 @@ pub fn commands<'t>(
         let args: BTreeMap<String, String> = parts
             .iter()
             .filter_map(|p| match p {
-                Part::Arg { name, .. } => Some((name.clone(), snake(name))),
+                Part::Arg { name, .. } => Some((name.clone(), variable(name))),
                 Part::Word(_) => None,
             })
             .collect();
@@ -292,7 +292,7 @@ pub fn commands<'t>(
             })
         };
         let bound = |name: &str| {
-            let v = snake(name);
+            let v = variable(name);
             if used(&v) { v } else { format!("_{v}") }
         };
 
@@ -317,7 +317,7 @@ pub fn commands<'t>(
                 Part::Word(w) => format!("{w:?}"),
                 Part::Arg { name, kind, .. } => {
                     // A value parsed below keeps its plain name until then.
-                    if parse(kind).is_some() { snake(name) } else { bound(name) }
+                    if parse(kind).is_some() { variable(name) } else { bound(name) }
                 }
             })
             .collect();
@@ -345,7 +345,7 @@ pub fn commands<'t>(
             if let Part::Arg { name, kind, .. } = p
                 && let Some(ty) = parse(kind)
             {
-                let v = snake(name);
+                let v = variable(name);
                 let b = bound(name);
                 open(format!("if let Ok({b}) = {v}.parse::<{ty}>() {{"), &mut out.run);
             }

@@ -51,6 +51,19 @@ pub fn snake(name: &str) -> String {
     out
 }
 
+/// A Java variable's name in Rust: as [`snake`] has it, with a `_` after a word that Rust or the hook keeps
+/// for itself.
+pub fn variable(name: &str) -> String {
+    const TAKEN: &[&str] = &[
+        "as", "async", "await", "become", "box", "crate", "dyn", "extern", "fn", "gen", "impl", "in", "let", "loop", "macro",
+        "match", "mod", "move", "mut", "override", "priv", "pub", "ref", "self", "struct", "trait", "type", "typeof", "unsafe",
+        "unsized", "use", "virtual", "where", "yield", "host", "event",
+    ];
+    let name = snake(name);
+    // `invocation`: where a command's code finds its arguments.
+    if name == "invocation" || TAKEN.contains(&name.as_str()) { name + "_" } else { name }
+}
+
 fn named<'t>(node: Node<'t>) -> Vec<Node<'t>> {
     let mut c = node.walk();
     node.named_children(&mut c).filter(|n| n.kind() != "line_comment" && n.kind() != "block_comment").collect()
@@ -436,7 +449,7 @@ impl<'a> Translator<'a> {
                     }
                     let Some(v) = self.expr(value) else { return self.keep_java(s, depth) };
                     let java = self.t(name).to_string();
-                    let rust = snake(&java);
+                    let rust = variable(&java);
                     let m = if self.reassigned.contains(&java) { "mut " } else { "" };
                     // `int count = getInteger(context, "count")`: already bound by that name.
                     if v == rust && m.is_empty() {

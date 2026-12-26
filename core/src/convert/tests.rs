@@ -410,6 +410,45 @@ class G {
     assert_eq!(c.statements, c.converted, "{lines}");
 }
 
+#[test]
+fn a_command_argument_named_like_rusts_own_words() {
+    let c = run(r#"
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+class Words {
+    void init() {
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) -> {
+            dispatcher.register(ClientCommands.literal("a").then(ClientCommands.argument("type", StringArgumentType.word())
+                .then(ClientCommands.argument("in", IntegerArgumentType.integer()).executes(context -> {
+                    String type = StringArgumentType.getString(context, "type");
+                    int in = IntegerArgumentType.getInteger(context, "in");
+                    context.getSource().sendFeedback(Text.literal(type + ": " + in));
+                    return 1;
+                }))));
+        });
+    }
+}"#);
+    let run = &c.hooks["command"][0].lines;
+    assert_eq!(run[1], "if let [\"a\", type_, in_] = event.command.split_whitespace().collect::<Vec<_>>()[..] {", "{run:?}");
+    assert_eq!(run[2], "    if let Ok(in_) = in_.parse::<i64>() {");
+    let sunrise = &c.sunrise["register_client_commands"][0].lines;
+    assert_eq!(
+        sunrise[0],
+        "event.commands.push(Command::new(\"a <type:word> <in:integer>\").executes_client(|host, invocation| {"
+    );
+    assert_eq!(
+        sunrise[1],
+        "    let Some(CommandArgumentValue::String(type_)) = invocation.argument(\"type\") else { return None };"
+    );
+}
+
+#[test]
+fn variables_named_like_rusts_own_words() {
+    let c = run(&in_block(
+        "int type = 1; int host = 2; type += host; client.player.sendSystemMessage(Component.literal(\"\" + type));",
+    ));
+    assert_eq!(lines(&c)[..3], ["let mut type_ = 1;", "let host_ = 2;", "type_ += host_;"]);
+}
+
 // NeoForge listeners: `@SubscribeEvent` methods and `addListener(...)`.
 
 #[test]
