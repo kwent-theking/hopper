@@ -892,6 +892,9 @@ impl<'a> Translator<'a> {
                 if e.child_by_field_name("name").is_some_and(|n| TEXT_CHANGES.contains(&self.t(n))) {
                     return None;
                 }
+                if let Some(line) = self.sets_screen(e) {
+                    return Some(line);
+                }
                 let (rust, result) = self.call(e)?;
                 Some(if result { format!("let _ = {rust};") } else { format!("{rust};") })
             }
@@ -1472,7 +1475,91 @@ impl<'a> Translator<'a> {
         if object.and_then(|o| self.role(o)) == Some(Role::Draw) {
             return self.draw_call(name, &args);
         }
+        if let Some(value) = self.text_call(name, object, &args) {
+            return Some((value, false));
+        }
+        // The size of the screen, in the HUD's own pixels.
+        let screen = |o: Node| {
+            o.kind() == "method_invocation"
+                && o.child_by_field_name("name").is_some_and(|n| self.t(n) == "getWindow")
+                && o.child_by_field_name("object").is_some_and(|c| self.is_client(c))
+        };
+        let side = match (name, &args[..], object) {
+            ("getGuiScaledWidth", [], Some(o)) if screen(o) => Some(0),
+            ("getGuiScaledHeight", [], Some(o)) if screen(o) => Some(1),
+            _ => None,
+        };
+        if let Some(side) = side.filter(|_| matches!(self.shape.hook, "render_gui_post" | "gui_layer_pre" | "gui_layer_post")) {
+            return Some((format!("(event.draw.size()[{side}] as i32)"), false));
+        }
+        // `Math.max(a, b)`.
+        if let ("max" | "min", [a, b], Some(o)) = (name, &args[..], object)
+            && self.t(o) == "Math"
+        {
+            return Some(if [a, b].iter().any(|n| self.kind(**n) == Some(Kind::Fraction)) {
+                (format!("f64::{name}({}, {})", self.fraction(*a)?, self.fraction(*b)?), false)
+            } else {
+                (format!("std::cmp::{name}({}, {})", self.expr(*a)?, self.expr(*b)?), false)
+            });
+        }
+        // `InputConstants.isKeyDown(window, GLFW.GLFW_KEY_LEFT_SHIFT)`.
+        if let ("isKeyDown", [_, key], Some(o)) = (name, &args[..], object)
+            && self.t(o) == "InputConstants"
+        {
+            return super::glfw_key_name(self.t(*key)).map(|key| (format!("host.is_key_down({key:?})"), false));
+        }
         self.own_value(e).map(|value| (value, false))
+    }
+
+    /// A text component's plain text, and what Java asks of a text.
+    fn text_call(&mut self, name: &str, object: Option<Node<'a>>, args: &[Node<'a>]) -> Option<String> {
+        let object = object?;
+        match (self.kind(object)?, name, args) {
+            (Kind::Text, "getString", []) => {
+                let text = self.expr(object)?;
+                let text = text.strip_suffix(".clone()").unwrap_or(&text);
+                Some(format!("host.text_string(&{text}).unwrap_or_default()"))
+            }
+            (Kind::String, "isEmpty", []) => Some(format!("{}.is_empty()", self.looked_at(object)?)),
+            (Kind::String, "toLowerCase", []) => Some(format!("{}.to_lowercase()", self.looked_at(object)?)),
+            (Kind::String, "toUpperCase", []) => Some(format!("{}.to_uppercase()", self.looked_at(object)?)),
+            (Kind::String, "equals" | "contains" | "startsWith" | "endsWith", [other]) => {
+                if self.kind(*other) != Some(Kind::String) {
+                    return None;
+                }
+                let (text, moved) = (self.looked_at(object)?, self.is_moved(*other));
+                let other = self.looked_at(*other)?;
+                let asked = match name {
+                    "equals" => return Some(format!("({text} == {other})")),
+                    "contains" => "contains",
+                    "startsWith" => "starts_with",
+                    _ => "ends_with",
+                };
+                Some(format!("{text}.{asked}({}{other})", if moved { "&*" } else { "" }))
+            }
+            _ => None,
+        }
+    }
+
+    /// `client.setScreen(null)`, and `client.setScreen(new ConfigScreen())`: Horizon draws the page of the
+    /// mod's settings itself.
+    fn sets_screen(&self, call: Node) -> Option<String> {
+        let (name, object) = (call.child_by_field_name("name")?, call.child_by_field_name("object")?);
+        let of_client = self.is_client(object)
+            || object.child_by_field_name("field").is_some_and(|f| self.t(f) == "gui")
+                && object.child_by_field_name("object").is_some_and(|c| self.is_client(c));
+        let [screen] = self.arg_nodes(call)[..] else { return None };
+        if self.t(name) != "setScreen" || !of_client || self.read_only || !self.on_client {
+            return None;
+        }
+        if screen.kind() == "null_literal" {
+            return Some("host.close_screen();".to_string());
+        }
+        // The part that names it: `new ConfigScreen(parent)`, `MidnightConfig.getScreen(parent, "demo")`.
+        let java = self.t(screen);
+        let start = java.split_once('(').map_or(java, |(start, _)| start);
+        let config = ["Config", "Settings"].iter().any(|word| start.contains(word));
+        (config && self.of.config.any()).then(|| "host.open_mod_settings(ID);".to_string())
     }
 
     /// What one of the mod's own methods gives back, when that is all it does: `boolean isOn() { return on; }`.

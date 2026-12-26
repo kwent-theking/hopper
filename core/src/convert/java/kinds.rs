@@ -119,6 +119,12 @@ impl<'a> Translator<'a> {
                     "literal" | "translatable" | "empty" if matches!(object, "Component" | "Text") => Some(Kind::Text),
                     "withStyle" | "formatted" => Some(Kind::Text),
                     "append" => self.kind(of).filter(|kind| *kind == Kind::Text),
+                    "getString" => self.kind(of).filter(|kind| *kind == Kind::Text).map(|_| Kind::String),
+                    "toLowerCase" | "toUpperCase" => self.kind(of).filter(|kind| *kind == Kind::String),
+                    "max" | "min" if object == "Math" => {
+                        let args = named(e.child_by_field_name("arguments")?);
+                        args.iter().find_map(|a| self.kind(*a)).filter(|kind| *kind == Kind::Fraction)
+                    }
                     _ => None,
                 }
             }
@@ -133,6 +139,11 @@ impl<'a> Translator<'a> {
             (Some(Kind::String), "parenthesized_expression") => named(e).first().is_some_and(|inner| self.is_moved(*inner)),
             (Some(Kind::String), "identifier") => self.frame.moved.contains(self.t(e)),
             (Some(Kind::String), "ternary_expression") => e.child_by_field_name("consequence").is_some_and(|a| self.is_moved(a)),
+            (Some(Kind::String), "method_invocation") => {
+                let name = e.child_by_field_name("name").map_or("", |n| self.t(n));
+                matches!(name, "getString" | "toLowerCase" | "toUpperCase")
+                    && !e.child_by_field_name("object").is_some_and(|o| self.t(o).ends_with("ArgumentType"))
+            }
             (Some(Kind::String), kind) => kind == "binary_expression",
             _ => false,
         }

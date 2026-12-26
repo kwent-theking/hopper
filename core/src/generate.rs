@@ -225,6 +225,10 @@ fn for_build(c: &Converted, target: Target) -> Converted {
         }
         for line in out.hooks.values_mut().flatten().flat_map(|b| &mut b.lines) {
             *line = sunrise_keys(line).replace("host.set_setting(ID, ", "host.set_setting(");
+            if line.trim() == "host.open_mod_settings(ID);" {
+                let indent = &line[..line.len() - line.trim_start().len()];
+                *line = format!("{indent}// TODO: open the mod's settings page. Sunrise has no function for it.");
+            }
         }
     }
     out
@@ -1499,6 +1503,15 @@ mod tests {
         }
         let named = serde_json::from_str(r#"{"text.autoconfig.keys.option.hide":"Hide it"}"#).unwrap();
         assert!(super::setting(&c.settings[0], &named).contains("toggle(\"hide\", \"text.autoconfig.keys.option.hide\", true)"));
+    }
+
+    #[test]
+    fn sunrise_cannot_open_the_settings_page() {
+        let hooks = BTreeMap::from([("client_tick_post".into(), block(&["host.open_mod_settings(ID);"]))]);
+        let c = Converted { hooks, statements: 1, converted: 1, ..Converted::default() };
+        assert!(files(&c, Target::Horizon).0.contains("host.open_mod_settings(ID);"));
+        let (lib, _) = files(&c, Target::Sunrise);
+        assert!(!lib.contains("host.open_mod_settings") && lib.contains("// TODO: open the mod's settings page."), "{lib}");
     }
 
     #[test]

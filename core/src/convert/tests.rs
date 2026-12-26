@@ -1476,3 +1476,25 @@ class A {{
     let got = usages(&trees);
     assert_eq!(got, ["a <n:integer> b", "a <n:integer> <name:word>", "a <name:word> <n:integer>"]);
 }
+
+#[test]
+fn small_questions_about_texts_numbers_and_the_screen() {
+    let converted = |code: &str| lines(&run(&in_block(code))).to_vec();
+    let hud = "String name = Component.translatable(\"key.jump\").getString(); int x = Math.min(client.getWindow().getGuiScaledWidth() / 2, 90); if (name.toLowerCase().contains(\"a\") || name.isEmpty() || !name.equals(\"b\")) { context.fill(x, 0, x + 1, 2, 0xFFFFFFFF); }";
+    let got = converted(&format!("Minecraft client = Minecraft.getInstance(); {hud}"));
+    for line in &got {
+        println!("{line}");
+    }
+    assert!(got.iter().all(|l| !l.contains("TODO")), "{got:#?}");
+    assert_eq!(converted("client.setScreen(null);"), ["host.close_screen();"]);
+    let shift = "if (InputConstants.isKeyDown(client.getWindow(), GLFW.GLFW_KEY_LEFT_SHIFT)) { client.setScreen(null); }";
+    assert_eq!(converted(shift)[0], "if host.is_key_down(\"key.keyboard.left.shift\") {");
+    // What isn't known to be a text, and a listener's own screen.
+    for code in [
+        "if (list.isEmpty()) { client.setScreen(null); }",
+        "client.setScreen(new OtherScreen());",
+        "client.setScreen(new ConfigScreen(null));",
+    ] {
+        assert!(converted(code)[0].contains("TODO (Java)"), "{code}");
+    }
+}

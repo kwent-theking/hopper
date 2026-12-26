@@ -242,6 +242,11 @@ impl<'t> Config<'t> {
         self.options.get(&field)
     }
 
+    /// Whether the port has a settings page.
+    pub fn any(&self) -> bool {
+        !self.options.is_empty()
+    }
+
     /// Whether a class holds options.
     pub fn has(&self, class: usize) -> bool {
         self.classes.contains(&class)
@@ -449,6 +454,16 @@ public class ClientConfig {
         // The server decides these.
         let server = "class Mod { void init() { container.registerConfig(ModConfig.Type.SERVER, ClientConfig.SPEC); } }";
         assert!(tick("", &[config, server]).1.is_empty());
+    }
+
+    #[test]
+    fn the_config_screen_is_horizons_page() {
+        for screen in ["new ModConfigScreen(null)", "AutoConfig.getConfigScreen(ModConfig.class, client.screen).get()"] {
+            let code = format!("client.setScreen({screen});");
+            assert_eq!(tick(&code, &[CLOTH]).0, ["host.open_mod_settings(ID);"]);
+            // Without options Hopper reads, there is no page.
+            assert!(tick(&code, &[]).0[0].starts_with("// TODO (Java)"));
+        }
     }
 
     #[test]
