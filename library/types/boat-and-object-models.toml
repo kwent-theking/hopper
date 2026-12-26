@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.object.banner.BannerFlagModel"
+aliases = ["net.minecraft.client.model.object.equipment.ElytraModel#<init>", "net.minecraft.client.model.object.equipment.ElytraModel#leftWing", "net.minecraft.client.model.object.equipment.ElytraModel#rightWing", "net.minecraft.client.model.object.chest.ChestModel", "net.minecraft.client.model.object.boat.RaftModel", "net.minecraft.client.model.effects.SpearAnimations", "net.minecraft.client.model.object.book.BookModel", "net.minecraft.client.model.object.book.BookModel$State", "net.minecraft.client.model.object.equipment.ShieldModel#createLayer", "net.minecraft.client.model.object.armorstand.ArmorStandArmorModel", "net.minecraft.client.model.object.banner.BannerModel", "net.minecraft.client.model.object.projectile.ArrowModel", "net.minecraft.client.model.object.bell.BellModel"]
+
+[to]
+host = "host.bake_layer"
+
+[info]
+status = "partial"
+notes = "No model class: host.bake_layer(\"minecraft:book#main\") and the like bakes vanilla's layer into a ModelPart tree. Find its parts with get_child, set their turn yourself and draw it with draw.model_part."
+since_api = "0.2"

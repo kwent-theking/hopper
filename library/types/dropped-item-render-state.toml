@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.state.ItemClusterRenderState"
+aliases = ["net.minecraft.client.renderer.entity.state.ItemEntityRenderState", "net.minecraft.client.renderer.entity.state.ThrownItemRenderState"]
+
+[to]
+api = "EntityRenderState::item"
+
+[info]
+status = "partial"
+notes = "For minecraft:item, entity.item has the stack, bob_offset and despawn_in. Draw it with draw.item; how many copies a pile shows is yours to choose: vanilla draws 1, then 2 above 1, 3 above 16, 4 above 32 and 5 above 48."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_client_item_extensions"
+notes = "A dropped item's frame isn't given: register_client_item_extensions answers should_bob_as_entity and should_spread_as_entity for an item, and the game does the rest."

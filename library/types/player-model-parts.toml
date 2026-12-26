@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.player.PlayerModel"
+member = "jacket"
+aliases = ["net.minecraft.client.model.player.PlayerModel#leftPants", "net.minecraft.client.model.player.PlayerModel#leftSleeve", "net.minecraft.client.model.player.PlayerModel#rightPants", "net.minecraft.client.model.player.PlayerModel#rightSleeve", "net.minecraft.client.model.player.PlayerModel#slim", "net.minecraft.client.model.player.PlayerCapeModel#cape"]
+
+[to]
+hook = "living_model_posed"
+
+[info]
+status = "partial"
+notes = "The parts of a player's model are named by HumanoidPart: Head, Body, RightArm, LeftArm, the legs, and Hat, Jacket, the sleeves and pants over them. living_model_posed reads and writes them each frame. For a player model of your own, host.bake_layer(\"minecraft:player#main\"), or player_slim."
+since_api = "0.2"

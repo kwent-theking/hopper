@@ -1,0 +1,16 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.state.ArrowRenderState"
+aliases = ["net.minecraft.client.renderer.entity.state.BlockDisplayEntityRenderState", "net.minecraft.client.renderer.entity.state.BoatRenderState", "net.minecraft.client.renderer.entity.state.FallingBlockRenderState", "net.minecraft.client.renderer.entity.state.FireworkRocketRenderState", "net.minecraft.client.renderer.entity.state.FishingHookRenderState", "net.minecraft.client.renderer.entity.state.LightningBoltRenderState", "net.minecraft.client.renderer.entity.state.MinecartRenderState", "net.minecraft.client.renderer.entity.state.ThrownTridentRenderState", "net.minecraft.client.renderer.entity.state.TippableArrowRenderState"]
+
+[to]
+api = "mod_api::EntityRenderState"
+
+[info]
+status = "partial"
+notes = "An entity that isn't alive has the shared fields only: id, age, yaw, pitch and partial. What its kind adds (a boat's paddles, an arrow's shake) isn't there: work it out in a tick hook and keep it by id, or store it with register_entity_render_state_modifiers. render_non_living_pre and render_non_living_post draw around it."
+since_api = "0.2"
+
+[sunrise]
+api = "mod_api::EntityRenderState"
+notes = "An entity that isn't alive has the shared fields only: id, age, yaw, pitch, position and size. What its kind adds (a boat's paddles, an arrow's shake) isn't there: store it with register_render_state_modifiers."

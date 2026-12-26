@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.geom.EntityModelSet"
+member = "roots"
+
+[to]
+host = "host.bake_layer"
+
+[info]
+status = "partial"
+notes = "host.bake_layer(\"minecraft:pig#main\") bakes any layer, vanilla's or yours, into a ModelPart. The list of all layers isn't given."
+since_api = "0.2"

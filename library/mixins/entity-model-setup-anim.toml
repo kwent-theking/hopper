@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.model.animal.armadillo.ArmadilloModel"
+member = "setupAnim"
+aliases = ["net.minecraft.client.model.animal.parrot.ParrotModel#setupAnim", "net.minecraft.client.model.animal.rabbit.RabbitModel#setupAnim", "net.minecraft.client.model.animal.wolf.WolfModel#setupAnim", "net.minecraft.client.model.monster.endermite.EndermiteModel#setupAnim", "net.minecraft.client.model.monster.illager.IllagerModel#setupAnim", "net.minecraft.client.model.monster.piglin.PiglinModel#setupAnim", "net.minecraft.client.model.monster.silverfish.SilverfishModel#setupAnim", "net.minecraft.client.model.monster.spider.SpiderModel#setupAnim", "net.minecraft.client.model.monster.zombie.DrownedModel#setupAnim", "net.minecraft.client.model.monster.zombie.ZombieVillagerModel#setupAttackAnimation", "net.minecraft.client.model.npc.VillagerModel#setupAnim", "net.minecraft.client.model.object.boat.AbstractBoatModel#setupAnim", "net.minecraft.client.model.object.crystal.EndCrystalModel#setupAnim", "net.minecraft.client.model.object.equipment.ElytraModel#setupAnim", "net.minecraft.client.model.object.skull.SkullModel#setupAnim", "net.minecraft.client.model.player.PlayerCapeModel#setupAnim", "net.minecraft.client.model.player.PlayerModel#translateToHand"]
+
+[to]
+hook = "living_model_posed"
+
+[info]
+status = "partial"
+notes = "living_model_posed runs after a living entity's model has been posed for the frame: pose_by_name(name) reads a part and set_pose_by_name writes its place, turn and size. The names are those in the model's layer, such as head, body and left_arm."
+since_api = "0.2"
+
+[sunrise]
+hook = "living_model_posed"
+notes = "living_model_posed runs after a living entity's model has been posed for the frame: event.model.part(name) finds a part and set_pose writes its place, turn and size. The names are those in the model's layer, such as head, body and left_arm."

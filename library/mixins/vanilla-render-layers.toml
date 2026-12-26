@@ -1,0 +1,17 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.layers.CarriedBlockLayer"
+member = "submit"
+aliases = ["net.minecraft.client.renderer.entity.layers.CreeperPowerLayer#getTextureLocation", "net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer#applyTranslation", "net.minecraft.client.renderer.entity.layers.CustomHeadLayer#resolveSkullRenderType", "net.minecraft.client.renderer.entity.layers.Deadmau5EarsLayer#submit", "net.minecraft.client.renderer.entity.layers.DolphinCarryingItemLayer#submit", "net.minecraft.client.renderer.entity.layers.EyesLayer#submit", "net.minecraft.client.renderer.entity.layers.FoxHeldItemLayer#submit", "net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer#shouldRender", "net.minecraft.client.renderer.entity.layers.ItemInHandLayer#submit", "net.minecraft.client.renderer.entity.layers.MushroomCowMushroomLayer#submit", "net.minecraft.client.renderer.entity.layers.MushroomCowMushroomLayer#submitMushroomBlock", "net.minecraft.client.renderer.entity.layers.PandaHoldsItemLayer#submit", "net.minecraft.client.renderer.entity.layers.ParrotOnShoulderLayer#submitOnShoulder", "net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer#renderItemHeldToEye", "net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer#submitArmWithItem", "net.minecraft.client.renderer.entity.layers.SimpleEquipmentLayer#submit", "net.minecraft.client.renderer.entity.layers.SlimeOuterLayer#submit", "net.minecraft.client.renderer.entity.layers.StuckInBodyLayer#submit", "net.minecraft.client.renderer.entity.layers.SulfurCubeInnerLayer#submit", "net.minecraft.client.renderer.entity.layers.VillagerProfessionLayer#getIdentifier", "net.minecraft.client.renderer.entity.layers.WingsLayer#getPlayerElytraTexture", "net.minecraft.client.renderer.entity.layers.WitchItemLayer#applyTranslation"]
+
+[to]
+hook = "register_entity_layers"
+
+[info]
+status = "partial"
+notes = "In register_entity_layers, event.layers.hide(target, layer) takes one of vanilla's layers away, by its StockLayer name, and add_with_stock adds yours in its place with a way to draw the hidden one again. For armour, held items, elytra and capes there is render_worn_equipment, which hides or tints each."
+since_api = "0.2"
+
+[sunrise]
+hook = "register_entity_layers"
+notes = "In register_entity_layers, event.layers.hide(target, layer) takes one of vanilla's layers away, by its StockLayer name, and add puts yours in its place, which can draw the hidden one again. Hiding one worn or held item for a frame has no hook of its own."

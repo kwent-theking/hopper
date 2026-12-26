@@ -1,0 +1,12 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.state.EntityRenderState$LeashState"
+aliases = ["net.minecraft.client.renderer.entity.state.EntityRenderState$ShadowPiece"]
+
+[to]
+hook = "register_entity_renderers"
+
+[info]
+status = "partial"
+notes = "A leash and the shadow under an entity are drawn by the game, and EntityRenderState has neither. A renderer of your own draws what it wants in its submit: a flat, half clear quad does for a shadow."
+since_api = "0.2"

@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.EnderDragonRenderer"
+member = "extractRenderState"
+aliases = ["net.minecraft.client.renderer.entity.EnderDragonRenderer#submit", "net.minecraft.client.renderer.entity.EnderDragonRenderer#submitCrystalBeams"]
+
+[to]
+hook = "render_living_pre"
+
+[info]
+status = "partial"
+notes = "render_living_pre comes before the dragon is drawn (cancel to hide it) and render_living_post after. living_model_posed can turn its parts. The beams of the crystals and its death rays can't be changed."
+since_api = "0.2"

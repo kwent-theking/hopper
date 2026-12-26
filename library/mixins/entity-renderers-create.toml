@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.client.renderer.entity.EntityRenderDispatcher"
+member = "prepare"
+aliases = ["net.minecraft.client.renderer.entity.EntityRenderers#bootstrap", "net.minecraft.client.renderer.entity.EntityRenderers#createAvatarRenderers", "net.minecraft.client.renderer.entity.EntityRenderers#createEntityRenderers"]
+
+[to]
+hook = "register_entity_renderers"
+
+[info]
+status = "partial"
+notes = "register_entity_renderers is where the table of renderers is filled: register(type, renderer) puts yours in place of vanilla's for that type. The other renderers can't be read from it."
+since_api = "0.2"
