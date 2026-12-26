@@ -65,6 +65,9 @@ pub struct Version {
     pub number: String,
     pub file_name: String,
     pub file_url: String,
+    pub size: u64,
+    /// The file's SHA-512, as Modrinth gives it.
+    pub sha512: Option<String>,
     /// The Minecraft versions it is for.
     pub games: Vec<String>,
 }
@@ -84,19 +87,52 @@ pub enum Resolved {
 /// an old Fabric file over a current NeoForge one. The newest Minecraft version, not the newest
 /// upload: a backport for 1.21.1 published after the 26.3 file is not the one to check.
 pub(crate) fn pick(versions: &[serde_json::Value]) -> Option<&serde_json::Value> {
-    let has = |v: &serde_json::Value, loader: &str| v["loaders"].as_array().is_some_and(|l| l.iter().any(|x| x == loader));
-    let games = |v: &serde_json::Value| v["game_versions"].as_array().cloned().unwrap_or_default();
-    // A release's numbers (`26.1.2` → [26, 1, 2]); snapshots and other names don't count.
+    let newest = for_newest_game(versions)?;
+    fabric_beside(versions, newest).or(Some(newest))
+}
+
+/// Whether [`pick`] chooses the same from `versions`, the newest uploads of a project (newest first), as from all of
+/// them, so that the older ones needn't be asked for. `p` is the project's own answer, which has the Minecraft versions
+/// and the loaders of all of them together.
+pub fn settled(p: &serde_json::Value, versions: &[serde_json::Value]) -> bool {
+    for_newest_game(versions).is_some_and(|newest| {
+        newest_release(newest) >= newest_release(p) && (fabric_beside(versions, newest).is_some() || !has_loader(p, "fabric"))
+    })
+}
+
+/// The versions of a project out of a bulk answer, which has them in any order and for every loader, as the answer of
+/// [`versions_url`] has them: the Fabric and NeoForge ones, newest first.
+pub fn as_listed(versions: Vec<serde_json::Value>) -> Vec<serde_json::Value> {
+    let mut out: Vec<_> = versions.into_iter().filter(|v| has_loader(v, "fabric") || has_loader(v, "neoforge")).collect();
+    // All in UTC. Without the `Z`, since `…:42Z` would come after `…:42.5Z`.
+    let published = |v: &serde_json::Value| v["date_published"].as_str().unwrap_or_default().trim_end_matches('Z').to_string();
+    out.sort_by_cached_key(|v| std::cmp::Reverse(published(v)));
+    out
+}
+
+fn has_loader(v: &serde_json::Value, loader: &str) -> bool {
+    v["loaders"].as_array().is_some_and(|l| l.iter().any(|x| x == loader))
+}
+
+/// The newest Minecraft release `v` is for, as its numbers (`26.1.2` → [26, 1, 2]); snapshots and other names don't count.
+fn newest_release(v: &serde_json::Value) -> Vec<u32> {
     let release = |g: &serde_json::Value| g.as_str()?.split('.').map(|n| n.parse::<u32>().ok()).collect::<Option<Vec<_>>>();
-    let best = |v: &serde_json::Value| games(v).iter().filter_map(release).max().unwrap_or_default();
-    // The first (newest uploaded) of the versions for the newest Minecraft.
-    let newest = versions.iter().fold(None::<&serde_json::Value>, |top, v| match top {
-        Some(t) if best(t) >= best(v) => Some(t),
+    v["game_versions"].as_array().into_iter().flatten().filter_map(release).max().unwrap_or_default()
+}
+
+/// The first (newest uploaded) of the versions for the newest Minecraft.
+fn for_newest_game(versions: &[serde_json::Value]) -> Option<&serde_json::Value> {
+    versions.iter().fold(None::<&serde_json::Value>, |top, v| match top {
+        Some(t) if newest_release(t) >= newest_release(v) => Some(t),
         _ => Some(v),
-    })?;
+    })
+}
+
+/// The first Fabric version for one of the Minecraft versions `newest` is for.
+fn fabric_beside<'v>(versions: &'v [serde_json::Value], newest: &serde_json::Value) -> Option<&'v serde_json::Value> {
+    let games = |v: &serde_json::Value| v["game_versions"].as_array().cloned().unwrap_or_default();
     let newest_games = games(newest);
-    let same_game = |v: &serde_json::Value| games(v).iter().any(|g| newest_games.contains(g));
-    versions.iter().find(|v| has(v, "fabric") && same_game(v)).or(Some(newest))
+    versions.iter().find(|v| has_loader(v, "fabric") && games(v).iter().any(|g| newest_games.contains(g)))
 }
 
 /// Why a project has no version Hopper can read: `loaders` are the ones the project has across
@@ -202,13 +238,18 @@ pub fn plan(
         return Err("Modrinth gave a version without a usable id".into());
     }
     let number = v["version_number"].as_str().unwrap_or_default().to_string();
-    Ok(Resolved::Ready(project, Version { id, number, file_name, file_url, games: games_of(v) }))
+    let sha512 = file["hashes"]["sha512"].as_str().map(str::to_string);
+    Ok(Resolved::Ready(project, Version { id, number, file_name, file_url, size, sha512, games: games_of(v) }))
 }
 
 /// The Minecraft versions in Modrinth's answer for one version of a project.
 pub(crate) fn games_of(version: &serde_json::Value) -> Vec<String> {
     version["game_versions"].as_array().into_iter().flatten().filter_map(|g| g.as_str().map(str::to_string)).collect()
 }
+
+/// Raise it whenever [`slim`] keeps something else of the same jar: jars saved before ([`crate::jars::Jars`]) aren't
+/// used then.
+pub const SLIM_VERSION: u32 = 1;
 
 /// Whether Hopper reads this jar entry: classes, the loader's metadata, the license, the English
 /// language file. Textures, sounds, models and the rest are left out.
@@ -272,7 +313,8 @@ fn copy<R: Read + Seek>(
     let configs = code.filter(|_| loader == Loader::Fabric).map(|text| crate::meta::starts(text).configs).unwrap_or_default();
     let mut out = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
     for i in 0..zip.len() {
-        let name = zip.by_index_raw(i).map_err(|e| e.to_string())?.name().to_string();
+        // From the jar's list of files, so that what isn't kept isn't read.
+        let Some(name) = zip.name_for_index(i).map(str::to_string) else { continue };
         let config = configs.contains(&name) && !loader.bundles(&name);
         let keep = if code.is_some() { config || kept(&name) } else { name == loader.metadata_file() };
         if keep {

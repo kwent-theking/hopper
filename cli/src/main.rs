@@ -1,6 +1,8 @@
 //! Hopper on the command line: `hopper check` reports what of a Fabric or NeoForge mod maps to Horizon (or
 //! Sunrise); `hopper port` also writes a starting Horizon (or Sunrise) project for it.
 
+mod worker;
+
 use hopper_core::library::{Library, Status};
 use hopper_core::{Overall, Report, counted};
 use std::path::{Path, PathBuf};
@@ -223,6 +225,12 @@ fn run() -> Result<(), String> {
             }
         }
         return Ok(());
+    }
+    if std::env::args().nth(1).as_deref() == Some("worker") {
+        let mut it = std::env::args().skip(2);
+        let jars = it.next().ok_or("worker needs the folder for the jars it keeps")?;
+        let library = Library::load(&library_dir(it.next().map(PathBuf::from)))?;
+        return worker::run(&library, Path::new(&jars), MAX_JAR);
     }
     let a = args()?;
     let dir = library_dir(a.library.clone());

@@ -8,6 +8,8 @@ pub mod classfile;
 #[cfg(feature = "convert")]
 pub mod convert;
 pub mod generate;
+#[cfg(feature = "modrinth")]
+pub mod jars;
 pub mod library;
 pub mod license;
 mod limits;
@@ -18,6 +20,8 @@ pub mod modrinth;
 #[cfg(all(feature = "modrinth", feature = "convert"))]
 pub mod port;
 mod reach;
+#[cfg(feature = "modrinth")]
+mod remote;
 
 use builds::Target;
 use classfile::Ref;
@@ -228,11 +232,10 @@ pub fn check_for(library: &Library, license: &str, jar: Option<&[u8]>, private: 
 
 /// A scan's mappings as they are on Sunrise, sorted the same way.
 fn on_sunrise(library: &Library, mapped: &[Mapped]) -> Vec<Mapped> {
-    let entries: BTreeMap<&str, &library::Entry> = library.entries.iter().map(|e| (e.id.as_str(), e)).collect();
     let mut rows: Vec<Mapped> = mapped
         .iter()
         .filter_map(|m| {
-            let e = entries.get(m.entry.as_str())?;
+            let e = library.entry(&m.entry)?;
             let on = e.on(Target::Sunrise);
             Some(Mapped {
                 horizon: Target::Sunrise.words(&on.shown),
@@ -871,18 +874,16 @@ mod tests {
             e
         };
         let info = |status: &str| format!("[info]\nstatus = \"{status}\"\nnotes = \"Horizon does it.\"\nsince_api = \"0.2\"\n");
-        let library = Library {
-            entries: vec![
-                entry("same", &format!("[to]\nhost = \"host.same\"\n\n{}", info("direct"))),
-                entry(
-                    "toast",
-                    &format!(
-                        "[to]\nmissing = \"unrequested\"\n\n{}\n[sunrise]\nhost = \"host.add_toast\"\nstatus = \"direct\"\nnotes = \"Its own.\"\n",
-                        info("missing")
-                    ),
+        let library = Library::new(vec![
+            entry("same", &format!("[to]\nhost = \"host.same\"\n\n{}", info("direct"))),
+            entry(
+                "toast",
+                &format!(
+                    "[to]\nmissing = \"unrequested\"\n\n{}\n[sunrise]\nhost = \"host.add_toast\"\nstatus = \"direct\"\nnotes = \"Its own.\"\n",
+                    info("missing")
                 ),
-            ],
-        };
+            ),
+        ]);
         let jar = jar(&[
             ("fabric.mod.json", mod_json("demo", None)),
             ("demo/A.class", class("demo/A", "same")),
@@ -1223,10 +1224,10 @@ mod tests {
 
     #[test]
     fn forge_config_api_port_is_known() {
-        let library = Library::load(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../library")).unwrap();
+        let library = library::whole();
         let registry = "fuzs/forgeconfigapiport/fabric/api/v6/ConfigRegistry";
         let found = scan(
-            &library,
+            library,
             &jar(&[
                 ("fabric.mod.json", requiring("demo", &["forgeconfigapiport", "puzzleslib"])),
                 ("demo/Main.class", class_calling("demo/Main", registry, "register")),

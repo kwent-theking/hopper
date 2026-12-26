@@ -249,7 +249,9 @@ name = "hopper-cli"
 version = "0.1.0"
 dependencies = [
  "hopper-core",
+ "serde",
  "serde_json",
+ "zip",
 ]
 
 [[package]]

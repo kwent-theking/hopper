@@ -2,8 +2,9 @@
 
 use crate::builds::Target;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
-use std::path::Path;
+use std::collections::{BTreeSet, HashMap};
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Entry {
@@ -143,12 +144,31 @@ pub struct On<'a> {
 #[derive(Debug, Default)]
 pub struct Library {
     pub entries: Vec<Entry>,
+    /// Made at the first lookup.
+    index: OnceLock<Index>,
 }
 
+/// Where each name is in [`Library::entries`]: a mod is looked up by thousands of names.
+#[derive(Debug, Default)]
+struct Index {
+    /// The entries with a key for each class, in the library's order.
+    by_class: HashMap<String, Vec<usize>>,
+    by_id: HashMap<String, usize>,
+    /// See [`Library::known_classes`].
+    known: BTreeSet<String>,
+}
+
+/// The most threads the library is read on: it is thousands of small files, and opening them takes the most time.
+const MAX_READERS: usize = 8;
+
 impl Library {
+    pub fn new(entries: Vec<Entry>) -> Self {
+        Self { entries, index: OnceLock::new() }
+    }
+
     /// Reads every `*.toml` under `dir`.
     pub fn load(dir: &Path) -> Result<Self, String> {
-        let mut entries = Vec::new();
+        let mut files = Vec::new();
         let mut stack = vec![dir.to_path_buf()];
         while let Some(d) = stack.pop() {
             for item in std::fs::read_dir(&d).map_err(|e| format!("{}: {e}", d.display()))? {
@@ -156,16 +176,29 @@ impl Library {
                 if path.is_dir() {
                     stack.push(path);
                 } else if path.extension().is_some_and(|e| e == "toml") {
-                    let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-                    let mut entry: Entry = toml::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-                    let rel = path.strip_prefix(dir).unwrap_or(&path).with_extension("");
-                    entry.id = rel.to_string_lossy().replace('\\', "/");
-                    entries.push(entry);
+                    files.push(path);
                 }
             }
         }
+        let read = |path: &PathBuf| {
+            let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+            let mut entry: Entry = toml::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+            let rel = path.strip_prefix(dir).unwrap_or(path).with_extension("");
+            entry.id = rel.to_string_lossy().replace('\\', "/");
+            Ok(entry)
+        };
+        let readers = std::thread::available_parallelism().map_or(1, |n| n.get()).min(MAX_READERS);
+        let share = files.len().div_ceil(readers).max(1);
+        let parts: Vec<Result<Vec<Entry>, String>> = std::thread::scope(|scope| {
+            let parts: Vec<_> = files.chunks(share).map(|part| scope.spawn(move || part.iter().map(read).collect())).collect();
+            parts.into_iter().map(|part| part.join().expect("reading an entry doesn't panic")).collect()
+        });
+        let mut entries = Vec::with_capacity(files.len());
+        for part in parts {
+            entries.extend(part?);
+        }
         entries.sort_by(|a, b| a.id.cmp(&b.id));
-        Ok(Self { entries })
+        Ok(Self::new(entries))
     }
 
     /// The library as `/api/library/full` sends it: a JSON list of entries, each with its `id`.
@@ -180,37 +213,60 @@ impl Library {
                 Ok(entry)
             })
             .collect::<Result<Vec<_>, String>>()?;
-        Ok(Self { entries })
+        Ok(Self::new(entries))
+    }
+
+    fn index(&self) -> &Index {
+        self.index.get_or_init(|| {
+            let mut index = Index::default();
+            for (at, entry) in self.entries.iter().enumerate() {
+                index.by_id.insert(entry.id.clone(), at);
+                for (class, _) in entry.keys() {
+                    let found = index.by_class.entry(class.to_string()).or_default();
+                    if found.last() != Some(&at) {
+                        found.push(at);
+                    }
+                    let mut c = class;
+                    index.known.insert(c.to_string());
+                    while let Some((outer, _)) = c.rsplit_once('$') {
+                        index.known.insert(outer.to_string());
+                        c = outer;
+                    }
+                }
+            }
+            index
+        })
+    }
+
+    /// The entry with that id.
+    pub fn entry(&self, id: &str) -> Option<&Entry> {
+        self.index().by_id.get(id).map(|&at| &self.entries[at])
     }
 
     /// Every class the library has an entry for: the class itself, one of its members or a class nested
     /// in it (`Outer$Inner` makes `Outer` known too).
-    pub fn known_classes(&self) -> BTreeSet<&str> {
-        let mut known = BTreeSet::new();
-        for (class, _) in self.entries.iter().flat_map(Entry::keys) {
-            let mut c = class;
-            known.insert(c);
-            while let Some((outer, _)) = c.rsplit_once('$') {
-                known.insert(outer);
-                c = outer;
-            }
-        }
-        known
+    pub fn known_classes(&self) -> &BTreeSet<String> {
+        &self.index().known
     }
 
     /// Every entry for `class` (and `member`): an entry with no member answers for the whole class.
     pub fn find(&self, class: &str, member: Option<&str>) -> Vec<&Entry> {
-        self.entries.iter().filter(|e| e.keys().any(|(c, m)| c == class && (m.is_none() || m == member))).collect()
+        let at = self.index().by_class.get(class).map(Vec::as_slice).unwrap_or_default();
+        let entries = at.iter().map(|&at| &self.entries[at]);
+        entries.filter(|e| e.keys().any(|(c, m)| c == class && (m.is_none() || m == member))).collect()
     }
+}
+
+/// The repository's own library, read once for all the tests that need it.
+#[cfg(test)]
+pub(crate) fn whole() -> &'static Library {
+    static WHOLE: OnceLock<Library> = OnceLock::new();
+    WHOLE.get_or_init(|| Library::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../library")).unwrap())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn library() -> Library {
-        Library::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../library")).unwrap()
-    }
 
     fn entry(class: &str, member: Option<&str>, aliases: &[&str]) -> Entry {
         let member = member.map(|m| format!("member = \"{m}\"\n")).unwrap_or_default();
@@ -224,13 +280,11 @@ mod tests {
 
     #[test]
     fn known_classes_match_whole_names() {
-        let lib = Library {
-            entries: vec![
-                entry("com.mojang.datafixers.Products$P2", Some("apply"), &["com.mojang.datafixers.Products$P3#apply"]),
-                entry("net.minecraft.world.item.Items", None, &[]),
-                entry("net.minecraft.client.gui.Gui", Some("render"), &[]),
-            ],
-        };
+        let lib = Library::new(vec![
+            entry("com.mojang.datafixers.Products$P2", Some("apply"), &["com.mojang.datafixers.Products$P3#apply"]),
+            entry("net.minecraft.world.item.Items", None, &[]),
+            entry("net.minecraft.client.gui.Gui", Some("render"), &[]),
+        ]);
         let known = lib.known_classes();
         // Every name an entry matched through, not only its first one.
         assert!(known.contains("com.mojang.datafixers.Products$P2"));
@@ -247,8 +301,8 @@ mod tests {
 
     #[test]
     fn entries_read_per_target() {
-        let lib = library();
-        let entry = |id: &str| lib.entries.iter().find(|e| e.id == id).unwrap();
+        let lib = whole();
+        let entry = |id: &str| lib.entry(id).unwrap();
 
         // Sunrise has an API Horizon lacks: another mapping and status there.
         let device = entry("missing/render-system-get-device");

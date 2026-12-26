@@ -64,10 +64,13 @@ in `survey/reports/`, so a second run only checks new mods. After adding entries
 --compare survey/baseline.json` to see which mods moved from *hard* to *partial* or *easy*.
 
 The big survey checks every mod instead of the top 100: `--mods all --scope client-only` (about 6,800
-mods) or `--scope client` (about 15,900, mods for both sides too). That takes many hours, so it's run on
-Hopper's server, from the `server-latest` release, which has the `hopper` command and the script. Its
-results are in [survey/all/README.md](survey/all/README.md): the names at the top come up in over a
-thousand mods each, so they're the entries that help the most.
+mods) or `--scope client` (about 16,900, mods for both sides too). It's run on Hopper's server, from the
+`server-latest` release, which has the `hopper` command and the script. The first run downloads about 10 GB
+of jars. What Hopper reads of them is kept in `jars/` (or the folder given with `--jars`), so the next runs
+only ask Modrinth which mods have a new file, and take minutes. Those jars stay on that computer: they
+never go into the repository or a release. The results are in
+[survey/all/README.md](survey/all/README.md): the names at the top come up in over a thousand mods each,
+so they're the entries that help the most.
 
 Entries in `library/generated/` are written by `scripts/generate_library.py` from the SDKs (see
 [library/README.md](library/README.md#generated-entries)). Don't edit them: write a hand entry in the right

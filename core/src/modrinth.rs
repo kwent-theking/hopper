@@ -2,9 +2,12 @@
 //! NeoForge jar, for a mod with no Fabric one) when the license allows porting. Behind the
 //! `modrinth` feature (it needs the network).
 
+use crate::jars::{CANT_SAVE, Jars};
 use crate::library::Library;
 use crate::limits::Limits;
-use std::io::Read;
+use crate::remote::Remote;
+use std::io::{ErrorKind, Read};
+use std::ops::Range;
 
 pub use crate::mod_page::*;
 #[cfg(test)]
@@ -125,14 +128,63 @@ pub fn resolve(target: &str, game: Option<&str>, max_jar: u64, private: bool) ->
     plan(&p, project, &versions, game, max_jar)
 }
 
-/// Downloads a version's jar (at most `max` bytes) and keeps only what Hopper reads (see
-/// [`slim`]). The download goes to a temporary file, so a big mod full of textures and sounds
-/// never sits in memory whole.
+/// A version's jar from `jars`, else downloaded and kept there. The caller has checked the license.
+pub fn download_once(version: &Version, max: u64, jars: &Jars) -> Result<Vec<u8>, String> {
+    let sha512 = version.sha512.as_deref().unwrap_or_default();
+    if let Some(jar) = jars.get(sha512) {
+        return Ok(jar);
+    }
+    let jar = download(version, max)?;
+    jars.put(sha512, &jar)?;
+    Ok(jar)
+}
+
+/// A jar from this size on is read in parts: 2 of 100 mods have one, but they are half of all mods' bytes, and Hopper
+/// needs a quarter of those. Smaller ones have more of what it reads, and come faster whole.
+const IN_PARTS: u64 = 16 << 20;
+
+/// Downloads what Hopper reads (see [`slim`]) of a version's jar, which is at most `max` bytes.
 pub fn download(version: &Version, max: u64) -> Result<Vec<u8>, String> {
+    if version.size >= IN_PARTS {
+        let mut slow_down = false;
+        let mut remote = Remote::new(version.size, |bytes| {
+            part(version, bytes).unwrap_or_else(|error| {
+                slow_down = matches!(error, ureq::Error::Status(429, _));
+                None
+            })
+        });
+        let jar = slim(&mut remote);
+        if !remote.failed {
+            return jar;
+        }
+        // Asking for all of it now would be the opposite of what Modrinth wants.
+        if slow_down {
+            return Err("Modrinth answered 429".into());
+        }
+    }
+    download_whole(version, max)
+}
+
+/// These bytes of a version's jar. None when Modrinth gives anything else.
+#[allow(clippy::result_large_err)]
+fn part(version: &Version, bytes: Range<u64>) -> Result<Option<Vec<u8>>, ureq::Error> {
+    let last = bytes.end - 1;
+    let answer = AGENT.get(&version.file_url).set("Range", &format!("bytes={}-{last}", bytes.start)).call()?;
+    let given = answer.header("Content-Range") == Some(&format!("bytes {}-{last}/{}", bytes.start, version.size));
+    let mut part = Vec::new();
+    let came = answer.into_reader().take(bytes.end - bytes.start).read_to_end(&mut part).is_ok();
+    Ok((given && came).then_some(part))
+}
+
+/// The download goes to a temporary file, so a big mod full of textures and sounds never sits in memory whole.
+fn download_whole(version: &Version, max: u64) -> Result<Vec<u8>, String> {
     let temp = TempFile::new()?;
-    let mut file = std::fs::File::create(&temp.0).map_err(|e| format!("can't save the download: {e}"))?;
-    let written = std::io::copy(&mut get(&version.file_url)?.into_reader().take(max + 1), &mut file)
-        .map_err(|e| format!("the download failed: {e}"))?;
+    let mut file = std::fs::File::create(&temp.0).map_err(|e| format!("{CANT_SAVE} the download: {e}"))?;
+    let written =
+        std::io::copy(&mut get(&version.file_url)?.into_reader().take(max + 1), &mut file).map_err(|e| match e.kind() {
+            ErrorKind::StorageFull | ErrorKind::QuotaExceeded => format!("{CANT_SAVE} the download: {e}"),
+            _ => format!("the download failed: {e}"),
+        })?;
     if written > max {
         return Err(format!("{} is larger than Hopper downloads ({} MB)", version.file_name, max >> 20));
     }
@@ -221,7 +273,40 @@ pub fn java_sources(source_url: &str, loader: crate::meta::Loader, max: u64) -> 
 
 #[cfg(test)]
 mod tests {
-    use super::{github_repo, no_version, pick, slim, slug};
+    use super::{IN_PARTS, Version, download, github_repo, no_version, pick, settled, slim, slug};
+    use std::io::{Read, Write};
+
+    #[test]
+    fn a_big_jar_isnt_asked_for_again_when_modrinth_says_slow_down() {
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let version = Version {
+            id: String::new(),
+            number: String::new(),
+            file_name: "demo.jar".into(),
+            file_url: format!("http://{}/demo.jar", server.local_addr().unwrap()),
+            size: IN_PARTS,
+            sha512: None,
+            games: Vec::new(),
+        };
+        let asked = std::thread::spawn(move || {
+            let mut asked = 0;
+            for client in server.incoming() {
+                let mut client = client.unwrap();
+                let mut request = [0; 2048];
+                let read = client.read(&mut request).unwrap();
+                if request[..read].starts_with(b"stop") {
+                    break;
+                }
+                asked += 1;
+                client.write_all(b"HTTP/1.1 429 Too Many Requests\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").unwrap();
+            }
+            asked
+        });
+        assert_eq!(download(&version, IN_PARTS).unwrap_err(), "Modrinth answered 429");
+        let address = version.file_url.trim_start_matches("http://").trim_end_matches("/demo.jar");
+        std::net::TcpStream::connect(address).unwrap().write_all(b"stop").unwrap();
+        assert_eq!(asked.join().unwrap(), 1);
+    }
 
     #[test]
     fn reads_the_ported_loaders_folders() {
@@ -290,7 +375,8 @@ mod tests {
         names.sort();
         let want =
             ["LICENSE", "META-INF/jars/library.jar", "assets/demo/lang/en_us.json", "com/demo/Demo.class", "fabric.mod.json"];
-        assert_eq!(names, want);
+        // Whatever else is kept needs another SLIM_VERSION, so that jars saved before aren't used.
+        assert_eq!((super::SLIM_VERSION, names.as_slice()), (1, &want.map(String::from)[..]));
         // Kept entries read back unchanged; a bundled jar is only its name.
         let mut class = Vec::new();
         out.by_name("com/demo/Demo.class").unwrap().read_to_end(&mut class).unwrap();
@@ -309,6 +395,51 @@ mod tests {
         let forge = no_version("Old Mod", Some("26.3"), &["forge"]);
         assert!(forge.ends_with("(it has Forge versions only: Hopper reads Fabric and NeoForge mods)"), "{forge}");
         assert_eq!(no_version("Pack", None, &["datapack"]), "Pack has no Fabric or NeoForge version on Modrinth");
+    }
+
+    #[test]
+    fn a_bulk_answer_is_put_in_the_order_of_a_projects_list() {
+        let version =
+            |id: &str, loaders: &[&str], date: &str| serde_json::json!({"id": id, "loaders": loaders, "date_published": date});
+        let bulk = vec![
+            version("oldest", &["fabric"], "2026-12-01T10:00:00Z"),
+            version("newest", &["forge", "neoforge"], "2026-12-24T10:00:42.5Z"),
+            version("forge", &["forge"], "2026-12-25T10:00:00Z"),
+            version("older", &["fabric", "quilt"], "2026-12-24T10:00:42Z"),
+        ];
+        let ids: Vec<_> = super::as_listed(bulk).iter().map(|v| v["id"].as_str().unwrap().to_string()).collect();
+        assert_eq!(ids, ["newest", "older", "oldest"]);
+    }
+
+    #[test]
+    fn what_the_newest_uploads_settle_the_older_ones_dont_change() {
+        // Every list of up to four versions of these kinds, newest first, and every start of it.
+        let kinds = [("fabric", "26.3"), ("neoforge", "26.3"), ("fabric", "26.2"), ("neoforge", "26.2"), ("fabric", "26.4-rc-1")];
+        let version = |id: usize, kind: usize| {
+            let (loader, game) = kinds[kind];
+            serde_json::json!({"id": id, "loaders": [loader], "game_versions": [game]})
+        };
+        let mut settled_early = 0;
+        for count in 1..=4_usize {
+            for mut code in 0..kinds.len().pow(count as u32) {
+                let mut all = Vec::new();
+                for id in 0..count {
+                    all.push(version(id, code % kinds.len()));
+                    code /= kinds.len();
+                }
+                let every = |key: &str| all.iter().flat_map(|v| v[key].as_array().unwrap().clone()).collect::<Vec<_>>();
+                let project = serde_json::json!({"loaders": every("loaders"), "game_versions": every("game_versions")});
+                for start in 1..=count {
+                    if settled(&project, &all[..start]) {
+                        assert_eq!(pick(&all[..start]), pick(&all), "{start} of {all:?}");
+                        settled_early += usize::from(start < count);
+                    }
+                }
+                assert!(settled(&project, &all) || pick(&all).unwrap()["loaders"][0] == "neoforge");
+            }
+        }
+        assert!(settled_early > 100, "{settled_early}");
+        assert!(!settled(&serde_json::json!({}), &[]));
     }
 
     #[test]

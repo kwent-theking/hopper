@@ -7,22 +7,34 @@ targets come up in the most mods. Those are the library entries worth writing fi
 
 --scope picks the mods: `client-only` (the default) runs on the client and not the server,
 `client` also takes mods for both sides, `all` every Fabric and NeoForge mod for 26.x.
---mods all checks every one of them (thousands: hours, best left running on a server).
+--mods all checks every one of them: thousands, in minutes, best on a server. The first time it
+also downloads about 10 GB of jars.
 
 Each mod's report is kept in <out>/reports/<slug>.json, so a second run only checks new mods
 (--fresh checks them all again), and the list of mods in <out>/mods.json, so a stopped run
 resumes where it was. --summary-only writes the summary from the reports so far, without
 checking anything. The summary goes to <out>/README.md and <out>/survey.json.
-It is gentle with Modrinth: one mod at a time, with a pause between them, and it waits and
-tries again when Modrinth asks it to slow down."""
+
+What Hopper reads of each jar is kept in --jars, so checking a mod again only asks Modrinth
+for its license and its newest file, and downloads that when it is a new one. These jars are
+for this computer only: they never go in the repository or a release.
+It is gentle with Modrinth: a few downloads at a time and at most 150 requests a minute, and
+everything waits when Modrinth asks it to slow down."""
 import argparse
 import collections
+import concurrent.futures
 import datetime
+import gzip
+import http.client
 import itertools
 import json
+import os
 import pathlib
+import queue
+import re
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -45,83 +57,295 @@ SCOPES = {
     "client": [["client_side:required", "client_side:optional"]],
     "all": [],
 }
-# Modrinth's search pages stop this far in: bigger lists are fetched in smaller pieces.
-SEARCH_DEPTH = 9000
-SPLITS = [[f"{side}_side:{need}"] for side in ("client", "server") for need in ("required", "optional", "unsupported")]
+# Modrinth allows 300 a minute from one address, and Hopper's website may ask from the same one.
+REQUESTS_PER_MINUTE = 150
+# How many mods, or versions, one request asks for.
+BULK = 900
+# How many of a mod's newest versions to ask for, one after another until they settle which file to check: 3 do for
+# nine mods of ten, and 30 for nearly all.
+VERSIONS = (3, 30, sys.maxsize)
+# The worker's exit code when a mod took too long.
+TOO_LONG = 124
+# How the worker's errors start when a download may work a moment later, and the seconds to wait before each new try.
+PASSING = ("Modrinth answered 429", "Modrinth answered 5", "couldn't reach Modrinth", "the download failed")
+RETRIES = (5, 30, 60)
+# How the worker's errors start when this computer is at fault, usually its full disk: no mod can be checked then.
+CANT_SAVE = "this computer can't save"
+# The jars Hopper keeps, as `Jars` in core/src/jars.rs names them: `<SLIM_VERSION>-<Horizon's Minecraft>-<Sunrise's>`,
+# such as `1-26.4.1-26.3`, and in it `<SHA-512>.jar`.
+KEPT_JAR = re.compile(r"[0-9]+(-[0-9]+(\.[0-9]+)+){2}/[0-9a-f]{128}\.jar")
 
 
-def get(path, **query):
-    """Modrinth's JSON answer, waiting and trying again when it asks to slow down or fails for a moment."""
-    url = f"{API}{path}?{urllib.parse.urlencode(query)}" if query else f"{API}{path}"
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    for attempt in range(6):
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            if e.code != 429 and e.code < 500 or attempt == 5:
-                raise
-            wait = int(e.headers.get("X-Ratelimit-Reset") or 0) or 30 * (attempt + 1)
-        except (urllib.error.URLError, TimeoutError):
-            if attempt == 5:
-                raise
-            wait = 30 * (attempt + 1)
-        print(f"  Modrinth: waiting {wait} s", flush=True)
-        time.sleep(wait)
+def write_whole(path, text):
+    """Writes a file under another name until it is whole, so a run stopped halfway leaves no half of one."""
+    part = path.with_name(path.name + ".part")
+    part.write_text(text, encoding="utf-8", newline="\n")
+    part.replace(path)
 
 
-def search(facets, count):
-    """Up to `count` mods for these facets, most downloaded first."""
-    mods = []
-    while len(mods) < count and len(mods) < SEARCH_DEPTH:
-        page = get("/search", facets=json.dumps(facets), index="downloads", limit=min(100, count - len(mods)), offset=len(mods))
-        hits = page["hits"]
-        if not hits:
-            break
-        mods += [{"slug": h["slug"], "title": h["title"], "downloads": h["downloads"]} for h in hits]
-    return mods
+def saved_list(path):
+    """The list of mods an earlier run kept. None when there is none that can be read."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return None
 
 
-def top_mods(count, scope):
-    """The most downloaded mods for 26.x with a Fabric or NeoForge file, most downloaded first."""
-    versions = [v["version"] for v in get("/tag/game_version") if v["version"].startswith("26.") and v["version_type"] == "release"]
-    base = [["project_type:mod"], *SCOPES[scope]]
+class Modrinth:
+    """Modrinth's answers. Whichever thread asks, requests leave evenly spaced, and when Modrinth asks to slow down
+    everything waits."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.next = self.resumes = 0.0
+
+    def slow_down(self, seconds):
+        print(f"  Modrinth: waiting {seconds} s", flush=True)
+        self.resumes = max(self.resumes, time.monotonic() + seconds)
+
+    def wait(self):
+        while (left := self.resumes - time.monotonic()) > 0:
+            time.sleep(left)
+
+    def get(self, path, **query):
+        """The JSON answer, trying again when Modrinth asks to slow down or fails for a moment."""
+        url = f"{API}{path}?{urllib.parse.urlencode(query)}" if query else f"{API}{path}"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
+        for attempt in range(6):
+            with self.lock:
+                time.sleep(max(0, self.next - time.monotonic()))
+                self.wait()
+                self.next = time.monotonic() + 60 / REQUESTS_PER_MINUTE
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    body = r.read()
+                return json.loads(gzip.decompress(body) if r.headers.get("Content-Encoding") == "gzip" else body)
+            except urllib.error.HTTPError as e:
+                if e.code != 429 and e.code < 500 or attempt == 5:
+                    raise
+                if e.code == 429:
+                    self.slow_down(int(e.headers.get("X-Ratelimit-Reset") or 0) or 60)
+                    continue
+            except (OSError, http.client.HTTPException):
+                if attempt == 5:
+                    raise
+            print(f"  Modrinth: no answer, trying again in {30 * (attempt + 1)} s", flush=True)
+            time.sleep(30 * (attempt + 1))
+
+    def bulk(self, kind, ids):
+        """These projects or versions by their id, without those Modrinth doesn't have: it leaves them out."""
+        found = {}
+        for i in range(0, len(ids), BULK):
+            some = json.dumps(ids[i : i + BULK], separators=(",", ":"))
+            found.update((x["id"], x) for x in self.get(f"/{kind}", ids=some, include_changelog="false"))
+        return found
+
+
+def minecraft_versions(modrinth):
+    """The releases of 26.x."""
+    tags = modrinth.get("/tag/game_version")
+    return [v["version"] for v in tags if v["version"].startswith("26.") and v["version_type"] == "release"]
+
+
+def top_mods(modrinth, count, scope, versions):
+    """The most downloaded mods for these versions with a Fabric or NeoForge file, one after another as they are listed."""
     loaders = ["categories:fabric", "categories:neoforge"]
-    whole = [*base, loaders, [f"versions:{v}" for v in versions]]
-    if count <= SEARCH_DEPTH:
-        return search(whole, count), versions
-    # Too many for one search: one per loader and version, and a piece still too big is split by
-    # where the mod runs, then put together.
-    found = {}
-    for loader in loaders:
-        for v in versions:
-            piece = [*base, [loader], [f"versions:{v}"]]
-            got = search(piece, count)
-            if len(got) >= SEARCH_DEPTH:
-                for split in SPLITS:
-                    got += search([*piece, split], count)
-            for m in got:
-                found[m["slug"]] = m
-    mods = sorted(found.values(), key=lambda m: -m["downloads"])
-    return mods[:count], versions
+    facets = json.dumps([["project_type:mod"], *SCOPES[scope], loaders, [f"versions:{v}" for v in versions]])
+    # All of them by age: that order stays while the pages are read, so no mod slips from one to another.
+    order = "newest" if count == sys.maxsize else "downloads"
+
+    def page(offset):
+        return modrinth.get("/search", facets=facets, index=order, limit=min(100, count - offset), offset=offset)
+
+    first = page(0)
+    total = min(count, first["total_hits"])
+    listed = 0
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        for p in itertools.chain([first], pool.map(page, range(100, total, 100))):
+            listed += len(p["hits"])
+            for h in p["hits"]:
+                yield {"id": h["project_id"], "slug": h["slug"], "title": h["title"], "downloads": h["downloads"]}
+    if listed <= total - 100:
+        sys.exit(f"Modrinth's search ended after {listed} of {total} mods")
 
 
-def check(exe, slug, library=None):
-    """Hopper's report for a mod, or an error. Waits and tries again when Modrinth asks to slow down."""
-    cmd = [str(exe), "check", slug, "--json", "--all"] + (["--library", library] if library else [])
-    for attempt in range(3):
+class Worker:
+    """A `hopper worker`, which checks one mod after another. One that breaks it or takes too long costs only that mod:
+    the next gets a new worker."""
+
+    def __init__(self, command):
+        self.command, self.program = command, None
+
+    def ask(self, job):
+        if not self.program:
+            low = {"creationflags": subprocess.BELOW_NORMAL_PRIORITY_CLASS} if sys.platform == "win32" else {}
+            self.program = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8", **low)
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=300)
-        except subprocess.TimeoutExpired:
-            return {"error": "timed out"}
-        if r.returncode == 0:
-            return json.loads(r.stdout)
-        text = (r.stderr or r.stdout).strip()
-        error = text.splitlines()[-1] if text else f"exit {r.returncode}"
-        if "429" not in error or attempt == 2:
-            return {"error": error}
-        print("  Modrinth: waiting 60 s", flush=True)
-        time.sleep(60)
+            self.program.stdin.write(json.dumps(job) + "\n")
+            self.program.stdin.flush()
+            line = self.program.stdout.readline()
+        except OSError:
+            line = ""
+        try:
+            if line:
+                return json.loads(line)
+        except ValueError:
+            self.stop()
+            return {"error": "the worker's answer can't be read"}
+        code = self.stop()
+        return {"error": "timed out" if code == TOO_LONG else f"exit {code}"}
+
+    def stop(self):
+        """Ends the program, by ending what it reads. Its exit code."""
+        program, self.program = self.program, None
+        program.communicate()
+        return program.returncode
+
+
+class Checker:
+    """Checks mods and writes their reports, `jobs` at a time."""
+
+    def __init__(self, command, jobs, modrinth, reports):
+        self.modrinth, self.reports = modrinth, reports
+        self.pool = concurrent.futures.ThreadPoolExecutor(jobs)
+        self.workers = queue.SimpleQueue()
+        for _ in range(jobs):
+            self.workers.put(Worker(command))
+        self.lock, self.done, self.total = threading.Lock(), 0, 0
+        # Why no mod can be checked anymore.
+        self.broken = None
+
+    def run(self, mods):
+        """Checks these mods, the first while Modrinth still lists the last."""
+        # Two groups of mods at once: the next is looked up while this one is checked.
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            try:
+                mods, groups = iter(mods), []
+                while not self.broken and (group := list(itertools.islice(mods, BULK))):
+                    self.total += len(group)
+                    groups.append(pool.submit(self.check, group))
+                for group in groups:
+                    group.result()
+            except KeyboardInterrupt:
+                # Now, not once the groups are done. The next run goes on from here.
+                os._exit(130)
+        self.pool.shutdown()
+        while not self.workers.empty():
+            worker = self.workers.get()
+            if worker.program:
+                worker.stop()
+        if self.broken:
+            sys.exit(f"Stopped: {self.broken}\nThe reports so far are kept: run it again to go on.")
+
+    def path(self, slug):
+        return self.reports / f"{slug}.json"
+
+    def ask(self, job):
+        """A worker's answer, trying again when a download may work a moment later."""
+        worker = self.workers.get()
+        try:
+            for wait in (*RETRIES, None):
+                self.modrinth.wait()
+                answer = worker.ask(job)
+                error = answer.get("error", "")
+                if wait is None or not error.startswith(PASSING):
+                    return answer
+                if "429" in error:
+                    self.modrinth.slow_down(60)
+                time.sleep(wait)
+        finally:
+            self.workers.put(worker)
+
+    def needs_more(self, job):
+        """Checks a mod with what its job has. Whether that wasn't enough."""
+        if self.broken:
+            return False
+        try:
+            return self.checked(job)
+        except OSError as e:
+            self.broken = f"{CANT_SAVE} or start what it needs: {e}"
+        except Exception as e:
+            self.left(job["slug"], f"{type(e).__name__}: {e}")
+        return False
+
+    def checked(self, job):
+        answer = self.ask(job)
+        if answer.get("error", "").startswith(CANT_SAVE):
+            self.broken = answer["error"]
+        elif "error" in answer:
+            # Its last line says the most, and fits in a table.
+            self.failed(job["slug"], (answer["error"].splitlines() or ["no reason given"])[-1])
+        elif "done" in answer:
+            self.finished(job["slug"], answer["done"])
+        return "needs" in answer
+
+    def finished(self, slug, verdict):
+        with self.lock:
+            self.done += 1
+            print(f"[{self.done}/{self.total}] {slug}: {verdict}", flush=True)
+
+    def failed(self, slug, error):
+        if error.startswith(PASSING):
+            self.left(slug, error)
+        else:
+            write_whole(self.path(slug), json.dumps({"error": error}))
+            self.finished(slug, error)
+
+    def left(self, slug, why):
+        """Not the mod's fault: no report, so that the next run checks it."""
+        self.path(slug).unlink(missing_ok=True)
+        self.finished(slug, f"left for the next run ({why})")
+
+    def look_up(self, kind, ids, slugs):
+        """Modrinth's answers about these ids. None when it gives none: then these mods are left for the next run."""
+        try:
+            return self.modrinth.bulk(kind, ids)
+        except Exception as e:
+            for slug in slugs:
+                self.left(slug, f"no answer about its {kind}: {e}")
+
+    def check(self, mods):
+        """Looks these mods up together and checks each: its license first, then as many of its versions as it takes."""
+        projects = self.look_up("projects", [m["id"] for m in mods], [m["slug"] for m in mods])
+        if projects is None:
+            return
+        jobs = []
+        for m in mods:
+            if project := projects.get(m["id"]):
+                jobs.append({"slug": m["slug"], "project": project, "report": str(self.path(m["slug"]))})
+            else:
+                self.failed(m["slug"], "This mod isn't on Modrinth. Check the name, or paste the link of its Modrinth page.")
+        for newest in (None, *VERSIONS):
+            if not jobs or self.broken:
+                return
+            if newest:
+                # Modrinth lists a project's versions oldest first.
+                wanted = {job["slug"]: job["project"]["versions"][-newest:] for job in jobs}
+                versions = self.look_up("versions", list(itertools.chain(*wanted.values())), list(wanted))
+                if versions is None:
+                    return
+                for job in jobs:
+                    ids = wanted[job["slug"]]
+                    job["versions"] = [versions[i] for i in ids if i in versions]
+                    job["all"] = len(ids) == len(job["project"]["versions"])
+            more = list(self.pool.map(self.needs_more, jobs))
+            jobs = [job for job, needed in zip(jobs, more) if needed]
+
+
+def kept_jars(jars):
+    """The jars Hopper keeps in this folder, also those of an older Hopper. Whatever else is there isn't Hopper's."""
+    for f in jars.glob("*/*.jar"):
+        if KEPT_JAR.fullmatch(f"{f.parent.name}/{f.name}") and not f.parent.is_symlink() and not f.is_symlink() and f.is_file():
+            yield f
+
+
+def trim(jars, limit):
+    """Keeps Hopper's jars under `limit` bytes together: the ones used last stay."""
+    kept = 0
+    for time_used, size, path in sorted(((s.st_mtime, s.st_size, f) for f in kept_jars(jars) for s in [f.stat()]), reverse=True):
+        kept += size
+        if kept > limit:
+            path.unlink()
 
 
 def row_of(mod, report):
@@ -163,7 +387,10 @@ def main():
     ap.add_argument("--out", default="survey")
     ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--summary-only", action="store_true", help="write the summary from the reports so far")
-    ap.add_argument("--pause", type=float, default=1.0, help="seconds between two mods")
+    ap.add_argument("--jobs", type=int, default=4, help="how many mods to download and check at a time")
+    ap.add_argument("--pause", type=float, help="does nothing anymore: the requests to Modrinth are always spaced out")
+    ap.add_argument("--jars", default=str(root / "jars"), help="the folder for the jars it keeps")
+    ap.add_argument("--jars-limit", type=float, default=20, help="the most gigabytes of jars to keep; files in that folder that aren't Hopper's don't count and stay")
     ap.add_argument("--library", help="the library folder (default: the one next to hopper, or ./library)")
     ap.add_argument("--compare", help="an earlier survey.json: the report shows the verdicts before and after")
     ap.add_argument("--hopper", default=str(root / "target" / "release" / ("hopper.exe" if sys.platform == "win32" else "hopper")))
@@ -177,25 +404,45 @@ def main():
     reports = out / "reports"
     reports.mkdir(parents=True, exist_ok=True)
 
-    # The mod list is kept, so a stopped run resumes on the same list.
+    modrinth = Modrinth()
     listed = out / "mods.json"
-    saved = json.loads(listed.read_text(encoding="utf-8")) if listed.exists() else None
-    if saved and (a.summary_only or (saved.get("scope") == a.scope and saved.get("asked") == a.mods and not a.fresh)):
-        mods, versions = saved["mods"], saved["game_versions"]
+    saved = saved_list(listed)
+    same = saved and (saved.get("scope"), saved.get("asked")) == (a.scope, a.mods) and all("id" in m for m in saved["mods"])
+    if saved and (a.summary_only or same and not a.fresh):
+        versions, listing = saved["game_versions"], saved["mods"]
+        # A summary is of the mods that were checked, whatever the options say now.
+        a.scope, a.mods = saved["scope"], saved["asked"]
     else:
-        mods, versions = top_mods(count, a.scope)
-        listed.write_text(json.dumps({"scope": a.scope, "asked": a.mods, "game_versions": versions, "mods": mods}), encoding="utf-8", newline="\n")
-    print(f"{len(mods)} mods ({a.scope}) for Minecraft {', '.join(versions)}", flush=True)
-    for i, m in enumerate(mods, 1):
-        path = reports / f"{m['slug']}.json"
-        if a.summary_only or (path.exists() and not a.fresh):
-            continue
-        report = check(exe, m["slug"], a.library)
-        path.write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
-        print(f"[{i}/{len(mods)}] {m['slug']}: {report.get('verdict', report.get('error'))}", flush=True)
-        time.sleep(a.pause)
+        versions = minecraft_versions(modrinth)
+        listing = top_mods(modrinth, count, a.scope, versions)
+    found = {}
+
+    def todo():
+        """The mods without a report."""
+        for m in listing:
+            found[m["slug"]] = m
+            if a.fresh or not (reports / f"{m['slug']}.json").exists():
+                yield m
+        # The list is kept, so a stopped run resumes on the same one.
+        mods = sorted(found.values(), key=lambda m: -m["downloads"])
+        write_whole(listed, json.dumps({"scope": a.scope, "asked": a.mods, "game_versions": versions, "mods": mods}))
+        print(f"{len(mods)} mods ({a.scope}) for Minecraft {', '.join(versions)}", flush=True)
+
+    if a.summary_only:
+        list(todo())
+    else:
+        if hasattr(os, "nice"):
+            os.nice(10)
+        command = [str(exe), "worker", a.jars] + ([a.library] if a.library else [])
+        if subprocess.run(command, stdin=subprocess.DEVNULL).returncode:
+            sys.exit("`hopper worker` doesn't start")
+        Checker(command, a.jobs, modrinth, reports).run(todo())
+        trim(pathlib.Path(a.jars), a.jars_limit * 1e9)
+    mods = sorted(found.values(), key=lambda m: -m["downloads"])
     # With --summary-only, only the mods checked so far.
-    mods = [m for m in mods if (reports / f"{m['slug']}.json").exists()]
+    asked, mods = len(mods), [m for m in mods if (reports / f"{m['slug']}.json").exists()]
+    if len(mods) < asked:
+        print(f"{asked - len(mods)} mods have no report yet: run it again to check them", flush=True)
 
     verdicts = collections.Counter()
     classes = collections.defaultdict(set)  # class -> mods using it
@@ -207,7 +454,7 @@ def main():
     rows = []
     for m in mods:
         r = json.loads((reports / f"{m['slug']}.json").read_text(encoding="utf-8"))
-        row = row_of(m, r)
+        row = row_of({k: m[k] for k in ("slug", "title", "downloads")}, r)
         rows.append(row)
         verdicts[row["verdict"]] += 1
         scan = r.get("scan") or {}
@@ -246,7 +493,7 @@ def main():
         "required_mods": ranked(required)[:300],
         "other_code": ranked(others)[:300],
     }
-    (out / "survey.json").write_text(json.dumps(summary, indent=1), encoding="utf-8", newline="\n")
+    write_whole(out / "survey.json", json.dumps(summary, indent=1))
 
     names = {"easy": "easy", "partial": "partial", "needs_a_person": "hard", "cant_port": "can't port (license)", "error": "error"}
     lines = [
@@ -307,7 +554,7 @@ def main():
     for r in rows[:MOD_TABLE]:
         verdict = names.get(r["verdict"], r["verdict"]) + (f": {r['error']}" if r["error"] else "")
         lines.append(f"| [{r['title']}](https://modrinth.com/mod/{r['slug']}) | {r['downloads']:,} | {r['loader'] or ''} | {verdict} | {r['unknown'] + r.get('unknown_mixins', 0)} |")
-    (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    write_whole(out / "README.md", "\n".join(lines) + "\n")
     print(f"Wrote {out / 'README.md'}: " + ", ".join(f"{v} {names.get(k, k)}" for k, v in verdicts.items()))
 
 
