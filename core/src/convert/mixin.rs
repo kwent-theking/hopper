@@ -153,7 +153,7 @@ pub(super) fn injected<'t>(library: &Library, nodes: &[Node<'t>], finder: &Finde
             .map(|ty| resolve_type(text(ty, src), imported))
             .chain(all(argument(mixin, "targets", src), "string_literal").into_iter().map(|s| {
                 let name = text(s, src).trim_matches('"');
-                name.replace('/', ".").replace('$', ".")
+                name.replace(['/', '$'], ".")
             }))
             .collect();
         let methods = class.child_by_field_name("body").map(children).unwrap_or_default();
