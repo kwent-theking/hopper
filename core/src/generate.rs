@@ -731,10 +731,8 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
                 let _ = writeln!(s, "        //   {}", comment_line(&notes));
             }
         }
-        let flow = sig.ends_with("-> Flow");
-        // Several listeners on one hook: each in its own labelled block, so a `return` in one
-        // doesn't skip the next.
-        let several = blocks.len() > 1 && blocks.iter().any(|b| b.lines.iter().any(|l| l.starts_with("return")));
+        // What ends a listener, but not the ones after it on the same hook.
+        let ends = |l: &str| matches!(l.trim_start(), "return;" | "return Flow::Continue;");
         let mut ends_in_return = false;
         for (i, b) in blocks.iter().enumerate() {
             let newer = too_new(b, build);
@@ -754,17 +752,17 @@ fn lib_rs(id: &str, name: &str, source: &Source, scan: &Scan, entries: &BTreeMap
                 continue;
             }
             let _ = writeln!(s, "        // Converted from {} by Hopper's rules: check it.", b.file);
-            if several && flow {
-                let _ = writeln!(s, "        // TODO: several listeners here; a return in this one skips the ones below.");
-            }
-            let label = several && !flow;
+            // In a labelled block, so that a `return` in it goes on with the next one.
+            let label = i + 1 < blocks.len() && b.lines.iter().any(|l| ends(l));
             if label {
                 let _ = writeln!(s, "        'listener{i}: {{");
             }
             for l in &b.lines {
-                let l = if label { l.replace("return;", &format!("break 'listener{i};")) } else { l.clone() };
-                let pad = if label { "            " } else { "        " };
-                let _ = writeln!(s, "{pad}{l}");
+                let _ = match l.trim_start() {
+                    code if label && ends(l) => writeln!(s, "            {}break 'listener{i};", &l[..l.len() - code.len()]),
+                    _ if label => writeln!(s, "            {l}"),
+                    _ => writeln!(s, "        {l}"),
+                };
             }
             if label {
                 let _ = writeln!(s, "        }}");
@@ -1235,6 +1233,37 @@ mod tests {
         assert_eq!(names("ModKeyMappingRef::set_binding")[0], "mod_key_mapping_set_binding");
         assert_eq!(names("DimensionKey::open, host.log")[..2], ["log", "dimension_key_open"]);
         assert_eq!(names("LevelTicksHost::schedule_block_tick"), Vec::<String>::new());
+    }
+
+    #[test]
+    fn a_return_in_one_listener_leaves_the_next() {
+        let guard = ["if host.playing() {", "    return;", "}"];
+        let ticks = [block(&guard), block(&["host.is_down(ID, \"a\");"])].concat();
+        let cancels = ["if event.overlay {", "    return Flow::Cancel;", "}", "return Flow::Continue;"];
+        let chats = [block(&cancels), block(&cancels)].concat();
+        let c = Converted {
+            hooks: [("client_tick_post".to_string(), ticks), ("client_chat_received".to_string(), chats)].into(),
+            ..Converted::default()
+        };
+        let (lib, _) = files(&c, Target::Horizon);
+        let lib: Vec<&str> = lib.lines().map(str::trim_start).collect();
+        let after =
+            |start: &str| lib[lib.iter().position(|l| *l == start).unwrap_or_else(|| panic!("{start}: {lib:?}"))..].to_vec();
+        assert_eq!(after("'listener0: {")[1..5], ["if event.overlay {", "return Flow::Cancel;", "}", "break 'listener0;"]);
+        // Nothing comes after the last one.
+        assert_eq!(
+            after("break 'listener0;")[1..7],
+            [
+                "}",
+                "// Converted from Keys.java by Hopper's rules: check it.",
+                "if event.overlay {",
+                "return Flow::Cancel;",
+                "}",
+                "return Flow::Continue;"
+            ]
+        );
+        assert_eq!(after("if host.playing() {")[1..4], ["break 'listener0;", "}", "}"]);
+        assert!(!lib.contains(&"'listener1: {"));
     }
 
     #[test]
