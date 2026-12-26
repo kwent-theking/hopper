@@ -7,7 +7,8 @@ use crate::library::Library;
 use crate::limits::Limits;
 use crate::meta::{Loader, Parts};
 use serde::Serialize;
-use std::io::{Read, Seek};
+use std::collections::BTreeSet;
+use std::io::{Cursor, Read, Seek};
 use zip::ZipArchive;
 
 const API: &str = "https://api.modrinth.com/v2";
@@ -291,6 +292,32 @@ pub(crate) fn slim_within(jar: impl Read + Seek, limits: &Limits) -> Result<Vec<
 /// Whether an open jar has classes itself, next to those in the jars it bundles.
 pub(crate) fn own_code<R: Read + Seek>(zip: &ZipArchive<R>) -> bool {
     zip.file_names().any(|n| n.ends_with(".class") && !n.starts_with("META-INF/"))
+}
+
+/// The classes in a jar Hopper read, and in the bundled ones it keeps ([`slim`]): `demo/Main`, without the
+/// classes in them.
+pub(crate) fn classes(jar: &[u8]) -> Result<BTreeSet<String>, String> {
+    let limits = Limits::default();
+    let mut zip = limits.open(Cursor::new(jar))?;
+    let mut out = BTreeSet::new();
+    let add = |out: &mut BTreeSet<String>, name: &str| {
+        out.extend(name.strip_suffix(".class").filter(|n| !n.contains('$')).map(str::to_string));
+    };
+    for i in 0..zip.len() {
+        let entry = zip.by_index(i).map_err(|e| limits.check().err().unwrap_or(e.to_string()))?;
+        let name = entry.name().to_string();
+        add(&mut out, &name);
+        if !name.ends_with(".jar") {
+            continue;
+        }
+        let bytes = limits.unpack(entry, u64::MAX).map_err(|e| format!("{name}: {e}"))?;
+        // One that isn't read is empty.
+        if let Ok(inner) = limits.open(Cursor::new(&bytes)) {
+            inner.file_names().for_each(|n| add(&mut out, n));
+        }
+    }
+    limits.check()?;
+    Ok(out)
 }
 
 /// The text of a file in a jar, when it has it.

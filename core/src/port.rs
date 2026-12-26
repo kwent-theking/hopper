@@ -8,6 +8,7 @@ use crate::library::Library;
 use crate::limits::{Limits, MAX_FILE};
 use crate::meta::Stated;
 use crate::modrinth::{self, Checked};
+use std::collections::BTreeSet;
 use std::io::{Cursor, Read, Seek};
 
 /// The source zip is at most this big.
@@ -197,6 +198,14 @@ pub fn port_jar(library: &Library, local: Local, build: impl FnOnce(&[String]) -
     Ok(Ported { checked, project, source_note, unverified, same_id })
 }
 
+/// Whether a source file's class is in the mod's jar: a repository can have other mods too, and classes that
+/// came after the jar.
+fn in_jar(classes: &BTreeSet<String>, path: &str) -> bool {
+    let Some(path) = path.strip_suffix(".java") else { return false };
+    let folders = path.match_indices('/').map(|(at, _)| &path[at + 1..]);
+    std::iter::once(path).chain(folders).any(|class| classes.contains(class))
+}
+
 /// The project for a downloaded jar: converts what the mod's public source allows (only called
 /// once the license allowed the jar to be downloaded), then generates. Also gives why nothing
 /// was converted, when nothing was. A private port reads no source.
@@ -216,9 +225,15 @@ pub fn generate_for(
             let loader = crate::meta::loader_of(jar).unwrap_or_default();
             match modrinth::java_sources(src, loader, MAX_SOURCE) {
                 Ok(files) => {
-                    let files = files.into_iter().map(|(path, text)| JavaFile { path, text }).collect();
+                    let classes = crate::mod_page::classes(jar)?;
+                    let files = files.into_iter().filter(|(path, _)| in_jar(&classes, path));
+                    let files: Vec<JavaFile> = files.map(|(path, text)| JavaFile { path, text }).collect();
                     let files = convert::one_of_each(files, &build.game, loader);
-                    (Some((convert::convert(library, &files, &generate::key_id), src.to_string())), None)
+                    if files.is_empty() {
+                        (None, Some(format!("Nothing was converted: the source at {src} has none of the mod's classes as Java.")))
+                    } else {
+                        (Some((convert::convert(library, &files, &generate::key_id), src.to_string())), None)
+                    }
                 }
                 Err(e) => (None, Some(format!("Nothing was converted: {e}."))),
             }
@@ -259,6 +274,28 @@ mod tests {
     fn fabric(license: Option<&str>) -> Vec<u8> {
         let license = license.map(|l| format!(r#","license":"{l}""#)).unwrap_or_default();
         jar(("fabric.mod.json", &format!(r#"{{"id":"demo","name":"Demo","authors":["Ana"]{license}}}"#)), &[])
+    }
+
+    #[test]
+    fn only_the_source_of_classes_in_the_jar_is_read() {
+        let inner =
+            jar(("fabric.mod.json", r#"{"id":"demo-core"}"#), &[("demo/core/Core.class", ""), ("demo/core/Core$1.class", "")]);
+        let mut z = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        for (name, bytes) in [("demo/Main.class", &b""[..]), ("META-INF/jars/core.jar", &inner), ("META-INF/jars/other.jar", b"")]
+        {
+            z.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
+            z.write_all(bytes).unwrap();
+        }
+        let classes = crate::mod_page::classes(&z.finish().unwrap().into_inner()).unwrap();
+        assert_eq!(classes.iter().collect::<Vec<_>>(), ["demo/Main", "demo/core/Core"]);
+        for path in ["demo/Main.java", "src/main/java/demo/Main.java", "core/src/client/java/demo/core/Core.java"] {
+            assert!(in_jar(&classes, path), "{path}");
+        }
+        for path in
+            ["src/main/java/other/Main.java", "Main.java", "src/main/java/demo/Main.kt", "src/main/java/a.demo/Main2.java"]
+        {
+            assert!(!in_jar(&classes, path), "{path}");
+        }
     }
 
     /// A jar Modrinth doesn't know, with the license someone typed.
