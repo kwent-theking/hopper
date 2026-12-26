@@ -479,7 +479,7 @@ impl<'a> Translator<'a> {
     }
 
     /// Keeps `node`'s Java as TODO comments, one per line.
-    fn keep_java(&mut self, node: Node, depth: usize) -> Vec<String> {
+    fn keep_java(&mut self, node: Node<'a>, depth: usize) -> Vec<String> {
         self.written.kept.push((self.frame.place.file, node.byte_range()));
         let mut nodes = Vec::new();
         walk(node, &mut nodes);
@@ -508,7 +508,7 @@ impl<'a> Translator<'a> {
     }
 
     /// What a listener that allows gives back, as the hook's answer.
-    fn allowed(&mut self, value: Node, depth: usize) -> Option<Vec<String>> {
+    fn allowed(&mut self, value: Node<'a>, depth: usize) -> Option<Vec<String>> {
         let allows = self.expr(value)?;
         let answer = match allows.as_str() {
             "true" => "Flow::Continue".to_string(),
@@ -754,7 +754,7 @@ impl<'a> Translator<'a> {
     }
 
     /// Starts the code of a method or lambda that is written in place, in a block with a label of its own.
-    fn enter(&mut self, name: &str, body: Node) {
+    fn enter(&mut self, name: &str, body: Node<'a>) {
         let taken = |label: &String| self.leaves.iter().any(|l| l.label == *label);
         let mut labels = std::iter::once(name.to_string()).chain((2..).map(|n| format!("{name}{n}")));
         let label = labels.find(|l| !taken(l)).unwrap_or_default();
@@ -859,7 +859,7 @@ impl<'a> Translator<'a> {
 
     /// An expression used as a statement: calls whose result Horizon gives as a `Result` are
     /// written `let _ = ...;`.
-    fn statement_expr(&mut self, e: Node) -> Option<String> {
+    fn statement_expr(&mut self, e: Node<'a>) -> Option<String> {
         match e.kind() {
             // Of one of the mod's own variables.
             "assignment_expression" | "update_expression" if self.changed_field(e).is_some() => self.change(e),
@@ -902,7 +902,7 @@ impl<'a> Translator<'a> {
     }
 
     /// `ticks++;`, `enabled = !enabled;` for one of the mod's own variables.
-    fn change(&mut self, e: Node) -> Option<String> {
+    fn change(&mut self, e: Node<'a>) -> Option<String> {
         let field = self.changed_field(e)?;
         let name = self.of.state.variable(field)?;
         let rust = if e.kind() == "update_expression" {
@@ -932,7 +932,7 @@ impl<'a> Translator<'a> {
     }
 
     /// `++ticks` or `ticks--` as a value, where it is written once: not in a call or a variable's first value.
-    fn changed_value(&mut self, e: Node) -> Option<String> {
+    fn changed_value(&mut self, e: Node<'a>) -> Option<String> {
         let name = self.of.state.variable(self.changed_field(e)?)?;
         let mut up = e.parent();
         while let Some(p) = up.filter(|p| !p.kind().ends_with("_statement")) {
@@ -1002,7 +1002,7 @@ impl<'a> Translator<'a> {
     }
 
     /// An `if` or `while` condition: Java's parentheses go.
-    fn condition(&mut self, c: Node) -> Option<String> {
+    fn condition(&mut self, c: Node<'a>) -> Option<String> {
         let inner = if c.kind() == "parenthesized_expression" { named(c).into_iter().next()? } else { c };
         self.expr(inner)
     }
@@ -1103,7 +1103,7 @@ impl<'a> Translator<'a> {
         false
     }
 
-    fn args(&mut self, call: Node) -> Option<Vec<String>> {
+    fn args(&mut self, call: Node<'a>) -> Option<Vec<String>> {
         let args = call.child_by_field_name("arguments")?;
         named(args).into_iter().map(|a| self.expr(a)).collect()
     }
@@ -1131,7 +1131,7 @@ impl<'a> Translator<'a> {
     }
 
     /// A method call: its Rust, and whether that returns a `Result` to be let go.
-    fn call(&mut self, e: Node) -> Option<(String, bool)> {
+    fn call(&mut self, e: Node<'a>) -> Option<(String, bool)> {
         let name = self.t(e.child_by_field_name("name")?);
         let object = e.child_by_field_name("object");
         let args = self.arg_nodes(e);
@@ -1321,7 +1321,41 @@ impl<'a> Translator<'a> {
         if object.and_then(|o| self.role(o)) == Some(Role::Draw) {
             return self.draw_call(name, &args);
         }
-        None
+        self.own_value(e).map(|value| (value, false))
+    }
+
+    /// What one of the mod's own methods gives back, when that is all it does: `boolean isOn() { return on; }`.
+    fn own_value(&mut self, call: Node<'a>) -> Option<String> {
+        let own = self.of.own;
+        let method = own.called(self.frame.place, call, &self.frame.variables)?;
+        let [only] = named(method.body).into_iter().filter(|s| !s.kind().ends_with("comment")).collect::<Vec<_>>()[..] else {
+            return None;
+        };
+        let value = named(only).into_iter().next().filter(|_| only.kind() == "return_statement")?;
+        let most = MAX_HEIGHT.saturating_sub(2 * (self.level + self.running.len()));
+        if self.running.contains(&method.key()) || height(value, most + 1) > most || !own.take(method.body) {
+            return None;
+        }
+        let written = self.written.len();
+        let (frame, _) = self.given(method, call, most, 0).filter(|(_, lines)| lines.is_empty())?;
+        self.written.converted.push((self.frame.place.file, call.start_byte()));
+        self.running.push(method.key());
+        let around = std::mem::replace(&mut self.frame, frame);
+        // Text made here is another type than text that is written down.
+        let rust = if self.kind(value) == Some(Kind::String) && self.is_moved(value) {
+            None
+        } else if Kind::of_type(own.type_of(method)) == Some(Kind::Fraction) {
+            self.fraction(value)
+        } else {
+            self.expr(value)
+        };
+        self.frame = around;
+        self.running.pop();
+        let rust = rust.map(|rust| if value.kind() == "binary_expression" { format!("({rust})") } else { rust });
+        if rust.is_none() {
+            self.written.cut(written);
+        }
+        rust
     }
 
     /// `client.gui` / `client.gui.hud` (26.x), Yarn's `client.inGameHud`.
@@ -1341,7 +1375,7 @@ impl<'a> Translator<'a> {
         matches!(full.as_str(), "org.slf4j.Logger" | "org.apache.logging.log4j.Logger")
     }
 
-    fn log_line(&mut self, level: &str, args: &[Node]) -> Option<String> {
+    fn log_line(&mut self, level: &str, args: &[Node<'a>]) -> Option<String> {
         let (first, values) = args.split_first()?;
         let mut parts = Vec::new();
         for value in values {
@@ -1380,8 +1414,8 @@ impl<'a> Translator<'a> {
         }
     }
 
-    fn draw_call(&mut self, name: &str, args: &[Node]) -> Option<(String, bool)> {
-        let num = |t: &mut Self, n: Node| t.expr(n).map(|x| format!("({x}) as f32"));
+    fn draw_call(&mut self, name: &str, args: &[Node<'a>]) -> Option<(String, bool)> {
+        let num = |t: &mut Self, n: Node<'a>| t.expr(n).map(|x| format!("({x}) as f32"));
         match (name, args.len()) {
             ("fill", 5) => {
                 let [x1, y1, x2, y2] = [num(self, args[0])?, num(self, args[1])?, num(self, args[2])?, num(self, args[3])?];
@@ -1408,7 +1442,7 @@ impl<'a> Translator<'a> {
     }
 
     /// A colour argument: Java's ints are signed, Horizon's ARGB colours `u32`.
-    fn color(&mut self, n: Node) -> Option<String> {
+    fn color(&mut self, n: Node<'a>) -> Option<String> {
         let t = self.t(n);
         if n.kind() == "hex_integer_literal" {
             return Some(t.trim_end_matches(['L', 'l']).to_string());
@@ -1416,7 +1450,7 @@ impl<'a> Translator<'a> {
         self.expr(n).map(|x| format!("({x}) as u32"))
     }
 
-    fn expr(&mut self, e: Node) -> Option<String> {
+    fn expr(&mut self, e: Node<'a>) -> Option<String> {
         let t = self.t(e);
         match e.kind() {
             "string_literal" => kinds::is_same(t).then(|| t.to_string()),
@@ -1475,7 +1509,7 @@ impl<'a> Translator<'a> {
     }
 
     /// `a ? b : c`.
-    fn either(&mut self, e: Node) -> Option<String> {
+    fn either(&mut self, e: Node<'a>) -> Option<String> {
         let [condition, a, b] = ["condition", "consequence", "alternative"].map(|name| e.child_by_field_name(name));
         let (condition, a, b) = (self.condition(condition?)?, a?, b?);
         let (x, y) = if self.kind(e) == Some(Kind::Fraction) {
@@ -1494,7 +1528,7 @@ impl<'a> Translator<'a> {
         })
     }
 
-    fn binary(&mut self, e: Node) -> Option<String> {
+    fn binary(&mut self, e: Node<'a>) -> Option<String> {
         let op = self.t(e.child_by_field_name("operator")?);
         let (l, r) = (e.child_by_field_name("left")?, e.child_by_field_name("right")?);
         // `client.player == null` / `!= null`.

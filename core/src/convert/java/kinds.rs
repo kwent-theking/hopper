@@ -15,7 +15,7 @@ pub(in crate::convert) enum Kind {
 }
 
 impl Kind {
-    fn of_type(ty: &str) -> Option<Kind> {
+    pub(super) fn of_type(ty: &str) -> Option<Kind> {
         match simple(ty) {
             "float" | "double" | "Float" | "Double" => Some(Kind::Fraction),
             "String" => Some(Kind::String),
@@ -70,7 +70,7 @@ fn format(parts: &[String]) -> String {
     format!("format!(\"{}\", {})", "{}".repeat(parts.len()), parts.join(", "))
 }
 
-impl Translator<'_> {
+impl<'a> Translator<'a> {
     /// What a value is, where that makes a difference.
     pub(super) fn kind(&self, e: Node) -> Option<Kind> {
         match e.kind() {
@@ -102,6 +102,10 @@ impl Translator<'_> {
             }
             "method_invocation" if self.role(e) == Some(Role::Message) => Some(Kind::Text),
             "method_invocation" => {
+                let own = self.of.own;
+                if let Some(method) = own.called(self.frame.place, e, &self.frame.variables) {
+                    return Kind::of_type(own.type_of(method));
+                }
                 let of = e.child_by_field_name("object")?;
                 let object = self.t(of);
                 match self.t(e.child_by_field_name("name")?) {
@@ -130,7 +134,7 @@ impl Translator<'_> {
     }
 
     /// What a variable of the type `ty` starts as: its Rust, what it is, and whether it is gone once used.
-    pub(super) fn first_value(&mut self, ty: &str, value: Node, changes: bool) -> Option<(String, Option<Kind>, bool)> {
+    pub(super) fn first_value(&mut self, ty: &str, value: Node<'a>, changes: bool) -> Option<(String, Option<Kind>, bool)> {
         let kind = Kind::of_type(ty).or_else(|| self.kind(value));
         let rust = if kind == Some(Kind::Fraction) { self.fraction(value)? } else { self.expr(value)? };
         let moved = self.is_moved(value);
@@ -142,7 +146,7 @@ impl Translator<'_> {
     }
 
     /// A number as a fraction, which Java makes of a whole one beside a fraction or in a variable for one.
-    pub(super) fn fraction(&mut self, e: Node) -> Option<String> {
+    pub(super) fn fraction(&mut self, e: Node<'a>) -> Option<String> {
         let number = self.expr(e)?;
         if self.kind(e) == Some(Kind::Fraction) {
             return Some(number);
@@ -156,20 +160,20 @@ impl Translator<'_> {
     }
 
     /// `left op right`, where either is a fraction.
-    pub(super) fn fractions(&mut self, left: Node, op: &str, right: Node) -> Option<String> {
+    pub(super) fn fractions(&mut self, left: Node<'a>, op: &str, right: Node<'a>) -> Option<String> {
         let mut side = |e| self.fraction(e).map(|n| if n.ends_with(" as f64") { format!("({n})") } else { n });
         Some(format!("{} {op} {}", side(left)?, side(right)?))
     }
 
     /// Text joined with `+`.
-    pub(super) fn text_of(&mut self, e: Node) -> Option<String> {
+    pub(super) fn text_of(&mut self, e: Node<'a>) -> Option<String> {
         let mut parts = Vec::new();
         self.join(e, &mut parts)?;
         Some(format(&parts))
     }
 
     /// The parts of joined text, from the left: `1 + 2 + "a" + 3` adds the first two.
-    fn join(&mut self, e: Node, parts: &mut Vec<String>) -> Option<()> {
+    fn join(&mut self, e: Node<'a>, parts: &mut Vec<String>) -> Option<()> {
         match (self.kind(e), e.kind()) {
             // Java writes these its own way.
             (Some(Kind::Fraction | Kind::Text), _) => None,
@@ -186,14 +190,14 @@ impl Translator<'_> {
     }
 
     /// A value that is only looked at: text in a variable stays there.
-    pub(super) fn looked_at(&mut self, e: Node) -> Option<String> {
+    pub(super) fn looked_at(&mut self, e: Node<'a>) -> Option<String> {
         let value = self.expr(e)?;
         let kept = value.strip_suffix(".clone()").filter(|_| e.kind() == "identifier");
         Some(kept.map(str::to_string).unwrap_or(value))
     }
 
     /// `left = right`, `left += right`, ... for the variable `name`.
-    pub(super) fn assigned(&mut self, left: Node, name: &str, op: &str, right: Node) -> Option<String> {
+    pub(super) fn assigned(&mut self, left: Node<'a>, name: &str, op: &str, right: Node<'a>) -> Option<String> {
         let value = match (self.kind(left), op) {
             (Some(Kind::Fraction), _) => self.fraction(right)?,
             // Java cuts what comes out down to a whole number, or writes it its own way.

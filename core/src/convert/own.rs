@@ -303,6 +303,11 @@ impl<'t> Own<'t> {
         Some((self.class(at, ty)?, false))
     }
 
+    /// What a method gives back, as it writes that.
+    pub fn type_of(&self, method: Method<'t>) -> &'t str {
+        method.node.child_by_field_name("type").map_or("", |ty| self.text(method.place, ty))
+    }
+
     /// Where the mod's class that `e` is, or is an instance of, is written.
     pub fn class_of(&self, place: Place, e: Node, variables: &BTreeSet<&str>) -> Option<Place> {
         Some(self.classes[self.object(place, e, variables)?.0].place)
@@ -465,6 +470,28 @@ class Main {{
                 "}",
             ]
         );
+    }
+
+    #[test]
+    fn what_a_method_gives_back() {
+        let members = "
+    static boolean on = true;
+    static boolean isOn() { return on; }
+    boolean isOff() { /* the other way */ return !isOn(); }
+    static int twice(int n) { return n * 2; }
+    static double half() { return 1; }
+    static boolean off;
+    static boolean both() { off = false; return off; }
+    static boolean loops() { return loops(); }
+    static final int LIMIT = 3;";
+        let condition = |java: &str| tick(&format!("client -> {{ if ({java}) return; on = !on; }}"), members)[0].clone();
+        assert_eq!(condition("Main.isOn()"), "if ON.load(Relaxed) {");
+        assert_eq!(condition("isOff()"), "if !ON.load(Relaxed) {");
+        assert_eq!(condition("twice(2) + 1 > LIMIT"), "if (2 * 2) + 1 > 3 {");
+        assert_eq!(condition("half() > 0"), "if 1.0 > 0.0 {");
+        for java in ["both()", "loops()", "twice(client.fps()) > 2"] {
+            assert_eq!(condition(java), format!("// TODO (Java): if ({java}) return;"));
+        }
     }
 
     #[test]
