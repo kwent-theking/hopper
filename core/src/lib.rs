@@ -381,7 +381,34 @@ struct Reading {
     licenses: Vec<meta::Stated>,
 }
 
+/// A name that Fabric mods had for one of Minecraft's classes up to 1.21.11: `net.minecraft.class_310`. Since
+/// 26.1, Minecraft's own names are in its jar, and mods use those.
+fn old_name(class: &str) -> bool {
+    class.starts_with("net.minecraft.") && class.split(['.', '$']).any(|n| n.strip_prefix("class_").is_some_and(is_number))
+}
+
+/// Classes that had these names before 26.1 too, so they say nothing about the version.
+const SAME_NAME: &[&str] = &["net.minecraft.server.MinecraftServer", "net.minecraft.client.main.Main"];
+
+fn is_number(s: &str) -> bool {
+    !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit())
+}
+
 impl Reading {
+    /// Leaves out the names from before 26.1: in a jar for several versions, that code doesn't run on a newer one.
+    /// When they are most of the Minecraft names used, the whole jar is for an older version: gives one of them.
+    fn leave_out_old_names(&mut self) -> Option<String> {
+        let used = self.refs.iter().map(|r| &r.class).chain(self.mixin_uses.iter().map(|(class, _)| class));
+        let (old, new): (BTreeSet<&String>, BTreeSet<&String>) =
+            used.filter(|c| c.starts_with("net.minecraft.") && !SAME_NAME.contains(&c.as_str())).partition(|c| old_name(c));
+        if old.len() > new.len() {
+            return old.first().map(|c| c.rsplit('.').next().unwrap_or(c).to_string());
+        }
+        self.refs.retain(|r| !old_name(&r.class));
+        self.mixin_uses.retain(|(class, _)| !old_name(class));
+        None
+    }
+
     /// Notes the classes in a jar that is read as the mod, before they are read.
     fn owns<'a>(&mut self, files: impl Iterator<Item = &'a str>) {
         self.own.extend(files.filter_map(|f| f.strip_suffix(".class")).map(|f| f.replace('/', ".")));
@@ -630,6 +657,12 @@ fn scan_within(library: &Library, jar: &[u8], limits: &Limits) -> Result<Scan, C
         read.links.give_up();
     }
     limits.check().map_err(CheckError)?;
+    if let Some(name) = read.leave_out_old_names() {
+        return Err(CheckError(format!(
+            "This jar is for Minecraft 1.21.11 or older: its code uses names that newer versions no longer have ({name}). \
+             Check the mod's file for Minecraft 26.1 or later."
+        )));
+    }
     let Reading {
         classes,
         mixins,
@@ -1002,6 +1035,30 @@ mod tests {
     fn small_mod(id: &str, more: Vec<(&str, Vec<u8>)>) -> Vec<u8> {
         jar(&[vec![("fabric.mod.json", mod_json(id, None)), ("demo/Main.class", class("demo/Main", "getInstance"))], more]
             .concat())
+    }
+
+    #[test]
+    fn names_from_before_26_1_are_left_out_or_stop_the_check() {
+        let calling = |owners: &[&str]| {
+            let names: Vec<String> = (0..owners.len()).map(|i| format!("demo/A{i}")).collect();
+            let files: Vec<String> = names.iter().map(|n| format!("{n}.class")).collect();
+            let mut entries = vec![("fabric.mod.json", mod_json("demo", None))];
+            entries.extend((0..owners.len()).map(|i| (files[i].as_str(), class_calling(&names[i], owners[i], "tick"))));
+            scan(&Library::default(), &jar(&entries))
+        };
+        let unknown =
+            |owners: &[&str]| -> Vec<String> { calling(owners).unwrap().unknown.into_iter().map(|u| u.class).collect() };
+        let (new, old, inner) =
+            ("net/minecraft/client/Minecraft", "net/minecraft/class_310", "net/minecraft/class_304$class_11900");
+        // A jar for several versions: only the code for the newest counts.
+        assert_eq!(unknown(&[new, old]), ["net.minecraft.client.Minecraft"]);
+        let error = calling(&[new, old, inner]).unwrap_err().0;
+        assert!(error.contains("1.21.11 or older") && error.contains("(class_304$class_11900)"), "{error}");
+        // This class has always had its name.
+        assert!(calling(&["net/minecraft/server/MinecraftServer", old]).is_err());
+        // Another mod's name that only looks alike, and Minecraft's own.
+        assert_eq!(unknown(&["net/minecraft/class_x"]), ["net.minecraft.class_x"]);
+        assert_eq!(unknown(&["demo/class_1/Api", new]), ["net.minecraft.client.Minecraft"]);
     }
 
     #[test]
