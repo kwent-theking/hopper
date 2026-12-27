@@ -426,7 +426,8 @@ fn old_name(class: &str) -> bool {
 }
 
 /// Classes that had these names before 26.1 too, so they say nothing about the version.
-const SAME_NAME: &[&str] = &["net.minecraft.server.MinecraftServer", "net.minecraft.client.main.Main"];
+const SAME_NAME: &[&str] =
+    &["net.minecraft.server.MinecraftServer", "net.minecraft.server.Main", "net.minecraft.client.main.Main"];
 
 fn is_number(s: &str) -> bool {
     !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit())
@@ -434,12 +435,12 @@ fn is_number(s: &str) -> bool {
 
 impl Reading {
     /// Leaves out the names from before 26.1: in a jar for several versions, that code doesn't run on a newer one.
-    /// When they are most of the Minecraft names used, the whole jar is for an older version: gives one of them.
+    /// When no newer name is used, the whole jar is for an older version: gives one of them.
     fn leave_out_old_names(&mut self) -> Option<String> {
         let used = self.refs.iter().map(|r| &r.class).chain(self.mixin_uses.iter().map(|(class, _)| class));
         let (old, new): (BTreeSet<&String>, BTreeSet<&String>) =
             used.filter(|c| c.starts_with("net.minecraft.") && !SAME_NAME.contains(&c.as_str())).partition(|c| old_name(c));
-        if old.len() > new.len() {
+        if new.is_empty() {
             return old.first().map(|c| c.rsplit('.').next().unwrap_or(c).to_string());
         }
         self.refs.retain(|r| !old_name(&r.class));
@@ -1158,10 +1159,12 @@ mod tests {
             ("net/minecraft/client/Minecraft", "net/minecraft/class_310", "net/minecraft/class_304$class_11900");
         // A jar for several versions: only the code for the newest counts.
         assert_eq!(unknown(&[new, old]), ["net.minecraft.client.Minecraft"]);
-        let error = calling(&[new, old, inner]).unwrap_err().0;
+        // Also when most of its code is for older ones.
+        assert_eq!(unknown(&[new, old, inner]), ["net.minecraft.client.Minecraft"]);
+        let error = calling(&[old, inner]).unwrap_err().0;
         assert!(error.contains("1.21.11 or older") && error.contains("(class_304$class_11900)"), "{error}");
-        // This class has always had its name.
-        assert!(calling(&["net/minecraft/server/MinecraftServer", old]).is_err());
+        // These classes have always had their names.
+        assert!(calling(&["net/minecraft/server/MinecraftServer", "net/minecraft/server/Main", old]).is_err());
         // Another mod's name that only looks alike, and Minecraft's own.
         assert_eq!(unknown(&["net/minecraft/class_x"]), ["net.minecraft.class_x"]);
         assert_eq!(unknown(&["demo/class_1/Api", new]), ["net.minecraft.client.Minecraft"]);
