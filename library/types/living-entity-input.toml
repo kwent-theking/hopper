@@ -14,4 +14,4 @@ since_api = "0.2"
 
 [sunrise]
 hook = "movement_input_update"
-notes = "For the local player on a client, movement_input_update lends the sampled movement: change event.input.move_vector. For a mob there is no call: send it somewhere with mob.move_to or set_wanted_position on the server."
+notes = "For the local player on a client, movement_input_update lends the sampled movement: change event.input.move_vector. For a mob, living_travel runs before it moves: replace event.input ([f64; 3]). To send a mob somewhere, use mob.move_to or set_wanted_position on the server."

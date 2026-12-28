@@ -9,5 +9,5 @@ api = "EntityRef::remove"
 
 [info]
 status = "partial"
-notes = "Server side: entity.remove(host, RemovalReason::Discarded) takes it out of the world with no death and no loot. To hear one go, use entity_leave_level."
+notes = "Server side: entity.remove(host, RemovalReason::Discarded) takes it out of the world with no death and no loot. It gives false for a player: a player can't be removed this way. To hear one go, use entity_leave_level."
 since_api = "0.2"

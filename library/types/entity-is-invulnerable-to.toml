@@ -9,5 +9,8 @@ hook = "entity_invulnerability_check"
 
 [info]
 status = "partial"
-notes = "entity_invulnerability_check: asked when damage is about to hit an entity (check event.kind). Set event.invulnerable to refuse the hit. To ask, server side: entity.invulnerable_to_damage(host, \"minecraft:lava\"); to make one immune to nearly everything, set_invulnerable(host, true)."
+notes = "entity_invulnerability_check: asked when damage is about to hit an entity (check event.kind). Set event.invulnerable to refuse the hit. To ask, server side: entity.invulnerable_to_damage(host, \"minecraft:lava\"). To make one immune to nearly everything: entity.set_invulnerable(host, true), which works on mobs only and gives false for other kinds."
 since_api = "0.2"
+
+[sunrise]
+notes = "entity_invulnerability_check: asked when damage is about to hit an entity (check event.kind). Set event.invulnerable to refuse the hit. To ask, server side: entity.invulnerable_to_damage(host, \"minecraft:lava\"). To make one immune to nearly everything: entity.set_invulnerable(host, true), which works on every kind of entity."

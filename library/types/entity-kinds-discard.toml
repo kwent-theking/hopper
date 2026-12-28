@@ -1,0 +1,13 @@
+[from]
+loader = "fabric"
+class = "net.minecraft.world.entity.boss.enderdragon.EndCrystal"
+member = "discard"
+aliases = ["net.minecraft.world.entity.boss.enderdragon.EnderDragon#discard", "net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader#discard", "net.minecraft.world.entity.ambient.Bat#discard", "net.minecraft.world.entity.animal.wolf.Wolf#discard", "net.minecraft.server.level.ServerPlayer#discard", "net.minecraft.world.entity.monster.skeleton.Skeleton#discard", "net.minecraft.world.entity.monster.cubemob.Slime#discard", "net.minecraft.world.entity.projectile.FireworkRocketEntity#discard", "net.minecraft.world.entity.AreaEffectCloud#discard"]
+
+[to]
+api = "EntityRef::discard"
+
+[info]
+status = "partial"
+notes = "Server side: entity.discard(host) removes the entity with no death and no loot. It gives false for a player: a player can't be removed this way. It also gives false for a part of the dragon, which leaves with its dragon."
+since_api = "0.2"
