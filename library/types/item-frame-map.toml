@@ -9,5 +9,8 @@ api = "EntityRef::nbt"
 
 [info]
 status = "partial"
-notes = "Server side: entity.nbt(host) has the frame's Item; for a map, its minecraft:map_id component is the number. entity.discard(host) takes a frame or painting off the wall without a drop, and entity.set_invulnerable(host, true) keeps it from harm."
+notes = "Server side: entity.nbt(host) has the frame's Item; for a map, its minecraft:map_id component is the number. entity.discard(host) takes a frame or painting off the wall without a drop, and entity.merge_nbt(host, nbt) with Invulnerable: 1b keeps a frame from harm (set_invulnerable works on mobs only)."
 since_api = "0.2"
+
+[sunrise]
+notes = "Server side: entity.nbt(host) has the frame's Item; for a map, its minecraft:map_id component is the number. entity.discard(host) takes a frame or painting off the wall without a drop, and entity.set_invulnerable(host, true) keeps it from harm."
