@@ -9,5 +9,5 @@ hook = "on_place"
 
 [info]
 status = "partial"
-notes = "on_place on a part attached to the vanilla block with r.block_part: it was just written into the level, by whatever means. Mobs built from blocks are heard in finalize_spawn, where you can refuse them."
+notes = "on_place on a part attached to the vanilla block with r.block_part: it was just written into the level, by whatever means. A mob built from blocks is heard on the server in entity_join_level, where you can refuse it."
 since_api = "0.2"
