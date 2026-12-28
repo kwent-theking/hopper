@@ -8,5 +8,8 @@ api = "EntityRef::set_silent"
 
 [info]
 status = "partial"
-notes = "A mod can't turn off an entity's step sounds and vibrations as one switch. Server side, entity.set_silent(host, true) stops its sounds, and cancelling minecraft:step in vanilla_game_event keeps sculk sensors from hearing its steps."
+notes = "A mod can't turn off an entity's step sounds and vibrations as one switch. Server side, entity.set_silent(host, true) stops its sounds, for mobs only (it gives false for other kinds). Cancelling minecraft:step in vanilla_game_event keeps sculk sensors from hearing its steps."
 since_api = "0.2"
+
+[sunrise]
+notes = "A mod can't turn off an entity's step sounds and vibrations as one switch. Server side, entity.set_silent(host, true) stops its sounds, for every kind of entity. Cancelling minecraft:step in vanilla_game_event keeps sculk sensors from hearing its steps."

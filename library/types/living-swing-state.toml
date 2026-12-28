@@ -9,5 +9,5 @@ api = "LivingRef::swing"
 
 [info]
 status = "partial"
-notes = "living.swing(host, Hand::Main, true) starts a swing, server side. player_arm_swing hears a player's. How long one takes comes from haste, mining fatigue and the item's minecraft:attack_animation component."
+notes = "living.swing(host, Hand::Main, true) starts a swing, server side. player_arm_swing only hears the main hand of a guest, a player who joined the server, not every player's swing. How long one takes comes from haste, mining fatigue and the item's minecraft:attack_animation component."
 since_api = "0.2"

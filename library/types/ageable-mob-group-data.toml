@@ -8,5 +8,8 @@ hook = "finalize_spawn"
 
 [info]
 status = "partial"
-notes = "The game carries these from one mob of a spawning group to the next. In finalize_spawn, set each mob as you want it: mob.set_baby(host, true), its equipment, its attributes."
+notes = "finalize_spawn lends event.group, an Option you can change: SpawnGroup::Ageable(..) is AgeableMobGroupData, and SpawnGroup::Zombie { baby, jockey, tried_camel } is ZombieGroupData. What you leave there is what the mob's own setup reads. The mob isn't in the world yet and the host is read-only: change its equipment, attributes, tags and name through event.edits."
 since_api = "0.2"
+
+[sunrise]
+notes = "finalize_spawn lends event.group, an Option you can change: SpawnGroup::Ageable(..) is AgeableMobGroupData, and SpawnGroup::Zombie { baby, jockey, tried_camel } is ZombieGroupData. What you leave there is what the mob's own setup reads. The mob isn't in the world yet and the host is read-only: change it through event.mob (set_baby, set_equipment, set_attribute_base)."
